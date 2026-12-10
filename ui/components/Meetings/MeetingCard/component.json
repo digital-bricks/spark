@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "b9439059-3435-53bf-8c58-7e40863c7eac",
+  "name": "MeetingCard",
+  "path": "/Meetings/MeetingCard",
+  "type": "visual",
+  "created": "2026-11-17T11:59:26.654Z",
+  "modified": "2026-11-17T11:59:26.654Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One meeting as a card on the Meetings page: its name, where it stands (a chip), when and how long, who spoke and what is left to review; a click opens it."
+}

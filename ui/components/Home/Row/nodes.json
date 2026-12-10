@@ -1,0 +1,213 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "4b2cfb60-7710-5230-8dfc-21d71e3cc96b",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "hr_in-2",
+      "type": "Component Inputs",
+      "label": "One row",
+      "ports": [
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hasAction",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "progress",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "hasProgress",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 410,
+      "y": 280
+    },
+    {
+      "id": "hr_root",
+      "type": "Group",
+      "label": "Row",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-lg)"
+      },
+      "children": [
+        "hr_words",
+        "hr_track",
+        "hr_go"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "hr_words",
+      "type": "Group",
+      "label": "What it is",
+      "parent": "hr_root",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-0-5)",
+        "styleCss": "min-width: 0; flex: 1 1 260px"
+      },
+      "children": [
+        "hr_title",
+        "hr_detail"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "hr_title",
+      "type": "Text",
+      "label": "Title",
+      "parent": "hr_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "hr_detail",
+      "type": "Text",
+      "label": "Detail",
+      "parent": "hr_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "hr_track",
+      "type": "Group",
+      "label": "Progress",
+      "parent": "hr_root",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 140,
+          "unit": "px"
+        },
+        "height": {
+          "value": 6,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--surface-raised)",
+        "borderRadius": "var(--radius-full)",
+        "clip": true,
+        "mounted": false
+      },
+      "children": [
+        "hr_fill"
+      ],
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "hr_fill",
+      "type": "Group",
+      "label": "Done so far",
+      "parent": "hr_track",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 0,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--primary)"
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "hr_go",
+      "type": "net.noodl.controls.button",
+      "label": "The next action",
+      "parent": "hr_root",
+      "parameters": {
+        "label": "",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "hr_open",
+      "type": "PageStackNavigateToPath",
+      "label": "Open it",
+      "metadata": {
+        "comment": "path arrives resolved (/project/<slug>, /meeting/<slug>): one row, one place."
+      },
+      "x": 410,
+      "y": 760
+    }
+  ],
+  "visualRoots": [
+    "hr_root"
+  ]
+}

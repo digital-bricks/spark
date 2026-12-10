@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "3c0d889a-c468-5d05-8bed-59b0e1bcd4d0",
+  "name": "TurnRow",
+  "path": "/Meetings/TurnRow",
+  "type": "visual",
+  "created": "2026-11-17T12:07:28.949Z",
+  "modified": "2026-11-17T12:08:01.276Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One turn of a meeting's transcript (a voice's consecutive lines) on the Transcript tab: when, who, what was said, a flag when it is about someone's health; play it, keep it from the model (or let the model read it), or say another voice said it."
+}

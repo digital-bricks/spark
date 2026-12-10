@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Webinar replay</title>
+<style>
+	/* A webinar played again: the stage (its recording, when there is one), and beside it, as it was
+	   at that moment, the chat, the page presented, the polls; the Q&A as it ended. From the pack's folder (data.js) or,
+	   shared, from the relay (sealed: this page opens it with the link's key, which the relay never sees). */
+	:root {
+		/* spark-tokens: written by shell/scripts/tokens.mjs from ui/nodegx.project.json; change them there */
+		--bg: #18161a;
+		--surface: #1f1c21;
+		--raised: #26222a;
+		--tile: #26222a;
+		--line: #3d3740;
+		--fg: #ece6de;
+		--muted: #b0a69c;
+		--faint: #8a8078;
+		--accent: #F2B544;
+		--accent-hover: #FFD27A;
+		--accent-fg: #1A1405;
+		--red: #E5484D;
+		--red-fg: #FFFFFF;
+		--ok: #5FD39A;
+		--screen: #6EA8FE;
+		--serif: Georgia, 'Iowan Old Style', serif;
+		/* /spark-tokens */
+		color-scheme: dark;
+	}
+	* { box-sizing: border-box; }
+	body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, system-ui, sans-serif; }
+	h1, h2 { font-family: var(--serif); font-weight: 600; margin: 0; }
+	h2 { font-size: 16px; margin: 0 0 8px; }
+	p { color: var(--muted); margin: 0; }
+	[hidden] { display: none !important; }
+	header { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+	.layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; padding: 14px; }
+	.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-width: 0; }
+	video, audio { width: 100%; border-radius: 10px; background: #000; display: block; }
+	#scrub { width: 100%; margin: 10px 0 4px; }
+	#at { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+	iframe { width: 100%; height: 420px; border: 0; border-radius: 10px; background: #fff; margin-top: 12px; }
+	ul { list-style: none; margin: 0; padding: 0; }
+	#chat { max-height: 360px; overflow: auto; }
+	#chat li { padding: 3px 0; overflow-wrap: anywhere; }
+	#chat b { margin-right: 6px; }
+	.q { padding: 6px 0; border-bottom: 1px solid var(--line); }
+	.q small { color: var(--muted); }
+	.opt { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; margin: 4px 0; overflow: hidden; }
+	.opt i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(242,181,68,.25); }
+	.opt span { position: relative; }
+	.side { display: grid; gap: 14px; align-content: start; }
+	@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1 id="title">Webinar replay</h1><p id="when"></p></header>
+<p id="status" style="padding:14px 18px">Opening the replay…</p>
+<div class="layout" id="main" hidden>
+	<div class="box">
+		<video id="video" controls playsinline hidden></video>
+		<audio id="sound" controls hidden></audio>
+		<input type="range" id="scrub" min="0" value="0" step="1" aria-label="When in the webinar">
+		<span id="at">0:00</span>
+		<iframe id="page" sandbox="" referrerpolicy="no-referrer" title="The page presented then" hidden></iframe>
+	</div>
+	<div class="side">
+		<section class="box"><h2>Chat</h2><ul id="chat"></ul></section>
+		<section class="box"><h2>Polls</h2><div id="polls"><p>None.</p></div></section>
+		<section class="box"><h2>Q&amp;A</h2><ul id="qa"></ul></section>
+	</div>
+</div>
+<script>
+'use strict';
+(async function () {
+	const $ = (id) => document.getElementById(id);
+	let data = window.WEBINAR_DATA || null, media = {};
+	try {
+		if (!data) data = await sealed();
+	} catch (e) { $('status').textContent = e.message; return; }
+	$('status').hidden = true; $('main').hidden = false;
+	$('title').textContent = data.title; document.title = data.title + ' (replay)';
+	$('when').textContent = data.started ? new Date(data.started).toLocaleString() + ' · ' + Math.round((data.duration || 0) / 60) + ' min' : '';
+	const ev = data.events || [];
+	const player = data.video || media.video ? $('video') : data.sound || media.sound ? $('sound') : null;
+	if (player) { player.hidden = false; player.src = media.video || media.sound || data.video || data.sound; }
+	const scrub = $('scrub');
+	scrub.max = String(Math.ceil(data.duration || (ev.length ? ev[ev.length - 1].t : 0)));
+	const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+	let shownPage = '';
+	function show(t) {
+		$('at').textContent = fmt(t) + ' / ' + fmt(Number(scrub.max));
+		const upto = ev.filter((e) => e.t <= t);
+		const gone = new Set(upto.filter((e) => e.k === 'del').flatMap((e) => e.mids || []));
+		const chat = upto.filter((e) => e.k === 'chat' && !gone.has(e.mid)).slice(-200);
+		const list = $('chat'); list.textContent = '';
+		for (const l of chat) { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = l.name; li.append(b, document.createTextNode(l.text)); list.append(li); }
+		list.scrollTop = list.scrollHeight;
+		const snaps = upto.filter((e) => e.k === 'snap');
+		const s = snaps[snaps.length - 1];
+		const html = s && !s.off ? s.html : '';
+		if (html !== shownPage) { shownPage = html; $('page').hidden = !html; if (html) $('page').srcdoc = html.replace(/<\/head>/i, (h) => `<style>html,body{overflow:hidden!important}body{transform:translateY(${-Math.round(s.sy || 0)}px)}</style>` + h); }
+		const polls = new Map();
+		for (const e of upto) if ((e.k === 'poll' || e.k === 'results') && e.poll) polls.set(e.poll.pid, { ...(polls.get(e.poll.pid) || {}), ...e.poll });
+		const pb = $('polls'); pb.textContent = '';
+		if (!polls.size) { const p = document.createElement('p'); p.textContent = 'None yet.'; pb.append(p); }
+		for (const p of polls.values()) {
+			const h = document.createElement('h2'); h.textContent = (p.question || p.title) + ' (' + (p.n || 0) + ')'; pb.append(h);
+			if (p.kind === 'options') p.options.forEach((o, i) => { const d = document.createElement('div'); d.className = 'opt'; const pc = p.n ? Math.round(100 * (p.counts[i] || 0) / p.n) : 0; const bar = document.createElement('i'); bar.style.width = pc + '%'; const sp = document.createElement('span'); sp.textContent = o + ': ' + (p.counts[i] || 0) + ' (' + pc + '%)'; d.append(bar, sp); pb.append(d); });
+			else for (const it of p.items || []) { const d = document.createElement('div'); d.textContent = it.key + ': ' + it.right + ' right, ' + it.wrong + ' not yet'; pb.append(d); }
+		}
+	}
+	const qa = $('qa');
+	for (const x of (data.qa || []).filter((x) => !x.gone).sort((a, b) => b.votes - a.votes)) { const li = document.createElement('li'); li.className = 'q'; li.textContent = x.text + ' '; const sm = document.createElement('small'); sm.textContent = '— ' + x.name + ', ' + x.votes + ' votes' + (x.answered ? ', answered' : ''); li.append(sm); qa.append(li); }
+	if (!qa.children.length) qa.textContent = 'No questions.';
+	scrub.oninput = () => { show(Number(scrub.value)); if (player) player.currentTime = Number(scrub.value) - (data.offset || 0); };
+	if (player) player.ontimeupdate = () => { scrub.value = String(Math.floor(player.currentTime + (data.offset || 0))); show(Number(scrub.value)); };
+	show(0);
+	window.replayReady = true;
+
+	/** The replay, shared: its parts fetched from the relay and opened with the key in this link's fragment. */
+	async function sealed() {
+		const id = (location.pathname.match(/\/wr\/([A-Za-z0-9_-]{22})$/) || [])[1];
+		const k = new URLSearchParams(location.hash.slice(1)).get('k');
+		if (!id || !k) throw new Error('This link is not whole: it opens a webinar\'s replay with its key.');
+		await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/webinars/pack.js'; s.onload = ok; s.onerror = () => no(new Error('The replay\'s reader did not load.')); document.head.append(s); });
+		const P = window.SparkPack, key = await P.packKey(k, id), auth = await P.learnerAuth(k, id);
+		const get = (p) => fetch('/webinars/' + id + '/pack' + p, { headers: { Authorization: 'Bearer ' + auth } });
+		const r = await get('');
+		// 403: the link's key is not the one shared now (taken down, so its key with it; or another link): the same to the reader
+		if (r.status === 404 || r.status === 403) throw new Error('Nothing is shared from this webinar now with this link (it may have expired, or been taken down).');
+		if (!r.ok) throw new Error('The replay could not be opened (' + r.status + ').');
+		const pack = await r.json();
+		const part = async (name) => new Uint8Array(await (await get('/' + pack.gen + '/' + name)).arrayBuffer());
+		const manifest = await P.openJSON(key, id, pack.gen, 'manifest', await part('manifest'));
+		const d = await P.openJSON(key, id, pack.gen, 'data', await part('data'));
+		for (const x of manifest.parts || []) if (x.kind === 'sound' && x.name in pack.parts) media.sound = URL.createObjectURL(new Blob([await P.open(key, id, pack.gen, x.name, await part(x.name))], { type: x.type || 'audio/mp4' }));
+		d.video = null; d.sound = null;
+		return d;
+	}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "92345bb4-6f9d-58e7-8337-84761615e913",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "cr_in",
+      "fromProperty": "text",
+      "toId": "cr_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "cr_in",
+      "fromProperty": "cls",
+      "toId": "cr_text",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cr_in",
+      "fromProperty": "size",
+      "toId": "cr_text",
+      "toProperty": "fontSize"
+    }
+  ]
+}

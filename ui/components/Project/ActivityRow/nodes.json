@@ -1,0 +1,142 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "46e3f91e-ac32-5c20-82da-2ebac48f4e53",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ac_row",
+      "type": "Group",
+      "label": "Job",
+      "children": [
+        "ac_tool",
+        "ac_what",
+        "ac_stop"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-0-5)",
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "borderRadius": "var(--radius-md)",
+        "backgroundColor": "var(--surface)",
+        "marginBottom": "var(--space-2-5)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ac_tool",
+      "type": "Text",
+      "label": "What the job makes",
+      "parent": "ac_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-sans)",
+        "fontSize": 12,
+        "color": "var(--primary)",
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "ac_what",
+      "type": "Text",
+      "label": "What it did",
+      "parent": "ac_row",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--foreground)"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "ac_in",
+      "type": "Component Inputs",
+      "label": "The job",
+      "ports": [
+        {
+          "name": "tool",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "what",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 160
+    },
+    {
+      "id": "ac_stop",
+      "type": "net.noodl.controls.button",
+      "label": "Stop it",
+      "parent": "ac_row",
+      "parameters": {
+        "label": "Stop",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 28,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginTop": "var(--space-1)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 12,
+        "mounted": false
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "ac_live",
+      "type": "JavaScriptFunction",
+      "label": "Still running or waiting",
+      "x": 350,
+      "y": 280,
+      "parameters": {
+        "functionScript": "Outputs.live = /^(Working|Waiting)/.test(Inputs.what || '');"
+      },
+      "metadata": {
+        "comment": "From the row's own words (Working…, Waiting its turn), as the page writes them: only those can be stopped."
+      }
+    },
+    {
+      "id": "ac_stop_do",
+      "type": "JavaScriptFunction",
+      "label": "Stop the job",
+      "x": 350,
+      "y": 400,
+      "parameters": {
+        "functionScript": "try { await fetch(Noodl.Variables.engineUrl + '/jobs/' + encodeURIComponent(Inputs.id) + '/cancel?token=' + Noodl.Variables.engineToken, { method: 'POST' }); } catch (e) { /* the row says what the engine says next */ }",
+        "runOnChange-in-id": false
+      }
+    }
+  ],
+  "visualRoots": [
+    "ac_row"
+  ]
+}

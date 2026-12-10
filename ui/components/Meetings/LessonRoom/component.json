@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "00108e2e-e209-5e89-84b5-421d5431ef5e",
+  "name": "LessonRoom",
+  "path": "/Meetings/LessonRoom",
+  "type": "visual",
+  "created": "2026-12-06T12:14:56.107Z",
+  "modified": "2026-12-08T21:16:39.141Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Opens a lesson room: the trainer's page in the browser, and the learner's link to send. Pages go in from that page or from Claude (add_room_tab)."
+}

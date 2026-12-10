@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "9aa84782-b7b0-5d34-8754-06cba073cdcc",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ph_in",
+      "fromProperty": "at",
+      "toId": "ph_before",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "ph_in",
+      "fromProperty": "at",
+      "toId": "ph_rest",
+      "toProperty": "at"
+    },
+    {
+      "fromId": "ph_rest",
+      "fromProperty": "result",
+      "toId": "ph_after",
+      "toProperty": "width"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "072822ee-b4b5-5916-8758-b6b64446b7bd",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "nt_in",
+      "fromProperty": "text",
+      "toId": "nt_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "nt_in",
+      "fromProperty": "ground",
+      "toId": "nt_box",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "nt_in",
+      "fromProperty": "ink",
+      "toId": "nt_text",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "nt_in",
+      "fromProperty": "font",
+      "toId": "nt_text",
+      "toProperty": "fontFamily"
+    }
+  ]
+}

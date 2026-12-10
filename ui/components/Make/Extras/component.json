@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "2885dcea-fb83-58a1-892b-63ed87259da8",
+  "name": "Extras",
+  "path": "/Make/Extras",
+  "type": "visual",
+  "created": "2026-12-08T21:49:43.151Z",
+  "modified": "2026-12-08T22:17:15.871Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "A Make project's \"Make from this\" view (the redesign's phase 4): a row per thing made from the video (the final, the covers, a Short, the captions, the YouTube text, the end screen), each with where it stands and its button, the editors opening in place; what Claude would make, with the same defaults, without asking Claude."
+}

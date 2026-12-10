@@ -1,0 +1,316 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "d6c6580c-6422-5908-841b-8e8493108562",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "rc_card",
+      "type": "Group",
+      "label": "Recording",
+      "parameters": {
+        "as": "section",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "backgroundColor": "var(--surface)",
+        "borderRadius": "var(--radius-xl)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--destructive)"
+      },
+      "children": [
+        "rc_head",
+        "rc_meters",
+        "rc_warning",
+        "rc_problem"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "rc_head",
+      "type": "Group",
+      "label": "Name, clock and Stop",
+      "parent": "rc_card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-3)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "rc_what",
+        "rc_stop"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "rc_what",
+      "type": "Group",
+      "label": "Dot, name, clock",
+      "parent": "rc_head",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-3)"
+      },
+      "children": [
+        "rc_dot",
+        "rc_title",
+        "rc_clock"
+      ],
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "rc_dot",
+      "type": "Circle",
+      "label": "Recording dot",
+      "parent": "rc_what",
+      "parameters": {
+        "shape": "circle",
+        "size": 12,
+        "fillEnabled": true,
+        "fillColor": "var(--destructive)",
+        "strokeEnabled": false
+      },
+      "x": 220,
+      "y": 400
+    },
+    {
+      "id": "rc_title",
+      "type": "Text",
+      "label": "Name",
+      "parent": "rc_what",
+      "parameters": {
+        "text": "",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)",
+        "sizeMode": "contentSize"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "rc_clock",
+      "type": "Text",
+      "label": "Clock",
+      "parent": "rc_what",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 16,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "rc_stop",
+      "type": "net.noodl.controls.button",
+      "label": "Stop",
+      "parent": "rc_head",
+      "parameters": {
+        "label": "Stop and transcribe",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-square",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 14,
+        "iconSpacing": 6,
+        "iconColor": "var(--destructive-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--destructive)",
+        "color": "var(--destructive-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "rc_meters",
+      "type": "For Each",
+      "label": "A meter per track",
+      "parent": "rc_card",
+      "parameters": {
+        "template": "/Meetings/Meter"
+      },
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "rc_warning",
+      "type": "Text",
+      "label": "A side not heard",
+      "parent": "rc_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--flag-foreground)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "rc_problem",
+      "type": "Text",
+      "label": "Why it did not stop",
+      "parent": "rc_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--destructive)"
+      },
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "rc_go",
+      "type": "JavaScriptFunction",
+      "label": "Stop the recording",
+      "parameters": {
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-slug": false,
+        "functionScript": "Outputs.problem = '';\nlet res;\ntry {\n  res = await fetch(Inputs.engine + '/meetings/' + encodeURIComponent(Inputs.slug) + '/stop?token=' + Inputs.token, { method: 'POST' });\n} catch (e) {\n  Outputs.problem = 'Not stopped: the engine did not answer.';\n  return;\n}\nif (!res.ok) {\n  Outputs.problem = 'Not stopped: ' + (await res.json()).error + '.';\n  return;\n}\nOutputs.stopped();"
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-stopped",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "stopped",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1120
+    },
+    {
+      "id": "rc_in",
+      "type": "Component Inputs",
+      "label": "The recording",
+      "ports": [
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "clock",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "meters",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "warning",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hasWarning",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 470,
+      "y": 520
+    },
+    {
+      "id": "rc_out",
+      "type": "Component Outputs",
+      "label": "Stopped",
+      "ports": [
+        {
+          "name": "stopped",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 1240
+    }
+  ],
+  "visualRoots": [
+    "rc_card"
+  ]
+}

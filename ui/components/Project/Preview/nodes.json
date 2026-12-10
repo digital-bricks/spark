@@ -1,0 +1,240 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "9c86ebe7-c8c3-5c2c-8369-a359a12d8532",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pv_card",
+      "type": "Group",
+      "label": "Preview",
+      "children": [
+        "pv_head",
+        "pv_frame"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-4)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-xl)",
+        "mounted": false
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "pv_head",
+      "type": "Group",
+      "label": "Title and Close",
+      "parent": "pv_card",
+      "children": [
+        "pv_title",
+        "pv_close"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-3)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "pv_title",
+      "type": "Text",
+      "label": "What is open",
+      "parent": "pv_head",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "pv_close",
+      "type": "net.noodl.controls.button",
+      "label": "Close",
+      "parent": "pv_head",
+      "parameters": {
+        "label": "Close",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-x",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 14,
+        "iconSpacing": 6,
+        "iconColor": "var(--muted-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "fontSize": 13
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "pv_frame",
+      "type": "Group",
+      "label": "The frame",
+      "parent": "pv_card",
+      "children": [
+        "pv_video",
+        "pv_image"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 60,
+          "unit": "vh"
+        },
+        "backgroundColor": "var(--background)",
+        "borderRadius": "var(--radius-md)",
+        "clip": true
+      },
+      "metadata": {
+        "comment": "One height for every shape: a Short (9:16) and the final (16:9) both fit inside it, letterboxed."
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "pv_video",
+      "type": "Video",
+      "label": "A video output",
+      "parent": "pv_frame",
+      "parameters": {
+        "mounted": false,
+        "position": "absolute",
+        "controls": true,
+        "objectFit": "contain",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        },
+        "dataAttributes": "data-testid",
+        "data-testid": "preview-video"
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "pv_image",
+      "type": "Image",
+      "label": "A cover",
+      "parent": "pv_frame",
+      "parameters": {
+        "mounted": false,
+        "position": "absolute",
+        "objectFit": "contain",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        },
+        "dataAttributes": "data-testid",
+        "data-testid": "preview-image"
+      },
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "pv_in",
+      "type": "Component Inputs",
+      "label": "What to show",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "video",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "isVideo",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "isImage",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 410,
+      "y": 280
+    },
+    {
+      "id": "pv_out",
+      "type": "Component Outputs",
+      "label": "Closed",
+      "ports": [
+        {
+          "name": "close",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 400
+    }
+  ],
+  "visualRoots": [
+    "pv_card"
+  ]
+}

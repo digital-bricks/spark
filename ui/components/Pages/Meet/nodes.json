@@ -1,0 +1,228 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "ce6be63b-4c3f-5366-8250-7bf6e14aeb0a",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "mt_page",
+      "type": "Page",
+      "label": "Meet",
+      "parameters": {
+        "title": "Meet",
+        "urlPath": "meet"
+      },
+      "children": [
+        "mt_frame"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "mt_frame",
+      "type": "Group",
+      "label": "Frame",
+      "parent": "mt_page",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "row",
+        "backgroundColor": "var(--background)"
+      },
+      "x": 100,
+      "y": 160,
+      "children": [
+        "mt_side",
+        "mt_screen"
+      ]
+    },
+    {
+      "id": "mt_side",
+      "type": "/Shared/Sidebar",
+      "label": "Sidebar",
+      "parent": "mt_frame",
+      "parameters": {
+        "place": "meet"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "mt_screen",
+      "type": "Group",
+      "label": "Screen",
+      "parent": "mt_frame",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "styleCss": "min-width: 0; flex: 1 1 0"
+      },
+      "children": [
+        "mt_main"
+      ],
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "mt_main",
+      "type": "Group",
+      "label": "Main",
+      "parent": "mt_screen",
+      "parameters": {
+        "as": "main",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "maxWidth": {
+          "value": 960,
+          "unit": "px"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-6)",
+        "paddingTop": "var(--space-8)",
+        "paddingBottom": "var(--space-12)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)"
+      },
+      "children": [
+        "mt_head",
+        "mt_new",
+        "mt_sessions",
+        "mt_lesson"
+      ],
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "mt_head",
+      "type": "Group",
+      "label": "Title",
+      "parent": "mt_main",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "mt_title",
+        "mt_sub"
+      ],
+      "x": 280,
+      "y": 640
+    },
+    {
+      "id": "mt_title",
+      "type": "Text",
+      "label": "Meet",
+      "parent": "mt_head",
+      "parameters": {
+        "as": "h1",
+        "text": "Meet",
+        "fontSize": 28,
+        "fontWeight": "var(--font-bold)",
+        "letterSpacing": "var(--tracking-tight)",
+        "fontFamily": "var(--font-serif)",
+        "sizeMode": "contentSize"
+      },
+      "x": 340,
+      "y": 760
+    },
+    {
+      "id": "mt_sub",
+      "type": "Text",
+      "label": "What it does",
+      "parent": "mt_head",
+      "parameters": {
+        "text": "Calls, lessons and webinars, now or planned ahead. Each one opens in its own window, and ends in the Library with its transcript.",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 340,
+      "y": 880
+    },
+    {
+      "id": "mt_lesson",
+      "type": "/Meetings/LessonRoom",
+      "label": "A lesson inside Zoom, Meet or Teams",
+      "parent": "mt_main",
+      "x": 280,
+      "y": 1120,
+      "metadata": {
+        "comment": "The lesson room without Spark Calls: kept, below the sessions, for a lesson given in someone else's call."
+      }
+    },
+    {
+      "id": "mt_engine_url",
+      "type": "Variable2",
+      "label": "Engine address",
+      "parameters": {
+        "name": "engineUrl"
+      },
+      "x": 590,
+      "y": 1120
+    },
+    {
+      "id": "mt_engine_token",
+      "type": "Variable2",
+      "label": "Engine token",
+      "parameters": {
+        "name": "engineToken"
+      },
+      "x": 590,
+      "y": 1240
+    },
+    {
+      "id": "mt_new",
+      "type": "/Meet/NewSession",
+      "label": "New session",
+      "parent": "mt_main",
+      "x": 280,
+      "y": 1000
+    },
+    {
+      "id": "mt_sessions",
+      "type": "/Meet/Sessions",
+      "label": "Upcoming and past",
+      "parent": "mt_main",
+      "x": 280,
+      "y": 1240
+    },
+    {
+      "id": "mt_query",
+      "type": "PageInputs",
+      "label": "Which kind to start with (?new=)",
+      "parameters": {
+        "queryParams": "new"
+      },
+      "x": 590,
+      "y": 1360
+    },
+    {
+      "id": "mt_kind",
+      "type": "Expression",
+      "label": "Call unless asked otherwise",
+      "parameters": {
+        "expression": "q === 'lesson' || q === 'webinar' ? q : 'call'"
+      },
+      "x": 590,
+      "y": 1000
+    }
+  ],
+  "visualRoots": [
+    "mt_page"
+  ]
+}

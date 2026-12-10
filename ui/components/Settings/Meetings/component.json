@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "792dd73b-f9bb-5f5a-846b-611945d4387a",
+  "name": "Meetings",
+  "path": "/Settings/Meetings",
+  "type": "visual",
+  "created": "2026-11-17T12:11:47.799Z",
+  "modified": "2026-12-10T19:37:55.115Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Settings page's Meetings section: the language a meeting is in by default, the team's names (Whisper is told them, and a voice given one is on the team), and the local model that proposes. Saves itself when a field is left."
+}

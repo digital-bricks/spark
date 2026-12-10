@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "4d063827-82ba-5adc-88c8-17de9e0f1ed1",
+  "name": "Studios",
+  "path": "/Settings/Studios",
+  "type": "visual",
+  "created": "2026-12-08T20:42:27.418Z",
+  "modified": "2026-12-08T20:42:27.418Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Settings, Studios (the redesign's phase 2): the two switches, Make and Meet. Saved in the engine's settings (studios), so the sidebar, Home and Settings follow at once and Claude can read it."
+}

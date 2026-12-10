@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "c319b9ab-efa2-545d-8556-9915c891e92a",
+  "name": "PlayClips",
+  "path": "/Meetings/PlayClips",
+  "type": "logic",
+  "created": "2026-11-17T11:59:13.128Z",
+  "modified": "2026-12-10T19:39:51.750Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Plays stretches of a meeting's tracks one after another (a voice's samples, the lines an item cites), stopping whatever another one was playing."
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "6c6d3487-585b-5616-80ef-d9214d108264",
+  "name": "Line",
+  "path": "/Cover/Line",
+  "type": "visual",
+  "created": "2026-10-26T12:45:38.875Z",
+  "modified": "2026-10-26T12:45:38.875Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One line of a cover's text (the top line or the big one): upper case in Anton, outlined, *a word* lit yellow, made smaller when it is too wide for its box, as the HC-022 templates did."
+}

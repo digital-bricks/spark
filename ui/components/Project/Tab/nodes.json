@@ -1,0 +1,89 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "8bf6b14b-e3c0-516b-88a8-3215ee8c1434",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "tab_button",
+      "type": "net.noodl.controls.button",
+      "label": "Tab",
+      "parameters": {
+        "label": "",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3-5)",
+        "paddingRight": "var(--space-3-5)",
+        "backgroundColor": "transparent",
+        "borderStyle": "none",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "var(--border-2)",
+        "borderRadius": "0",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "tab_line",
+      "type": "Boolean To String",
+      "label": "Underline",
+      "parameters": {
+        "trueString": "var(--primary)",
+        "falseString": "transparent"
+      },
+      "x": 290,
+      "y": 40
+    },
+    {
+      "id": "tab_ink",
+      "type": "Boolean To String",
+      "label": "Ink",
+      "parameters": {
+        "trueString": "var(--foreground)",
+        "falseString": "var(--muted-foreground)"
+      },
+      "x": 290,
+      "y": 160
+    },
+    {
+      "id": "tab_in",
+      "type": "Component Inputs",
+      "label": "The tab",
+      "ports": [
+        {
+          "name": "label",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "on",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 290,
+      "y": 280
+    },
+    {
+      "id": "tab_out",
+      "type": "Component Outputs",
+      "label": "Clicked",
+      "ports": [
+        {
+          "name": "click",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 290,
+      "y": 400
+    }
+  ],
+  "visualRoots": [
+    "tab_button"
+  ]
+}

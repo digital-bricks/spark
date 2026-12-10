@@ -1,0 +1,177 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "95a47463-40f8-5b4c-8b94-314ed7e6691d",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ds_strip",
+      "type": "Group",
+      "label": "Which draft, when it is not the cut",
+      "parameters": {
+        "mounted": false,
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-3)",
+        "borderRadius": "var(--radius-md)",
+        "backgroundColor": "var(--flag)"
+      },
+      "children": [
+        "ds_text",
+        "ds_make"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ds_text",
+      "type": "Text",
+      "label": "What the player plays",
+      "parent": "ds_strip",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--flag-foreground)",
+        "styleCss": "flex: 1 1 260px"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "ds_make",
+      "type": "net.noodl.controls.button",
+      "label": "Make the draft",
+      "parent": "ds_strip",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3-5)",
+        "paddingRight": "var(--space-3-5)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "label": "Make a draft"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "ds_ask",
+      "type": "JavaScriptFunction",
+      "label": "Ask the engine for a draft",
+      "parameters": {
+        "functionScript": "const res = await fetch(Inputs.engine + '/jobs?token=' + Inputs.token, {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ kind: 'render', args: { slug: Inputs.slug, draft: true } })\n});\nif (!res.ok) throw new Error((await res.json()).error);",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Only the click runs it: the slug or the engine address arriving must never start a render."
+      },
+      "x": 350,
+      "y": 280
+    },
+    {
+      "id": "ds_in",
+      "type": "Component Inputs",
+      "label": "What to say, and the project",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "makeLabel",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "canMake",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 40
+    },
+    {
+      "id": "ds_out",
+      "type": "Component Outputs",
+      "label": "Asked",
+      "ports": [
+        {
+          "name": "asked",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 350,
+      "y": 400
+    }
+  ],
+  "visualRoots": [
+    "ds_strip"
+  ]
+}

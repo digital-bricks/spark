@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "8bf6b14b-e3c0-516b-88a8-3215ee8c1434",
+  "name": "Tab",
+  "path": "/Project/Tab",
+  "type": "visual",
+  "created": "2026-10-24T07:38:58.111Z",
+  "modified": "2026-10-24T07:38:58.111Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One tab of the project's views; amber underline when shown."
+}

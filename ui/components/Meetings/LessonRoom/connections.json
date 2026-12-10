@@ -1,0 +1,91 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "00108e2e-e209-5e89-84b5-421d5431ef5e",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "lr_in",
+      "fromProperty": "engine",
+      "toId": "lr_go",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "lr_in",
+      "fromProperty": "token",
+      "toId": "lr_go",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "lr_name",
+      "fromProperty": "onTextChanged",
+      "toId": "lr_go",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "lr_learner",
+      "fromProperty": "onTextChanged",
+      "toId": "lr_go",
+      "toProperty": "in-learner"
+    },
+    {
+      "fromId": "lr_lan",
+      "fromProperty": "checked",
+      "toId": "lr_go",
+      "toProperty": "in-lan"
+    },
+    {
+      "fromId": "lr_open",
+      "fromProperty": "onClick",
+      "toId": "lr_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lr_go",
+      "fromProperty": "out-said",
+      "toId": "lr_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "lr_go",
+      "fromProperty": "out-link",
+      "toId": "lr_link",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "lr_go",
+      "fromProperty": "out-opened",
+      "toId": "lr_done",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "lr_go",
+      "fromProperty": "out-link",
+      "toId": "lr_copy_fn",
+      "toProperty": "in-link"
+    },
+    {
+      "fromId": "lr_copy",
+      "fromProperty": "onClick",
+      "toId": "lr_copy_fn",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lr_copy_fn",
+      "fromProperty": "out-said",
+      "toId": "lr_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "lr_go",
+      "fromProperty": "out-page",
+      "toId": "lr_again_fn",
+      "toProperty": "in-page"
+    },
+    {
+      "fromId": "lr_again",
+      "fromProperty": "onClick",
+      "toId": "lr_again_fn",
+      "toProperty": "run"
+    }
+  ]
+}

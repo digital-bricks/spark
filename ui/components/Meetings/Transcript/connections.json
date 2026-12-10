@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "9ed15f43-7a49-510e-812f-61d3165a7ad5",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "tv_in",
+      "fromProperty": "shown",
+      "toId": "tv_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "tv_in",
+      "fromProperty": "turns",
+      "toId": "tv_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "tv_in",
+      "fromProperty": "noTurns",
+      "toId": "tv_none",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "tv_rows",
+      "fromProperty": "itemOutputSignal-changed",
+      "toId": "tv_out",
+      "toProperty": "changed"
+    }
+  ]
+}

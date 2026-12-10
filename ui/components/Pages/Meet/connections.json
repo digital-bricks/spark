@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "ce6be63b-4c3f-5366-8250-7bf6e14aeb0a",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "mt_engine_url",
+      "fromProperty": "value",
+      "toId": "mt_lesson",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mt_engine_token",
+      "fromProperty": "value",
+      "toId": "mt_lesson",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mt_query",
+      "fromProperty": "pm-new",
+      "toId": "mt_kind",
+      "toProperty": "q"
+    },
+    {
+      "fromId": "mt_kind",
+      "fromProperty": "result",
+      "toId": "mt_new",
+      "toProperty": "kind"
+    },
+    {
+      "fromId": "mt_new",
+      "fromProperty": "made",
+      "toId": "mt_sessions",
+      "toProperty": "refresh"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "35ae52ad-a50c-59dd-81df-0b165ab02b20",
+  "name": "Card",
+  "path": "/Welcome/Card",
+  "type": "visual",
+  "created": "2026-12-08T20:45:27.859Z",
+  "modified": "2026-12-08T20:45:27.859Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One answer to first run's question (What will you use Spark for?): a title, a line, and whether it is chosen; pressing it says so."
+}

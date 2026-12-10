@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "e826fac2-1295-5a7d-88a7-d261dd9341e1",
+  "name": "ProposalRow",
+  "path": "/Meetings/ProposalRow",
+  "type": "visual",
+  "created": "2026-11-17T12:07:02.324Z",
+  "modified": "2026-11-17T12:07:02.324Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One item the local model proposed (a fact, a decision, an action, a person, an open question) on the Proposals tab: its words to correct, who and by when, the moments it rests on (a click plays them), a flag when it cites a line about someone's health; Validate, Reject, or Reopen once decided."
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "8bf6b14b-e3c0-516b-88a8-3215ee8c1434",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "tab_in",
+      "fromProperty": "label",
+      "toId": "tab_button",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "tab_in",
+      "fromProperty": "on",
+      "toId": "tab_line",
+      "toProperty": "input"
+    },
+    {
+      "fromId": "tab_in",
+      "fromProperty": "on",
+      "toId": "tab_ink",
+      "toProperty": "input"
+    },
+    {
+      "fromId": "tab_line",
+      "fromProperty": "currentValue",
+      "toId": "tab_button",
+      "toProperty": "borderBottomColor"
+    },
+    {
+      "fromId": "tab_ink",
+      "fromProperty": "currentValue",
+      "toId": "tab_button",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "tab_button",
+      "fromProperty": "onClick",
+      "toId": "tab_out",
+      "toProperty": "click"
+    }
+  ]
+}

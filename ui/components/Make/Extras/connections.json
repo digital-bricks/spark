@@ -1,0 +1,355 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "2885dcea-fb83-58a1-892b-63ed87259da8",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "mx_in",
+      "fromProperty": "shown",
+      "toId": "mx_root",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "project",
+      "toId": "mx_view",
+      "toProperty": "in-project"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "engine",
+      "toId": "mx_view",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "token",
+      "toId": "mx_view",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-finalState",
+      "toId": "mx_final",
+      "toProperty": "state"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-finalAction",
+      "toId": "mx_final",
+      "toProperty": "action"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-canFinal",
+      "toId": "mx_final",
+      "toProperty": "can"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-coversState",
+      "toId": "mx_covers",
+      "toProperty": "state"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-shortState",
+      "toId": "mx_short",
+      "toProperty": "state"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-shortAction",
+      "toId": "mx_short",
+      "toProperty": "action"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-canShort",
+      "toId": "mx_short",
+      "toProperty": "can"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-captionsState",
+      "toId": "mx_captions",
+      "toProperty": "state"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-captionsAction",
+      "toId": "mx_captions",
+      "toProperty": "action"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-canCaptions",
+      "toId": "mx_captions",
+      "toProperty": "can"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-textState",
+      "toId": "mx_text",
+      "toProperty": "state"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-textStale",
+      "toId": "mx_text",
+      "toProperty": "stale"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-endState",
+      "toId": "mx_end",
+      "toProperty": "state"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-endAction",
+      "toId": "mx_end",
+      "toProperty": "action"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-canEnd",
+      "toId": "mx_end",
+      "toProperty": "can"
+    },
+    {
+      "fromId": "mx_covers",
+      "fromProperty": "pressed",
+      "toId": "mx_covers_on",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "mx_covers_on",
+      "fromProperty": "state",
+      "toId": "mx_covers_ed",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "slug",
+      "toId": "mx_covers_ed",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "engine",
+      "toId": "mx_covers_ed",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "token",
+      "toId": "mx_covers_ed",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mx_short",
+      "fromProperty": "pressed",
+      "toId": "mx_short_on",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "mx_short_on",
+      "fromProperty": "state",
+      "toId": "mx_short_form",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mx_text",
+      "fromProperty": "pressed",
+      "toId": "mx_text_on",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "mx_text_on",
+      "fromProperty": "state",
+      "toId": "mx_text_ed",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "slug",
+      "toId": "mx_text_ed",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "engine",
+      "toId": "mx_text_ed",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "token",
+      "toId": "mx_text_ed",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "slug",
+      "toId": "mx_act",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "engine",
+      "toId": "mx_act",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "token",
+      "toId": "mx_act",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "project",
+      "toId": "mx_act",
+      "toProperty": "in-project"
+    },
+    {
+      "fromId": "mx_view",
+      "fromProperty": "out-ends",
+      "toId": "mx_act",
+      "toProperty": "in-ends"
+    },
+    {
+      "fromId": "mx_from",
+      "fromProperty": "onTextChanged",
+      "toId": "mx_act",
+      "toProperty": "in-from"
+    },
+    {
+      "fromId": "mx_to",
+      "fromProperty": "onTextChanged",
+      "toId": "mx_act",
+      "toProperty": "in-to"
+    },
+    {
+      "fromId": "mx_final",
+      "fromProperty": "pressed",
+      "toId": "mx_ask_final",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mx_captions",
+      "fromProperty": "pressed",
+      "toId": "mx_ask_captions",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mx_end",
+      "fromProperty": "pressed",
+      "toId": "mx_ask_end",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mx_short_go",
+      "fromProperty": "onClick",
+      "toId": "mx_ask_short",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mx_ask_final",
+      "fromProperty": "out-what",
+      "toId": "mx_act",
+      "toProperty": "in-what"
+    },
+    {
+      "fromId": "mx_ask_captions",
+      "fromProperty": "out-what",
+      "toId": "mx_act",
+      "toProperty": "in-what"
+    },
+    {
+      "fromId": "mx_ask_end",
+      "fromProperty": "out-what",
+      "toId": "mx_act",
+      "toProperty": "in-what"
+    },
+    {
+      "fromId": "mx_ask_short",
+      "fromProperty": "out-what",
+      "toId": "mx_act",
+      "toProperty": "in-what"
+    },
+    {
+      "fromId": "mx_ask_final",
+      "fromProperty": "out-go",
+      "toId": "mx_act",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mx_ask_captions",
+      "fromProperty": "out-go",
+      "toId": "mx_act",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mx_ask_end",
+      "fromProperty": "out-go",
+      "toId": "mx_act",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mx_ask_short",
+      "fromProperty": "out-go",
+      "toId": "mx_act",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mx_act",
+      "fromProperty": "out-said",
+      "toId": "mx_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mx_act",
+      "fromProperty": "out-saidShown",
+      "toId": "mx_said",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mx_act",
+      "fromProperty": "out-made",
+      "toId": "mx_out",
+      "toProperty": "made"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "slug",
+      "toId": "mx_more",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "project",
+      "toId": "mx_more",
+      "toProperty": "project"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "engine",
+      "toId": "mx_more",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mx_in",
+      "fromProperty": "token",
+      "toId": "mx_more",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mx_more",
+      "fromProperty": "made",
+      "toId": "mx_out",
+      "toProperty": "made"
+    }
+  ]
+}

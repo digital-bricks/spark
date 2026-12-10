@@ -1,0 +1,73 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "6c6d3487-585b-5616-80ef-d9214d108264",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "cl_in-2",
+      "fromProperty": "text",
+      "toId": "cl_fit",
+      "toProperty": "in-text"
+    },
+    {
+      "fromId": "cl_in-2",
+      "fromProperty": "size",
+      "toId": "cl_fit",
+      "toProperty": "in-size"
+    },
+    {
+      "fromId": "cl_in-2",
+      "fromProperty": "width",
+      "toId": "cl_fit",
+      "toProperty": "in-width"
+    },
+    {
+      "fromId": "cl_in-2",
+      "fromProperty": "look",
+      "toId": "cl_fit",
+      "toProperty": "in-look"
+    },
+    {
+      "fromId": "cl_in-2",
+      "fromProperty": "part",
+      "toId": "cl_fit",
+      "toProperty": "in-part"
+    },
+    {
+      "fromId": "cl_fit",
+      "fromProperty": "out-runs",
+      "toId": "cl_runs",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "cl_fit",
+      "fromProperty": "out-width",
+      "toId": "cl_box",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "cl_fit",
+      "fromProperty": "out-height",
+      "toId": "cl_box",
+      "toProperty": "height"
+    },
+    {
+      "fromId": "cl_fit",
+      "fromProperty": "out-justify",
+      "toId": "cl_box",
+      "toProperty": "justifyContent"
+    },
+    {
+      "fromId": "cl_fit",
+      "fromProperty": "out-align",
+      "toId": "cl_box",
+      "toProperty": "alignItems"
+    },
+    {
+      "fromId": "cl_fit",
+      "fromProperty": "out-shown",
+      "toId": "cl_box",
+      "toProperty": "mounted"
+    }
+  ]
+}

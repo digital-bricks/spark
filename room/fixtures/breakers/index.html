@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Breakers</title>
+<!-- the things known to break a DOM mirror, one of each. Not an activity.
+     Anton-Regular.ttf: SIL Open Font License (Anton-OFL.txt), copied from engine/fonts/. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&display=swap">
+<style>
+  @font-face { font-family: "Anton"; src: url("Anton-Regular.ttf"); }
+  body { font: 15px system-ui; margin: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  section { border: 1px solid #ccc; border-radius: 8px; padding: 8px; min-height: 120px; }
+  h2 { font-size: 13px; margin: 0 0 6px; color: #555; }
+  #font { font-family: "Anton", sans-serif; font-size: 30px; }
+  #gfont { font-family: "Lobster", cursive; font-size: 30px; }
+  .hover:hover { background: #ffd43b; }
+  #scroll { height: 90px; overflow: auto; }
+  iframe { width: 100%; height: 90px; border: 1px solid #999; }
+</style>
+</head>
+<body id="breakers">
+<section><h2>1. Same-origin iframe</h2><iframe id="same" srcdoc="<p style='font:16px system-ui'>inside the frame</p>"></iframe></section>
+<section><h2>2. Cross-origin iframe</h2><iframe id="cross" src="https://example.com/"></iframe></section>
+<section><h2>3. Canvas (animated)</h2><canvas id="c" width="220" height="90"></canvas></section>
+<section><h2>4. Audio element</h2><audio id="a" controls src="tone.wav"></audio><br><button id="playA" onclick="document.getElementById('a').play()">Play the element</button></section>
+<section><h2>5. Sound made in code, and speech</h2><button id="playB" onclick="new Audio(document.getElementById('a').src).play()">new Audio().play()</button> <button id="say" onclick="speechSynthesis.speak(new SpeechSynthesisUtterance('Since two thousand and twenty'))">Say it</button></section>
+<section><h2>6. Video</h2><video id="v" src="clip.mp4" muted autoplay loop playsinline width="200"></video></section>
+<section><h2>7. A font beside the page</h2><div id="font">Anton since 2020</div></section>
+<section><h2>8. A font from Google Fonts</h2><div id="gfont">Lobster for 3 years</div></section>
+<section><h2>9. Select, hover, scroll</h2><select id="sel"><option>for</option><option>since</option></select> <button class="hover">hover me</button><div id="scroll"><p>1</p><p>2</p><p>3</p><p>4</p><p>5</p><p>6 (scrolled)</p></div></section>
+<script>
+  var c = document.getElementById('c').getContext('2d'), x = 0;
+  setInterval(function () { c.clearRect(0, 0, 220, 90); c.fillStyle = '#4c6ef5'; c.fillRect(x, 30, 30, 30); x = (x + 6) % 190; }, 100);
+</script>
+</body>
+</html>

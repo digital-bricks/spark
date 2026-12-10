@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "3710b798-a785-56a3-8e10-9235f474987d",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "rn_spec",
+      "fromProperty": "out-cover",
+      "toId": "rn_cover",
+      "toProperty": "cover"
+    },
+    {
+      "fromId": "rn_spec",
+      "fromProperty": "out-width",
+      "toId": "rn_root",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "rn_spec",
+      "fromProperty": "out-height",
+      "toId": "rn_root",
+      "toProperty": "height"
+    }
+  ]
+}

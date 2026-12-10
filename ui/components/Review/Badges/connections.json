@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "73bdf7b5-5551-56f3-812c-e46f5f65cfab",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "bg_in",
+      "fromProperty": "sourceTime",
+      "toId": "bg_src_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "bg_in",
+      "fromProperty": "picture",
+      "toId": "bg_pic_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "bg_in",
+      "fromProperty": "pictureColor",
+      "toId": "bg_pic_chip",
+      "toProperty": "backgroundColor"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "fec16f91-96da-57de-8074-ea2f47c50313",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "87fda2bb-1f7b-449a-b91d-c3b100e865da",
+      "type": "Router",
+      "label": "Main Router",
+      "parameters": {
+        "name": "Main",
+        "pages": {
+          "startPage": "/Pages/Home",
+          "routes": [
+            "/Pages/Projects",
+            "/Pages/Project",
+            "/Pages/Review",
+            "/Pages/Settings",
+            "/Pages/Meetings",
+            "/Pages/Meeting",
+            "/Pages/Home",
+            "/Pages/Meet",
+            "/Pages/Welcome"
+          ]
+        }
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "find_engine",
+      "type": "JavaScriptFunction",
+      "label": "Find the engine",
+      "parameters": {
+        "functionScript": "// The shell opens the window with ?engine=<port>&token=<token>. A page reached later (or reloaded) has no query, so the window keeps them for its session.\nconst query = new URLSearchParams(window.location.search);\nlet port = query.get('engine'), token = query.get('token');\ntry {\n  if (port) sessionStorage.setItem('spark.engine', JSON.stringify({ port, token }));\n  else ({ port, token } = JSON.parse(sessionStorage.getItem('spark.engine') || '{}'));\n} catch (e) { /* no storage: the development engine */ }\nNoodl.Variables.engineUrl = 'http://127.0.0.1:' + (port || '47800');\nNoodl.Variables.engineToken = token || 'dev';"
+      },
+      "metadata": {
+        "comment": "Runs once at load (nothing is wired to run). The shell opens the window with ?engine=<port>&token=<token>; without them this is the development engine (python3 -m engine serve --port 47800 --token dev)."
+      },
+      "x": 290,
+      "y": 40
+    }
+  ],
+  "visualRoots": [
+    "87fda2bb-1f7b-449a-b91d-c3b100e865da"
+  ]
+}

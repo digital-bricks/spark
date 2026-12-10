@@ -1,0 +1,581 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "251cddbd-91ce-5467-8cdc-614ccc8ab5ed",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "vc_card",
+      "type": "Group",
+      "label": "Voice",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-4)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "borderRadius": "var(--radius-xl)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "marginBottom": "var(--space-4)"
+      },
+      "children": [
+        "vc_head",
+        "vc_fields",
+        "vc_actions",
+        "vc_problem"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "vc_head",
+      "type": "Group",
+      "label": "Play and who",
+      "parent": "vc_card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-3)"
+      },
+      "children": [
+        "vc_play",
+        "vc_who"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "vc_play",
+      "type": "net.noodl.controls.button",
+      "label": "Play a sample",
+      "parent": "vc_head",
+      "parameters": {
+        "label": "",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-play",
+          "codeAsClass": true
+        },
+        "iconSize": 18,
+        "iconColor": "var(--background)",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 44,
+          "unit": "px"
+        },
+        "height": {
+          "value": 44,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-full)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "vc_who",
+      "type": "Group",
+      "label": "Voice and share",
+      "parent": "vc_head",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-0-5)"
+      },
+      "children": [
+        "vc_title",
+        "vc_share"
+      ],
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "vc_title",
+      "type": "Text",
+      "label": "Which voice",
+      "parent": "vc_who",
+      "parameters": {
+        "text": "",
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "vc_share",
+      "type": "Text",
+      "label": "Its talking and track",
+      "parent": "vc_who",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "fontFamily": "var(--font-mono)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "vc_fields",
+      "type": "Group",
+      "label": "Name and kind",
+      "parent": "vc_card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)"
+      },
+      "children": [
+        "vc_name",
+        "vc_kind"
+      ],
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "vc_name",
+      "type": "net.noodl.controls.textinput",
+      "label": "Name",
+      "parent": "vc_fields",
+      "parameters": {
+        "placeholder": "Who is it?",
+        "enterKeyHint": "done",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "vc_kind",
+      "type": "net.noodl.controls.options",
+      "label": "Team or guest",
+      "parent": "vc_fields",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 130,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "vc_actions",
+      "type": "Group",
+      "label": "Merge and split",
+      "parent": "vc_card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "vc_into",
+        "vc_merge",
+        "vc_split"
+      ],
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "vc_into",
+      "type": "net.noodl.controls.options",
+      "label": "The other voice",
+      "parent": "vc_actions",
+      "parameters": {
+        "placeholder": "Same person as…",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 170,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 13,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 1240
+    },
+    {
+      "id": "vc_merge",
+      "type": "net.noodl.controls.button",
+      "label": "Merge",
+      "parent": "vc_actions",
+      "parameters": {
+        "label": "Merge",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 13
+      },
+      "x": 160,
+      "y": 1360
+    },
+    {
+      "id": "vc_split",
+      "type": "net.noodl.controls.button",
+      "label": "Two people",
+      "parent": "vc_actions",
+      "parameters": {
+        "label": "Two people",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 13
+      },
+      "x": 160,
+      "y": 1480
+    },
+    {
+      "id": "vc_problem",
+      "type": "Text",
+      "label": "Why it was refused",
+      "parent": "vc_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--destructive)"
+      },
+      "x": 100,
+      "y": 1600
+    },
+    {
+      "id": "vc_player",
+      "type": "/Meetings/PlayClips",
+      "label": "Play its samples",
+      "x": 470,
+      "y": 280
+    },
+    {
+      "id": "vc_save",
+      "type": "JavaScriptFunction",
+      "label": "Save the name",
+      "parameters": {
+        "runOnChange-in-typed": false,
+        "runOnChange-in-kind": false,
+        "runOnChange-in-name": false,
+        "runOnChange-in-kindNow": false,
+        "runOnChange-in-speaker": false,
+        "runOnChange-in-url": false,
+        "functionScript": "const name = Inputs.typed == null ? Inputs.name : String(Inputs.typed).trim();\nconst kind = Inputs.kind || Inputs.kindNow;\nif (name === Inputs.name && kind === Inputs.kindNow) return;\nconst op = { op: 'name', speaker: Inputs.speaker, name };\nif (kind !== Inputs.kindNow) op.kind = kind;\nconst res = await fetch(Inputs.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ops: [op] }) });\nOutputs.problem = res.ok ? '' : 'Not saved: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-typed",
+          "plug": "input",
+          "type": "*",
+          "displayName": "typed",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-kind",
+          "plug": "input",
+          "type": "*",
+          "displayName": "kind",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-name",
+          "plug": "input",
+          "type": "*",
+          "displayName": "name",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-kindNow",
+          "plug": "input",
+          "type": "*",
+          "displayName": "kindNow",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-speaker",
+          "plug": "input",
+          "type": "*",
+          "displayName": "speaker",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "plug": "input",
+          "type": "*",
+          "displayName": "url",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Run when the name is left or the kind picked, and only when either changed: the card arriving is not a correction."
+      },
+      "x": 470,
+      "y": 1600
+    },
+    {
+      "id": "vc_join",
+      "type": "JavaScriptFunction",
+      "label": "Merge into the other voice",
+      "parameters": {
+        "runOnChange-in-into": false,
+        "runOnChange-in-speaker": false,
+        "runOnChange-in-url": false,
+        "functionScript": "if (!Inputs.into) {\n  Outputs.problem = 'Pick the voice this one is the same person as.';\n  return;\n}\nconst res = await fetch(Inputs.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ ops: [{ op: 'merge', speaker: Inputs.speaker, into: Inputs.into }] }) });\nOutputs.problem = res.ok ? '' : 'Not merged: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-into",
+          "plug": "input",
+          "type": "*",
+          "displayName": "into",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-speaker",
+          "plug": "input",
+          "type": "*",
+          "displayName": "speaker",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "plug": "input",
+          "type": "*",
+          "displayName": "url",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1720
+    },
+    {
+      "id": "vc_halve",
+      "type": "JavaScriptFunction",
+      "label": "Split into two voices",
+      "parameters": {
+        "runOnChange-in-speaker": false,
+        "runOnChange-in-url": false,
+        "functionScript": "const res = await fetch(Inputs.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ ops: [{ op: 'split', speaker: Inputs.speaker }] }) });\nOutputs.problem = res.ok ? '' : 'Not split: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-speaker",
+          "plug": "input",
+          "type": "*",
+          "displayName": "speaker",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "plug": "input",
+          "type": "*",
+          "displayName": "url",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1840
+    },
+    {
+      "id": "vc_in",
+      "type": "Component Inputs",
+      "label": "The voice",
+      "ports": [
+        {
+          "name": "speaker",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "share",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "kinds",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "others",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "canMerge",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "clips",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "url",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 470,
+      "y": 520
+    },
+    {
+      "id": "vc_out",
+      "type": "Component Outputs",
+      "label": "Changed",
+      "ports": [
+        {
+          "name": "changed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 1960
+    }
+  ],
+  "visualRoots": [
+    "vc_card"
+  ]
+}

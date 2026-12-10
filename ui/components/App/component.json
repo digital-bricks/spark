@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "fec16f91-96da-57de-8074-ea2f47c50313",
+  "name": "App",
+  "path": "/App",
+  "type": "root",
+  "modified": "2026-12-10T19:37:24.091Z",
+  "modifiedBy": "noodl-mcp"
+}

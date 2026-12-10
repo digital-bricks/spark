@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "21145005-a3fc-547f-83f9-4d67cbc198a3",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "mtr_in",
+      "fromProperty": "label",
+      "toId": "mtr_label",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mtr_in",
+      "fromProperty": "db",
+      "toId": "mtr_db",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mtr_in",
+      "fromProperty": "level",
+      "toId": "mtr_fill",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "mtr_in",
+      "fromProperty": "ink",
+      "toId": "mtr_fill",
+      "toProperty": "backgroundColor"
+    }
+  ]
+}

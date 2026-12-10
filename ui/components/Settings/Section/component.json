@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "f7d08636-4b88-5fd4-835f-2787b7a7588a",
+  "name": "Section",
+  "path": "/Settings/Section",
+  "type": "visual",
+  "created": "2026-10-26T10:12:54.525Z",
+  "modified": "2026-10-26T10:12:54.525Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One section of the Settings page: a card with its title and what it governs; the page puts the controls in it."
+}

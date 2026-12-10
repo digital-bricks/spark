@@ -1,0 +1,115 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "60f433bb-066e-59d8-8a6e-3ce9b027c37c",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pv2_in",
+      "fromProperty": "shown",
+      "toId": "pv2_root",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pv2_in",
+      "fromProperty": "shown",
+      "toId": "pv2_read",
+      "toProperty": "in-shown"
+    },
+    {
+      "fromId": "pv2_in",
+      "fromProperty": "slug",
+      "toId": "pv2_read",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "pv2_in",
+      "fromProperty": "engine",
+      "toId": "pv2_read",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "pv2_in",
+      "fromProperty": "token",
+      "toId": "pv2_read",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "pv2_in",
+      "fromProperty": "file",
+      "toId": "pv2_read",
+      "toProperty": "in-file"
+    },
+    {
+      "fromId": "pv2_read",
+      "fromProperty": "out-title",
+      "toId": "pv2_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pv2_read",
+      "fromProperty": "out-status",
+      "toId": "pv2_status",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pv2_read",
+      "fromProperty": "out-has",
+      "toId": "pv2_video",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pv2_read",
+      "fromProperty": "out-video",
+      "toId": "pv2_video",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "pv2_read",
+      "fromProperty": "out-said",
+      "toId": "pv2_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pv2_read",
+      "fromProperty": "out-note",
+      "toId": "pv2_note",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pv2_read",
+      "fromProperty": "out-inChat",
+      "toId": "pv2_open_btn",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pv2_open_btn",
+      "fromProperty": "onClick",
+      "toId": "pv2_open",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pv2_in",
+      "fromProperty": "slug",
+      "toId": "pv2_open",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "pv2_in",
+      "fromProperty": "file",
+      "toId": "pv2_open",
+      "toProperty": "in-file"
+    },
+    {
+      "fromId": "pv2_frame",
+      "fromProperty": "boundingWidth",
+      "toId": "pv2_tall",
+      "toProperty": "wide"
+    },
+    {
+      "fromId": "pv2_tall",
+      "fromProperty": "asNumber",
+      "toId": "pv2_frame",
+      "toProperty": "height"
+    }
+  ]
+}

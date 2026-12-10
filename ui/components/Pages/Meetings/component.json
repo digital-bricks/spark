@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "c7265dfb-0812-584c-8319-c1051e89cc27",
+  "name": "Meetings",
+  "path": "/Pages/Meetings",
+  "type": "page",
+  "created": "2026-11-17T12:03:33.825Z",
+  "modified": "2026-12-08T22:09:54.033Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Library (the redesign's phase 2; was Meetings): every recording with its transcript, always there whatever studios are on. Record a meeting in the room or drop an audio file; while recording, a meter per track and Stop; the recordings as cards, read from the engine every second. Calls and lessons moved to Meet."
+}

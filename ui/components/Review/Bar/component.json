@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "2f1d01d7-8979-5eee-81fa-35bbbab1d999",
+  "name": "Bar",
+  "path": "/Review/Bar",
+  "type": "visual",
+  "created": "2026-10-24T07:42:43.421Z",
+  "modified": "2026-10-24T07:46:23.583Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One stretch on a timeline."
+}

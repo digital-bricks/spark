@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "97afe51a-1a0b-59dd-8018-725662bcd222",
+  "name": "Short",
+  "path": "/Panel/Short",
+  "type": "visual",
+  "created": "2026-10-26T12:55:53.513Z",
+  "modified": "2026-12-10T19:39:31.318Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "A Short in the chat: it plays, with where it is taken from, its layout and its words to change; Make it again has the engine make it from those, plays the new one and tells Claude. Under it, the Short's own title, tags and description to correct and save, and its cover."
+}

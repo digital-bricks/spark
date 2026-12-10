@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "4ad5c318-47ec-50c3-8d8d-6caac9809bb1",
+  "name": "ImportDrop",
+  "path": "/Meetings/ImportDrop",
+  "type": "visual",
+  "created": "2026-11-17T12:01:28.829Z",
+  "modified": "2026-12-10T19:39:52.259Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The drop zone on the Meetings page for a recording made elsewhere (an m4a from a phone, a call's audio): the engine copies it in and transcribes it on this Mac, voices told apart by voiceprint. Reports the meeting it made."
+}

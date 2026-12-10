@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "86a6ffb6-7f56-5d56-8f56-059d25ba2326",
+  "name": "TopBar",
+  "path": "/Shared/TopBar",
+  "type": "visual",
+  "created": "2026-10-24T07:31:44.136Z",
+  "modified": "2026-10-24T07:31:44.136Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The top bar of a signed-in page: the panel and its hairline; the page puts its own content in it, spread to both ends."
+}

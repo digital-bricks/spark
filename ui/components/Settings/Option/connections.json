@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "ba0e8e92-bd6f-5447-8ce7-2bf5de438358",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "so_in",
+      "fromProperty": "value",
+      "toId": "so_radio",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "so_in",
+      "fromProperty": "label",
+      "toId": "so_radio",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "so_in",
+      "fromProperty": "detail",
+      "toId": "so_detail",
+      "toProperty": "text"
+    }
+  ]
+}

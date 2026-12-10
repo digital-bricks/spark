@@ -1,0 +1,73 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "d6c6580c-6422-5908-841b-8e8493108562",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "rc_in",
+      "fromProperty": "title",
+      "toId": "rc_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "rc_in",
+      "fromProperty": "clock",
+      "toId": "rc_clock",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "rc_in",
+      "fromProperty": "meters",
+      "toId": "rc_meters",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "rc_in",
+      "fromProperty": "warning",
+      "toId": "rc_warning",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "rc_in",
+      "fromProperty": "hasWarning",
+      "toId": "rc_warning",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "rc_in",
+      "fromProperty": "engine",
+      "toId": "rc_go",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "rc_in",
+      "fromProperty": "token",
+      "toId": "rc_go",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "rc_in",
+      "fromProperty": "slug",
+      "toId": "rc_go",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "rc_stop",
+      "fromProperty": "onClick",
+      "toId": "rc_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "rc_go",
+      "fromProperty": "out-problem",
+      "toId": "rc_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "rc_go",
+      "fromProperty": "out-stopped",
+      "toId": "rc_out",
+      "toProperty": "stopped"
+    }
+  ]
+}

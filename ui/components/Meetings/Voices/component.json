@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "c8268e3a-490f-581e-8d4f-db78d4d98b64",
+  "name": "Voices",
+  "path": "/Meetings/Voices",
+  "type": "visual",
+  "created": "2026-11-17T12:09:03.890Z",
+  "modified": "2026-11-17T12:09:03.890Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Meeting page's Voices tab, \"Who was this?\": what to do, how the voices were told apart, then a card per voice. Reports when a voice was named, merged or split."
+}

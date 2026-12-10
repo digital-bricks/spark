@@ -1,0 +1,151 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "4d063827-82ba-5adc-88c8-17de9e0f1ed1",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sd_section-2",
+      "type": "/Settings/Section",
+      "label": "Studios",
+      "parameters": {
+        "title": "Studios",
+        "note": "Switch off what you don't use: it leaves the sidebar, Home and these settings. Nothing is deleted, and the Library stays either way."
+      },
+      "children": [
+        "sd_make",
+        "sd_meet",
+        "sd_said"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "sd_make",
+      "type": "net.noodl.controls.checkbox",
+      "label": "Make",
+      "parent": "sd_section-2",
+      "parameters": {
+        "useLabel": true,
+        "label": "Make: videos from your screen recordings, Shorts, covers and dubs",
+        "labelcolor": "var(--foreground)",
+        "labelfontSize": 14
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "sd_meet",
+      "type": "net.noodl.controls.checkbox",
+      "label": "Meet",
+      "parent": "sd_section-2",
+      "parameters": {
+        "useLabel": true,
+        "label": "Meet: calls, lessons and webinars",
+        "labelcolor": "var(--foreground)",
+        "labelfontSize": 14
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "sd_said",
+      "type": "Text",
+      "label": "What the save said",
+      "parent": "sd_section-2",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "sd_studios",
+      "type": "Variable2",
+      "label": "The studios that are on",
+      "parameters": {
+        "name": "studios"
+      },
+      "x": 350,
+      "y": 520
+    },
+    {
+      "id": "sd_view",
+      "type": "JavaScriptFunction",
+      "label": "The switches as they stand",
+      "parameters": {
+        "functionScript": "const s = Inputs.studios;\nOutputs.make = !Array.isArray(s) || s.includes('make');\nOutputs.meet = !Array.isArray(s) || s.includes('meet');"
+      },
+      "metadata": {
+        "comment": "null (never chosen) shows both on, as the sidebar does."
+      },
+      "x": 350,
+      "y": 160,
+      "ports": [
+        {
+          "name": "in-studios",
+          "displayName": "studios",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-make",
+          "displayName": "make",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-meet",
+          "displayName": "meet",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "sd_save",
+      "type": "JavaScriptFunction",
+      "label": "Save the studios",
+      "parameters": {
+        "functionScript": "const studios = ['make', 'meet'].filter((k) => (k === 'make' ? Inputs.make : Inputs.meet));\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/settings?token=' + Noodl.Variables.engineToken, {\n    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ studios })\n  });\n  const got = await r.json();\n  if (!r.ok) { Outputs.said = 'Not saved: ' + (got.error || r.status); return; }\n  Noodl.Variables.studios = got.settings.studios;\n  try { localStorage.setItem('spark.studios', JSON.stringify(got.settings.studios)); } catch (e) { /* the engine has it */ }\n  Outputs.said = studios.length ? 'Saved.' : 'Saved. Both studios are off: Spark keeps your recordings and their transcripts.';\n} catch (e) {\n  Outputs.said = \"Not saved: Spark's engine isn't answering.\";\n}",
+        "runOnChange-in-make": false,
+        "runOnChange-in-meet": false
+      },
+      "metadata": {
+        "comment": "Run by either box's onChange; reads both boxes as they are now."
+      },
+      "x": 350,
+      "y": 400,
+      "ports": [
+        {
+          "name": "in-make",
+          "displayName": "make",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-meet",
+          "displayName": "meet",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "sd_section-2"
+  ]
+}

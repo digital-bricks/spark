@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/digital-bricks/spark/blob/main/docs/schemas/speakers.schema.json",
+  "title": "A meeting's voices (spark-speakers/1)",
+  "type": "object",
+  "required": [
+    "format",
+    "meeting",
+    "speakers"
+  ],
+  "properties": {
+    "format": {
+      "const": "spark-speakers/1"
+    },
+    "meeting": {
+      "type": "string"
+    },
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "track",
+          "seconds"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S[0-9]+$"
+          },
+          "name": {
+            "type": "string",
+            "description": "as a person named the voice; empty when nobody did"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "team",
+              "guest",
+              "unknown"
+            ]
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "mic",
+              "system",
+              "import"
+            ]
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

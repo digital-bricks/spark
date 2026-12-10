@@ -1,0 +1,169 @@
+{
+  "name": "spark",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spark: edit your screen recordings with your AI, and record and transcribe your meetings, on your own computer.",
+  "license": "GPL-3.0-or-later",
+  "main": "main.cjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "ui": "node scripts/ui.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "icon": "node scripts/icon.mjs",
+    "tokens": "node scripts/tokens.mjs",
+    "start": "node launch.mjs",
+    "smoke": "node launch.mjs --smoke",
+    "check": "node check.mjs",
+    "check:licences": "node scripts/licences.mjs",
+    "package": "node scripts/ui.mjs && node scripts/vendor.mjs && electron-builder --dir --publish never && node scripts/licences.mjs",
+    "dist": "node scripts/ui.mjs && node scripts/vendor.mjs && electron-builder --publish never && node scripts/licences.mjs",
+    "package:adhoc": "node scripts/ui.mjs && node scripts/vendor.mjs && electron-builder --dir --publish never -c.mac.identity=- && node scripts/licences.mjs",
+    "dist:adhoc": "node scripts/ui.mjs && node scripts/vendor.mjs && electron-builder --publish never -c.mac.identity=- && node scripts/licences.mjs"
+  },
+  "devDependencies": {
+    "electron": "43.2.0",
+    "electron-builder": "26.15.3"
+  },
+  "productName": "Spark",
+  "build": {
+    "appId": "io.digitalbricks.spark",
+    "productName": "Spark",
+    "copyright": "Copyright © 2026 Digital Bricks",
+    "directories": {
+      "output": "dist"
+    },
+    "npmRebuild": false,
+    "protocols": [
+      {
+        "name": "Spark",
+        "schemes": [
+          "io.digitalbricks.spark"
+        ]
+      }
+    ],
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "render.cjs",
+      "calls.cjs",
+      "call-preload.cjs",
+      "web-preload.cjs",
+      "ui-dist/**",
+      "package.json",
+      "!**/.DS_Store"
+    ],
+    "extraResources": [
+      {
+        "from": "../engine",
+        "to": "engine",
+        "filter": [
+          "**/*",
+          "!tests/**",
+          "!**/__pycache__/**",
+          "!**/.DS_Store"
+        ]
+      },
+      {
+        "from": "../room",
+        "to": "room",
+        "filter": [
+          "web/**",
+          "relay/core.mjs",
+          "relay/node.mjs",
+          "relay/ws.mjs",
+          "relay/share.mjs",
+          "!**/.DS_Store"
+        ]
+      },
+      {
+        "from": "../room/node_modules/rrweb/dist",
+        "to": "room/node_modules/rrweb/dist",
+        "filter": [
+          "rrweb.umd.min.cjs",
+          "style.min.css"
+        ]
+      },
+      {
+        "from": "../calls",
+        "to": "calls",
+        "filter": [
+          "call.html",
+          "webinar.html",
+          "webinar-replay.html",
+          "assets/mediapipe/**",
+          "!assets/mediapipe/README.md"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.video",
+      "icon": "build/icon.icns",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extraResources": [
+        {
+          "from": "vendor/mac-${arch}/python",
+          "to": "python",
+          "filter": [
+            "**/*",
+            "!**/.DS_Store"
+          ]
+        },
+        {
+          "from": "vendor/mac-${arch}/bin",
+          "to": "bin",
+          "filter": [
+            "**/*",
+            "!**/.DS_Store"
+          ]
+        },
+        {
+          "from": "vendor/mac-${arch}/lib",
+          "to": "lib",
+          "filter": [
+            "**/*",
+            "!**/.DS_Store"
+          ]
+        },
+        {
+          "from": "vendor/mac-${arch}/licences",
+          "to": "licences",
+          "filter": [
+            "**/*",
+            "!**/.DS_Store"
+          ]
+        },
+        {
+          "from": "vendor/mac-${arch}/pylib",
+          "to": "pylib",
+          "filter": [
+            "**/*",
+            "!**/.DS_Store"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Spark records your side of a meeting, when you press Start recording.",
+        "NSAudioCaptureUsageDescription": "Spark records the other side of a call, as your Mac plays it, when you press Start recording, and sends your Mac's sound to the person you call when you share your screen with it.",
+        "NSCameraUsageDescription": "Spark shows your camera to the person you call, when you turn it on."
+      }
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    }
+  },
+  "author": {
+    "name": "Digital Bricks",
+    "url": "https://digitalbricks.io"
+  }
+}

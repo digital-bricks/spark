@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "b9d81baa-8d02-5462-867b-448efbe90519",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "st_in",
+      "fromProperty": "label",
+      "toId": "st_label",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "st_in",
+      "fromProperty": "value",
+      "toId": "st_value",
+      "toProperty": "text"
+    }
+  ]
+}

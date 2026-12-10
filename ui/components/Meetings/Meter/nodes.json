@@ -1,0 +1,158 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "21145005-a3fc-547f-83f9-4d67cbc198a3",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "mtr_box",
+      "type": "Group",
+      "label": "Meter",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1-5)",
+        "marginBottom": "var(--space-3)"
+      },
+      "children": [
+        "mtr_row",
+        "mtr_track"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "mtr_row",
+      "type": "Group",
+      "label": "Name and level",
+      "parent": "mtr_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-2)"
+      },
+      "children": [
+        "mtr_label",
+        "mtr_db"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "mtr_label",
+      "type": "Text",
+      "label": "Track",
+      "parent": "mtr_row",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "mtr_db",
+      "type": "Text",
+      "label": "Level",
+      "parent": "mtr_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "mtr_track",
+      "type": "Group",
+      "label": "Track",
+      "parent": "mtr_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 8,
+          "unit": "px"
+        },
+        "borderRadius": "var(--radius-full)",
+        "backgroundColor": "var(--border)",
+        "clip": true,
+        "flexDirection": "column",
+        "alignItems": "flex-start"
+      },
+      "children": [
+        "mtr_fill"
+      ],
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "mtr_fill",
+      "type": "Group",
+      "label": "Loudness",
+      "parent": "mtr_track",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 0,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--primary)"
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "mtr_in",
+      "type": "Component Inputs",
+      "label": "The track",
+      "ports": [
+        {
+          "name": "label",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "db",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "level",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "ink",
+          "plug": "output",
+          "type": "color"
+        }
+      ],
+      "x": 410,
+      "y": 280
+    }
+  ],
+  "visualRoots": [
+    "mtr_box"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "0d81fdf0-9698-52b5-8894-decce5a75996",
+  "name": "Review",
+  "path": "/Pages/Review",
+  "type": "page",
+  "created": "2026-10-24T07:45:08.560Z",
+  "modified": "2026-12-08T22:21:28.355Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The review, one screen: the draft (or the recording, without one) beside the whole transcript, both tracks under it; every line, cut stretch and track a way into the video; approve."
+}

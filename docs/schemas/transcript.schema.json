@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/digital-bricks/spark/blob/main/docs/schemas/transcript.schema.json",
+  "title": "A meeting's transcript (spark-transcript/1)",
+  "type": "object",
+  "required": [
+    "format",
+    "meeting",
+    "lines"
+  ],
+  "properties": {
+    "format": {
+      "const": "spark-transcript/1"
+    },
+    "meeting": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "start",
+          "end",
+          "track",
+          "speaker",
+          "text",
+          "flags"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^L[0-9]+$"
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "mic",
+              "system",
+              "import"
+            ]
+          },
+          "speaker": {
+            "type": "string",
+            "pattern": "^S[0-9]+$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "word",
+                "start",
+                "end"
+              ],
+              "properties": {
+                "word": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "health",
+                "echo",
+                "masked"
+              ]
+            },
+            "description": "health: ties a person to their health or a disability; echo: the other side heard by our mic; masked: kept from the model by hand"
+          }
+        }
+      }
+    }
+  }
+}

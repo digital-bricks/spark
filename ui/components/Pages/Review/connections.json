@@ -1,0 +1,553 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "0d81fdf0-9698-52b5-8894-decce5a75996",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_video_url",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_rec_url",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_meta_url",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "rv_meta_url",
+      "fromProperty": "formatted",
+      "toId": "rv_get_meta",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-version",
+      "toId": "rv_video_url",
+      "toProperty": "version"
+    },
+    {
+      "fromId": "rv_video_url",
+      "fromProperty": "formatted",
+      "toId": "rv_video",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "rv_rec_url",
+      "fromProperty": "formatted",
+      "toId": "rv_original",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_back",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_to_project",
+      "toProperty": "p-slug"
+    },
+    {
+      "fromId": "rv_back",
+      "fromProperty": "onClick",
+      "toId": "rv_to_project",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "rv_get_meta",
+      "fromProperty": "response",
+      "toId": "rv_layout",
+      "toProperty": "in-meta"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-videoBars",
+      "toId": "rv_timelines",
+      "toProperty": "videoBars"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-recordingBars",
+      "toId": "rv_timelines",
+      "toProperty": "recordingBars"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-videoCaption",
+      "toId": "rv_timelines",
+      "toProperty": "videoCaption"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-recordingCaption",
+      "toId": "rv_timelines",
+      "toProperty": "recordingCaption"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-rows",
+      "toId": "rv_transcript",
+      "toProperty": "rows"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-cutRows",
+      "toId": "rv_transcript",
+      "toProperty": "cutRows"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-cutLabel",
+      "toId": "rv_transcript",
+      "toProperty": "cutLabel"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-chaptersStale",
+      "toId": "rv_transcript",
+      "toProperty": "chaptersStale"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-badge",
+      "toId": "rv_badge_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-hasDraft",
+      "toId": "rv_video",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "rv_video",
+      "fromProperty": "onVideoElementCreated",
+      "toId": "rv_player_fn",
+      "toProperty": "in-draft"
+    },
+    {
+      "fromId": "rv_original",
+      "fromProperty": "onVideoElementCreated",
+      "toId": "rv_player_fn",
+      "toProperty": "in-original"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-model",
+      "toId": "rv_player_fn",
+      "toProperty": "in-model"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-hasDraft",
+      "toId": "rv_player_fn",
+      "toProperty": "in-hasDraft"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-at",
+      "toId": "rv_player_fn",
+      "toProperty": "in-at"
+    },
+    {
+      "fromId": "rv_player_fn",
+      "fromProperty": "out-draftShown",
+      "toId": "rv_video",
+      "toProperty": "visible"
+    },
+    {
+      "fromId": "rv_player_fn",
+      "fromProperty": "out-originalShown",
+      "toId": "rv_original",
+      "toProperty": "visible"
+    },
+    {
+      "fromId": "rv_player_fn",
+      "fromProperty": "out-player",
+      "toId": "rv_toggle",
+      "toProperty": "in-player"
+    },
+    {
+      "fromId": "rv_player_fn",
+      "fromProperty": "out-player",
+      "toId": "rv_back_fn",
+      "toProperty": "in-player"
+    },
+    {
+      "fromId": "rv_player_fn",
+      "fromProperty": "out-player",
+      "toId": "rv_go_row",
+      "toProperty": "in-player"
+    },
+    {
+      "fromId": "rv_transcript",
+      "fromProperty": "picked",
+      "toId": "rv_go_row",
+      "toProperty": "in-row"
+    },
+    {
+      "fromId": "rv_transcript",
+      "fromProperty": "pick",
+      "toId": "rv_go_row",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-model",
+      "toId": "rv_where_fn",
+      "toProperty": "in-model"
+    },
+    {
+      "fromId": "rv_video",
+      "fromProperty": "onTimeUpdate",
+      "toId": "rv_where_fn",
+      "toProperty": "in-time"
+    },
+    {
+      "fromId": "rv_original",
+      "fromProperty": "onTimeUpdate",
+      "toId": "rv_where_fn",
+      "toProperty": "in-recordingTime"
+    },
+    {
+      "fromId": "rv_player_fn",
+      "fromProperty": "out-mode",
+      "toId": "rv_where_fn",
+      "toProperty": "in-mode"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_where_fn",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "rv_where_fn",
+      "fromProperty": "out-videoHead",
+      "toId": "rv_timelines",
+      "toProperty": "videoHead"
+    },
+    {
+      "fromId": "rv_where_fn",
+      "fromProperty": "out-recordingHead",
+      "toId": "rv_timelines",
+      "toProperty": "recordingHead"
+    },
+    {
+      "fromId": "rv_video",
+      "fromProperty": "onPlay",
+      "toId": "rv_playing",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "rv_video",
+      "fromProperty": "onPause",
+      "toId": "rv_playing",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "rv_original",
+      "fromProperty": "onPlay",
+      "toId": "rv_playing",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "rv_original",
+      "fromProperty": "onPause",
+      "toId": "rv_playing",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-allRows",
+      "toId": "rv_transcript",
+      "toProperty": "allRows"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-allCutRows",
+      "toId": "rv_transcript",
+      "toProperty": "allCutRows"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-hasPauses",
+      "toId": "rv_transcript",
+      "toProperty": "hasPauses"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-pauseLine",
+      "toId": "rv_transcript",
+      "toProperty": "pauseLine"
+    },
+    {
+      "fromId": "rv_player_fn",
+      "fromProperty": "out-heldRow",
+      "toId": "rv_where_fn",
+      "toProperty": "in-heldRow"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-onlyPauses",
+      "toId": "rv_transcript",
+      "toProperty": "onlyPauses"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_feed",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "rv_screen",
+      "fromProperty": "didMount",
+      "toId": "rv_feed",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "rv_screen",
+      "fromProperty": "willUnmount",
+      "toId": "rv_feed",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "cut",
+      "toId": "rv_layout",
+      "toProperty": "in-cut"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "transcript",
+      "toId": "rv_layout",
+      "toProperty": "in-transcript"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "project",
+      "toId": "rv_status",
+      "toProperty": "in-project"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "engine",
+      "toId": "rv_video_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "token",
+      "toId": "rv_video_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "engine",
+      "toId": "rv_rec_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "token",
+      "toId": "rv_rec_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "engine",
+      "toId": "rv_meta_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "token",
+      "toId": "rv_meta_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "read",
+      "toId": "rv_get_meta",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-canApprove",
+      "toId": "rv_decision",
+      "toProperty": "canApprove"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-showStrip",
+      "toId": "rv_draft_strip",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-strip",
+      "toId": "rv_draft_strip",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-makeLabel",
+      "toId": "rv_draft_strip",
+      "toProperty": "makeLabel"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-canMake",
+      "toId": "rv_draft_strip",
+      "toProperty": "canMake"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_draft_strip",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "engine",
+      "toId": "rv_draft_strip",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "token",
+      "toId": "rv_draft_strip",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "rv_draft_strip",
+      "fromProperty": "asked",
+      "toId": "rv_feed",
+      "toProperty": "refresh"
+    },
+    {
+      "fromId": "rv_player_fn",
+      "fromProperty": "out-hearing",
+      "toId": "rv_hearing_line",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "rv_player_fn",
+      "fromProperty": "out-banner",
+      "toId": "rv_hearing_line",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "rv_status",
+      "fromProperty": "out-hasDraft",
+      "toId": "rv_hearing_line",
+      "toProperty": "hasDraft"
+    },
+    {
+      "fromId": "rv_hearing_line",
+      "fromProperty": "back",
+      "toId": "rv_back_fn",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "rv_where_fn",
+      "fromProperty": "out-sourceTime",
+      "toId": "rv_badges_view",
+      "toProperty": "sourceTime"
+    },
+    {
+      "fromId": "rv_where_fn",
+      "fromProperty": "out-picture",
+      "toId": "rv_badges_view",
+      "toProperty": "picture"
+    },
+    {
+      "fromId": "rv_where_fn",
+      "fromProperty": "out-pictureColor",
+      "toId": "rv_badges_view",
+      "toProperty": "pictureColor"
+    },
+    {
+      "fromId": "rv_playing",
+      "fromProperty": "state",
+      "toId": "rv_controls_view",
+      "toProperty": "playing"
+    },
+    {
+      "fromId": "rv_where_fn",
+      "fromProperty": "out-clock",
+      "toId": "rv_controls_view",
+      "toProperty": "clock"
+    },
+    {
+      "fromId": "rv_where_fn",
+      "fromProperty": "out-moment",
+      "toId": "rv_controls_view",
+      "toProperty": "moment"
+    },
+    {
+      "fromId": "rv_controls_view",
+      "fromProperty": "toggle",
+      "toId": "rv_toggle",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "project",
+      "toId": "rv_rail",
+      "toProperty": "project"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_decision",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "engine",
+      "toId": "rv_decision",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "token",
+      "toId": "rv_decision",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "rv_layout",
+      "fromProperty": "out-model",
+      "toId": "rv_controls_view",
+      "toProperty": "model"
+    },
+    {
+      "fromId": "rv_params",
+      "fromProperty": "pm-slug",
+      "toId": "rv_controls_view",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "engine",
+      "toId": "rv_controls_view",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "rv_feed",
+      "fromProperty": "token",
+      "toId": "rv_controls_view",
+      "toProperty": "token"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "9897e29c-3317-57b6-8884-84fce959d8e7",
+  "name": "Projects",
+  "path": "/Pages/Projects",
+  "type": "page",
+  "created": "2026-10-24T07:35:34.432Z",
+  "modified": "2026-12-10T20:05:49.381Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Make (the redesign's phase 2; was Projects): the video projects, a drop for a new OBS recording, and whether Claude is connected. The month's transcription meter moved to Settings, under Account."
+}

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "35ae52ad-a50c-59dd-81df-0b165ab02b20",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "wc_in",
+      "type": "Component Inputs",
+      "label": "The card",
+      "ports": [
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chosen",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 350,
+      "y": 280
+    },
+    {
+      "id": "wc_out",
+      "type": "Component Outputs",
+      "label": "Pressed",
+      "ports": [
+        {
+          "name": "pressed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 350,
+      "y": 40
+    },
+    {
+      "id": "wc_card",
+      "type": "Group",
+      "label": "Card",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-5)",
+        "paddingLeft": "var(--space-5)",
+        "paddingRight": "var(--space-5)",
+        "backgroundColor": "var(--surface)",
+        "borderStyle": "solid",
+        "borderWidth": 2,
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-xl)",
+        "styleCss": "flex: 1 1 220px; cursor: pointer; box-sizing: border-box"
+      },
+      "children": [
+        "wc_title",
+        "wc_detail",
+        "wc_tick"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "wc_title",
+      "type": "Text",
+      "label": "Title",
+      "parent": "wc_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "wc_detail",
+      "type": "Text",
+      "label": "Detail",
+      "parent": "wc_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "wc_tick",
+      "type": "Text",
+      "label": "Chosen",
+      "parent": "wc_card",
+      "parameters": {
+        "text": "✓ Chosen",
+        "fontSize": 13,
+        "fontWeight": "var(--font-semibold)",
+        "color": "var(--primary)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "wc_look",
+      "type": "JavaScriptFunction",
+      "label": "Chosen or not",
+      "parameters": {
+        "functionScript": "Outputs.border = Inputs.chosen ? 'var(--primary)' : 'var(--border)';\nOutputs.bg = Inputs.chosen ? 'var(--surface-raised)' : 'var(--surface)';"
+      },
+      "x": 350,
+      "y": 160,
+      "ports": [
+        {
+          "name": "in-chosen",
+          "displayName": "chosen",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-border",
+          "displayName": "border",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-bg",
+          "displayName": "bg",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "wc_card"
+  ]
+}

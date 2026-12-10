@@ -1,0 +1,328 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "792dd73b-f9bb-5f5a-846b-611945d4387a",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sm_section",
+      "type": "/Settings/Section",
+      "label": "Recordings",
+      "parameters": {
+        "title": "Recordings",
+        "note": "Meetings and calls, recorded, transcribed and summed up on this Mac. The team's names help Whisper spell them, and a voice named with one is marked as the team's; nobody's voiceprint is kept."
+      },
+      "children": [
+        "sm_row",
+        "sm_team",
+        "sm_said"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "sm_row",
+      "type": "net.noodl.visual.columns",
+      "label": "Language and model",
+      "parent": "sm_section",
+      "parameters": {
+        "layoutString": "1 1",
+        "smallBreakpoint": {
+          "value": 560,
+          "unit": "px"
+        },
+        "smallLayout": "1",
+        "marginX": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "children": [
+        "sm_lang",
+        "sm_model"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "sm_lang",
+      "type": "net.noodl.controls.options",
+      "label": "Default language",
+      "parent": "sm_row",
+      "parameters": {
+        "useLabel": true,
+        "label": "A meeting's language",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "sm_model",
+      "type": "net.noodl.controls.textinput",
+      "label": "Ollama's model",
+      "parent": "sm_row",
+      "parameters": {
+        "useLabel": true,
+        "label": "The local model (Ollama)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "enterKeyHint": "done",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "fontFamily": "var(--font-mono)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "sm_team",
+      "type": "net.noodl.controls.textinput",
+      "label": "The team's names",
+      "parent": "sm_section",
+      "parameters": {
+        "type": "textArea",
+        "useLabel": true,
+        "label": "The team, one name per line",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "Sam\nAlex",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 110,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "sm_said",
+      "type": "Text",
+      "label": "What the save said",
+      "parent": "sm_section",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "sm_view",
+      "type": "JavaScriptFunction",
+      "label": "Settings into the fields",
+      "parameters": {
+        "functionScript": "const s = Inputs.read && Inputs.read.settings;\nif (!s) return;\nOutputs.language = s.meeting_language || 'fr';\nOutputs.team = (s.team || []).join('\\n');\nOutputs.model = s.ollama_model || '';\nOutputs.languages = [{ Label: 'French', Value: 'fr' }, { Label: 'English', Value: 'en' }, { Label: 'Let Whisper find out', Value: 'auto' }];"
+      },
+      "ports": [
+        {
+          "name": "in-read",
+          "plug": "input",
+          "type": "*",
+          "displayName": "read",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-language",
+          "plug": "output",
+          "type": "*",
+          "displayName": "language",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-team",
+          "plug": "output",
+          "type": "*",
+          "displayName": "team",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-model",
+          "plug": "output",
+          "type": "*",
+          "displayName": "model",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-languages",
+          "plug": "output",
+          "type": "*",
+          "displayName": "languages",
+          "group": "Outputs"
+        }
+      ],
+      "x": 410,
+      "y": 280
+    },
+    {
+      "id": "sm_save",
+      "type": "JavaScriptFunction",
+      "label": "Save what changed",
+      "parameters": {
+        "runOnChange-in-read": false,
+        "runOnChange-in-language": false,
+        "runOnChange-in-teamText": false,
+        "runOnChange-in-modelText": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "functionScript": "const s = Inputs.read && Inputs.read.settings;\nif (!s) return;\nconst changes = {};\nif (Inputs.language && Inputs.language !== s.meeting_language) changes.meeting_language = Inputs.language;\nif (Inputs.teamText != null) {\n  const team = String(Inputs.teamText).split('\\n').map((n) => n.trim()).filter(Boolean);\n  if (team.join('\\n') !== (s.team || []).join('\\n')) changes.team = team;\n}\nif (Inputs.modelText != null && Inputs.modelText.trim() && Inputs.modelText.trim() !== s.ollama_model) changes.ollama_model = Inputs.modelText.trim();\nif (!Object.keys(changes).length) return;\nconst res = await fetch(Inputs.engine + '/settings?token=' + Inputs.token, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(changes) });\nOutputs.said = res.ok ? 'Saved.' : 'Not saved: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.saved();"
+      },
+      "ports": [
+        {
+          "name": "in-read",
+          "plug": "input",
+          "type": "*",
+          "displayName": "read",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-language",
+          "plug": "input",
+          "type": "*",
+          "displayName": "language",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-teamText",
+          "plug": "input",
+          "type": "*",
+          "displayName": "teamText",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-modelText",
+          "plug": "input",
+          "type": "*",
+          "displayName": "modelText",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-saved",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "saved",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Only what differs from the engine's settings is sent, so opening the page saves nothing."
+      },
+      "x": 410,
+      "y": 640
+    },
+    {
+      "id": "sm_in",
+      "type": "Component Inputs",
+      "label": "The settings",
+      "ports": [
+        {
+          "name": "read",
+          "plug": "output",
+          "type": "object"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 760
+    },
+    {
+      "id": "sm_out",
+      "type": "Component Outputs",
+      "label": "Saved",
+      "ports": [
+        {
+          "name": "saved",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 880
+    }
+  ],
+  "visualRoots": [
+    "sm_section"
+  ]
+}

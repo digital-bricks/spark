@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "17695896-8d06-550f-8899-9313c862f32b",
+  "name": "App",
+  "path": "/Panel/App",
+  "type": "visual",
+  "created": "2026-10-26T12:57:58.169Z",
+  "modified": "2026-12-10T19:38:43.381Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The root of Spark's panel in the chat, in place of the App and its router: the extension's `show` tool says which project and what of it (the covers, a Short, the YouTube text, a video), and this shows that one panel, talking to the engine through the extension."
+}

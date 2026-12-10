@@ -1,0 +1,409 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "f297f497-5d49-5922-8f42-7c2bde242326",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pk_root",
+      "type": "Group",
+      "label": "The control",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "pk_head",
+        "pk_text",
+        "pk_slider",
+        "pk_choice",
+        "pk_toggle"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1-5)"
+      }
+    },
+    {
+      "id": "pk_head",
+      "type": "Group",
+      "label": "Label and value",
+      "x": 100,
+      "y": 160,
+      "parent": "pk_root",
+      "children": [
+        "pk_label",
+        "pk_readout"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "pk_label",
+      "type": "Text",
+      "label": "What it sets",
+      "x": 160,
+      "y": 280,
+      "parent": "pk_head",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "fontWeight": "var(--font-medium)",
+        "color": "var(--foreground)",
+        "sizeMode": "contentSize"
+      }
+    },
+    {
+      "id": "pk_readout",
+      "type": "Text",
+      "label": "What it is set to",
+      "x": 160,
+      "y": 400,
+      "parent": "pk_head",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "fontFamily": "var(--font-mono)",
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      }
+    },
+    {
+      "id": "pk_text",
+      "type": "net.noodl.controls.textinput",
+      "label": "Words",
+      "x": 100,
+      "y": 520,
+      "parent": "pk_root",
+      "parameters": {
+        "mounted": false,
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "type": "text",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "runOnChange-startValue": true
+      }
+    },
+    {
+      "id": "pk_slider",
+      "type": "net.noodl.controls.range",
+      "label": "A number",
+      "x": 100,
+      "y": 640,
+      "parent": "pk_root",
+      "parameters": {
+        "mounted": false,
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "trackActiveColor": "var(--primary)",
+        "trackColor": "var(--border)",
+        "thumbColor": "var(--primary)"
+      }
+    },
+    {
+      "id": "pk_choice",
+      "type": "net.noodl.controls.options",
+      "label": "One of a few",
+      "x": 100,
+      "y": 760,
+      "parent": "pk_root",
+      "parameters": {
+        "mounted": false,
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      }
+    },
+    {
+      "id": "pk_toggle",
+      "type": "net.noodl.controls.checkbox",
+      "label": "On or off",
+      "x": 100,
+      "y": 880,
+      "parent": "pk_root",
+      "parameters": {
+        "mounted": false,
+        "useLabel": true,
+        "label": "Shown",
+        "labelcolor": "var(--foreground)",
+        "labelfontSize": 13
+      }
+    },
+    {
+      "id": "pk_in",
+      "type": "Component Inputs",
+      "label": "The row",
+      "x": 420,
+      "y": 40,
+      "ports": [
+        {
+          "name": "label",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "unit",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "plug": "output",
+          "type": "*"
+        },
+        {
+          "name": "min",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "step",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "options",
+          "plug": "output",
+          "type": "*"
+        },
+        {
+          "name": "checked",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "hint",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "pk_which",
+      "type": "JavaScriptFunction",
+      "label": "Which control, and its value in words",
+      "x": 420,
+      "y": 280,
+      "parameters": {
+        "functionScript": "// One control shows, by the row's kind; the value reads as the row's unit says, live while a slider moves.\nconst kind = Inputs.kind || 'text';\nOutputs.isText = kind === 'text';\nOutputs.isSlider = kind === 'slider' || kind === 'moment';\nOutputs.isChoice = kind === 'choice';\nOutputs.isToggle = kind === 'toggle';\n// Only a slider is given the row's value as a number: a choice's value is a word.\nif (Outputs.isSlider && !Number.isNaN(Number(Inputs.value))) Outputs.number = Number(Inputs.value);\nconst v = Number(Inputs.live != null ? Inputs.live : Inputs.value);\nconst mmss = (s) => Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0');\nif (kind === 'text') Outputs.readout = Inputs.hint || '';\nelse if (!Outputs.isSlider || Number.isNaN(v)) Outputs.readout = '';\nelse if (Inputs.unit === 'time') Outputs.readout = mmss(v);\nelse if (Inputs.unit === 'deg') Outputs.readout = v.toFixed(1) + '°';\nelse Outputs.readout = Math.round(v) + (Inputs.unit || '');"
+      },
+      "ports": [
+        {
+          "name": "in-kind",
+          "displayName": "kind",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-live",
+          "displayName": "live",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-value",
+          "displayName": "value",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-hint",
+          "displayName": "hint",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-unit",
+          "displayName": "unit",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-isText",
+          "displayName": "isText",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-isSlider",
+          "displayName": "isSlider",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-isChoice",
+          "displayName": "isChoice",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-isToggle",
+          "displayName": "isToggle",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-readout",
+          "displayName": "readout",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pk_set",
+      "type": "JavaScriptFunction",
+      "label": "What was set",
+      "x": 420,
+      "y": 520,
+      "parameters": {
+        "functionScript": "// The one control this row shows was changed: its value, as the page applies it.\nconst kind = Inputs.kind || 'text';\nif (kind === 'text') Outputs.value = Inputs.typed == null ? '' : String(Inputs.typed);\nelse if (kind === 'choice') Outputs.value = Inputs.chosen;\nelse if (kind === 'toggle') Outputs.value = Boolean(Inputs.on);\nelse Outputs.value = Number(Inputs.moved);\nOutputs.changed();",
+        "runOnChange-in-kind": false,
+        "runOnChange-in-typed": false,
+        "runOnChange-in-chosen": false,
+        "runOnChange-in-on": false,
+        "runOnChange-in-moved": false
+      },
+      "metadata": {
+        "comment": "Run only by a control's own change: a value arriving from the page (another cover picked) is not the creator changing it."
+      },
+      "ports": [
+        {
+          "name": "in-kind",
+          "displayName": "kind",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-typed",
+          "displayName": "typed",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-chosen",
+          "displayName": "chosen",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-on",
+          "displayName": "on",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-moved",
+          "displayName": "moved",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-value",
+          "displayName": "value",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pk_out",
+      "type": "Component Outputs",
+      "label": "What was set",
+      "x": 420,
+      "y": 760,
+      "ports": [
+        {
+          "name": "value",
+          "plug": "input",
+          "type": "*"
+        },
+        {
+          "name": "changed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "pk_root"
+  ]
+}

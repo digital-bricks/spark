@@ -1,0 +1,86 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "ba61460d-5bd1-5f2c-8c63-dabcfcfc8765",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "cl_cuts",
+      "type": "Group",
+      "label": "Cut list",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "mounted": false
+      },
+      "children": [
+        "cl_cut_head",
+        "cl_pieces"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "cl_cut_head",
+      "type": "/Project/PieceRow",
+      "label": "Column names",
+      "parent": "cl_cuts",
+      "parameters": {
+        "n": "#",
+        "source": "source",
+        "chipColor": "transparent",
+        "chipText": "var(--muted-foreground)",
+        "from": "from",
+        "to": "to",
+        "len": "length",
+        "zoom": "zoom",
+        "at": "in the video"
+      },
+      "metadata": {
+        "comment": "The row component itself, given the column names: the head lines up with the rows by construction."
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "cl_pieces",
+      "type": "For Each",
+      "label": "One row per piece",
+      "parent": "cl_cuts",
+      "parameters": {
+        "template": "/Project/PieceRow"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "cl_in",
+      "type": "Component Inputs",
+      "label": "The pieces",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "pieces",
+          "plug": "output",
+          "type": "array"
+        }
+      ],
+      "x": 350,
+      "y": 40
+    }
+  ],
+  "visualRoots": [
+    "cl_cuts"
+  ]
+}

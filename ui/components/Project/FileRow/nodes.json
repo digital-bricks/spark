@@ -1,0 +1,135 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "95eda454-0bc8-5196-8c12-e636eff88c2d",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "fr_box",
+      "type": "Group",
+      "label": "File",
+      "children": [
+        "fr_text",
+        "fr_open"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-3)",
+        "paddingTop": "var(--space-1)",
+        "paddingBottom": "var(--space-1)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-1)",
+        "borderRadius": "var(--radius-md)",
+        "marginBottom": "var(--space-2)",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "fr_text",
+      "type": "Text",
+      "label": "What it is",
+      "parent": "fr_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "fr_open",
+      "type": "net.noodl.controls.button",
+      "label": "Play or Look",
+      "parent": "fr_box",
+      "parameters": {
+        "label": "Play",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--primary)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 13,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "fr_in",
+      "type": "Component Inputs",
+      "label": "The file",
+      "ports": [
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "ground",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "ink",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "font",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "canOpen",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "openLabel",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 160
+    },
+    {
+      "id": "fr_out",
+      "type": "Component Outputs",
+      "label": "Opened",
+      "ports": [
+        {
+          "name": "open",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 350,
+      "y": 280
+    }
+  ],
+  "visualRoots": [
+    "fr_box"
+  ]
+}

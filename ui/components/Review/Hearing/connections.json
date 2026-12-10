@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "40fcc370-851a-54f0-878e-c9bd77462f30",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "hr_in",
+      "fromProperty": "shown",
+      "toId": "hr_hearing",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hr_in",
+      "fromProperty": "text",
+      "toId": "hr_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "hr_in",
+      "fromProperty": "hasDraft",
+      "toId": "hr_back",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hr_back",
+      "fromProperty": "onClick",
+      "toId": "hr_out",
+      "toProperty": "back"
+    }
+  ]
+}

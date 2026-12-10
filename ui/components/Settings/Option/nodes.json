@@ -1,0 +1,104 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "ba0e8e92-bd6f-5447-8ce7-2bf5de438358",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "so_row",
+      "type": "Group",
+      "label": "Option",
+      "children": [
+        "so_radio",
+        "so_detail"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-0-5)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "so_radio",
+      "type": "net.noodl.controls.radiobutton",
+      "label": "Radio",
+      "parent": "so_row",
+      "parameters": {
+        "useLabel": true,
+        "label": "",
+        "value": "",
+        "width": 18,
+        "height": 18,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-2)",
+        "borderColor": "var(--border-strong)",
+        "borderRadius": "var(--radius-full)",
+        "backgroundColor": "transparent",
+        "fillColor": "var(--primary)",
+        "fillSpacing": 3,
+        "labelSpacing": 10,
+        "labelcolor": "var(--foreground)",
+        "labelfontSize": 14,
+        "labelfontWeight": "var(--font-medium)"
+      },
+      "metadata": {
+        "comment": "A real radio (keyboard, screen readers): its own label is what a click on the name selects."
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "so_detail",
+      "type": "Text",
+      "label": "What choosing it does",
+      "parent": "so_row",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)",
+        "marginLeft": "var(--space-7)",
+        "maxWidth": {
+          "value": 620,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "so_in",
+      "type": "Component Inputs",
+      "label": "The option",
+      "ports": [
+        {
+          "name": "value",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 160
+    }
+  ],
+  "visualRoots": [
+    "so_row"
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "74e73df8-76b6-5d00-8378-f9c85578ba1e",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sc_section",
+      "type": "/Settings/Section",
+      "label": "Calls",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "sc_row",
+        "sc_actions",
+        "sc_state"
+      ],
+      "parameters": {
+        "title": "Calls",
+        "note": "Calls, webinars and lessons with a learner go through Spark Calls, your own small server on Cloudflare. Paste its address and key once: Spark keeps the key in the macOS Keychain."
+      }
+    },
+    {
+      "id": "sc_row",
+      "type": "net.noodl.visual.columns",
+      "label": "Relay and key",
+      "x": 100,
+      "y": 160,
+      "parent": "sc_section",
+      "children": [
+        "sc_relay",
+        "sc_key"
+      ],
+      "parameters": {
+        "layoutString": "1 1",
+        "smallBreakpoint": {
+          "value": 560,
+          "unit": "px"
+        },
+        "smallLayout": "1",
+        "marginX": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "id": "sc_relay",
+      "type": "net.noodl.controls.textinput",
+      "label": "The relay's address",
+      "x": 160,
+      "y": 280,
+      "parent": "sc_row",
+      "parameters": {
+        "type": "url",
+        "useLabel": true,
+        "label": "Spark Calls address",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "https://spark-calls.<you>.workers.dev",
+        "enterKeyHint": "done",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "fontFamily": "var(--font-mono)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      }
+    },
+    {
+      "id": "sc_key",
+      "type": "net.noodl.controls.textinput",
+      "label": "The host key",
+      "x": 160,
+      "y": 400,
+      "parent": "sc_row",
+      "parameters": {
+        "type": "password",
+        "useLabel": true,
+        "label": "Spark Calls key",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "",
+        "enterKeyHint": "done",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "fontFamily": "var(--font-mono)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      }
+    },
+    {
+      "id": "sc_actions",
+      "type": "Group",
+      "label": "Save",
+      "x": 100,
+      "y": 520,
+      "parent": "sc_section",
+      "children": [
+        "sc_save_btn",
+        "sc_said"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "sc_save_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Save and check",
+      "x": 160,
+      "y": 640,
+      "parent": "sc_actions",
+      "parameters": {
+        "label": "Save and check",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14
+      }
+    },
+    {
+      "id": "sc_said",
+      "type": "Text",
+      "label": "What the save said",
+      "x": 160,
+      "y": 760,
+      "parent": "sc_actions",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      }
+    },
+    {
+      "id": "sc_state",
+      "type": "Text",
+      "label": "Whether the relay answers",
+      "x": 100,
+      "y": 880,
+      "parent": "sc_section",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "sc_in",
+      "type": "Component Inputs",
+      "label": "The page's read",
+      "x": 410,
+      "y": 160,
+      "ports": [
+        {
+          "name": "read",
+          "plug": "output",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "id": "sc_view",
+      "type": "JavaScriptFunction",
+      "label": "The relay as set",
+      "x": 410,
+      "y": 280,
+      "parameters": {
+        "functionScript": "// Run when the page has read the settings: the relay lives in the shell, not the engine (window.spark.calls).\n// Plain words first (the redesign's phase 1): what to do; the Worker's own names only where setting it up needs them.\nconst calls = window.spark && window.spark.calls;\nif (!calls) { Outputs.state = 'Calls are set up in the Spark app.'; return; }\nconst s = await calls.status();\nif (!s) return;\n// Only a saved address is written into the field: the answer can come after the person has started typing, and an\n// empty one would wipe what they typed.\nif (s.relay) Outputs.relay = s.relay;\nOutputs.keyHint = s.key ? 'Kept in the Keychain: type a new one to change it' : 'The key you set on your Spark Calls Worker (its HOST_KEY)';\nconst turn = s.turn ? 'Calls get through even on strict networks.' : 'On a few strict networks (some offices and hotels) a call may not get through, until Spark Calls has a TURN server.';\nOutputs.state = !s.relay ? 'Not set up yet: paste your Spark Calls address and key, then save.'\n  : !s.reachable ? 'Spark Calls does not answer at ' + s.relay + '. Check the address and your connection.'\n  : s.keyOk === false ? 'Spark Calls answers, but does not take this key. Paste the right one and save again.'\n  : 'Spark Calls answers' + (s.keyOk ? ' and takes the key. ' : '. ') + turn\n  + (s.sfu ? ' Calls of up to 20 people.' : ' Calls of up to 4 people (20 once Spark Calls has your Cloudflare Calls keys).');\n// What calls through the SFU took this month: an estimate from this Mac's calls, against Cloudflare's free 1,000 GB\nconst u = s.usage;\nif (u && s.reachable && (s.sfu || u.gb > 0)) Outputs.state += ' This month: about ' + (u.gb >= 10 ? Math.round(u.gb) : u.gb) + ' of the ' + u.free.toLocaleString('en') + ' GB free (an estimate; then $0.05 a GB).';"
+      },
+      "ports": [
+        {
+          "name": "in-read",
+          "plug": "input",
+          "type": "*",
+          "displayName": "read",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-relay",
+          "plug": "output",
+          "type": "*",
+          "displayName": "relay",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-keyHint",
+          "plug": "output",
+          "type": "*",
+          "displayName": "keyHint",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-state",
+          "plug": "output",
+          "type": "*",
+          "displayName": "state",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "sc_save",
+      "type": "JavaScriptFunction",
+      "label": "Save the relay",
+      "x": 410,
+      "y": 640,
+      "parameters": {
+        "runOnChange-in-relayText": false,
+        "runOnChange-in-keyText": false,
+        "functionScript": "const calls = window.spark && window.spark.calls;\nif (!calls) { Outputs.said = 'Only in the Spark app.'; return; }\nconst res = await calls.configure({ relay: Inputs.relayText || '', key: Inputs.keyText || '' });\nOutputs.said = res.error ? 'Not saved: ' + res.error + '.' : 'Saved.';\nif (!res.error) { Outputs.clearKey = ''; Outputs.saved(); }"
+      },
+      "ports": [
+        {
+          "name": "in-relayText",
+          "plug": "input",
+          "type": "*",
+          "displayName": "relayText",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-keyText",
+          "plug": "input",
+          "type": "*",
+          "displayName": "keyText",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-clearKey",
+          "plug": "output",
+          "type": "*",
+          "displayName": "clearKey",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-saved",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "saved",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Run by its button alone: a key is never saved by leaving its field half typed. An empty key keeps the saved one."
+      }
+    }
+  ],
+  "visualRoots": [
+    "sc_section"
+  ]
+}

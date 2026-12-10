@@ -1,0 +1,201 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "a241c3b6-db11-5edc-86bf-47d416acab3d",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sp_aside",
+      "type": "Group",
+      "label": "Side panel",
+      "parameters": {
+        "as": "aside",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "%"
+        },
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-5)",
+        "paddingLeft": "var(--space-5)",
+        "paddingRight": "var(--space-5)",
+        "backgroundColor": "var(--muted)",
+        "borderLeftStyle": "solid",
+        "borderLeftWidth": "var(--border-1)",
+        "borderLeftColor": "var(--border)"
+      },
+      "children": [
+        "sp_jobs_head",
+        "sp_no_jobs",
+        "sp_jobs",
+        "sp_flags_head",
+        "sp_no_flags",
+        "sp_flags"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "sp_jobs_head",
+      "type": "Group",
+      "label": "Jobs heading",
+      "parent": "sp_aside",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)"
+      },
+      "children": [
+        "sp_busy_dot",
+        "sp_jobs_title"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "sp_busy_dot",
+      "type": "Circle",
+      "label": "Working dot",
+      "parent": "sp_jobs_head",
+      "parameters": {
+        "shape": "circle",
+        "size": 8,
+        "fillEnabled": true,
+        "fillColor": "var(--faint-foreground)",
+        "strokeEnabled": false
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "sp_jobs_title",
+      "type": "Text",
+      "label": "Jobs",
+      "parent": "sp_jobs_head",
+      "parameters": {
+        "text": "Jobs on this project",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "sp_no_jobs",
+      "type": "Text",
+      "label": "No jobs",
+      "parent": "sp_aside",
+      "parameters": {
+        "text": "Nothing run on it since Spark started.",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "sp_jobs",
+      "type": "For Each",
+      "label": "One row per job",
+      "parent": "sp_aside",
+      "parameters": {
+        "template": "/Project/ActivityRow"
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "sp_flags_head",
+      "type": "Text",
+      "label": "Flags",
+      "parent": "sp_aside",
+      "parameters": {
+        "text": "Flags",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "marginTop": "var(--space-3)"
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "sp_no_flags",
+      "type": "Text",
+      "label": "No flags",
+      "parent": "sp_aside",
+      "parameters": {
+        "text": "Nothing to check.",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "sp_flags",
+      "type": "For Each",
+      "label": "One note per flag",
+      "parent": "sp_aside",
+      "parameters": {
+        "template": "/Project/Note"
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "sp_dot",
+      "type": "Boolean To String",
+      "label": "Working dot colour",
+      "parameters": {
+        "trueString": "var(--live)",
+        "falseString": "var(--faint-foreground)"
+      },
+      "x": 410,
+      "y": 280
+    },
+    {
+      "id": "sp_in",
+      "type": "Component Inputs",
+      "label": "Jobs and flags",
+      "ports": [
+        {
+          "name": "activity",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "noActivity",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "busy",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "flags",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "noFlags",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 410,
+      "y": 640
+    }
+  ],
+  "visualRoots": [
+    "sp_aside"
+  ]
+}

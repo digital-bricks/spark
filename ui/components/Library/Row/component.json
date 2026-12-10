@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "5258c3a6-a346-5fdd-86ab-0e3cd8606e4f",
+  "name": "Row",
+  "path": "/Library/Row",
+  "type": "visual",
+  "created": "2026-12-08T22:07:49.530Z",
+  "modified": "2026-12-08T22:08:21.383Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One item in the Library: a recording (whatever made it), a place in a transcript where the words searched for were said, or a note. A recording opens its page; a note opens here to be changed or deleted.",
+  "ports": {
+    "inputs": []
+  }
+}

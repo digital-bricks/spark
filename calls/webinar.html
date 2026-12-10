@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Spark webinar</title>
+<style>
+	/* The call page's warm dark, honey accent and Georgia titles (calls/call.html). A webinar: the stage
+	   large, the chat, the Q&A and the polls beside it (below it on a phone). */
+	:root {
+		/* spark-tokens: written by shell/scripts/tokens.mjs from ui/nodegx.project.json; change them there */
+		--bg: #18161a;
+		--surface: #1f1c21;
+		--raised: #26222a;
+		--tile: #26222a;
+		--line: #3d3740;
+		--fg: #ece6de;
+		--muted: #b0a69c;
+		--faint: #8a8078;
+		--accent: #F2B544;
+		--accent-hover: #FFD27A;
+		--accent-fg: #1A1405;
+		--red: #E5484D;
+		--red-fg: #FFFFFF;
+		--ok: #5FD39A;
+		--screen: #6EA8FE;
+		--serif: Georgia, 'Iowan Old Style', serif;
+		/* /spark-tokens */
+		--shadow: 0 8px 28px rgba(0, 0, 0, .45);
+		color-scheme: dark;
+	}
+	* { box-sizing: border-box; }
+	html, body { background: var(--bg); height: 100%; overflow: hidden; }
+	body { margin: 0; color: var(--fg); font: 15px/1.5 -apple-system, system-ui, sans-serif; display: flex; flex-direction: column; }
+	h1, h2 { font-family: var(--serif); font-weight: 600; margin: 0; }
+	p { margin: 0; color: var(--muted); }
+	[hidden] { display: none !important; }
+	button { font: inherit; color: var(--fg); cursor: pointer; }
+	button:disabled { opacity: .45; cursor: default; }
+	input, select, textarea { min-height: 40px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; width: 100%; }
+	label { color: var(--muted); font-size: 13px; display: block; }
+	a { color: var(--accent); }
+	.btn { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--raised); display: inline-flex; align-items: center; gap: 8px; justify-content: center; white-space: nowrap; }
+	.btn.primary { background: var(--accent); color: var(--accent-fg); border: none; font-weight: 600; }
+	.btn.red { background: var(--red); color: var(--red-fg); border: none; font-weight: 600; }
+	.btn.small { min-height: 30px; padding: 0 10px; font-size: 13px; }
+	.btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+	.chip { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--raised); color: var(--muted); white-space: nowrap; }
+	.chip.live { background: var(--red); color: var(--red-fg); }
+	.chip.rec::before { content: '● '; color: var(--red); }
+	header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 56px; }
+	header h1 { font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 0 1 auto; }
+	header .grow { flex: 1; }
+	.wrap { flex: 1; display: flex; min-height: 0; }
+	main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 12px; gap: 10px; }
+	#stage { flex: 1; display: flex; gap: 10px; min-height: 0; }
+	#big { flex: 1; position: relative; border-radius: 14px; background: var(--tile); overflow: hidden; min-width: 0; }
+	#big video, #big iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain; }
+	#big iframe.page { background: #fff; }
+	#big .label { position: absolute; left: 10px; bottom: 10px; z-index: 2; }
+	#cams { display: grid; gap: 10px; grid-auto-rows: 1fr; min-width: 0; }
+	#stage.grid #big { display: none; }
+	#stage.grid #cams { flex: 1; grid-template-columns: repeat(var(--cols, 1), 1fr); }
+	#stage.side #cams { width: 240px; grid-auto-rows: 150px; align-content: start; }
+	.tile { position: relative; border-radius: 14px; background: var(--tile); overflow: hidden; min-height: 120px; }
+	.tile video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+	.tile .name { position: absolute; left: 8px; bottom: 8px; font-size: 13px; padding: 1px 8px; border-radius: 999px; background: rgba(0,0,0,.55); }
+	/* the letter only while no camera plays (as calls/call.html's tiles): never on top of a live picture */
+	.tile .avatar { position: absolute; inset: 0; display: none; place-items: center; font: 600 34px var(--serif); color: var(--muted); }
+	.tile.voice .avatar { display: grid; }
+	.tile.voice video { opacity: 0; }
+	.tile.speaking { box-shadow: inset 0 0 0 3px var(--accent); }
+	#empty { flex: 1; display: grid; place-items: center; text-align: center; color: var(--muted); }
+	footer { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px 12px; border-top: 1px solid var(--line); }
+	/* the bar's round buttons, as the call's (calls/call.html): what it does under it, red when off, honey when on */
+	footer .stagebar, footer .attbar, #speakBar { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+	.ctl { display: grid; justify-items: center; gap: 3px; background: none; border: none; padding: 0; min-width: 56px; color: var(--fg); }
+	.ctl .round { width: 48px; height: 48px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; transition: background .15s; }
+	.ctl:hover .round { background: var(--line); }
+	.ctl .lbl { font-size: 11px; color: var(--muted); white-space: nowrap; }
+	.ctl .i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+	.ctl[aria-pressed="false"] .i.on, .ctl[aria-pressed="true"] .i.off, .ctl:not([aria-pressed]) .i.off { display: none; }
+	#micBtn[aria-pressed="false"] .round, #camBtn[aria-pressed="false"] .round, #speakMute[aria-pressed="true"] .round { background: var(--red); color: var(--red-fg); }
+	#screenBtn[aria-pressed="true"] .round, #presentBtn[aria-pressed="true"] .round, #handBtn[aria-pressed="true"] .round { background: var(--accent); color: var(--accent-fg); }
+	.ctl.end .round { width: 64px; border-radius: 999px; background: var(--red); color: var(--red-fg); }
+	.ctl.end:hover .round { background: #c93d42; }
+	aside { width: 360px; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
+	.tabs { display: flex; border-bottom: 1px solid var(--line); }
+	.tabs button { flex: 1; background: none; border: none; padding: 10px 4px; color: var(--muted); border-bottom: 2px solid transparent; }
+	.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+	.tabs .dot { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--accent-fg); font-size: 11px; margin-left: 4px; }
+	.pane { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+	.scroll { flex: 1; overflow: auto; padding: 10px 12px; }
+	.compose { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); align-items: flex-end; }
+	.compose textarea { resize: none; min-height: 40px; max-height: 110px; }
+	.note { font-size: 12px; color: var(--muted); padding: 0 12px 8px; }
+	#chatList, #qaList, #pollList, #handList, #outList { list-style: none; margin: 0; padding: 0; }
+	#chatList li { padding: 4px 0; overflow-wrap: anywhere; }
+	#chatList .who { font-weight: 600; margin-right: 6px; }
+	#chatList .badge { font-size: 11px; padding: 0 6px; border-radius: 6px; background: var(--accent); color: var(--accent-fg); margin-right: 4px; }
+	#chatList .mod { display: none; margin-left: 6px; }
+	body.stage #chatList li:hover .mod, body.stage #chatList li:focus-within .mod { display: inline-flex; gap: 4px; }
+	#chatList .mod button { font-size: 12px; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; color: var(--muted); }
+	.q { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+	.q .vote { flex: none; width: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); display: grid; place-items: center; line-height: 1.1; padding: 4px 0; font-size: 13px; }
+	.q .vote[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+	.q .body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+	.q .by { font-size: 12px; color: var(--muted); }
+	.q.answered { opacity: .6; }
+	.q .tools { display: flex; gap: 6px; margin-top: 4px; }
+	.poll { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 10px; background: var(--raised); }
+	.poll h3 { margin: 0 0 8px; font-size: 15px; }
+	.poll .opt { display: block; width: 100%; text-align: left; position: relative; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 8px 10px; margin: 6px 0; overflow: hidden; }
+	.poll .opt .bar { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(242,181,68,.25); z-index: 0; transition: width .3s; }
+	.poll .opt span { position: relative; z-index: 1; }
+	.poll .opt .n { float: right; color: var(--muted); }
+	.poll .opt[aria-pressed="true"] { border-color: var(--accent); }
+	.poll .item { font-size: 13px; margin: 6px 0; }
+	.poll .meter { height: 8px; border-radius: 4px; background: var(--bg); display: flex; overflow: hidden; margin-top: 3px; }
+	.poll .meter .r { background: var(--ok); } .poll .meter .w { background: var(--red); }
+	.poll iframe.own { width: 100%; height: 360px; border: 0; border-radius: 10px; background: #fff; }
+	.poll .meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+	.form { display: grid; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+	.row { display: flex; gap: 8px; align-items: center; }
+	.overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--bg); padding: 24px; overflow: auto; }
+	.card { width: min(480px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 14px; box-shadow: var(--shadow); }
+	.card h1 { font-size: 24px; }
+	.card .notice { font-size: 13px; border-left: 3px solid var(--accent); padding-left: 10px; }
+	.dialog { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); z-index: 25; }
+	.check { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: 13px; }
+	.check input { width: auto; min-height: 0; margin-top: 3px; }
+	#toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; z-index: 30; box-shadow: var(--shadow); }
+	#log { display: none; }
+	.people h4 { margin: 12px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+	.people li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
+	@media (max-width: 760px) {
+		.wrap { flex-direction: column; }
+		aside { width: auto; border-left: none; border-top: 1px solid var(--line); flex: 1 1 50%; }
+		main { flex: 0 0 auto; height: 42vh; padding: 8px; }
+		#stage.side { flex-direction: column; }
+		#stage.side #cams { width: auto; grid-auto-flow: column; grid-auto-columns: 110px; grid-auto-rows: 80px; height: 80px; }
+		/* a phone: the title on up to two lines, the chips smaller, so the title is never cut to a word */
+		header { gap: 6px; padding: 8px 10px; }
+		header h1 { font-size: 15px; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+		header .grow { display: none; }
+		.chip { font-size: 12px; padding: 2px 8px; }
+		footer { padding: 6px; }
+	}
+</style>
+</head>
+<body>
+<header>
+	<h1 id="title">Webinar</h1>
+	<span id="stateChip" class="chip">…</span>
+	<span id="recChip" class="chip rec" hidden>Recorded</span>
+	<span class="grow"></span>
+	<span id="count" class="chip" hidden></span>
+</header>
+<div class="wrap">
+	<main>
+		<div id="stage" class="grid">
+			<div id="big"><span class="chip label" id="bigLabel"></span></div>
+			<div id="cams"></div>
+			<div id="empty"><p id="emptyText">The stage is empty for now.</p></div>
+		</div>
+	</main>
+	<aside>
+		<div class="tabs" role="tablist">
+			<button role="tab" data-tab="chat" aria-selected="true">Chat <span class="dot" id="chatDot" hidden></span></button>
+			<button role="tab" data-tab="qa" aria-selected="false">Q&amp;A <span class="dot" id="qaDot" hidden></span></button>
+			<button role="tab" data-tab="polls" aria-selected="false">Polls <span class="dot" id="pollDot" hidden></span></button>
+			<button role="tab" data-tab="people" aria-selected="false" class="stageonly" hidden>People <span class="dot" id="handDot" hidden></span></button>
+		</div>
+		<section class="pane" id="pane-chat">
+			<div class="scroll" id="chatScroll"><ul id="chatList" aria-live="polite"></ul></div>
+			<p class="note" id="chatNote" hidden></p>
+			<form class="compose" id="chatForm"><textarea id="chatText" rows="1" maxlength="500" placeholder="Write to everyone" aria-label="A message to everyone"></textarea><button class="btn primary" id="chatSend" type="submit">Send</button></form>
+		</section>
+		<section class="pane" id="pane-qa" hidden>
+			<div class="scroll"><ul id="qaList"></ul><p id="qaEmpty">No questions yet.</p></div>
+			<form class="compose" id="qaForm"><textarea id="qaText" rows="1" maxlength="300" placeholder="Ask a question" aria-label="Your question"></textarea><button class="btn primary" type="submit">Ask</button></form>
+		</section>
+		<section class="pane" id="pane-polls" hidden>
+			<div class="scroll"><ul id="pollList"></ul><p id="pollEmpty">No poll yet.</p></div>
+			<form class="form stageonly hostonly" id="pollForm" hidden>
+				<label>A poll <input id="pollQ" maxlength="200" placeholder="The question"></label>
+				<textarea id="pollOpts" rows="3" placeholder="The answers, one a line (2 to 8)" aria-label="The answers"></textarea>
+				<div class="row"><button class="btn primary small" type="submit">Open the poll</button><button class="btn small" type="button" id="pollActivity">An activity…</button><input type="file" id="pollFile" accept=".html,.htm,text/html" hidden></div>
+			</form>
+		</section>
+		<section class="pane people" id="pane-people" hidden>
+			<div class="scroll">
+				<p id="peopleCount"></p>
+				<div id="speakerBox" hidden><h4>Speaking</h4><div class="row"><span id="speakerName"></span><span class="grow"></span><button class="btn small hostonly" id="takeBack" type="button">Take back</button></div></div>
+				<h4>Hands up</h4><ul id="handList"></ul><p id="noHands">No hand up.</p>
+				<h4>The chat</h4>
+				<label class="check"><input type="checkbox" id="setChat" checked> Attendees may write in the chat</label>
+				<label class="check"><input type="checkbox" id="setLinks"> Links in the chat open for attendees</label>
+				<label>Slow mode <select id="setSlow"><option value="0">Off</option><option value="5">One message every 5 s</option><option value="10">every 10 s</option><option value="30">every 30 s</option><option value="60">every minute</option></select></label>
+				<h4>Kept out of the chat</h4><ul id="outList"></ul>
+				<div class="hostonly"><h4>Registered</h4><p id="regs">…</p><button class="btn small" id="regsBtn" type="button">Who registered</button></div>
+			</div>
+		</section>
+	</aside>
+</div>
+<!-- The call's icons (calls/call.html), so the webinar's bar is the call's: one room, many sizes (the redesign's phase 1) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+	<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+	<symbol id="i-mic-off" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></symbol>
+	<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></symbol>
+	<symbol id="i-cam-off" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5M3 3l18 18"/></symbol>
+	<symbol id="i-present" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 14V8M9 11l3-3 3 3M8 21h8"/></symbol>
+	<symbol id="i-present-stop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M9.5 8l5 5M14.5 8l-5 5M8 21h8"/></symbol>
+	<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 8V6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 14.5l2.5 2.5L16 11.5"/></symbol>
+	<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V5.5a1.5 1.5 0 0 1 3 0V12M17 12V8.5a1.5 1.5 0 0 1 3 0V14c0 4.4-3.1 7.5-7.5 7.5-3 0-4.8-1.4-6.4-4L4 14.2a1.5 1.5 0 0 1 2.5-1.6L8 14.5"/></symbol>
+	<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+	<symbol id="i-leave" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 8.5c-3.3 0-6.4 1-8.9 2.8-.6.4-.7 1.2-.3 1.8l1.6 2.3c.4.5 1.1.7 1.7.4l2.3-1.1c.5-.3.8-.8.7-1.4l-.2-1.6c2-.6 4.2-.6 6.2 0l-.2 1.6c-.1.6.2 1.1.7 1.4l2.3 1.1c.6.3 1.3.1 1.7-.4l1.6-2.3c.4-.6.3-1.4-.3-1.8-2.5-1.8-5.6-2.8-8.9-2.8z"/></symbol>
+</svg>
+<footer id="bar">
+	<span class="stagebar" hidden>
+		<button class="ctl" id="micBtn" type="button" aria-pressed="false"><span class="round"><svg class="i on"><use href="#i-mic"/></svg><svg class="i off"><use href="#i-mic-off"/></svg></span><span class="lbl">Microphone</span></button>
+		<button class="ctl" id="camBtn" type="button" aria-pressed="false"><span class="round"><svg class="i on"><use href="#i-cam"/></svg><svg class="i off"><use href="#i-cam-off"/></svg></span><span class="lbl">Camera</span></button>
+		<button class="ctl" id="screenBtn" type="button" aria-pressed="false"><span class="round"><svg class="i off"><use href="#i-present"/></svg><svg class="i on"><use href="#i-present-stop"/></svg></span><span class="lbl">Share a screen</span></button>
+		<button class="ctl" id="presentBtn" type="button" aria-pressed="false"><span class="round"><svg class="i"><use href="#i-lesson"/></svg></span><span class="lbl">Present a page</span></button>
+		<input type="file" id="presentFile" accept=".html,.htm,text/html" hidden>
+		<button class="btn primary hostonly" id="startBtn" type="button">Start the webinar</button>
+		<button class="ctl end hostonly" id="endBtn" type="button" hidden><span class="round"><svg class="i"><use href="#i-leave"/></svg></span><span class="lbl">End the webinar</span></button>
+	</span>
+	<span class="attbar" hidden>
+		<button class="ctl" id="handBtn" type="button" aria-pressed="false"><span class="round"><svg class="i"><use href="#i-hand"/></svg></span><span class="lbl">Raise my hand</span></button>
+		<span id="speakBar" hidden><button class="ctl" id="speakMute" type="button" aria-pressed="false"><span class="round"><svg class="i on"><use href="#i-mic-off"/></svg><svg class="i off"><use href="#i-mic"/></svg></span><span class="lbl">Mute</span></button> <button class="ctl end" id="speakStop" type="button"><span class="round"><svg class="i"><use href="#i-leave"/></svg></span><span class="lbl">Stop speaking</span></button></span>
+		<button class="ctl" id="hearBtn" type="button" hidden><span class="round"><svg class="i"><use href="#i-sound"/></svg></span><span class="lbl">Turn the sound on</span></button>
+	</span>
+</footer>
+
+<div class="overlay" id="gate" hidden>
+	<form class="card" id="gateForm">
+		<h1 id="gateTitle">Webinar</h1>
+		<p id="gateWhen"></p>
+		<label>Your name <input id="gateName" maxlength="60" required autocomplete="name"></label>
+		<div id="emailBox" hidden>
+			<label>Your email <input id="gateEmail" type="email" maxlength="254" autocomplete="email"></label>
+			<label class="check"><input type="checkbox" id="gateConsent"> <span id="consentText"></span></label>
+		</div>
+		<p class="notice" id="gateNotice"></p>
+		<button class="btn primary" type="submit" id="gateGo">Join</button>
+		<p id="gateErr" role="alert" hidden></p>
+	</form>
+</div>
+<div class="overlay" id="lobby" hidden>
+	<div class="card">
+		<h1 id="lobbyTitle">Webinar</h1>
+		<p id="lobbyWhen"></p>
+		<p id="lobbyWho"></p>
+		<p class="notice" id="lobbyNotice"></p>
+		<p>It starts when the host starts it: this page will show it then. The chat is open already.</p>
+		<button class="btn" type="button" id="lobbyChat">Open the chat</button>
+	</div>
+</div>
+<div class="dialog card" id="invite" hidden role="dialog" aria-labelledby="inviteH">
+	<h2 id="inviteH">The host invites you to speak</h2>
+	<p>Your microphone only (no camera). Everyone will hear you, and you are recorded with the webinar.</p>
+	<div class="row"><button class="btn primary" id="inviteYes" type="button">Speak</button><button class="btn" id="inviteNo" type="button">Not now</button></div>
+</div>
+<div class="overlay" id="ended" hidden><div class="card"><h1 id="endedTitle">The webinar has ended</h1><p id="endedText">Thank you for coming.</p></div></div>
+<div id="toast" role="status" hidden></div>
+<pre id="log"></pre>
+<script>
+// Spark webinars. One page for every role:
+//   an attendee   <relay>/w/<id>                         registers (a name; an email if the host asked), then watches
+//   the panel     <relay>/w/<id>#panel=<key>              on the stage, with their name
+//   the host      <relay>/w/<id>#host=<key>, or Spark's own copy: app://call/webinar.html?relay=<relay>#id=<id>&host=<key>
+//                 (window.sparkCall there: the recording, and what Claude reads live)
+// Test switches in the fragment: tone=<Hz> (a tone for a microphone), name=<name> and auto=1 (an attendee who
+// registers without the form), phone layout by the window's width.
+'use strict';
+const $ = (id) => document.getElementById(id);
+const lbl = (id, text) => { $(id).querySelector('.lbl').textContent = text; }; // a round button's words, under its icon
+const log = (...a) => { $('log').textContent += new Date().toISOString().slice(11, 19) + ' ' + a.join(' ') + '\n'; };
+const params = new URLSearchParams(location.hash.slice(1));
+const query = new URLSearchParams(location.search);
+const relay = (query.get('relay') || location.origin).replace(/\/$/, '');
+const wid = params.get('id') || (location.pathname.match(/\/w\/([A-Za-z0-9_-]{22})$/) || [])[1] || '';
+const bridge = window.sparkCall || null;
+const role = params.get('host') ? 'host' : params.get('panel') ? 'panel' : 'att';
+const onStage = role !== 'att';
+const narrow = () => matchMedia('(max-width: 760px)').matches;
+const api = (p) => relay + '/webinars/' + wid + p;
+document.body.classList.toggle('stage', onStage);
+for (const el of document.querySelectorAll('.stageonly')) el.hidden = !onStage;
+for (const el of document.querySelectorAll('.hostonly')) el.hidden = role !== 'host';
+document.querySelector('.stagebar').hidden = !onStage;
+document.querySelector('.attbar').hidden = onStage;
+history.replaceState(null, '', location.pathname + location.search + (role === 'host' && !bridge ? location.hash : role === 'panel' ? '#panel=' + params.get('panel') : '')); // keys out of the address bar where they can be
+
+// What this page knows: the drives read it (window.wb)
+const W = window.wb = { role, id: null, name: '', webinar: null, settings: {}, stage: [], speaker: null, chat: [], qa: new Map(), polls: new Map(), snap: null, n: 0, hands: [], out: new Map(), member: null, sfuThere: false, events: [], rec: null };
+let ws = null, ended = false, audio = null, mic = null, cam = null, screen = null, present = null, speaking = false;
+
+function toast(t) { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 4000); }
+function when(iso) { if (!iso) return ''; const d = new Date(iso); return d.toLocaleString(undefined, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
+function noticeText(w) {
+	return (w.record ? 'This webinar is recorded: the stage and the chat, on the host\'s computer. Your name shows with what you write in the chat and the Q&A. ' : 'This webinar is not recorded. ')
+		+ 'Your camera and microphone are never on: the host may invite you to speak, and you choose.';
+}
+function ear() { if (!audio) audio = new AudioContext(); if (audio.state === 'suspended') audio.resume().catch(() => {}); return audio; }
+
+// ============================================================================================ joining
+async function info() {
+	const r = await fetch(api('/info'));
+	if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'no such webinar');
+	return r.json();
+}
+const tokenKey = 'spark-webinar:' + wid;
+async function begin() {
+	if (!wid) return endScreen('No webinar here', 'The link is not whole.');
+	let w;
+	try { w = await info(); } catch (e) { return endScreen('No webinar here', e.message); }
+	W.webinar = w; showWebinar(w);
+	if (w.state === 'ended') return endScreen('The webinar has ended', 'Thank you.');
+	if (role === 'panel') {
+		const name = params.get('name') || sessionStorage.getItem('spark-webinar-name') || '';
+		if (!name) return gate(w, true);
+		W.name = name;
+		return connect();
+	}
+	if (role === 'host') return connect();
+	if (localStorage.getItem(tokenKey)) return connect();
+	if (params.get('auto') === '1' && params.get('name')) return register(params.get('name'), params.get('email') || '', true);
+	gate(w, false);
+}
+function showWebinar(w) {
+	$('title').textContent = w.title; document.title = w.title;
+	for (const id of ['gateTitle', 'lobbyTitle']) $(id).textContent = w.title;
+	const at = w.starts ? 'Starts ' + when(w.starts) + (w.by ? ', with ' + w.by : '') : w.by ? 'With ' + w.by : '';
+	$('gateWhen').textContent = at; $('lobbyWhen').textContent = at;
+	$('gateNotice').textContent = noticeText(w); $('lobbyNotice').textContent = noticeText(w);
+	$('recChip').hidden = !w.record;
+}
+function gate(w, panel) {
+	$('gate').hidden = false;
+	$('emailBox').hidden = panel || !w.email;
+	$('gateEmail').required = !panel && w.email;
+	$('consentText').textContent = (w.by || 'The host') + ' asks for your email to send you what follows the webinar (the recording, its notes). It is kept with this webinar\'s records on the host\'s computer, used for nothing else, and deleted when you ask. Without it you cannot join this one.';
+	$('gateGo').textContent = panel ? 'Join the panel' : 'Register and join';
+	$('gateName').focus();
+	$('gateForm').onsubmit = async (e) => {
+		e.preventDefault();
+		ear();
+		const name = $('gateName').value.trim();
+		if (!name) return;
+		if (panel) { sessionStorage.setItem('spark-webinar-name', name); W.name = name; $('gate').hidden = true; return connect(); }
+		if (w.email && !$('gateConsent').checked) { $('gateErr').hidden = false; $('gateErr').textContent = 'Tick the box to keep your email for this webinar, or leave.'; return; }
+		register(name, $('gateEmail').value.trim(), $('gateConsent').checked);
+	};
+}
+async function register(name, email, consent) {
+	const r = await fetch(api('/register'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, ...(email ? { email } : {}), consent }) });
+	const out = await r.json().catch(() => ({}));
+	if (!r.ok) { $('gate').hidden = false; $('gateErr').hidden = false; $('gateErr').textContent = out.error || 'That did not work: ' + r.status; return; }
+	localStorage.setItem(tokenKey, out.token);
+	$('gate').hidden = true;
+	connect();
+}
+function endScreen(t, x) { $('ended').hidden = false; $('endedTitle').textContent = t; $('endedText').textContent = x || ''; }
+
+// ============================================================================================ the socket
+let tries = 0, pinger = 0;
+function connect() {
+	const q = new URLSearchParams();
+	if (role === 'host') { q.set('host', params.get('host')); if (params.get('name')) q.set('name', params.get('name')); }
+	else if (role === 'panel') {
+		q.set('panel', params.get('panel')); q.set('name', W.name);
+		let pid = sessionStorage.getItem('spark-webinar-pid'); if (!pid) { pid = Math.random().toString(36).slice(2, 14); sessionStorage.setItem('spark-webinar-pid', pid); }
+		q.set('id', pid);
+	} else q.set('t', localStorage.getItem(tokenKey) || '');
+	ws = new WebSocket(api('/ws').replace(/^http/, 'ws') + '?' + q);
+	ws.onopen = () => { tries = 0; clearInterval(pinger); pinger = setInterval(() => { if (ws.readyState === 1) ws.send('ping'); }, 25000); };
+	ws.onmessage = (e) => { if (e.data === 'pong') return; let m; try { m = JSON.parse(e.data); } catch { return; } on(m); };
+	ws.onclose = (e) => {
+		clearInterval(pinger);
+		log('socket closed', e.code, e.reason);
+		if (ended) return;
+		if (e.code === 4000) return endScreen('Open in another tab', 'This webinar is open in another tab or window.');
+		if (e.code === 4001) return endScreen(onStage ? 'The stage is full' : 'The webinar is full', onStage ? 'Three are on the stage already.' : 'It has as many people as it can take.');
+		if (e.code === 4002) return endScreen('You are no longer in this webinar', 'The host removed you.');
+		if (e.code === 1000) return;
+		// refused before it opened (an ended webinar, a registration it no longer knows): said, not tried for ever
+		setTimeout(async () => {
+			const w = await info().catch(() => null);
+			if (!w || w.state === 'ended') { ended = true; return endScreen('The webinar has ended', 'Thank you.'); }
+			if (e.code === 1006 && tries > 3 && role === 'att') { localStorage.removeItem(tokenKey); location.reload(); return; }
+			connect();
+		}, Math.min(10000, 1000 * ++tries));
+	};
+}
+function send(m) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); }
+function record(k, data) { W.events.push({ t: Date.now(), k, ...data }); }
+
+function on(m) {
+	switch (m.type) {
+		case 'hello': {
+			W.id = m.you.id; W.name = m.you.name; W.member = m.member; W.sfuThere = m.sfu;
+			W.webinar = { ...W.webinar, ...m.webinar }; W.settings = m.settings; W.n = m.n;
+			W.chat = m.chat; W.qa = new Map(m.qa.map((x) => [x.qid, x])); W.polls = new Map(m.polls.map((p) => [p.pid, p]));
+			for (const [pid, html] of Object.entries(m.htmls || {})) { const p = W.polls.get(pid); if (p) p.html = html; }
+			W.snap = m.snap; W.until = m.until || 0;
+			showWebinar(W.webinar); renderChat(); renderQa(); renderPolls(); showState(); renderSettings(); showSnap();
+			if (m.invited && !speaking) $('invite').hidden = false;
+			if (role === 'host') regs();
+			if (onStage && !W.sfuThere) toast('This relay has no SFU yet: the stage cannot be seen (chat, Q&A and polls work).');
+			if (onStage) startMedia();
+			if (W.webinar.state === 'live' || onStage) sfuStart();
+			return;
+		}
+		case 'state': W.webinar.state = m.state; W.webinar.started = m.started; record('state', { state: m.state }); showState(); if (m.state === 'live') sfuStart(); return;
+		case 'stage': W.stage = m.list; W.speaker = m.speaker; record('stage', { list: m.list.map((x) => ({ id: x.id, name: x.name, role: x.role, tracks: Object.keys(x.tracks || {}) })), speaker: m.speaker && m.speaker.name }); arrange(); sfuSync(); renderPeople(); return;
+		case 'batch': {
+			if (typeof m.n === 'number') setCount(m.n);
+			if (m.chat) { W.chat.push(...m.chat); for (const l of m.chat) record('chat', { mid: l.mid, id: l.id, role: l.role, name: l.name, text: l.text, at: l.at }); }
+			if (m.del) { const gone = new Set(m.del); W.chat = W.chat.filter((l) => !gone.has(l.mid)); record('del', { mids: m.del }); }
+			if (W.chat.length > 500) W.chat = W.chat.slice(-400);
+			if (m.chat || m.del) renderChat(m.chat);
+			if (m.qa) { for (const x of m.qa) { const was = W.qa.get(x.qid); W.qa.set(x.qid, { ...x, mine: x.mine || (was && was.mine) }); record('qa', { q: x }); } renderQa(true); }
+			return;
+		}
+		case 'count': return setCount(m.n);
+		case 'settings': W.settings = m.settings; record('settings', { settings: m.settings }); renderSettings(); renderChat(); return;
+		case 'hands': W.hands = m.list; setCount(m.n); renderPeople(); return;
+		case 'timed-out': if (m.until) W.out.set(m.who, { name: m.name, until: m.until }); else W.out.delete(m.who); renderPeople(); return;
+		case 'timeout': W.until = m.until; renderSettings(); if (m.until > Date.now()) toast('The host has kept you out of the chat until ' + new Date(m.until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.'); return;
+		case 'slow': toast(m.q ? 'One question every few seconds, please.' : 'Slow mode: wait ' + m.wait + ' s before your next message.'); return;
+		case 'poll': { const p = { ...m.poll, html: m.html }; W.polls.set(p.pid, p); record('poll', { poll: m.poll }); renderPolls(); if (!onStage) { tab('polls'); } else dot('pollDot', true); return; }
+		case 'poll-close': { const p = W.polls.get(m.pid); if (p) { p.open = false; record('poll-close', { pid: m.pid }); renderPolls(); } return; }
+		case 'results': { const p = W.polls.get(m.poll.pid); W.polls.set(m.poll.pid, { ...p, ...m.poll, mine: p && p.mine, html: p && p.html }); record('results', { poll: m.poll }); renderPolls(); return; }
+		case 'snap': W.snap = m.snap; if (m.snap) snapLog(m.snap); else record('snap', { off: true }); showSnap(); return;
+		case 'invited': if (!speaking) $('invite').hidden = false; return;
+		case 'uninvited': stopSpeaking(true); return;
+		case 'accepted': toast(m.name + ' is speaking.'); return;
+		case 'declined': toast(m.name + ' would rather not speak now.'); return;
+		case 'removed': ended = true; return endScreen('You are no longer in this webinar', 'The host removed you.');
+		case 'full': return;
+		case 'error': toast(m.why || 'That did not work.'); return;
+		case 'end': ended = true; record('state', { state: 'ended' }); hangUp().then(() => liveTick(true)); return endScreen('The webinar has ended', role === 'host' ? (bridge ? 'The recording and the webinar\'s pack are being written in Spark.' : 'It is over.') : 'Thank you for coming.');
+	}
+}
+let snapLast = 0, snapHtml = '';
+function snapLog(s) { // what the replay shows of a presented page: when it changed, ten seconds apart at most
+	if (s.html === snapHtml && Date.now() - snapLast < 60000) return;
+	if (Date.now() - snapLast < 10000) { clearTimeout(snapLog.t); snapLog.t = setTimeout(() => snapLog(W.snap || s), 10000 - (Date.now() - snapLast)); return; }
+	snapLast = Date.now(); snapHtml = s.html;
+	record('snap', { html: s.html, sy: s.sy, title: s.title });
+}
+function setCount(n) { W.n = n; $('count').hidden = false; $('count').textContent = n === 1 ? '1 watching' : n + ' watching'; $('peopleCount').textContent = $('count').textContent; }
+function showState() {
+	const s = W.webinar.state;
+	$('stateChip').textContent = s === 'live' ? 'Live' : s === 'ended' ? 'Ended' : W.webinar.starts ? 'Starts ' + new Date(W.webinar.starts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not started';
+	$('stateChip').classList.toggle('live', s === 'live');
+	$('lobby').hidden = onStage || s !== 'lobby';
+	$('lobbyWho').textContent = W.name ? 'You are in as ' + W.name + '.' : '';
+	if (role === 'host') { $('startBtn').hidden = s === 'live'; $('endBtn').hidden = s !== 'live'; }
+	$('emptyText').textContent = s === 'lobby' ? (onStage ? 'Attendees wait in the lobby until you start.' : 'The webinar has not started.') : 'The stage is empty for now.';
+	if (s === 'live' && role === 'host') recordStart();
+}
+$('lobbyChat').onclick = () => { $('lobby').hidden = true; tab('chat'); };
+
+// ============================================================================================ the side: chat, Q&A, polls, people
+function tab(name) {
+	for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
+	for (const p of document.querySelectorAll('.pane')) p.hidden = p.id !== 'pane-' + name;
+	W.tab = name;
+	dot({ chat: 'chatDot', qa: 'qaDot', polls: 'pollDot', people: 'handDot' }[name], false);
+	if (name === 'people' && role === 'host' && !ended) regs(); // who registered as of now, not as of the last 30 s
+}
+function dot(id, on) { const d = $(id); if (!d) return; if (!on) { d.hidden = true; d.textContent = ''; return; } d.hidden = false; d.textContent = String((Number(d.textContent) || 0) + 1); }
+for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => tab(b.dataset.tab);
+function linksOn() { return onStage || W.settings.links; }
+/** A chat line's text: its links clickable for the stage, and for attendees only when the host allows it. */
+function textNode(t, links) {
+	const frag = document.createDocumentFragment(), re = /\bhttps?:\/\/[^\s<>"]+/g;
+	let at = 0, mm;
+	while ((mm = re.exec(t))) {
+		frag.append(t.slice(at, mm.index));
+		if (links) { const a = document.createElement('a'); a.href = mm[0]; a.textContent = mm[0]; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; frag.append(a); }
+		else frag.append(mm[0]);
+		at = mm.index + mm[0].length;
+	}
+	frag.append(t.slice(at));
+	return frag;
+}
+function renderChat(fresh) {
+	const list = $('chatList'), box = $('chatScroll');
+	const atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+	list.textContent = '';
+	for (const l of W.chat.slice(-300)) {
+		const li = document.createElement('li'); li.dataset.mid = l.mid;
+		if (l.role !== 'att') { const b = document.createElement('span'); b.className = 'badge'; b.textContent = l.role === 'host' ? 'Host' : 'Panel'; li.append(b); }
+		const who = document.createElement('span'); who.className = 'who'; who.textContent = l.name; li.append(who);
+		const tx = document.createElement('span'); tx.className = 'text'; tx.append(textNode(l.text, linksOn())); li.append(tx);
+		if (onStage) {
+			const mod = document.createElement('span'); mod.className = 'mod';
+			const del = document.createElement('button'); del.textContent = 'Delete'; del.title = 'Take this message down'; del.onclick = () => send({ type: 'del', mid: l.mid }); mod.append(del);
+			if (l.role === 'att') { const to = document.createElement('button'); to.textContent = 'Time out'; to.title = 'Keep ' + l.name + ' out of the chat for 5 minutes, and take down what they wrote'; to.onclick = () => send({ type: 'timeout', who: l.id, minutes: 5, clear: true }); mod.append(to); }
+			li.append(mod);
+		}
+		list.append(li);
+	}
+	if (atEnd || (fresh && fresh.some((l) => l.id === W.id))) box.scrollTop = box.scrollHeight;
+	if (fresh && fresh.length && W.tab !== 'chat') dot('chatDot', true);
+}
+function renderSettings() {
+	const s = W.settings || {};
+	$('setChat').checked = s.chat !== false; $('setLinks').checked = !!s.links; $('setSlow').value = String(s.slow || 0);
+	const out = !onStage && W.until > Date.now();
+	const closed = !onStage && s.chat === false;
+	$('chatText').disabled = out || closed; $('chatSend').disabled = out || closed;
+	const notes = [];
+	if (closed) notes.push('The host has closed the chat for now.');
+	else if (out) notes.push('You are kept out of the chat until ' + new Date(W.until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.');
+	else if (s.slow) notes.push('Slow mode: one message every ' + s.slow + ' s.');
+	$('chatNote').hidden = !notes.length; $('chatNote').textContent = notes.join(' ');
+}
+$('setChat').onchange = () => send({ type: 'settings', settings: { chat: $('setChat').checked } });
+$('setLinks').onchange = () => send({ type: 'settings', settings: { links: $('setLinks').checked } });
+$('setSlow').onchange = () => send({ type: 'settings', settings: { slow: Number($('setSlow').value) } });
+$('chatForm').onsubmit = (e) => { e.preventDefault(); const t = $('chatText').value.trim(); if (!t) return; send({ type: 'chat', text: t }); $('chatText').value = ''; };
+$('chatText').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chatForm').requestSubmit(); } };
+$('qaText').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('qaForm').requestSubmit(); } };
+$('qaForm').onsubmit = (e) => { e.preventDefault(); const t = $('qaText').value.trim(); if (!t) return; send({ type: 'q', text: t }); $('qaText').value = ''; };
+function renderQa(fresh) {
+	const list = $('qaList');
+	const qs = [...W.qa.values()].filter((x) => !x.gone).sort((a, b) => (a.answered - b.answered) || (b.votes - a.votes) || (a.at - b.at));
+	$('qaEmpty').hidden = qs.length > 0;
+	list.textContent = '';
+	for (const x of qs) {
+		const li = document.createElement('li'); li.className = 'q' + (x.answered ? ' answered' : ''); li.dataset.qid = x.qid;
+		const v = document.createElement('button'); v.className = 'vote'; v.type = 'button';
+		v.innerHTML = '▲<br><b></b>'; v.querySelector('b').textContent = String(x.votes);
+		v.setAttribute('aria-pressed', String(!!x.mine)); v.setAttribute('aria-label', x.votes + ' votes' + (x.mine ? ', yours among them' : ''));
+		v.disabled = onStage || x.id === W.id;
+		v.onclick = () => { const up = !x.mine; x.mine = up; send({ type: 'vote', qid: x.qid, up }); renderQa(); };
+		const body = document.createElement('div'); body.className = 'body';
+		const t = document.createElement('div'); t.textContent = x.text; body.append(t);
+		const by = document.createElement('div'); by.className = 'by'; by.textContent = x.name + (x.answered ? ' · answered' : ''); body.append(by);
+		if (onStage) {
+			const tools = document.createElement('div'); tools.className = 'tools';
+			const a = document.createElement('button'); a.className = 'btn small'; a.textContent = x.answered ? 'Not answered' : 'Answered'; a.onclick = () => send({ type: 'answered', qid: x.qid, on: !x.answered });
+			const d = document.createElement('button'); d.className = 'btn small'; d.textContent = 'Remove'; d.onclick = () => send({ type: 'qdel', qid: x.qid });
+			tools.append(a, d); body.append(tools);
+		}
+		li.append(v, body); list.append(li);
+	}
+	if (fresh && W.tab !== 'qa') dot('qaDot', true);
+}
+const ownFrames = new Map(); // pid -> the attendee's own copy of an activity
+function renderPolls() {
+	const list = $('pollList');
+	const ps = [...W.polls.values()].sort((a, b) => b.at - a.at);
+	$('pollEmpty').hidden = ps.length > 0;
+	for (const li of [...list.children]) if (!W.polls.has(li.dataset.pid)) li.remove();
+	for (const p of ps) {
+		let li = list.querySelector(`li[data-pid="${p.pid}"]`);
+		if (!li) { li = document.createElement('li'); li.className = 'poll'; li.dataset.pid = p.pid; li.innerHTML = '<h3></h3><div class="body"></div><div class="res"></div><div class="meta"></div>'; list.prepend(li); }
+		li.querySelector('h3').textContent = p.kind === 'options' ? p.question : p.title;
+		const body = li.querySelector('.body'), res = li.querySelector('.res'), meta = li.querySelector('.meta');
+		const total = p.n || 0;
+		if (p.kind === 'options') {
+			body.textContent = '';
+			p.options.forEach((o, i) => {
+				const b = document.createElement('button'); b.className = 'opt'; b.type = 'button';
+				const pc = total ? Math.round(100 * (p.counts[i] || 0) / total) : 0;
+				b.innerHTML = '<i class="bar"></i><span class="t"></span><span class="n"></span>';
+				b.querySelector('.bar').style.width = pc + '%'; b.querySelector('.t').textContent = o; b.querySelector('.n').textContent = (p.counts[i] || 0) + ' · ' + pc + '%';
+				b.setAttribute('aria-pressed', String(p.mine === i));
+				b.disabled = onStage || !p.open;
+				b.onclick = () => { p.mine = i; send({ type: 'answer', pid: p.pid, choice: i }); renderPolls(); };
+				body.append(b);
+			});
+		} else {
+			if (!onStage && p.open && p.html && !ownFrames.has(p.pid)) {
+				const f = document.createElement('iframe'); f.className = 'own'; f.title = p.title;
+				f.setAttribute('sandbox', 'allow-scripts allow-forms'); f.src = relay + '/webinars/own';
+				ownFrames.set(p.pid, f); body.textContent = ''; body.append(f);
+			}
+			if (!p.open && ownFrames.has(p.pid)) { ownFrames.get(p.pid).remove(); ownFrames.delete(p.pid); body.textContent = ''; }
+			res.textContent = '';
+			for (const it of p.items || []) {
+				const d = document.createElement('div'); d.className = 'item';
+				const all = it.right + it.wrong;
+				d.textContent = it.key + ': ' + it.right + ' right, ' + it.wrong + ' not yet' + (it.wrongs && it.wrongs.length ? ' (' + it.wrongs.map((x) => '"' + x.v + '" ' + x.n).join(', ') + ')' : '');
+				const meter = document.createElement('div'); meter.className = 'meter';
+				const r = document.createElement('i'); r.className = 'r'; r.style.width = (all ? 100 * it.right / all : 0) + '%';
+				const w = document.createElement('i'); w.className = 'w'; w.style.width = (all ? 100 * it.wrong / all : 0) + '%';
+				meter.append(r, w); d.append(meter); res.append(d);
+			}
+		}
+		meta.textContent = '';
+		meta.append((p.open ? 'Open · ' : 'Closed · ') + total + (total === 1 ? ' answer' : ' answers'));
+		if (role === 'host' && p.open) { const c = document.createElement('button'); c.className = 'btn small'; c.textContent = 'Close'; c.onclick = () => send({ type: 'poll-close', pid: p.pid }); meta.append(c); }
+	}
+}
+addEventListener('message', (e) => {
+	const m = e.data;
+	if (!m || typeof m !== 'object') return;
+	// an attendee's own copy of an activity: it asks for its page, then reports its answers (the shim's results)
+	for (const [pid, f] of ownFrames) if (f.contentWindow === e.source) {
+		const p = W.polls.get(pid);
+		if (m.spark === 'own-ready' && p && p.html) return e.source.postMessage({ spark: 'own', html: p.html, origin: location.origin + '/' }, '*');
+		if (m.spark === 'tab' && m.k === 'result' && m.r) return send({ type: 'answer', pid, r: { id: m.r.id, prompt: m.r.prompt, ok: !!m.r.ok, given: m.r.given } });
+		return;
+	}
+	// the page presented from the stage: its own frame asks for it, then says how it looks (a snapshot)
+	if (present && present.frame.contentWindow === e.source) {
+		if (m.spark === 'own-ready') return e.source.postMessage({ spark: 'own', html: present.html, origin: location.origin + '/' }, '*');
+		if (m.spark === 'snap' && typeof m.html === 'string') {
+			if (m.html.length > 300000) { if (!present.warned) { present.warned = true; toast('This page is too large to show to attendees as it changes (300 KB at most).'); } return; }
+			send({ type: 'snap', html: m.html, sx: m.sx, sy: m.sy, w: m.w, h: m.h, title: present.title });
+			snapLog({ html: m.html, sy: m.sy, title: present.title });
+		}
+	}
+});
+$('pollForm').onsubmit = (e) => {
+	e.preventDefault();
+	const options = $('pollOpts').value.split('\n').map((x) => x.trim()).filter(Boolean);
+	if (!$('pollQ').value.trim() || options.length < 2) return toast('A question, and at least two answers.');
+	send({ type: 'poll', poll: { kind: 'options', question: $('pollQ').value.trim(), options } });
+	$('pollQ').value = ''; $('pollOpts').value = '';
+};
+$('pollActivity').onclick = () => $('pollFile').click();
+$('pollFile').onchange = async () => {
+	const f = $('pollFile').files[0]; $('pollFile').value = '';
+	if (!f) return;
+	try {
+		const html = await activityPage(await f.text());
+		send({ type: 'poll', poll: { kind: 'activity', title: f.name.replace(/\.html?$/i, ''), html } });
+	} catch (e) { toast(e.message); }
+};
+/** An activity with the room's contract inside (window.sparkRoom: each answer it checks comes back as a result). */
+async function activityPage(html) {
+	const shim = await (await fetch(relay + '/webinars/shim.js')).text();
+	const tag = '<script>' + shim.replace(/<\/script/gi, '<\\/script') + '<\/script>';
+	const out = html.includes('<script src="/room/shim.js"><\/script>') ? html.replace('<script src="/room/shim.js"><\/script>', () => tag) : tag + html;
+	if (new Blob([out]).size > 900 * 1024) throw new Error('This page is too large to send to everyone (900 KB at most): its pictures inside it, perhaps.');
+	return out;
+}
+function renderPeople() {
+	if (!onStage) return;
+	const hl = $('handList'); hl.textContent = '';
+	for (const h of W.hands) {
+		const li = document.createElement('li'); const s = document.createElement('span'); s.textContent = h.name; li.append(s);
+		if (role === 'host') { const b = document.createElement('button'); b.className = 'btn small'; b.textContent = 'Invite to speak'; b.onclick = () => send({ type: 'invite', who: h.id }); li.append(b); }
+		hl.append(li);
+	}
+	$('noHands').hidden = W.hands.length > 0;
+	if (W.hands.length && W.tab !== 'people') { $('handDot').hidden = false; $('handDot').textContent = String(W.hands.length); }
+	$('speakerBox').hidden = !W.speaker;
+	if (W.speaker) $('speakerName').textContent = W.speaker.name + (W.speaker.accepted ? ' is speaking' : ' is invited (waiting for them)');
+	const ol = $('outList'); ol.textContent = '';
+	for (const [id, x] of W.out) {
+		if (x.until <= Date.now()) { W.out.delete(id); continue; }
+		const li = document.createElement('li'); const s = document.createElement('span'); s.textContent = x.name + ' until ' + new Date(x.until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); li.append(s);
+		const b = document.createElement('button'); b.className = 'btn small'; b.textContent = 'Let back'; b.onclick = () => send({ type: 'timeout', who: id, minutes: 0 }); li.append(b); ol.append(li);
+	}
+}
+$('takeBack').onclick = () => send({ type: 'uninvite' });
+async function regs(show) {
+	try {
+		const r = await fetch(api('/registrants'), { headers: { Authorization: 'Bearer ' + params.get('host') } });
+		const out = await r.json();
+		W.registrants = out.list;
+		$('regs').textContent = out.list.length + (out.list.length === 1 ? ' person registered' : ' people registered') + (out.email ? ' (with their email)' : '');
+		if (show) alert(out.list.map((x) => x.name + (x.email ? ' <' + x.email + '>' : '')).join('\n') || 'Nobody yet.');
+		return out;
+	} catch { return null; }
+}
+$('regsBtn').onclick = () => regs(true);
+setInterval(() => { if (role === 'host' && !ended) regs(); }, 30000);
+
+// ============================================================================================ the attendee's hand, and speaking
+$('handBtn').onclick = () => { const up = $('handBtn').getAttribute('aria-pressed') !== 'true'; $('handBtn').setAttribute('aria-pressed', String(up)); lbl('handBtn', up ? 'Lower my hand' : 'Raise my hand'); send({ type: 'hand', up }); };
+$('inviteYes').onclick = async () => {
+	$('invite').hidden = true;
+	try { mic = await openMic(); } catch (e) { toast('Your microphone did not open: ' + e.name); send({ type: 'decline' }); return; }
+	speaking = true; $('speakBar').hidden = false; $('handBtn').hidden = true;
+	$('handBtn').setAttribute('aria-pressed', 'false'); lbl('handBtn', 'Raise my hand');
+	send({ type: 'accept' });
+	await sfuStart(); sfuDo(sfuPublish);
+};
+$('inviteNo').onclick = () => { $('invite').hidden = true; send({ type: 'decline' }); };
+$('speakStop').onclick = () => { send({ type: 'uninvite' }); stopSpeaking(); };
+$('speakMute').onclick = () => { const t = mic && mic.getAudioTracks()[0]; if (!t) return; t.enabled = !t.enabled; $('speakMute').setAttribute('aria-pressed', String(!t.enabled)); lbl('speakMute', t.enabled ? 'Mute' : 'Unmute'); tellPub(); };
+function stopSpeaking(told) {
+	$('invite').hidden = true;
+	if (!speaking) return;
+	speaking = false; $('speakBar').hidden = true; $('handBtn').hidden = false;
+	if (mic) { for (const t of mic.getTracks()) t.stop(); mic = null; }
+	sfuDo(sfuPublish);
+	if (told) toast('The host has taken the microphone back. Thank you.');
+}
+
+// ============================================================================================ the stage's own media
+async function openMic() {
+	if (params.get('tone')) {
+		const a = ear(), osc = a.createOscillator(), out = a.createMediaStreamDestination();
+		osc.frequency.value = Number(params.get('tone')) || 440; osc.connect(out); osc.start();
+		return out.stream;
+	}
+	return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+}
+async function startMedia() {
+	if (mic || startMedia.done) return;
+	startMedia.done = true;
+	try { mic = await openMic(); $('micBtn').setAttribute('aria-pressed', 'true'); } catch (e) { toast('The microphone did not open: ' + e.name); }
+	try { cam = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 24 } } }); $('camBtn').setAttribute('aria-pressed', 'true'); } catch (e) { log('camera:', e.name); }
+	arrange(); sfuDo(sfuPublish);
+}
+$('micBtn').onclick = () => { const t = mic && mic.getAudioTracks()[0]; if (!t) return; t.enabled = !t.enabled; $('micBtn').setAttribute('aria-pressed', String(t.enabled)); tellPub(); };
+$('camBtn').onclick = async () => {
+	if (cam) { for (const t of cam.getTracks()) t.stop(); cam = null; $('camBtn').setAttribute('aria-pressed', 'false'); }
+	else { try { cam = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } } }); $('camBtn').setAttribute('aria-pressed', 'true'); } catch (e) { toast('The camera did not open: ' + e.name); } }
+	arrange(); sfuDo(sfuPublish);
+};
+$('screenBtn').onclick = async () => {
+	if (screen) { for (const t of screen.getTracks()) t.stop(); screen = null; $('screenBtn').setAttribute('aria-pressed', 'false'); arrange(); return sfuDo(sfuPublish); }
+	try {
+		if (bridge && bridge.sources) {
+			const got = await bridge.sources();
+			if (got.error || !got.sources || !got.sources.length) throw new Error(got.error || 'nothing to share');
+			const pick = got.sources.find((s) => s.screen) || got.sources[0];
+			await bridge.choose({ id: pick.id, name: pick.name, sound: false });
+		}
+		if (present) stopPresenting();
+		screen = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false });
+		screen.getVideoTracks()[0].onended = () => { if (screen) $('screenBtn').click(); };
+		$('screenBtn').setAttribute('aria-pressed', 'true');
+		arrange(); sfuDo(sfuPublish);
+	} catch (e) { toast('No screen shared: ' + (e.message || e.name)); }
+};
+// A lesson tab or any .html page, presented: it runs in its own sandboxed frame here (the relay's /webinars/own page),
+// and attendees see it as it looks, read-only: a snapshot each time it changes, shown with no script able to run
+const SNAP = `<script>(function(){var t=0,last='';function snap(){t=0;try{var c=document.documentElement.cloneNode(true);
+var src=document.querySelectorAll('input,textarea,select'),dst=c.querySelectorAll('input,textarea,select');
+for(var i=0;i<src.length&&i<dst.length;i++){var s=src[i],d=dst[i];if(s.tagName==='TEXTAREA')d.textContent=s.value;
+else if(s.tagName==='SELECT'){for(var j=0;j<s.options.length;j++)if(s.options[j].selected)d.options[j].setAttribute('selected','');}
+else if(s.type==='checkbox'||s.type==='radio'){if(s.checked)d.setAttribute('checked','');else d.removeAttribute('checked');}
+else d.setAttribute('value',s.value);}
+var rm=c.querySelectorAll('script,iframe,object,embed,noscript');for(var k=0;k<rm.length;k++)rm[k].remove();
+var all=c.querySelectorAll('*');for(var a=0;a<all.length;a++){var at=all[a].attributes;for(var b=at.length-1;b>=0;b--)if(/^on/i.test(at[b].name))all[a].removeAttribute(at[b].name);}
+var h='<!doctype html>'+c.outerHTML;if(h===last&&!snap.f)return;last=h;snap.f=0;
+parent.postMessage({spark:'snap',html:h,sx:scrollX,sy:scrollY,w:innerWidth,h:innerHeight},'*');}catch(e){}}
+function soon(){if(!t)t=setTimeout(snap,400);}
+addEventListener('load',soon);addEventListener('input',soon,true);addEventListener('change',soon,true);addEventListener('click',soon,true);
+addEventListener('scroll',function(){snap.f=1;soon();},true);addEventListener('resize',soon);
+new MutationObserver(soon).observe(document,{subtree:true,childList:true,attributes:true,characterData:true});soon();})();<\/script>`;
+$('presentBtn').onclick = () => { if (present) return stopPresenting(); $('presentFile').click(); };
+$('presentFile').onchange = async () => {
+	const f = $('presentFile').files[0]; $('presentFile').value = '';
+	if (!f) return;
+	presentPage(f.name.replace(/\.html?$/i, ''), await f.text());
+};
+function presentPage(title, html) {
+	if (present) stopPresenting();
+	if (screen) $('screenBtn').click();
+	const frame = document.createElement('iframe');
+	frame.className = 'page'; frame.title = title;
+	frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+	frame.src = relay + '/webinars/own';
+	present = { title, html: SNAP + html, frame };
+	$('presentBtn').setAttribute('aria-pressed', 'true'); lbl('presentBtn', 'Stop presenting');
+	arrange();
+}
+window.wbPresent = presentPage; // for the drives: a page without a file picker
+function stopPresenting() {
+	if (!present) return;
+	present.frame.remove(); present = null;
+	$('presentBtn').setAttribute('aria-pressed', 'false'); lbl('presentBtn', 'Present a page');
+	send({ type: 'snap-off' });
+	arrange();
+}
+function showSnap() { arrange(); }
+
+// ============================================================================================ the stage, laid out
+const tiles = new Map(); // id -> {el, video, audio}
+function tileFor(id, name) {
+	let t = tiles.get(id);
+	if (!t) {
+		const el = document.createElement('div'); el.className = 'tile voice'; el.dataset.id = id;
+		el.innerHTML = '<div class="avatar"></div><video autoplay playsinline muted></video><span class="name"></span>';
+		t = { el, video: el.querySelector('video') };
+		for (const ev of ['loadeddata', 'resize', 'emptied', 'playing']) t.video.addEventListener(ev, () => camShown(t));
+		tiles.set(id, t);
+	}
+	t.el.querySelector('.name').textContent = name || '';
+	t.el.querySelector('.avatar').textContent = (name || '?').trim().charAt(0).toUpperCase();
+	return t;
+}
+/** Whether a tile shows its camera or its letter: a live, unmuted picture playing, or nothing (calls/call.html's rule). */
+function camShown(t) {
+	const s = t.video.srcObject;
+	const tracks = s ? s.getVideoTracks() : [];
+	for (const tr of tracks) if (!tr._watched) { tr._watched = true; for (const ev of ['mute', 'unmute', 'ended']) tr.addEventListener(ev, () => camShown(t)); }
+	const on = !t.video.hidden && tracks.some((x) => x.readyState === 'live' && !x.muted);
+	t.el.classList.toggle('voice', !on);
+}
+function arrange() {
+	const stage = $('stage'), cams = $('cams'), big = $('big');
+	const people = W.stage.filter((x) => x.role !== 'att' || x.id === W.id || (W.speaker && x.id === W.speaker.id));
+	const want = [];
+	for (const p of people) {
+		if (p.id === W.id) { if (onStage) want.push({ id: p.id, name: p.name + ' (you)', own: true }); continue; }
+		want.push({ id: p.id, name: p.name + (p.role === 'att' ? ' (speaking)' : ''), cam: !!(p.tracks && p.tracks.cam) });
+	}
+	if (onStage && !W.stage.some((x) => x.id === W.id)) want.unshift({ id: W.id || 'me', name: (W.name || 'You') + ' (you)', own: true });
+	const keep = new Set(want.map((x) => x.id));
+	for (const [id, t] of tiles) if (!keep.has(id)) { t.el.remove(); tiles.delete(id); }
+	for (const x of want) {
+		const t = tileFor(x.id, x.name);
+		if (x.own) { if (t.video.srcObject !== cam) t.video.srcObject = cam; t.video.hidden = !cam; }
+		else { const s = incoming.get(x.id + ':cam'); const st = s ? new MediaStream([s]) : null; if ((t.video.srcObject && t.video.srcObject.getTracks()[0]) !== s) t.video.srcObject = st; t.video.hidden = !s; }
+		camShown(t);
+		if (t.el.parentElement !== cams) cams.append(t.el);
+	}
+	// what is large: a page presented here, a screen shared, a presented page's snapshot, or nothing (the cameras' grid)
+	let large = null;
+	for (const el of [...big.children]) if (el.id !== 'bigLabel') el.hidden = true;
+	if (present) { if (present.frame.parentElement !== big) big.append(present.frame); present.frame.hidden = false; large = 'Presenting: ' + present.title; }
+	else if (screen) { const v = bigVideo(); v.srcObject = screen; v.hidden = false; large = 'Your screen'; }
+	else {
+		const sharer = W.stage.find((x) => x.id !== W.id && x.tracks && x.tracks.screen && incoming.get(x.id + ':screen'));
+		if (sharer) { const v = bigVideo(); const tr = incoming.get(sharer.id + ':screen'); if (!v.srcObject || v.srcObject.getTracks()[0] !== tr) v.srcObject = new MediaStream([tr]); v.hidden = false; large = sharer.name + '\'s screen'; }
+		else if (W.snap) { const f = snapFrame(); f.hidden = false; large = (W.snap.title || 'A page') + ' (as presented)'; }
+	}
+	$('bigLabel').textContent = large || ''; $('bigLabel').hidden = !large;
+	stage.className = large ? 'side' : 'grid';
+	stage.style.setProperty('--cols', String(narrow() ? 1 : Math.min(3, Math.max(1, want.length))));
+	$('empty').hidden = !!large || want.length > 0;
+	cams.hidden = !want.length;
+	sfuSync();
+}
+function bigVideo() { let v = $('bigVideo'); if (!v) { v = document.createElement('video'); v.id = 'bigVideo'; v.autoplay = true; v.playsInline = true; v.muted = true; $('big').append(v); } return v; }
+/** A presented page as attendees see it: the snapshot, in a frame where nothing may run, scrolled as the presenter's is. */
+function snapFrame() {
+	let f = $('snapView');
+	if (!f) { f = document.createElement('iframe'); f.id = 'snapView'; f.className = 'page'; f.title = 'The page presented'; f.setAttribute('sandbox', ''); f.setAttribute('referrerpolicy', 'no-referrer'); $('big').append(f); }
+	if (W.snap && f.dataset.v !== String(W.snap.v)) {
+		f.dataset.v = String(W.snap.v);
+		const sy = Math.max(0, Math.round(W.snap.sy || 0)), sx = Math.max(0, Math.round(W.snap.sx || 0));
+		const fit = `<style>html,body{overflow:hidden!important}body{transform:translate(${-sx}px,${-sy}px)}</style>`;
+		f.srcdoc = W.snap.html.replace(/<\/head>/i, (h) => fit + h) || W.snap.html;
+	}
+	return f;
+}
+addEventListener('resize', () => arrange());
+
+// ============================================================================================ Cloudflare's SFU
+// As the call page's (calls/call.html): one connection; the stage publishes (simulcast for cameras), everyone pulls
+// what is on the stage: every sound, the cameras shown at their size, a screen while it is shared. The SFU's API goes
+// through the relay with this socket's member key.
+const sfu = { pc: null, session: null, busy: Promise.resolve(), pub: {}, names: {}, n: 0, pulls: new Map(), byMid: new Map(), timer: 0, retry: 0 };
+const incoming = new Map(); // "<id>:<what>" -> the track
+const players = new Map(); // "<id>:mic" -> <audio>
+W.sfu = sfu; W.incoming = incoming; // for the drives
+async function sfuApi(op, body) {
+	const method = op === 'sessions/new' || op.endsWith('/tracks/new') ? 'POST' : 'PUT';
+	const res = await fetch(api('/sfu/' + op), { method, headers: { Authorization: 'Bearer ' + W.member, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+	const out = await res.json().catch(() => ({}));
+	if (!res.ok || out.errorCode) throw new Error(op + ': ' + (out.error || out.errorDescription || out.errorCode || res.status));
+	return out;
+}
+const sfuDo = (fn) => (sfu.busy = sfu.busy.then(fn).catch((e) => log('sfu:', e.message)));
+async function sfuStart() {
+	if (!W.sfuThere || !W.member || ended) return;
+	if (sfu.pc && sfu.member === W.member) return;
+	if (sfu.pc) { try { sfu.pc.close(); } catch {} sfu.pc = null; sfu.pulls.clear(); sfu.byMid.clear(); sfu.pub = {}; sfu.names = {}; incoming.clear(); } // a new socket: a new session
+	sfu.member = W.member;
+	return sfuDo(async () => {
+		const c = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }], bundlePolicy: 'max-bundle' });
+		sfu.pc = c; sfu.told = false;
+		c.ontrack = (e) => sfuTrack(e);
+		c.addEventListener('connectionstatechange', () => { if (c.connectionState === 'connected') sfu.again = 0; });
+		c.onconnectionstatechange = () => { log('sfu connection:', c.connectionState); if (c.connectionState === 'failed') sfuAgain(c); };
+		const { sessionId } = await sfuApi('sessions/new');
+		sfu.session = sessionId;
+		log('sfu session', sessionId.slice(0, 8));
+		await sfuPublish();
+		await sfuSyncNow();
+	});
+}
+/** The SFU's connection failed (ICE): start over, a new session, published and pulled again (restartIce alone waits for a
+ *  next offer, which a host who has published everything never makes). Up to five times, each later than the last. */
+function sfuAgain(c) {
+	if (sfu.again >= 5 || ended) return;
+	sfu.again = (sfu.again || 0) + 1;
+	setTimeout(() => { if (sfu.pc === c && c.connectionState === 'failed') { log('sfu: starting over'); sfu.member = null; sfuStart(); } }, 1000 * sfu.again);
+}
+function layers() {
+	return [{ rid: 'f', maxBitrate: 1_200_000 }, { rid: 'h', scaleResolutionDownBy: 2, maxBitrate: 350_000 }, { rid: 'q', scaleResolutionDownBy: 4, maxBitrate: 120_000 }];
+}
+async function sfuPublish() {
+	if (!sfu.pc || !sfu.session) return;
+	const c = sfu.pc, want = {};
+	if (mic && (onStage || speaking)) want.mic = mic.getAudioTracks()[0];
+	if (onStage && cam) want.cam = cam.getVideoTracks()[0];
+	if (onStage && screen) want.screen = screen.getVideoTracks()[0];
+	const gone = Object.keys(sfu.pub).filter((w) => !want[w]);
+	if (gone.length) {
+		const mids = gone.map((w) => ({ mid: sfu.pub[w].mid }));
+		for (const w of gone) { try { sfu.pub[w].stop(); } catch {} delete sfu.pub[w]; delete sfu.names[w]; }
+		await c.setLocalDescription(await c.createOffer());
+		const r = await sfuApi('sessions/' + sfu.session + '/tracks/close', { tracks: mids, sessionDescription: { type: 'offer', sdp: c.localDescription.sdp }, force: false });
+		if (r.sessionDescription) await c.setRemoteDescription(r.sessionDescription);
+	}
+	const added = [];
+	for (const [what, track] of Object.entries(want)) {
+		const tr = sfu.pub[what];
+		if (tr) { if (tr.sender.track !== track) await tr.sender.replaceTrack(track); continue; }
+		const init = { direction: 'sendonly' };
+		if (what === 'cam') init.sendEncodings = layers();
+		if (what === 'screen') init.sendEncodings = [{ maxBitrate: 1_500_000 }];
+		sfu.pub[what] = c.addTransceiver(track, init);
+		sfu.names[what] = what + '-' + (++sfu.n);
+		added.push(what);
+	}
+	if (added.length) {
+		await c.setLocalDescription(await c.createOffer());
+		if (c.iceConnectionState === 'new') await gathered(c); // the first offer: its candidates go with it
+		const r = await sfuApi('sessions/' + sfu.session + '/tracks/new', { sessionDescription: { type: 'offer', sdp: c.localDescription.sdp }, tracks: added.map((w) => ({ location: 'local', mid: sfu.pub[w].mid, trackName: sfu.names[w] })) });
+		await c.setRemoteDescription(r.sessionDescription);
+		log('sfu: published', added.join(', '));
+	}
+	if (added.length || gone.length || !sfu.told) tellPub();
+}
+function tellPub() {
+	if (!sfu.session || !(onStage || speaking)) return;
+	sfu.told = true;
+	const muted = !!(mic && mic.getAudioTracks()[0] && !mic.getAudioTracks()[0].enabled);
+	send({ type: 'pub', session: sfu.session, tracks: { ...sfu.names }, muted });
+}
+/** What this page pulls: every voice on the stage, the cameras (small beside a screen or a page, a half otherwise; a
+ *  quarter on a phone), the screen while one is shared. Never its own. Attendees, only once the webinar is live. */
+function sfuWanted() {
+	const want = new Map();
+	if (!onStage && W.webinar.state !== 'live') return want;
+	const side = $('stage').classList.contains('side');
+	for (const p of W.stage) {
+		if (p.id === W.id || !p.session) continue;
+		const t = p.tracks || {}, add = (what, rid) => t[what] && want.set(p.id + ':' + what, { p, what, name: t[what], session: p.session, rid: rid || null });
+		add('mic');
+		add('cam', side || narrow() ? 'q' : 'h');
+		add('screen');
+	}
+	return want;
+}
+function sfuSync() {
+	if (!sfu.session) return;
+	clearTimeout(sfu.timer);
+	sfu.timer = setTimeout(() => sfuDo(sfuSyncNow), 120);
+}
+async function sfuSyncNow() {
+	const c = sfu.pc;
+	if (!c || !sfu.session || ended) return;
+	const want = sfuWanted();
+	const close = [...sfu.pulls].filter(([k, x]) => { const w = want.get(k); return !w || w.name !== x.name || w.session !== x.session; });
+	if (close.length) {
+		for (const [k, x] of close) {
+			sfu.pulls.delete(k); sfu.byMid.delete(x.mid); incoming.delete(k);
+			const tr = c.getTransceivers().find((t) => t.mid === x.mid);
+			try { tr && tr.stop(); } catch {}
+			const a = players.get(k); if (a) { a.srcObject = null; a.remove(); players.delete(k); }
+		}
+		await c.setLocalDescription(await c.createOffer());
+		const r = await sfuApi('sessions/' + sfu.session + '/tracks/close', { tracks: close.map(([, x]) => ({ mid: x.mid })), sessionDescription: { type: 'offer', sdp: c.localDescription.sdp }, force: false });
+		if (r.sessionDescription) await c.setRemoteDescription(r.sessionDescription);
+		arrangeSoon();
+	}
+	const upd = [...want].filter(([k, w]) => sfu.pulls.has(k) && w.rid && sfu.pulls.get(k).rid !== w.rid);
+	if (upd.length) {
+		await sfuApi('sessions/' + sfu.session + '/tracks/update', { tracks: upd.map(([k, w]) => ({ location: 'remote', sessionId: w.session, trackName: w.name, mid: sfu.pulls.get(k).mid, simulcast: { preferredRid: w.rid } })) });
+		for (const [k, w] of upd) sfu.pulls.get(k).rid = w.rid;
+	}
+	const add = [...want].filter(([k]) => !sfu.pulls.has(k));
+	if (add.length) {
+		const r = await sfuApi('sessions/' + sfu.session + '/tracks/new', { tracks: add.map(([, w]) => ({ location: 'remote', sessionId: w.session, trackName: w.name, ...(w.rid ? { simulcast: { preferredRid: w.rid, priorityOrdering: 'asciibetical', ridNotAvailable: 'asciibetical' } } : {}) })) });
+		let missing = 0;
+		for (const t of r.tracks || []) {
+			const hit = add.find(([, w]) => w.session === t.sessionId && w.name === t.trackName);
+			if (!hit || t.error || t.mid == null) { missing++; continue; }
+			const [k, w] = hit;
+			sfu.pulls.set(k, { ...w, mid: String(t.mid) });
+			sfu.byMid.set(String(t.mid), k);
+		}
+		if (r.requiresImmediateRenegotiation && r.sessionDescription) {
+			await c.setRemoteDescription(r.sessionDescription);
+			await c.setLocalDescription(await c.createAnswer());
+			await gathered(c); // a page that only receives answers the SFU's offer: its candidates go with the answer
+			await sfuApi('sessions/' + sfu.session + '/renegotiate', { sessionDescription: { type: 'answer', sdp: c.localDescription.sdp } });
+		}
+		if (missing) { clearTimeout(sfu.retry); sfu.retry = setTimeout(sfuSync, 1500); }
+	}
+	window.sfuPulls = [...sfu.pulls].map(([k, x]) => ({ key: k, who: x.p.name, id: x.p.id, what: x.what, rid: x.rid }));
+}
+function gathered(c) {
+	return new Promise((done) => {
+		if (c.iceGatheringState === 'complete') return done();
+		const t = setTimeout(done, 2000);
+		c.addEventListener('icegatheringstatechange', () => { if (c.iceGatheringState === 'complete') { clearTimeout(t); done(); } });
+	});
+}
+function arrangeSoon() { clearTimeout(arrangeSoon.t); arrangeSoon.t = setTimeout(arrange, 50); }
+function sfuTrack(e) {
+	const k = sfu.byMid.get(e.transceiver.mid), x = k && sfu.pulls.get(k);
+	if (!x) return;
+	incoming.set(k, e.track);
+	if (x.what === 'mic') {
+		let a = players.get(k);
+		if (!a) { a = document.createElement('audio'); a.autoplay = true; players.set(k, a); document.body.append(a); }
+		a.srcObject = new MediaStream([e.track]);
+		a.play().catch(() => { $('hearBtn').hidden = false; });
+		recMix(e.track);
+	} else arrangeSoon();
+}
+$('hearBtn').onclick = () => { ear(); for (const a of players.values()) a.play().catch(() => {}); $('hearBtn').hidden = true; };
+async function hangUp() {
+	if (sfu.pc) { try { sfu.pc.close(); } catch {} }
+	await recordStop();
+	for (const s of [mic, cam, screen]) if (s) for (const t of s.getTracks()) t.stop();
+}
+
+// ============================================================================================ the host in Spark: recording, and what Claude reads
+// The stage's sound (every voice on it, mixed) and the stage as it looks (a 1280×720 picture of it, drawn 15 times a
+// second), handed to the shell as a call's recording is: a meeting in Spark's Meetings. And every two seconds what is
+// going on (get_webinar_live), with what happened since (the webinar's pack, written when it ends).
+let rec = null;
+function recMix(track) { if (rec && rec.mix) { try { const s = rec.ctx.createMediaStreamSource(new MediaStream([track])); s.connect(rec.mix); rec.srcs.push(s); } catch {} } }
+async function recordStart() {
+	if (rec || !bridge || !bridge.begin || !W.webinar.record || ended) return;
+	rec = { srcs: [] };
+	const take = await bridge.begin({ started: new Date().toISOString() });
+	if (!take) { rec = null; return; }
+	rec.take = take; rec.t0 = Date.now();
+	rec.ctx = ear(); rec.mix = rec.ctx.createMediaStreamDestination();
+	if (mic) recMix(mic.getAudioTracks()[0]);
+	for (const [k, a] of players) if (a.srcObject) recMix(a.srcObject.getAudioTracks()[0]);
+	const canvas = document.createElement('canvas'); canvas.width = 1280; canvas.height = 720; rec.canvas = canvas;
+	const g = canvas.getContext('2d');
+	rec.draw = setInterval(() => drawStage(g), 66);
+	const go = (stream, track, type, bits) => {
+		const r = new MediaRecorder(stream, { mimeType: type, ...(bits ? { videoBitsPerSecond: bits } : { audioBitsPerSecond: 96000 }) });
+		r.ondataavailable = async (e) => { if (e.data.size) bridge.chunk(take, track, await e.data.arrayBuffer()); };
+		r.start(1000);
+		return r;
+	};
+	rec.audio = go(rec.mix.stream, 'mic', 'audio/webm;codecs=opus');
+	rec.video = go(canvas.captureStream(15), 'speaker', 'video/webm;codecs=vp8', 2_000_000);
+	$('recChip').hidden = false; $('recChip').textContent = 'Recording';
+	W.rec = { take, since: new Date(rec.t0).toISOString() };
+}
+function drawStage(g) {
+	g.fillStyle = '#18161a'; g.fillRect(0, 0, 1280, 720);
+	const vids = [...$('cams').querySelectorAll('.tile')].map((el) => ({ v: el.querySelector('video'), name: el.querySelector('.name').textContent.replace(/ \(you\)$/, '') })); // the recording names them as attendees see them
+	const bigV = !$('big').hidden && $('stage').classList.contains('side') ? $('bigVideo') : null;
+	const fit = (v, x, y, w, h) => { if (!v || v.hidden || !v.videoWidth) return false; const s = Math.min(w / v.videoWidth, h / v.videoHeight); const dw = v.videoWidth * s, dh = v.videoHeight * s; g.drawImage(v, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); return true; };
+	const label = (t, x, y) => { g.font = '600 20px -apple-system, sans-serif'; g.fillStyle = 'rgba(0,0,0,.55)'; const w = g.measureText(t).width + 16; g.fillRect(x, y - 24, w, 30); g.fillStyle = '#f1ebe0'; g.fillText(t, x + 8, y - 3); };
+	if ($('stage').classList.contains('side')) {
+		if (!(bigV && !bigV.hidden && fit(bigV, 0, 0, 1000, 720))) { g.fillStyle = '#26222a'; g.fillRect(0, 0, 1000, 720); label($('bigLabel').textContent || 'A page', 24, 60); }
+		vids.slice(0, 4).forEach((x, i) => { fit(x.v, 1010, i * 180, 270, 170); label(x.name, 1016, i * 180 + 160); });
+	} else {
+		const n = Math.max(1, vids.length), w = 1280 / n;
+		vids.forEach((x, i) => { fit(x.v, i * w, 0, w, 720); label(x.name, i * w + 16, 700); });
+	}
+}
+async function recordStop() {
+	if (!rec || rec.stopping) return;
+	rec.stopping = true;
+	clearInterval(rec.draw);
+	const stop = (r) => new Promise((ok) => { if (!r || r.state === 'inactive') return ok(); r.onstop = () => setTimeout(ok, 200); r.stop(); });
+	await Promise.all([stop(rec.audio), stop(rec.video)]);
+	const chat = W.events.filter((e) => e.k === 'chat').map((e) => ({ by: e.role === 'host' ? 'host' : 'guest', name: e.name, text: e.text, at: (e.at - rec.t0) / 1000 }));
+	const out = await bridge.finish(rec.take, { tracks: { mic: { offset: 0 } }, videos: { speaker: { offset: 0 } }, chat, guest: 'Webinar: ' + (W.peak || W.n) + ' watching' });
+	W.rec = { ...W.rec, done: true, ...(out || {}) };
+}
+/** What Claude reads (get_webinar_live), and what happened since the last tick, for the pack. */
+let sentEvents = 0;
+async function liveTick(final) {
+	if (!bridge || !bridge.webinar || role !== 'host') return;
+	W.peak = Math.max(W.peak || 0, W.n || 0);
+	const polls = [...W.polls.values()].map((p) => { const { html, ...rest } = p; return rest; });
+	const live = {
+		title: W.webinar.title, state: ended ? 'ended' : W.webinar.state, started: W.webinar.started ? new Date(W.webinar.started).toISOString() : null,
+		watching: W.n, peak: W.peak, stage: W.stage.map((x) => ({ name: x.name, role: x.role, camera: !!(x.tracks && x.tracks.cam), screen: !!(x.tracks && x.tracks.screen), muted: !!x.muted })),
+		speaker: W.speaker, hands: W.hands.map((h) => h.name), settings: W.settings,
+		chat: { count: W.events.filter((e) => e.k === 'chat').length, last: W.chat.slice(-30).map((l) => ({ name: l.name, role: l.role, text: l.text, at: new Date(l.at).toISOString() })) },
+		qa: [...W.qa.values()].filter((x) => !x.gone).sort((a, b) => (a.answered - b.answered) || (b.votes - a.votes)).slice(0, 30).map((x) => ({ text: x.text, name: x.name, votes: x.votes, answered: x.answered })),
+		polls, presenting: present ? present.title : W.snap ? W.snap.title || 'a page' : null, recording: W.rec, registered: W.registrants ? W.registrants.length : null
+	};
+	const events = W.events.slice(sentEvents);
+	sentEvents = W.events.length;
+	try {
+		await bridge.webinar({ live, events, ...(final ? { final: true, registrants: W.registrants || [] } : {}) });
+	} catch (e) { sentEvents -= events.length; log('live:', e.message); }
+}
+if (bridge && role === 'host') setInterval(() => { if (!ended) liveTick(false); }, 2000);
+
+$('startBtn').onclick = () => send({ type: 'start' });
+$('endBtn').onclick = async () => {
+	if (!confirm('End the webinar for everyone?')) return;
+	$('endBtn').disabled = true;
+	if (role === 'host') await regs(); // the registrations go when it ends: Spark keeps them (with the pack), the relay does not
+	await liveTick(false);
+	send({ type: 'end' });
+};
+addEventListener('beforeunload', () => { if (rec && !rec.stopping) recordStop(); });
+begin();
+</script>
+</body>
+</html>

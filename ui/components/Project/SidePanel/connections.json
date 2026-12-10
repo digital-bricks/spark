@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "a241c3b6-db11-5edc-86bf-47d416acab3d",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sp_in",
+      "fromProperty": "activity",
+      "toId": "sp_jobs",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "sp_in",
+      "fromProperty": "noActivity",
+      "toId": "sp_no_jobs",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sp_in",
+      "fromProperty": "busy",
+      "toId": "sp_dot",
+      "toProperty": "input"
+    },
+    {
+      "fromId": "sp_dot",
+      "fromProperty": "currentValue",
+      "toId": "sp_busy_dot",
+      "toProperty": "fillColor"
+    },
+    {
+      "fromId": "sp_in",
+      "fromProperty": "flags",
+      "toId": "sp_flags",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "sp_in",
+      "fromProperty": "noFlags",
+      "toId": "sp_no_flags",
+      "toProperty": "mounted"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "3c0d889a-c468-5d05-8bed-59b0e1bcd4d0",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "at",
+      "toId": "tr_play",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "name",
+      "toId": "tr_name",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "nameInk",
+      "toId": "tr_name",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "text",
+      "toId": "tr_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "textInk",
+      "toId": "tr_text",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "note",
+      "toId": "tr_note",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "hasNote",
+      "toId": "tr_note",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "maskLabel",
+      "toId": "tr_mask",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "others",
+      "toId": "tr_move",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "clips",
+      "toId": "tr_player",
+      "toProperty": "clips"
+    },
+    {
+      "fromId": "tr_play",
+      "fromProperty": "onClick",
+      "toId": "tr_player",
+      "toProperty": "play"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "lines",
+      "toId": "tr_masking",
+      "toProperty": "in-lines"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "masked",
+      "toId": "tr_masking",
+      "toProperty": "in-masked"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "linesUrl",
+      "toId": "tr_masking",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "tr_mask",
+      "fromProperty": "onClick",
+      "toId": "tr_masking",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "lines",
+      "toId": "tr_moving",
+      "toProperty": "in-lines"
+    },
+    {
+      "fromId": "tr_move",
+      "fromProperty": "value",
+      "toId": "tr_moving",
+      "toProperty": "in-to"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "speakersUrl",
+      "toId": "tr_moving",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "tr_move",
+      "fromProperty": "onChange",
+      "toId": "tr_moving",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "tr_masking",
+      "fromProperty": "out-problem",
+      "toId": "tr_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "tr_moving",
+      "fromProperty": "out-problem",
+      "toId": "tr_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "tr_masking",
+      "fromProperty": "out-changed",
+      "toId": "tr_out-2",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "tr_moving",
+      "fromProperty": "out-changed",
+      "toId": "tr_out-2",
+      "toProperty": "changed"
+    }
+  ]
+}

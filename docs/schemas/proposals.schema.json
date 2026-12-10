@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/digital-bricks/spark/blob/main/docs/schemas/proposals.schema.json",
+  "title": "A meeting's proposals (spark-proposals/1)",
+  "type": "object",
+  "required": [
+    "format",
+    "meeting",
+    "written_by",
+    "items"
+  ],
+  "properties": {
+    "format": {
+      "const": "spark-proposals/1"
+    },
+    "meeting": {
+      "type": "string"
+    },
+    "written_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "local",
+        "claude",
+        null
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "text",
+          "cites",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^P[0-9]+$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "decision",
+              "action",
+              "person",
+              "question"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "who": {
+            "type": "string"
+          },
+          "due": {
+            "type": "string"
+          },
+          "firmness": {
+            "type": "string",
+            "enum": [
+              "agreed",
+              "stated",
+              "suggested"
+            ]
+          },
+          "cites": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "line",
+                "at"
+              ],
+              "properties": {
+                "line": {
+                  "type": "string",
+                  "pattern": "^L[0-9]+$"
+                },
+                "at": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "validated",
+              "rejected"
+            ],
+            "description": "only validated items were checked by a person"
+          },
+          "sensitive": {
+            "type": "boolean",
+            "description": "cites a line about a person's health or disability"
+          },
+          "downgraded": {
+            "type": "string"
+          },
+          "edited_from": {
+            "type": "object"
+          },
+          "decided_at": {
+            "type": "string"
+          },
+          "written_by": {
+            "type": "string",
+            "enum": [
+              "local",
+              "claude",
+              "person"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

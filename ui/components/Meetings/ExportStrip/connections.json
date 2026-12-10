@@ -1,0 +1,115 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "e51869fc-0f5b-54ae-8632-0be4913e9cc8",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "xs_in",
+      "fromProperty": "exportedLine",
+      "toId": "xs_line",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "xs_in",
+      "fromProperty": "canClean",
+      "toId": "xs_clean",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "xs_in",
+      "fromProperty": "engine",
+      "toId": "xs_send",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "xs_in",
+      "fromProperty": "token",
+      "toId": "xs_send",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "xs_in",
+      "fromProperty": "slug",
+      "toId": "xs_send",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "xs_in",
+      "fromProperty": "engine",
+      "toId": "xs_wipe",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "xs_in",
+      "fromProperty": "token",
+      "toId": "xs_wipe",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "xs_in",
+      "fromProperty": "slug",
+      "toId": "xs_wipe",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "xs_export",
+      "fromProperty": "onClick",
+      "toId": "xs_send",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "xs_clean",
+      "fromProperty": "onClick",
+      "toId": "xs_asking",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "xs_no",
+      "fromProperty": "onClick",
+      "toId": "xs_asking",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "xs_yes",
+      "fromProperty": "onClick",
+      "toId": "xs_asking",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "xs_yes",
+      "fromProperty": "onClick",
+      "toId": "xs_wipe",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "xs_asking",
+      "fromProperty": "state",
+      "toId": "xs_ask",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "xs_send",
+      "fromProperty": "out-said",
+      "toId": "xs_line",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "xs_wipe",
+      "fromProperty": "out-said",
+      "toId": "xs_line",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "xs_send",
+      "fromProperty": "out-changed",
+      "toId": "xs_out",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "xs_wipe",
+      "fromProperty": "out-changed",
+      "toId": "xs_out",
+      "toProperty": "changed"
+    }
+  ]
+}

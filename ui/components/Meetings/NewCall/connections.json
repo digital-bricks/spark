@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "1d129fbb-6597-5315-8f12-e163d1b8d50f",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "nc_card",
+      "fromProperty": "didMount",
+      "toId": "nc_check",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "nc_check",
+      "fromProperty": "out-ready",
+      "toId": "nc_start",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "nc_check",
+      "fromProperty": "out-ready",
+      "toId": "nc_dim",
+      "toProperty": "ready"
+    },
+    {
+      "fromId": "nc_dim",
+      "fromProperty": "result",
+      "toId": "nc_start",
+      "toProperty": "opacity"
+    },
+    {
+      "fromId": "nc_check",
+      "fromProperty": "out-note",
+      "toId": "nc_note",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "nc_name",
+      "fromProperty": "onTextChanged",
+      "toId": "nc_go",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "nc_project",
+      "fromProperty": "onTextChanged",
+      "toId": "nc_go",
+      "toProperty": "in-project"
+    },
+    {
+      "fromId": "nc_start",
+      "fromProperty": "onClick",
+      "toId": "nc_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "nc_go",
+      "fromProperty": "out-said",
+      "toId": "nc_said",
+      "toProperty": "text"
+    }
+  ]
+}

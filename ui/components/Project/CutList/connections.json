@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "ba61460d-5bd1-5f2c-8c63-dabcfcfc8765",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "cl_in",
+      "fromProperty": "shown",
+      "toId": "cl_cuts",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "cl_in",
+      "fromProperty": "pieces",
+      "toId": "cl_pieces",
+      "toProperty": "items"
+    }
+  ]
+}

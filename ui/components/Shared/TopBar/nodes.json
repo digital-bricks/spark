@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "86a6ffb6-7f56-5d56-8f56-059d25ba2326",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "bar",
+      "type": "Group",
+      "label": "Top bar",
+      "children": [
+        "slot"
+      ],
+      "parameters": {
+        "as": "header",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "backgroundColor": "var(--muted)",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "var(--border-1)",
+        "borderBottomColor": "var(--border)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "slot",
+      "type": "Component Children",
+      "label": "The page's content",
+      "parent": "bar",
+      "x": 100,
+      "y": 160
+    }
+  ],
+  "visualRoots": [
+    "bar"
+  ]
+}

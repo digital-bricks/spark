@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "2ac368a9-4ca4-5b5d-84dc-df694b3a7c1c",
+  "name": "SegmentRow",
+  "path": "/Project/SegmentRow",
+  "type": "visual",
+  "created": "2026-10-24T07:39:13.790Z",
+  "modified": "2026-10-25T20:32:45.105Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One transcript segment."
+}

@@ -1,0 +1,777 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "5e5f91c9-e141-587c-8973-e06a999f3ff9",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ns_in",
+      "type": "Component Inputs",
+      "label": "What to start with",
+      "ports": [
+        {
+          "name": "kind",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 280
+    },
+    {
+      "id": "ns_out",
+      "type": "Component Outputs",
+      "label": "A session was made",
+      "ports": [
+        {
+          "name": "made",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 2800
+    },
+    {
+      "id": "ns_card",
+      "type": "Group",
+      "label": "New session",
+      "parameters": {
+        "as": "section",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "backgroundColor": "var(--surface)",
+        "borderRadius": "var(--radius-xl)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)"
+      },
+      "children": [
+        "ns_title",
+        "ns_kind",
+        "ns_what",
+        "ns_fields",
+        "ns_when",
+        "ns_at",
+        "ns_extras",
+        "ns_actions",
+        "ns_said"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ns_title",
+      "type": "Text",
+      "label": "New session",
+      "parent": "ns_card",
+      "parameters": {
+        "as": "h2",
+        "text": "New session",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "ns_kind",
+      "type": "Radio Button Group",
+      "label": "Call, lesson or webinar",
+      "parent": "ns_card",
+      "parameters": {
+        "value": "call",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)",
+        "styleCss": "flex-wrap: wrap; row-gap: var(--space-2)"
+      },
+      "children": [
+        "ns_k_call",
+        "ns_k_lesson",
+        "ns_k_webinar"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "ns_k_call",
+      "type": "/Meet/Pill",
+      "label": "Call",
+      "parent": "ns_kind",
+      "parameters": {
+        "value": "call",
+        "label": "Call"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "ns_k_lesson",
+      "type": "/Meet/Pill",
+      "label": "Lesson",
+      "parent": "ns_kind",
+      "parameters": {
+        "value": "lesson",
+        "label": "Lesson"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "ns_k_webinar",
+      "type": "/Meet/Pill",
+      "label": "Webinar",
+      "parent": "ns_kind",
+      "parameters": {
+        "value": "webinar",
+        "label": "Webinar"
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "ns_what",
+      "type": "Text",
+      "label": "What it is",
+      "parent": "ns_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "maxWidth": {
+          "value": 680,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "ns_fields",
+      "type": "net.noodl.visual.columns",
+      "label": "Name and who",
+      "parent": "ns_card",
+      "parameters": {
+        "layoutString": "1 1",
+        "smallBreakpoint": {
+          "value": 640,
+          "unit": "px"
+        },
+        "smallLayout": "1",
+        "marginX": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "children": [
+        "ns_name",
+        "ns_who"
+      ],
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "ns_name",
+      "type": "net.noodl.controls.textinput",
+      "label": "Name",
+      "parent": "ns_fields",
+      "parameters": {
+        "useLabel": true,
+        "label": "Name",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "Call with Léo",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "ns_who",
+      "type": "net.noodl.controls.textinput",
+      "label": "Project or learner",
+      "parent": "ns_fields",
+      "parameters": {
+        "useLabel": true,
+        "label": "Project (optional)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "Orchard",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 1120
+    },
+    {
+      "id": "ns_when",
+      "type": "Radio Button Group",
+      "label": "Now or later",
+      "parent": "ns_card",
+      "parameters": {
+        "value": "now",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)",
+        "styleCss": "flex-wrap: wrap; row-gap: var(--space-2)"
+      },
+      "children": [
+        "ns_w_now",
+        "ns_w_later"
+      ],
+      "x": 100,
+      "y": 1240
+    },
+    {
+      "id": "ns_w_now",
+      "type": "/Meet/Pill",
+      "label": "Now",
+      "parent": "ns_when",
+      "parameters": {
+        "value": "now",
+        "label": "Now"
+      },
+      "x": 160,
+      "y": 1360
+    },
+    {
+      "id": "ns_w_later",
+      "type": "/Meet/Pill",
+      "label": "Later",
+      "parent": "ns_when",
+      "parameters": {
+        "value": "later",
+        "label": "Later"
+      },
+      "x": 160,
+      "y": 1480
+    },
+    {
+      "id": "ns_at",
+      "type": "net.noodl.visual.columns",
+      "label": "Day and time (Later only)",
+      "parent": "ns_card",
+      "parameters": {
+        "layoutString": "1 1",
+        "smallBreakpoint": {
+          "value": 640,
+          "unit": "px"
+        },
+        "smallLayout": "1",
+        "marginX": {
+          "value": 12,
+          "unit": "px"
+        },
+        "mounted": false
+      },
+      "children": [
+        "ns_day",
+        "ns_time"
+      ],
+      "x": 100,
+      "y": 1600
+    },
+    {
+      "id": "ns_day",
+      "type": "net.noodl.controls.options",
+      "label": "Day",
+      "parent": "ns_at",
+      "parameters": {
+        "useLabel": true,
+        "label": "Day",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 1720
+    },
+    {
+      "id": "ns_time",
+      "type": "net.noodl.controls.options",
+      "label": "Time",
+      "parent": "ns_at",
+      "parameters": {
+        "useLabel": true,
+        "label": "Time",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 1840
+    },
+    {
+      "id": "ns_extras",
+      "type": "Group",
+      "label": "Webinar's extras (Webinar only)",
+      "parent": "ns_card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "mounted": false
+      },
+      "children": [
+        "ns_record",
+        "ns_email"
+      ],
+      "x": 100,
+      "y": 1960
+    },
+    {
+      "id": "ns_record",
+      "type": "net.noodl.controls.checkbox",
+      "label": "Record it",
+      "parent": "ns_extras",
+      "parameters": {
+        "useLabel": true,
+        "checked": true,
+        "label": "Record it (the lobby says so before anyone joins)",
+        "labelcolor": "var(--foreground)",
+        "labelfontSize": 14
+      },
+      "x": 160,
+      "y": 2080
+    },
+    {
+      "id": "ns_email",
+      "type": "net.noodl.controls.checkbox",
+      "label": "Ask for an email",
+      "parent": "ns_extras",
+      "parameters": {
+        "useLabel": true,
+        "label": "Ask attendees for their email (they are told why; it stays in Spark)",
+        "labelcolor": "var(--foreground)",
+        "labelfontSize": 14
+      },
+      "x": 160,
+      "y": 2200
+    },
+    {
+      "id": "ns_actions",
+      "type": "Group",
+      "label": "Start or plan",
+      "parent": "ns_card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "ns_go_btn",
+        "ns_note"
+      ],
+      "x": 100,
+      "y": 2320
+    },
+    {
+      "id": "ns_go_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Start or plan it",
+      "parent": "ns_actions",
+      "parameters": {
+        "label": "Start a call",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-video",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 6,
+        "iconColor": "var(--primary-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 2440
+    },
+    {
+      "id": "ns_note",
+      "type": "Text",
+      "label": "Whether sessions can start",
+      "parent": "ns_actions",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 2560
+    },
+    {
+      "id": "ns_said",
+      "type": "Text",
+      "label": "What came of it",
+      "parent": "ns_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--foreground)",
+        "styleCss": "overflow-wrap: anywhere"
+      },
+      "x": 100,
+      "y": 2680
+    },
+    {
+      "id": "ns_check",
+      "type": "JavaScriptFunction",
+      "label": "Whether Spark Calls is set up",
+      "parameters": {
+        "functionScript": "const calls = window.spark && window.spark.calls;\nif (!calls) { Outputs.ready = false; Outputs.note = 'Sessions start in the Spark app.'; return; }\nconst s = await calls.status();\nOutputs.ready = Boolean(s && s.relay && s.key && s.keyOk !== false);\nOutputs.note = !(s && s.relay && s.key) ? 'Set up Spark Calls first: Settings, under Meet.'\n  : s.keyOk === false ? 'Spark Calls does not take the saved key: Settings, under Meet.'\n  : s.reachable ? '' : 'Spark Calls is not answering (' + s.relay + ').';"
+      },
+      "x": 410,
+      "y": 2440,
+      "ports": [
+        {
+          "name": "out-ready",
+          "displayName": "ready",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-note",
+          "displayName": "note",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "ns_dim",
+      "type": "Expression",
+      "label": "Dimmed until ready",
+      "parameters": {
+        "expression": "ready === true ? 1 : 0.4"
+      },
+      "x": 410,
+      "y": 2560
+    },
+    {
+      "id": "ns_look",
+      "type": "JavaScriptFunction",
+      "label": "The sheet for this kind",
+      "parameters": {
+        "functionScript": "const kind = Inputs.kind || 'call';\nconst later = Inputs.when === 'later';\nOutputs.what = {\n  call: 'A video call from Spark to their browser, up to 20 people: you send a link, they need nothing else. If you record it, their page tells them so, and it ends in the Library with its transcript.',\n  lesson: 'A call with the lesson open in it: pages you both see, ink, and control you can hand over. Put activities in it ahead of time, and send the learner a pack of it afterwards.',\n  webinar: 'Up to 1,000 people watch from their browser: they register with a name, then chat, ask questions and answer polls. You and up to two panelists are on stage.'\n}[kind];\nOutputs.placeholder = { call: 'Call with Léo', lesson: 'For or since, with Sam', webinar: 'Since or for: the webinar' }[kind];\nOutputs.whoShown = kind === 'lesson' || (kind === 'call' && !later);\nOutputs.whoLabel = kind === 'lesson' ? \"Learner's first name (optional)\" : 'Project (optional)';\nOutputs.whoHint = kind === 'lesson' ? 'Sam' : 'Orchard';\nOutputs.later = later;\nOutputs.webinar = kind === 'webinar';\nOutputs.goLabel = later ? 'Plan it' : { call: 'Start a call', lesson: 'Start the lesson', webinar: 'Start the webinar' }[kind];\nOutputs.goIcon = { class: 'lucide', code: later ? 'icon-calendar-plus' : { call: 'icon-video', lesson: 'icon-presentation', webinar: 'icon-radio' }[kind], codeAsClass: true };\nconst pad = (n) => String(n).padStart(2, '0');\nconst ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst days = [];\nfor (let i = 0; i < 7; i++) {\n  const d = new Date(); d.setDate(d.getDate() + i);\n  days.push({ Label: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' }), Value: ymd(d) });\n}\nOutputs.days = days;\nconst times = [];\nfor (let m = 7 * 60; m <= 22 * 60; m += 15) times.push({ Label: pad(Math.floor(m / 60)) + ':' + pad(m % 60), Value: pad(Math.floor(m / 60)) + ':' + pad(m % 60) });\nOutputs.times = times;\n// What Later starts on: an hour from now on the quarter, inside 07:00–22:00 (late at night: tomorrow at 09:00).\nconst at = new Date(Date.now() + 60 * 60000);\nlet mins = Math.ceil((at.getHours() * 60 + at.getMinutes()) / 15) * 15;\nlet onDay = new Date();\nif (at.getDate() !== onDay.getDate() || mins > 22 * 60) { onDay.setDate(onDay.getDate() + 1); mins = 9 * 60; }\nif (mins < 7 * 60) mins = 7 * 60;\nOutputs.day = ymd(onDay);\nOutputs.time = pad(Math.floor(mins / 60)) + ':' + pad(mins % 60);"
+      },
+      "metadata": {
+        "comment": "Days run to a week ahead: a planned session's link lives a week (engine/plans.py)."
+      },
+      "x": 410,
+      "y": 760,
+      "ports": [
+        {
+          "name": "in-kind",
+          "displayName": "kind",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-when",
+          "displayName": "when",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-what",
+          "displayName": "what",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-placeholder",
+          "displayName": "placeholder",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-whoShown",
+          "displayName": "whoShown",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-whoLabel",
+          "displayName": "whoLabel",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-whoHint",
+          "displayName": "whoHint",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-later",
+          "displayName": "later",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-webinar",
+          "displayName": "webinar",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-goLabel",
+          "displayName": "goLabel",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-goIcon",
+          "displayName": "goIcon",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-days",
+          "displayName": "days",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-times",
+          "displayName": "times",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "ns_go",
+      "type": "JavaScriptFunction",
+      "label": "Start or plan it",
+      "parameters": {
+        "runOnChange-in-kind": false,
+        "runOnChange-in-when": false,
+        "runOnChange-in-title": false,
+        "runOnChange-in-who": false,
+        "runOnChange-in-day": false,
+        "runOnChange-in-days": false,
+        "runOnChange-in-time": false,
+        "runOnChange-in-email": false,
+        "runOnChange-in-record": false,
+        "functionScript": "const calls = window.spark && window.spark.calls;\nif (!calls) { Outputs.said = 'Sessions start in the Spark app.'; return; }\nconst kind = Inputs.kind || 'call';\nconst later = Inputs.when === 'later';\nconst title = (Inputs.title || '').trim();\nconst who = (Inputs.who || '').trim();\nif (kind === 'call' && !later) {\n  Outputs.said = 'Opening the call…';\n  const res = await calls.start({ title, project: who || undefined });\n  Outputs.said = res.error ? 'Not started: ' + res.error + '.' : 'The call is open in its own window, and the link to send is copied: ' + res.guest;\n  if (!res.error) Outputs.made();\n  return;\n}\nif (!title) { Outputs.said = 'Give it a name first: the invite and the Library call it that.'; return; }\nlet starts = null;\nif (later) {\n  const day = Inputs.day || Inputs.dayDefault;\n  const time = Inputs.time || Inputs.timeDefault;\n  if (!day || !time) { Outputs.said = 'Pick a day and a time.'; return; }\n  starts = day + 'T' + time;\n  if (new Date(starts) < new Date()) { Outputs.said = 'That time has passed: pick a later one, or Now.'; return; }\n}\nconst engine = Noodl.Variables.engineUrl, token = Noodl.Variables.engineToken;\nconst ask = async (path, body) => {\n  const r = await fetch(engine + path + '?token=' + token, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);\n  return { ok: r.ok, body: await r.json() };\n};\nconst webinar = kind === 'webinar';\nconst base = webinar ? '/webinars/' : '/calls/';\nOutputs.said = later ? 'Planning it…' : 'Opening it…';\nlet made;\ntry {\n  made = webinar ? await ask('/webinars', { title, starts: starts || '', email: Inputs.email === true, record: Inputs.record !== false })\n    : await ask('/calls', { title, learner: kind === 'lesson' ? who : '', lesson: kind === 'lesson', starts });\n} catch (e) { Outputs.said = 'Not done: Spark\\'s engine does not answer.'; return; }\nif (!made.ok) { Outputs.said = 'Not ' + (later ? 'planned' : 'started') + ': ' + made.body.error + '.'; return; }\nlet it = made.body;\nfor (let i = 0; i < 40 && !it.link && !it.error; i++) { await new Promise((r) => setTimeout(r, 500)); it = (await ask(base + it.id)).body; }\nOutputs.made();\nif (it.error) { Outputs.said = 'Planned, but its link could not be made: ' + it.error + '.'; return; }\nif (!it.link) { Outputs.said = 'Planned. Spark is still making its link: it appears below.'; return; }\nif (!later) {\n  const go = await ask(base + it.id + '/start', {});\n  if (!go.ok) { Outputs.said = 'Planned, but not started: ' + go.body.error + '.'; return; }\n}\nlet copied = false;\ntry { await navigator.clipboard.writeText(it.link); copied = true; } catch (e) { /* the window was not focused */ }\nconst link = (copied ? 'the link to send is copied: ' : 'the link to send: ') + it.link;\nconst at = starts ? new Date(starts).toLocaleString(undefined, { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';\nOutputs.said = later ? 'Planned for ' + at + ', and ' + link\n  : (webinar ? 'The webinar is open in its own window, and ' : 'The lesson is open in its own window, and ') + link;",
+        "runOnChange-in-dayDefault": false,
+        "runOnChange-in-timeDefault": false
+      },
+      "metadata": {
+        "comment": "Run by its button alone. A call now goes through the shell (calls.start), as Call someone did; a lesson, a webinar and anything later is planned in the engine, which the shell gives a link within 2 s, then started."
+      },
+      "x": 410,
+      "y": 2680,
+      "ports": [
+        {
+          "name": "in-kind",
+          "displayName": "kind",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-when",
+          "displayName": "when",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-title",
+          "displayName": "title",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-who",
+          "displayName": "who",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-day",
+          "displayName": "day",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-days",
+          "displayName": "days",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-time",
+          "displayName": "time",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-email",
+          "displayName": "email",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-record",
+          "displayName": "record",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-made",
+          "displayName": "made",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "ns_card"
+  ]
+}

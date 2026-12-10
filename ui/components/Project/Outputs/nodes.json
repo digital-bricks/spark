@@ -1,0 +1,217 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "f523afa2-7a9c-585f-802d-3b9e78f9e916",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "po_outputs",
+      "type": "Group",
+      "label": "Outputs",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-7)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "mounted": false
+      },
+      "children": [
+        "po_note",
+        "po_compose_btn",
+        "po_composer",
+        "po_exported_line",
+        "po_preview",
+        "po_files"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "po_note",
+      "type": "Text",
+      "label": "What comes here",
+      "parent": "po_outputs",
+      "parameters": {
+        "text": "What Claude has made, then the files it was made from. Export copies the final, its captions, the description, the title and tags, a dub, the Shorts and the covers into a folder to upload from; the drafts, the teaser and the end screen stay here (the final plays both).",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "maxWidth": {
+          "value": 640,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "po_exported_line",
+      "type": "Text",
+      "label": "Where it was exported",
+      "parent": "po_outputs",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "maxWidth": {
+          "value": 640,
+          "unit": "px"
+        },
+        "mounted": false
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "po_files",
+      "type": "For Each",
+      "label": "One line per file",
+      "parent": "po_outputs",
+      "parameters": {
+        "template": "/Project/FileRow"
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "po_in",
+      "type": "Component Inputs",
+      "label": "The files",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "files",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "hasExported",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "exportedLine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 40
+    },
+    {
+      "id": "po_preview",
+      "type": "/Project/Preview",
+      "label": "The output opened",
+      "parent": "po_outputs",
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "po_previewing",
+      "type": "Switch",
+      "label": "Previewing",
+      "x": 350,
+      "y": 400
+    },
+    {
+      "id": "po_open",
+      "type": "JavaScriptFunction",
+      "label": "What to preview",
+      "parameters": {
+        "functionScript": "// The file picked in the list, as the preview shows it, from the engine's /files.\nconst f = Inputs.file;\nif (!f) return;\nconst row = (Inputs.files || []).find((r) => r.id === f);\n// Asked again at each opening: a Short made again keeps its name, and the player would keep the old one.\nconst url = Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/files/' + encodeURIComponent(f) + '?token=' + Inputs.token + '&at=' + Date.now();\n// A dub's sound alone (.m4a) plays in the same player as a video.\nconst isVideo = /\\.(mp4|m4a)$/.test(f);\nOutputs.title = row ? row.text : f;\nOutputs.isVideo = isVideo;\nOutputs.isImage = !isVideo;\nOutputs.video = isVideo ? url : '';\nOutputs.image = isVideo ? '' : url;\nOutputs.opened();",
+        "runOnChange-in-file": false,
+        "runOnChange-in-files": false,
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "metadata": {
+        "comment": "Only Play or Look runs it."
+      },
+      "x": 350,
+      "y": 520
+    },
+    {
+      "id": "po_compose_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Compose the covers",
+      "parent": "po_outputs",
+      "parameters": {
+        "label": "Compose the covers",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "transparent",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-image",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 8,
+        "iconColor": "var(--muted-foreground)"
+      },
+      "metadata": {
+        "comment": "the composer the chat shows, here too; pressed again it closes."
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "po_composer",
+      "type": "/Panel/Covers",
+      "label": "The covers composer",
+      "parent": "po_outputs",
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "po_composing",
+      "type": "Switch",
+      "label": "Composing",
+      "x": 350,
+      "y": 640
+    }
+  ],
+  "visualRoots": [
+    "po_outputs"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "73bdf7b5-5551-56f3-812c-e46f5f65cfab",
+  "name": "Badges",
+  "path": "/Review/Badges",
+  "type": "visual",
+  "created": "2026-10-25T21:34:41.840Z",
+  "modified": "2026-10-25T21:34:41.840Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Top right of the review's player: the time in the recording this moment comes from, and its picture (screen, camera or recording) in that picture's colour."
+}

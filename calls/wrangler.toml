@@ -1,0 +1,57 @@
+# Spark calls' relay. You deploy it yourself, logged in to your own Cloudflare account:
+#
+#   cd calls && npx wrangler@4 login && npx wrangler@4 deploy
+#   npx wrangler@4 secret put HOST_KEY             a long random string; the same one goes in Spark's Settings
+#   npx wrangler@4 secret put TURN_KEY_ID          Cloudflare dashboard -> Realtime -> TURN -> create a key (C2)
+#   npx wrangler@4 secret put TURN_KEY_API_TOKEN
+#
+# Locally: `npx wrangler@4 dev --port 47930` (HOST_KEY from .dev.vars, which git ignores).
+name = "spark-calls"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# The background blur's model and its runtime (assets/mediapipe, Apache-2.0): files the call page loads, served as
+# they are before the Worker sees the request.
+[assets]
+directory = "./assets"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[durable_objects.bindings]]
+name = "LESSONS"
+class_name = "Lesson"
+
+# Webinars of 21 to about 1,000: calls/webinar.mjs, one object a webinar.
+[[durable_objects.bindings]]
+name = "WEBINARS"
+class_name = "Webinar"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+# The lesson room inside a call: the room's own Durable Object, one a lesson.
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Lesson"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Webinar"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+# The lesson room inside a call: its learner's page, scripts and style, and rrweb's replayer, bundled as text
+# (room/relay/lesson.mjs imports them; the same rule as room/relay/wrangler.toml's).
+[[rules]]
+type = "Text"
+globs = ["**/web/*.js", "**/web/*.css", "**/rrweb/dist/*.cjs", "**/rrweb/dist/*.css"]
+fallthrough = false
+
+[observability]
+enabled = true

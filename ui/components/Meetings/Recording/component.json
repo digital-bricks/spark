@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "d6c6580c-6422-5908-841b-8e8493108562",
+  "name": "Recording",
+  "path": "/Meetings/Recording",
+  "type": "visual",
+  "created": "2026-11-17T12:01:46.726Z",
+  "modified": "2026-11-17T12:01:46.726Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The strip on the Meetings page while a meeting records: a red dot, its name and clock, a meter per track, a warning when a side has been silent too long, and Stop, which lines the tracks up and queues the transcription."
+}

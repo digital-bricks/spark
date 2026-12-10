@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "1ba3cdc1-6844-5636-8d1a-aa31499a6946",
+  "name": "ClaudeDrawer",
+  "path": "/Shared/ClaudeDrawer",
+  "type": "visual",
+  "created": "2026-12-08T22:13:36.721Z",
+  "modified": "2026-12-10T19:38:44.072Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Claude drawer (the redesign's phase 5), on the right of any screen: what the creator asks is handed to Claude Desktop with what they are looking at named in it (Spark runs no model of its own), and what Claude did through Spark is listed in plain words."
+}

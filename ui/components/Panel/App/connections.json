@@ -1,0 +1,121 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "17695896-8d06-550f-8899-9313c862f32b",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-wait",
+      "toId": "pa_wait",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-covers",
+      "toId": "pa_covers",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-slug",
+      "toId": "pa_covers",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-engine",
+      "toId": "pa_covers",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-token",
+      "toId": "pa_covers",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-short",
+      "toId": "pa_short",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-slug",
+      "toId": "pa_short",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-engine",
+      "toId": "pa_short",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-token",
+      "toId": "pa_short",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-file",
+      "toId": "pa_short",
+      "toProperty": "file"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-description",
+      "toId": "pa_meta",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-slug",
+      "toId": "pa_meta",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-engine",
+      "toId": "pa_meta",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-token",
+      "toId": "pa_meta",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-video",
+      "toId": "pa_video",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-slug",
+      "toId": "pa_video",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-engine",
+      "toId": "pa_video",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-token",
+      "toId": "pa_video",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "pa_what",
+      "fromProperty": "out-file",
+      "toId": "pa_video",
+      "toProperty": "file"
+    }
+  ]
+}

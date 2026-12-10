@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "8ba7b47a-1eb3-5943-8e46-401fff2e34df",
+  "name": "Line",
+  "path": "/Review/Line",
+  "type": "visual",
+  "created": "2026-10-25T20:18:46.088Z",
+  "modified": "2026-10-25T20:31:45.088Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One row of the review's transcript: a line that is kept (its time in the video), a line the cut takes out (struck, with why), a stretch with no words that was cut, or a chapter. Clicking it plays it; the row the player is on is lit."
+}

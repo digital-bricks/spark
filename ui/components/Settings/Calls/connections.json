@@ -1,0 +1,67 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "74e73df8-76b6-5d00-8378-f9c85578ba1e",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sc_in",
+      "fromProperty": "read",
+      "toId": "sc_view",
+      "toProperty": "in-read"
+    },
+    {
+      "fromId": "sc_view",
+      "fromProperty": "out-relay",
+      "toId": "sc_relay",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "sc_view",
+      "fromProperty": "out-keyHint",
+      "toId": "sc_key",
+      "toProperty": "placeholder"
+    },
+    {
+      "fromId": "sc_view",
+      "fromProperty": "out-state",
+      "toId": "sc_state",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sc_relay",
+      "fromProperty": "onTextChanged",
+      "toId": "sc_save",
+      "toProperty": "in-relayText"
+    },
+    {
+      "fromId": "sc_key",
+      "fromProperty": "onTextChanged",
+      "toId": "sc_save",
+      "toProperty": "in-keyText"
+    },
+    {
+      "fromId": "sc_save_btn",
+      "fromProperty": "onClick",
+      "toId": "sc_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sc_save",
+      "fromProperty": "out-said",
+      "toId": "sc_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sc_save",
+      "fromProperty": "out-clearKey",
+      "toId": "sc_key",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "sc_save",
+      "fromProperty": "out-saved",
+      "toId": "sc_view",
+      "toProperty": "run"
+    }
+  ]
+}

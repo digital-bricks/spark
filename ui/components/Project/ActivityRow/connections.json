@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "46e3f91e-ac32-5c20-82da-2ebac48f4e53",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ac_in",
+      "fromProperty": "tool",
+      "toId": "ac_tool",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ac_in",
+      "fromProperty": "what",
+      "toId": "ac_what",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ac_in",
+      "fromProperty": "what",
+      "toId": "ac_live",
+      "toProperty": "in-what"
+    },
+    {
+      "fromId": "ac_live",
+      "fromProperty": "out-live",
+      "toId": "ac_stop",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ac_in",
+      "fromProperty": "id",
+      "toId": "ac_stop_do",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "ac_stop",
+      "fromProperty": "onClick",
+      "toId": "ac_stop_do",
+      "toProperty": "run"
+    }
+  ]
+}

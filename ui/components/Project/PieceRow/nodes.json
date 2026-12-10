@@ -1,0 +1,258 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "7b760a49-5fdc-5c83-8ebd-51000092e4a7",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pr_row",
+      "type": "Group",
+      "label": "Piece",
+      "children": [
+        "pr_n",
+        "pr_chip_cell",
+        "pr_from",
+        "pr_to",
+        "pr_len",
+        "pr_zoom",
+        "pr_at"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "borderTopStyle": "solid",
+        "borderTopWidth": "var(--border-1)",
+        "borderTopColor": "var(--border-subtle)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "pr_n",
+      "type": "Text",
+      "label": "#",
+      "parent": "pr_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 13,
+        "color": "var(--faint-foreground)",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "pr_chip_cell",
+      "type": "Group",
+      "label": "Picture cell",
+      "parent": "pr_row",
+      "children": [
+        "pr_chip"
+      ],
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 88,
+          "unit": "px"
+        },
+        "flexDirection": "row"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "pr_chip",
+      "type": "Group",
+      "label": "Picture chip",
+      "parent": "pr_chip_cell",
+      "children": [
+        "pr_source"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "paddingTop": "var(--space-0-5)",
+        "paddingBottom": "var(--space-0-5)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)",
+        "borderRadius": "var(--radius-sm)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "pr_source",
+      "type": "Text",
+      "label": "Picture",
+      "parent": "pr_chip",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 12,
+        "sizeMode": "contentSize"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "pr_from",
+      "type": "Text",
+      "label": "From",
+      "parent": "pr_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 13,
+        "sizeMode": "explicit",
+        "width": {
+          "value": 72,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "pr_to",
+      "type": "Text",
+      "label": "To",
+      "parent": "pr_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 13,
+        "sizeMode": "explicit",
+        "width": {
+          "value": 72,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "pr_len",
+      "type": "Text",
+      "label": "Length",
+      "parent": "pr_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 80,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "pr_zoom",
+      "type": "Text",
+      "label": "Zoom",
+      "parent": "pr_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 64,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "pr_at",
+      "type": "Text",
+      "label": "In the video at",
+      "parent": "pr_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 13,
+        "sizeMode": "explicit",
+        "width": {
+          "value": 104,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "pr_in",
+      "type": "Component Inputs",
+      "label": "The piece",
+      "ports": [
+        {
+          "name": "n",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "source",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chipColor",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chipText",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "from",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "len",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "zoom",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "at",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 470,
+      "y": 160
+    }
+  ],
+  "visualRoots": [
+    "pr_row"
+  ]
+}

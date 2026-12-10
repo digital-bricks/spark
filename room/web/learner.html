@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Lesson</title>
+<link rel="stylesheet" href="/web/room.css">
+<link rel="stylesheet" href="/vendor/rrweb.css">
+</head>
+<body class="learner">
+<div class="join" id="join">
+  <form id="joinForm">
+    <h1>Your lesson</h1>
+    <p>You will see the pages your trainer shows. You can draw on them, and when they give you control, you can click and type in the page yourself.</p>
+    <p class="small muted" id="consentLine">Your trainer keeps this lesson on their computer to make your pack: the pages, your answers, the notes and the drawings, and the name you give here. You get the pack after the lesson. Nothing is kept on the way. Ask your trainer to delete it at any time.</p>
+    <label>Your first name <input id="name" autocomplete="given-name" maxlength="40"></label>
+    <button type="submit" class="primary" id="joinBtn" disabled>Join</button>
+    <p class="fail" id="joinErr" hidden></p>
+  </form>
+</div>
+<header class="top">
+  <strong id="title">Lesson</strong>
+  <span id="ctl" class="chip" role="status">Your trainer has control</span>
+  <span class="grow"></span>
+  <button id="inkBtn" type="button" aria-expanded="false" aria-controls="inkTools" title="Draw on the page">Draw</button>
+  <span class="inktools" id="inkTools">
+  <span class="seg" role="group" aria-label="Ink">
+    <button type="button" data-tool="" class="on">Look</button>
+    <button type="button" data-tool="pen">Pen</button>
+    <button type="button" data-tool="highlight">Highlight</button>
+    <button type="button" data-tool="erase" title="Erase a stroke: touch or drag over it">Eraser</button>
+  </span>
+  <button id="clear" type="button">Clear ink</button>
+  </span>
+  <button id="ask" type="button">Ask for control</button>
+</header>
+<nav class="tabs" id="tabs" aria-label="Tabs: open any to look at it"></nav>
+<p class="notice small" id="notice" hidden>Your trainer keeps this lesson on their computer to make your pack: the pages, your answers, the notes and the drawings. You get it after the lesson; ask them to delete it at any time. <button type="button" id="noticeOk">OK</button></p>
+<main class="room">
+  <section class="stage" id="stage">
+    <div class="mirror" id="mirror"></div>
+    <div class="notes" id="notes" hidden>
+      <label>Notes <textarea data-field="notes" rows="6" readonly></textarea></label>
+      <label>Homework <textarea data-field="homework" rows="4" readonly></textarea></label>
+      <label>Links <div class="links" id="links"></div></label>
+      <label>My notes <textarea data-field="learner" rows="4" placeholder="Write anything you want to keep"></textarea></label>
+    </div>
+    <div class="hands" id="hands"></div>
+    <canvas class="ink" id="ink"></canvas>
+    <div id="palette" hidden></div>
+    <p class="toast" id="toast" role="status" hidden></p>
+    <button type="button" class="follow" id="follow" hidden></button>
+    <textarea class="keys" id="keys" aria-label="Typing into the page" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+    <p class="waiting" id="waiting">Waiting for your trainer…</p>
+  </section>
+</main>
+<footer class="status small muted" id="status">connecting…</footer>
+<script src="/vendor/rrweb.js"></script>
+<script src="/web/common.js"></script>
+<script src="/web/ink.js"></script>
+<script src="/web/learner.js"></script>
+</body>
+</html>

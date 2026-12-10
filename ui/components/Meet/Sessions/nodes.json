@@ -1,0 +1,240 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "01aee395-67d1-59d1-8397-52aac7087be7",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "se_in",
+      "type": "Component Inputs",
+      "label": "Read again",
+      "ports": [
+        {
+          "name": "refresh",
+          "plug": "output",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 1000
+    },
+    {
+      "id": "se_box",
+      "type": "Group",
+      "label": "Sessions",
+      "parameters": {
+        "as": "section",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)"
+      },
+      "children": [
+        "se_head",
+        "se_list",
+        "se_empty"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "se_head",
+      "type": "Group",
+      "label": "Title and Upcoming or Past",
+      "parent": "se_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "se_title",
+        "se_tab"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "se_title",
+      "type": "Text",
+      "label": "Sessions",
+      "parent": "se_head",
+      "parameters": {
+        "as": "h2",
+        "text": "Sessions",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "se_tab",
+      "type": "Radio Button Group",
+      "label": "Upcoming or Past",
+      "parent": "se_head",
+      "parameters": {
+        "value": "upcoming",
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)"
+      },
+      "children": [
+        "se_t_up",
+        "se_t_past"
+      ],
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "se_t_up",
+      "type": "/Meet/Pill",
+      "label": "Upcoming",
+      "parent": "se_tab",
+      "parameters": {
+        "value": "upcoming",
+        "label": "Upcoming"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "se_t_past",
+      "type": "/Meet/Pill",
+      "label": "Past",
+      "parent": "se_tab",
+      "parameters": {
+        "value": "past",
+        "label": "Past"
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "se_list",
+      "type": "Group",
+      "label": "The sessions",
+      "parent": "se_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "se_rows"
+      ],
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "se_rows",
+      "type": "For Each",
+      "label": "One row per session",
+      "parent": "se_list",
+      "parameters": {
+        "template": "/Meet/SessionRow"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "se_empty",
+      "type": "Text",
+      "label": "None here",
+      "parent": "se_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "se_every",
+      "type": "Repeat",
+      "label": "Every 3 seconds",
+      "parameters": {
+        "interval": 3000
+      },
+      "x": 470,
+      "y": 40
+    },
+    {
+      "id": "se_read",
+      "type": "JavaScriptFunction",
+      "label": "Sessions from the engine",
+      "parameters": {
+        "functionScript": "const ask = (p) => fetch(Noodl.Variables.engineUrl + p + '?token=' + Noodl.Variables.engineToken).then((r) => r.json());\nlet calls, webinars;\ntry { [{ calls }, { webinars }] = await Promise.all([ask('/calls'), ask('/webinars')]); } catch (e) { return; }\nconst iso = (t) => t ? String(t).replace(/([+-]\\d\\d)(\\d\\d)$/, '$1:$2') : null;\nconst at = (t) => new Date(iso(t)).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });\nconst day = (t) => new Date(iso(t)).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });\nconst now = Date.now();\nconst said = window.__sparkSaid || {};\nconst all = [];\nconst row = (s, kind, o) => all.push({ id: s.id, kind, title: s.title, link: s.link || '', hasLink: false, canStart: false, canShare: false, shareLabel: 'Share the replay', said: said[s.id] || '', ...o });\nconst name = { call: 'Call', lesson: 'Lesson', webinar: 'Webinar' };\nfor (const s of [...calls.map((c) => ({ ...c, _k: c.kind || (c.lesson ? 'lesson' : 'call') })), ...webinars.map((w) => ({ ...w, _k: 'webinar' }))]) {\n  const k = s._k;\n  const who = k === 'lesson' && s.learner ? ' with ' + s.learner : '';\n  const ended = s.ended || (k === 'call' && s.started);\n  if (ended) {\n    let detail = name[k] + who + ' · ' + (s.ended ? 'ended ' + day(s.ended) : 'started ' + day(s.started));\n    let canShare = false, shareLabel = 'Share the replay';\n    if (k === 'webinar') {\n      if (s.shared) { detail += ' · replay shared until ' + new Date(s.shared.expires).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); canShare = true; shareLabel = 'Copy the replay link'; }\n      else if (s.pack) { detail += ' · its replay is ready to share'; canShare = true; }\n      else detail += ' · its replay is being written';\n      if (s.meeting) detail += ' · recording in the Library';\n    }\n    row(s, k, { past: true, sort: -new Date(iso(s.ended || s.started)).getTime(), detail, canShare, shareLabel });\n    continue;\n  }\n  if (s.started) {\n    row(s, k, { past: false, sort: -Infinity, detail: 'Live now · ' + name[k] + who, hasLink: Boolean(s.link) });\n    continue;\n  }\n  // the shell writes a link's end as a date (2026-12-14T21:19:02Z)\n  const expired = s.expires && Date.parse(s.expires) < now;\n  if (expired) { row(s, k, { past: true, sort: -new Date(iso(s.created)).getTime(), detail: name[k] + who + ' · never started; its link has expired' }); continue; }\n  const when = s.starts ? at(s.starts) : 'no time set';\n  const state = s.error ? ' · its link could not be made: ' + s.error : !s.link ? ' · making its link…' : '';\n  row(s, k, { past: false, sort: s.starts ? new Date(iso(s.starts)).getTime() : now + new Date(iso(s.created)).getTime(), detail: name[k] + who + ' · ' + when + state, hasLink: Boolean(s.link), canStart: Boolean(s.link) });\n}\nconst past = Inputs.tab === 'past';\nconst shown = all.filter((r) => r.past === past).sort((a, b) => a.sort - b.sort).slice(0, 40).map(({ past: _p, sort: _s, ...r }) => r);\nconst key = JSON.stringify(shown);\nif (key !== window.__sparkSessionsKey) { window.__sparkSessionsKey = key; Outputs.items = shown; }\nOutputs.isEmpty = shown.length === 0;\nOutputs.empty = past ? 'Nothing has run yet. What you run shows here, with its replay to share.' : 'Nothing planned. Start one above, or plan it for later: it shows here with its link to send.';"
+      },
+      "metadata": {
+        "comment": "Planned calls and lessons (GET /calls) and webinars (GET /webinars), as one list. A plain call has no end the engine sees: once started it is past. What a row said (a link copied, a replay shared) is kept per id in window.__sparkSaid, so a re-read does not wipe it."
+      },
+      "x": 470,
+      "y": 880,
+      "ports": [
+        {
+          "name": "in-tab",
+          "displayName": "tab",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-items",
+          "displayName": "items",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-isEmpty",
+          "displayName": "isEmpty",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-empty",
+          "displayName": "empty",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "se_fresh",
+      "type": "JavaScriptFunction",
+      "label": "A fresh list on each visit",
+      "parameters": {
+        "functionScript": "window.__sparkSessionsKey = null;\nOutputs.go();"
+      },
+      "metadata": {
+        "comment": "The list is only handed to For Each when it changed (rows keep their place and what they said); a new visit starts from nothing."
+      },
+      "x": 470,
+      "y": 1120
+    }
+  ],
+  "visualRoots": [
+    "se_box"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "4ad5c318-47ec-50c3-8d8d-6caac9809bb1",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "id_drop",
+      "type": "Group",
+      "label": "Drop an audio file",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-7)",
+        "paddingBottom": "var(--space-7)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "borderStyle": "dashed",
+        "borderWidth": "var(--border-2)",
+        "borderColor": "var(--border-strong)",
+        "borderRadius": "var(--radius-xl)",
+        "acceptFileDrops": true
+      },
+      "children": [
+        "id_icon",
+        "id_title",
+        "id_sub",
+        "id_message"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "id_icon",
+      "type": "net.noodl.visual.icon",
+      "label": "Upload",
+      "parent": "id_drop",
+      "parameters": {
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-audio-lines",
+          "codeAsClass": true
+        },
+        "iconSize": 24,
+        "iconColor": "var(--primary)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "id_title",
+      "type": "Text",
+      "label": "Drop here",
+      "parent": "id_drop",
+      "parameters": {
+        "text": "Or drop a recording made elsewhere",
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)",
+        "textAlignX": "center"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "id_sub",
+      "type": "Text",
+      "label": "What it takes",
+      "parent": "id_drop",
+      "parameters": {
+        "text": "M4A, MP3, WAV, a video's sound · one track · you choose the part to transcribe next",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "textAlignX": "center"
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "id_message",
+      "type": "Text",
+      "label": "What happened to the drop",
+      "parent": "id_drop",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--primary)",
+        "textAlignX": "center"
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "id_go",
+      "type": "JavaScriptFunction",
+      "label": "Import the dropped file",
+      "parameters": {
+        "runOnChange-in-file": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-language": false,
+        "functionScript": "const file = Inputs.file;\nif (!file) return;\nconst path = (window.spark && window.spark.pathForFile(file)) || file.path;\nif (!path) {\n  Outputs.message = 'Dropping a file works in the Spark app. Here, ask Claude to bring it into the Library, giving it the file\\'s full path.';\n  return;\n}\nconst title = file.name.split('.').slice(0, -1).join('.') || file.name;\nlet res;\ntry {\n  // transcribe: false: the meeting's page asks which part first (all of it is one click)\n  res = await fetch(Inputs.engine + '/meetings/import?token=' + Inputs.token, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ path, title, language: Inputs.language || undefined, transcribe: false })\n  });\n} catch (e) {\n  Outputs.message = 'Not imported: the engine did not answer.';\n  return;\n}\nconst body = await res.json();\nif (!res.ok) {\n  Outputs.message = 'Not imported: ' + body.error + '.';\n  return;\n}\nOutputs.message = file.name + ': copied in. Choose the part to transcribe.';\nOutputs.slug = body.slug;\nOutputs.imported();"
+      },
+      "ports": [
+        {
+          "name": "in-file",
+          "plug": "input",
+          "type": "*",
+          "displayName": "file",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-language",
+          "plug": "input",
+          "type": "*",
+          "displayName": "language",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-message",
+          "plug": "output",
+          "type": "*",
+          "displayName": "message",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-slug",
+          "plug": "output",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-imported",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "imported",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "The engine needs the file's path: in the Spark app the shell's preload gives it (window.spark.pathForFile), a browser never does. Nothing is transcribed here: the meeting's page asks which part (Meetings/PartPicker)."
+      },
+      "x": 350,
+      "y": 520
+    },
+    {
+      "id": "id_in",
+      "type": "Component Inputs",
+      "label": "The engine",
+      "ports": [
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 640
+    },
+    {
+      "id": "id_out",
+      "type": "Component Outputs",
+      "label": "Imported",
+      "ports": [
+        {
+          "name": "imported",
+          "plug": "input",
+          "type": "signal"
+        },
+        {
+          "name": "slug",
+          "plug": "input",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 760
+    }
+  ],
+  "visualRoots": [
+    "id_drop"
+  ]
+}

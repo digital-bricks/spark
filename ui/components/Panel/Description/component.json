@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "c7b03c61-1079-55dc-8c26-120aaea47bab",
+  "name": "Description",
+  "path": "/Panel/Description",
+  "type": "visual",
+  "created": "2026-10-26T12:57:17.632Z",
+  "modified": "2026-12-10T19:39:06.065Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The video's title, description, tags and chapters in the chat, to read and correct: Save has the engine check them against YouTube's rules and write description.txt, then tells Claude what the creator changed."
+}

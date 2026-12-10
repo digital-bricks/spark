@@ -1,0 +1,75 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "072822ee-b4b5-5916-8758-b6b64446b7bd",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "nt_box",
+      "type": "Group",
+      "label": "Note",
+      "children": [
+        "nt_text"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "borderRadius": "var(--radius-md)",
+        "marginBottom": "var(--space-2)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "nt_text",
+      "type": "Text",
+      "label": "Text",
+      "parent": "nt_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "nt_in",
+      "type": "Component Inputs",
+      "label": "The note",
+      "ports": [
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "ground",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "ink",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "font",
+          "plug": "output",
+          "type": "font"
+        }
+      ],
+      "x": 350,
+      "y": 160
+    }
+  ],
+  "visualRoots": [
+    "nt_box"
+  ]
+}

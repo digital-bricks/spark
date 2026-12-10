@@ -1,0 +1,199 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "426e7507-1200-59e0-8c94-69c008c8e8d8",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ef_engine_url",
+      "fromProperty": "value",
+      "toId": "ef_project_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "slug",
+      "toId": "ef_project_url",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "ef_engine_token",
+      "fromProperty": "value",
+      "toId": "ef_project_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "ef_engine_url",
+      "fromProperty": "value",
+      "toId": "ef_transcript_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "slug",
+      "toId": "ef_transcript_url",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "ef_engine_token",
+      "fromProperty": "value",
+      "toId": "ef_transcript_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "ef_engine_url",
+      "fromProperty": "value",
+      "toId": "ef_cut_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "slug",
+      "toId": "ef_cut_url",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "ef_engine_token",
+      "fromProperty": "value",
+      "toId": "ef_cut_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "ef_project_url",
+      "fromProperty": "formatted",
+      "toId": "ef_get_project",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "ef_transcript_url",
+      "fromProperty": "formatted",
+      "toId": "ef_get_transcript",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "ef_cut_url",
+      "fromProperty": "formatted",
+      "toId": "ef_get_cut",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "interval",
+      "toId": "ef_every",
+      "toProperty": "interval"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "start",
+      "toId": "ef_every",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "stop",
+      "toId": "ef_every",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "start",
+      "toId": "ef_get_project",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "start",
+      "toId": "ef_get_transcript",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "start",
+      "toId": "ef_get_cut",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "ef_every",
+      "fromProperty": "tick",
+      "toId": "ef_get_project",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "ef_every",
+      "fromProperty": "tick",
+      "toId": "ef_get_transcript",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "ef_every",
+      "fromProperty": "tick",
+      "toId": "ef_get_cut",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "refresh",
+      "toId": "ef_get_project",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "refresh",
+      "toId": "ef_get_transcript",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "refresh",
+      "toId": "ef_get_cut",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "ef_engine_url",
+      "fromProperty": "value",
+      "toId": "ef_out",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "ef_engine_token",
+      "fromProperty": "value",
+      "toId": "ef_out",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "ef_get_project",
+      "fromProperty": "response",
+      "toId": "ef_out",
+      "toProperty": "project"
+    },
+    {
+      "fromId": "ef_get_transcript",
+      "fromProperty": "response",
+      "toId": "ef_out",
+      "toProperty": "transcript"
+    },
+    {
+      "fromId": "ef_get_cut",
+      "fromProperty": "response",
+      "toId": "ef_out",
+      "toProperty": "cut"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "start",
+      "toId": "ef_out",
+      "toProperty": "read"
+    },
+    {
+      "fromId": "ef_every",
+      "fromProperty": "tick",
+      "toId": "ef_out",
+      "toProperty": "read"
+    },
+    {
+      "fromId": "ef_in",
+      "fromProperty": "refresh",
+      "toId": "ef_out",
+      "toProperty": "read"
+    }
+  ]
+}

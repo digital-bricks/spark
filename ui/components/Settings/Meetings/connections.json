@@ -1,0 +1,109 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "792dd73b-f9bb-5f5a-846b-611945d4387a",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sm_in",
+      "fromProperty": "read",
+      "toId": "sm_view",
+      "toProperty": "in-read"
+    },
+    {
+      "fromId": "sm_view",
+      "fromProperty": "out-languages",
+      "toId": "sm_lang",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "sm_view",
+      "fromProperty": "out-language",
+      "toId": "sm_lang",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "sm_view",
+      "fromProperty": "out-team",
+      "toId": "sm_team",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "sm_view",
+      "fromProperty": "out-model",
+      "toId": "sm_model",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "sm_in",
+      "fromProperty": "read",
+      "toId": "sm_save",
+      "toProperty": "in-read"
+    },
+    {
+      "fromId": "sm_in",
+      "fromProperty": "engine",
+      "toId": "sm_save",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "sm_in",
+      "fromProperty": "token",
+      "toId": "sm_save",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "sm_lang",
+      "fromProperty": "value",
+      "toId": "sm_save",
+      "toProperty": "in-language"
+    },
+    {
+      "fromId": "sm_team",
+      "fromProperty": "onTextChanged",
+      "toId": "sm_save",
+      "toProperty": "in-teamText"
+    },
+    {
+      "fromId": "sm_model",
+      "fromProperty": "onTextChanged",
+      "toId": "sm_save",
+      "toProperty": "in-modelText"
+    },
+    {
+      "fromId": "sm_lang",
+      "fromProperty": "onChange",
+      "toId": "sm_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sm_team",
+      "fromProperty": "onBlur",
+      "toId": "sm_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sm_model",
+      "fromProperty": "onBlur",
+      "toId": "sm_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sm_model",
+      "fromProperty": "onEnter",
+      "toId": "sm_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sm_save",
+      "fromProperty": "out-said",
+      "toId": "sm_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sm_save",
+      "fromProperty": "out-saved",
+      "toId": "sm_out",
+      "toProperty": "saved"
+    }
+  ]
+}

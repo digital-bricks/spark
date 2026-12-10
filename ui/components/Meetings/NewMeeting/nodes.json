@@ -1,0 +1,561 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "fd9e392f-e3bc-5117-8e65-5d1628f525ad",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "nm_card",
+      "type": "Group",
+      "label": "Card",
+      "parameters": {
+        "as": "section",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "backgroundColor": "var(--surface)",
+        "borderRadius": "var(--radius-xl)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)"
+      },
+      "children": [
+        "nm_title",
+        "nm_fields",
+        "nm_mode",
+        "nm_consent",
+        "nm_actions",
+        "nm_problem"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "nm_title",
+      "type": "Text",
+      "label": "New meeting",
+      "parent": "nm_card",
+      "parameters": {
+        "as": "h2",
+        "text": "Record a meeting",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "nm_fields",
+      "type": "net.noodl.visual.columns",
+      "label": "Name, about, language",
+      "parent": "nm_card",
+      "parameters": {
+        "layoutString": "2 2 1",
+        "smallBreakpoint": {
+          "value": 640,
+          "unit": "px"
+        },
+        "smallLayout": "1",
+        "marginX": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "children": [
+        "nm_name",
+        "nm_about",
+        "nm_lang"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "nm_name",
+      "type": "net.noodl.controls.textinput",
+      "label": "Name",
+      "parent": "nm_fields",
+      "parameters": {
+        "useLabel": true,
+        "label": "Name",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "Call with Léo",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "nm_about",
+      "type": "net.noodl.controls.textinput",
+      "label": "What it is about",
+      "parent": "nm_fields",
+      "parameters": {
+        "useLabel": true,
+        "label": "What it is about (optional)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "The spring launch plan",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "nm_lang",
+      "type": "net.noodl.controls.options",
+      "label": "Language",
+      "parent": "nm_fields",
+      "parameters": {
+        "useLabel": true,
+        "label": "Language",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "nm_mode",
+      "type": "Radio Button Group",
+      "label": "A call or a room",
+      "parent": "nm_card",
+      "parameters": {
+        "value": "call",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column"
+      },
+      "children": [
+        "nm_call",
+        "nm_room"
+      ],
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "nm_call",
+      "type": "/Settings/Option",
+      "label": "A call",
+      "parent": "nm_mode",
+      "parameters": {
+        "value": "call",
+        "label": "A call (Meet, WhatsApp, Zoom…)",
+        "detail": "Your microphone and the computer's sound, on two tracks: us and them. Wear headphones, so the other side stays off your microphone."
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "nm_room",
+      "type": "/Settings/Option",
+      "label": "In the room",
+      "parent": "nm_mode",
+      "parameters": {
+        "value": "room",
+        "label": "In the room",
+        "detail": "Your microphone alone: a meeting around a table, or a phone on speakerphone."
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "nm_consent",
+      "type": "Group",
+      "label": "Say it first",
+      "parent": "nm_card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--flag)",
+        "borderRadius": "var(--radius-md)"
+      },
+      "children": [
+        "nm_say",
+        "nm_told",
+        "nm_law"
+      ],
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "nm_say",
+      "type": "Text",
+      "label": "The sentence to say",
+      "parent": "nm_consent",
+      "parameters": {
+        "text": "Before you start, say it: « Je vous préviens, j'enregistre cet échange pour en garder une trace. Ça vous va ? » / \"I'm recording this so I keep a record of it. Is that all right with you?\"",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--flag-foreground)"
+      },
+      "x": 160,
+      "y": 1240
+    },
+    {
+      "id": "nm_told",
+      "type": "net.noodl.controls.checkbox",
+      "label": "I have told everyone",
+      "parent": "nm_consent",
+      "parameters": {
+        "useLabel": true,
+        "label": "I have told everyone it is recorded",
+        "labelcolor": "var(--foreground)",
+        "labelfontSize": 14
+      },
+      "x": 160,
+      "y": 1360
+    },
+    {
+      "id": "nm_law",
+      "type": "Text",
+      "label": "Why",
+      "parent": "nm_consent",
+      "parameters": {
+        "text": "A reminder, not a proof. Recording people without telling them is an offence in France (Code pénal, art. 226-1).",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 1480
+    },
+    {
+      "id": "nm_actions",
+      "type": "Group",
+      "label": "Start",
+      "parent": "nm_card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "nm_start",
+        "nm_note"
+      ],
+      "x": 100,
+      "y": 1600
+    },
+    {
+      "id": "nm_start",
+      "type": "net.noodl.controls.button",
+      "label": "Start recording",
+      "parent": "nm_actions",
+      "parameters": {
+        "label": "Start recording",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-mic",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 6,
+        "iconColor": "var(--primary-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 1720
+    },
+    {
+      "id": "nm_note",
+      "type": "Text",
+      "label": "Why Start is off",
+      "parent": "nm_actions",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 1840
+    },
+    {
+      "id": "nm_can",
+      "type": "Expression",
+      "label": "Told and a recorder here",
+      "parameters": {
+        "expression": "told === true && ready === true"
+      },
+      "x": 410,
+      "y": 1720
+    },
+    {
+      "id": "nm_why",
+      "type": "Expression",
+      "label": "Why Start is off",
+      "parameters": {
+        "expression": "ready !== true ? 'This Spark has no recorder: import an audio file below.' : told === true ? '' : 'Tick the box once everyone has heard it.'"
+      },
+      "x": 410,
+      "y": 1840
+    },
+    {
+      "id": "nm_go",
+      "type": "JavaScriptFunction",
+      "label": "Start the recording",
+      "parameters": {
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-title": false,
+        "runOnChange-in-about": false,
+        "runOnChange-in-language": false,
+        "runOnChange-in-mode": false,
+        "runOnChange-in-told": false,
+        "functionScript": "Outputs.problem = '';\nlet res;\ntry {\n  res = await fetch(Inputs.engine + '/meetings?token=' + Inputs.token, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ title: (Inputs.title || '').trim(), description: (Inputs.about || '').trim(),\n      language: Inputs.language || undefined, mode: Inputs.mode || 'call', told_everyone: Inputs.told === true })\n  });\n} catch (e) {\n  Outputs.problem = 'Not started: the engine did not answer.';\n  return;\n}\nconst body = await res.json();\nif (!res.ok) {\n  Outputs.problem = 'Not started: ' + body.error + '.';\n  return;\n}\nOutputs.slug = body.slug;\nOutputs.started();"
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-title",
+          "plug": "input",
+          "type": "*",
+          "displayName": "title",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-about",
+          "plug": "input",
+          "type": "*",
+          "displayName": "about",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-language",
+          "plug": "input",
+          "type": "*",
+          "displayName": "language",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-mode",
+          "plug": "input",
+          "type": "*",
+          "displayName": "mode",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-told",
+          "plug": "input",
+          "type": "*",
+          "displayName": "told",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-slug",
+          "plug": "output",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-started",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "started",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Run by Start alone. The engine refuses a recording without told_everyone too, so the tick is checked twice."
+      },
+      "x": 410,
+      "y": 1960
+    },
+    {
+      "id": "nm_problem",
+      "type": "Text",
+      "label": "Why it did not start",
+      "parent": "nm_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--destructive)"
+      },
+      "x": 100,
+      "y": 1960
+    },
+    {
+      "id": "nm_in",
+      "type": "Component Inputs",
+      "label": "The engine and the choices",
+      "ports": [
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "ready",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "languages",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "language",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 640
+    },
+    {
+      "id": "nm_out",
+      "type": "Component Outputs",
+      "label": "Started",
+      "ports": [
+        {
+          "name": "started",
+          "plug": "input",
+          "type": "signal"
+        },
+        {
+          "name": "slug",
+          "plug": "input",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 2080
+    },
+    {
+      "id": "nm_dim",
+      "type": "Expression",
+      "label": "Dimmed while off",
+      "parameters": {
+        "expression": "told === true && ready === true ? 1 : 0.4"
+      },
+      "metadata": {
+        "comment": "A disabled button keeps its look in this runtime, so Start is dimmed by hand: off must look off."
+      },
+      "x": 410,
+      "y": 2200
+    }
+  ],
+  "visualRoots": [
+    "nm_card"
+  ]
+}

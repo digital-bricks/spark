@@ -1,0 +1,155 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "15c75b64-477f-59e4-8a50-81f7bdfd3987",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ct_root-2",
+      "type": "Group",
+      "label": "The cover, small",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "ct_frame",
+        "ct_name"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1-5)",
+        "alignItems": "center"
+      }
+    },
+    {
+      "id": "ct_frame",
+      "type": "Group",
+      "label": "Its frame",
+      "x": 100,
+      "y": 160,
+      "parent": "ct_root-2",
+      "children": [
+        "ct_scaler"
+      ],
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 192,
+          "unit": "px"
+        },
+        "height": {
+          "value": 108,
+          "unit": "px"
+        },
+        "clip": true,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-2)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "flexDirection": "none"
+      }
+    },
+    {
+      "id": "ct_scaler",
+      "type": "Group",
+      "label": "At 15%",
+      "x": 160,
+      "y": 280,
+      "parent": "ct_frame",
+      "children": [
+        "ct_cover"
+      ],
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 1280,
+          "unit": "px"
+        },
+        "height": {
+          "value": 720,
+          "unit": "px"
+        },
+        "transformScale": 0.15,
+        "transformOriginX": {
+          "value": 0,
+          "unit": "%"
+        },
+        "transformOriginY": {
+          "value": 0,
+          "unit": "%"
+        },
+        "pointerEventsEnabled": false,
+        "pointerEventsMode": "explicit"
+      },
+      "metadata": {
+        "comment": "192 × 108 is 1280 × 720 at 15%: the cover drawn whole and shown small, as a viewer sees it in a list."
+      }
+    },
+    {
+      "id": "ct_cover",
+      "type": "/Cover/Cover",
+      "label": "The cover",
+      "x": 220,
+      "y": 400,
+      "parent": "ct_scaler",
+      "parameters": {
+        "editable": false,
+        "scale": 0.15
+      }
+    },
+    {
+      "id": "ct_name",
+      "type": "Text",
+      "label": "Its name",
+      "x": 100,
+      "y": 520,
+      "parent": "ct_root-2",
+      "parameters": {
+        "text": "",
+        "sizeMode": "contentSize",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "ct_in-2",
+      "type": "Component Inputs",
+      "label": "The cover",
+      "x": 400,
+      "y": 40,
+      "ports": [
+        {
+          "name": "cover",
+          "plug": "output",
+          "type": "*"
+        },
+        {
+          "name": "name",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "ring",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "ct_out-2",
+      "type": "Component Outputs",
+      "label": "Picked",
+      "x": 400,
+      "y": 160,
+      "ports": [
+        {
+          "name": "pick",
+          "plug": "input",
+          "type": "signal"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "ct_root-2"
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "5e5f91c9-e141-587c-8973-e06a999f3ff9",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ns_card",
+      "fromProperty": "didMount",
+      "toId": "ns_check",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ns_check",
+      "fromProperty": "out-ready",
+      "toId": "ns_go_btn",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "ns_check",
+      "fromProperty": "out-ready",
+      "toId": "ns_dim",
+      "toProperty": "ready"
+    },
+    {
+      "fromId": "ns_dim",
+      "fromProperty": "result",
+      "toId": "ns_go_btn",
+      "toProperty": "opacity"
+    },
+    {
+      "fromId": "ns_check",
+      "fromProperty": "out-note",
+      "toId": "ns_note",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ns_in",
+      "fromProperty": "kind",
+      "toId": "ns_kind",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "ns_kind",
+      "fromProperty": "value",
+      "toId": "ns_look",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "ns_when",
+      "fromProperty": "value",
+      "toId": "ns_look",
+      "toProperty": "in-when"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-what",
+      "toId": "ns_what",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-placeholder",
+      "toId": "ns_name",
+      "toProperty": "placeholder"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-whoShown",
+      "toId": "ns_who",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-whoLabel",
+      "toId": "ns_who",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-whoHint",
+      "toId": "ns_who",
+      "toProperty": "placeholder"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-later",
+      "toId": "ns_at",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-webinar",
+      "toId": "ns_extras",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-goLabel",
+      "toId": "ns_go_btn",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-goIcon",
+      "toId": "ns_go_btn",
+      "toProperty": "iconIconSource"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-days",
+      "toId": "ns_day",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-times",
+      "toId": "ns_time",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "ns_kind",
+      "fromProperty": "value",
+      "toId": "ns_go",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "ns_when",
+      "fromProperty": "value",
+      "toId": "ns_go",
+      "toProperty": "in-when"
+    },
+    {
+      "fromId": "ns_name",
+      "fromProperty": "onTextChanged",
+      "toId": "ns_go",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "ns_who",
+      "fromProperty": "onTextChanged",
+      "toId": "ns_go",
+      "toProperty": "in-who"
+    },
+    {
+      "fromId": "ns_day",
+      "fromProperty": "value",
+      "toId": "ns_go",
+      "toProperty": "in-day"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-days",
+      "toId": "ns_go",
+      "toProperty": "in-days"
+    },
+    {
+      "fromId": "ns_time",
+      "fromProperty": "value",
+      "toId": "ns_go",
+      "toProperty": "in-time"
+    },
+    {
+      "fromId": "ns_email",
+      "fromProperty": "checked",
+      "toId": "ns_go",
+      "toProperty": "in-email"
+    },
+    {
+      "fromId": "ns_record",
+      "fromProperty": "checked",
+      "toId": "ns_go",
+      "toProperty": "in-record"
+    },
+    {
+      "fromId": "ns_go_btn",
+      "fromProperty": "onClick",
+      "toId": "ns_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ns_go",
+      "fromProperty": "out-said",
+      "toId": "ns_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ns_go",
+      "fromProperty": "out-made",
+      "toId": "ns_out",
+      "toProperty": "made"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-day",
+      "toId": "ns_day",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-time",
+      "toId": "ns_time",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-day",
+      "toId": "ns_go",
+      "toProperty": "in-dayDefault"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-time",
+      "toId": "ns_go",
+      "toProperty": "in-timeDefault"
+    }
+  ]
+}

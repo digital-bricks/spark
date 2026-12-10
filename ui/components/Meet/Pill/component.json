@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "526df1c1-a68d-5180-89a1-f140f9795387",
+  "name": "Pill",
+  "path": "/Meet/Pill",
+  "type": "visual",
+  "created": "2026-12-08T21:11:23.814Z",
+  "modified": "2026-12-08T21:11:23.814Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One choice of a few, as a pill (the New session sheet's Call, Lesson, Webinar; Now, Later; Upcoming, Past). Place it inside a Radio Button Group, which reports the value chosen."
+}

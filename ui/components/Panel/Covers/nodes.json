@@ -1,0 +1,805 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "36ed6337-5ee5-56a6-865a-95fee1c41a0f",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pc_root",
+      "type": "Group",
+      "label": "Covers",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "pc_head",
+        "pc_said",
+        "pc_strip",
+        "pc_stage",
+        "pc_tip",
+        "pc_controls"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "pc_head",
+      "type": "Group",
+      "label": "What this is, and what to do",
+      "x": 100,
+      "y": 160,
+      "parent": "pc_root",
+      "children": [
+        "pc_titles",
+        "pc_actions"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "justifyContent": "space-between",
+        "alignItems": "center",
+        "rowGap": "var(--space-2)",
+        "columnGap": "var(--space-3)"
+      }
+    },
+    {
+      "id": "pc_titles",
+      "type": "Group",
+      "label": "Title and state",
+      "x": 160,
+      "y": 280,
+      "parent": "pc_head",
+      "children": [
+        "pc_title",
+        "pc_status"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)"
+      }
+    },
+    {
+      "id": "pc_title",
+      "type": "Text",
+      "label": "Covers for the project",
+      "x": 220,
+      "y": 400,
+      "parent": "pc_titles",
+      "parameters": {
+        "text": "Covers",
+        "sizeMode": "contentSize",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "pc_status",
+      "type": "Text",
+      "label": "Where they stand",
+      "x": 220,
+      "y": 520,
+      "parent": "pc_titles",
+      "parameters": {
+        "text": "",
+        "sizeMode": "contentSize",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "pc_actions",
+      "type": "Group",
+      "label": "Actions",
+      "x": 160,
+      "y": 640,
+      "parent": "pc_head",
+      "children": [
+        "pc_draw_btn",
+        "pc_open_btn"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-2-5)",
+        "rowGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "pc_draw_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Draw them",
+      "x": 220,
+      "y": 760,
+      "parent": "pc_actions",
+      "parameters": {
+        "label": "Draw them",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "dataAttributes": "data-testid",
+        "data-testid": "draw-covers"
+      },
+      "metadata": {
+        "comment": "Saves cover.json and has the engine draw the PNGs with this same component: what is on the stage is what is drawn."
+      }
+    },
+    {
+      "id": "pc_open_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Open in Spark",
+      "x": 220,
+      "y": 880,
+      "parent": "pc_actions",
+      "parameters": {
+        "label": "Open in Spark",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "transparent",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "Only in the chat: the window is Spark already."
+      }
+    },
+    {
+      "id": "pc_said",
+      "type": "Text",
+      "label": "What the engine said",
+      "x": 100,
+      "y": 1000,
+      "parent": "pc_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--flag-foreground)"
+      }
+    },
+    {
+      "id": "pc_strip",
+      "type": "Group",
+      "label": "The covers",
+      "x": 100,
+      "y": 1120,
+      "parent": "pc_root",
+      "children": [
+        "pc_thumbs",
+        "pc_add_btn",
+        "pc_remove_btn"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-3)",
+        "rowGap": "var(--space-3)"
+      }
+    },
+    {
+      "id": "pc_thumbs",
+      "type": "For Each",
+      "label": "One per cover",
+      "x": 160,
+      "y": 1240,
+      "parent": "pc_strip",
+      "parameters": {
+        "template": "/Panel/CoverThumb"
+      }
+    },
+    {
+      "id": "pc_add_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Add a cover",
+      "x": 160,
+      "y": 1360,
+      "parent": "pc_strip",
+      "parameters": {
+        "label": "Add a cover",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--foreground)",
+        "borderStyle": "dashed",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-strong)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 13,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "A copy of the one being composed, to change one thing: YouTube's Test & Compare tries up to 3."
+      }
+    },
+    {
+      "id": "pc_remove_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Remove this one",
+      "x": 160,
+      "y": 1480,
+      "parent": "pc_strip",
+      "parameters": {
+        "label": "Remove this one",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "fontSize": 13,
+        "mounted": false
+      }
+    },
+    {
+      "id": "pc_stage",
+      "type": "Group",
+      "label": "The stage",
+      "x": 100,
+      "y": 1600,
+      "parent": "pc_root",
+      "children": [
+        "pc_scaler"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 380,
+          "unit": "px"
+        },
+        "flexDirection": "none",
+        "clip": true,
+        "borderRadius": "var(--radius-md)",
+        "backgroundColor": "var(--muted)"
+      },
+      "metadata": {
+        "comment": "As wide as the panel, and 16:9: the cover inside is always 1280×720, scaled to fit, so the drag knows the scale."
+      }
+    },
+    {
+      "id": "pc_scaler",
+      "type": "Group",
+      "label": "Scaled to the stage",
+      "x": 160,
+      "y": 1720,
+      "parent": "pc_stage",
+      "children": [
+        "pc_cover"
+      ],
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 1280,
+          "unit": "px"
+        },
+        "height": {
+          "value": 720,
+          "unit": "px"
+        },
+        "transformScale": 0.5,
+        "transformOriginX": {
+          "value": 0,
+          "unit": "%"
+        },
+        "transformOriginY": {
+          "value": 0,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "pc_cover",
+      "type": "/Cover/Cover",
+      "label": "The cover being composed",
+      "x": 220,
+      "y": 1840,
+      "parent": "pc_scaler",
+      "parameters": {
+        "editable": true
+      }
+    },
+    {
+      "id": "pc_tip",
+      "type": "Text",
+      "label": "How to move a part",
+      "x": 100,
+      "y": 1960,
+      "parent": "pc_root",
+      "parameters": {
+        "text": "Drag the lines, the pill, the screen or the face to move them. Draw them when it looks right.",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "pc_controls",
+      "type": "net.noodl.visual.columns",
+      "label": "Words and sizes",
+      "x": 100,
+      "y": 2080,
+      "parent": "pc_root",
+      "children": [
+        "pc_left",
+        "pc_right"
+      ],
+      "parameters": {
+        "layoutString": "1 1",
+        "marginX": {
+          "value": 24,
+          "unit": "px"
+        },
+        "marginY": {
+          "value": 16,
+          "unit": "px"
+        },
+        "smallBreakpoint": {
+          "value": 560,
+          "unit": "px"
+        },
+        "smallLayout": "1"
+      }
+    },
+    {
+      "id": "pc_left",
+      "type": "Group",
+      "label": "The words, the look, the moments",
+      "x": 160,
+      "y": 2200,
+      "parent": "pc_controls",
+      "children": [
+        "pc_words"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)"
+      }
+    },
+    {
+      "id": "pc_words",
+      "type": "For Each",
+      "label": "One per control",
+      "x": 220,
+      "y": 2320,
+      "parent": "pc_left",
+      "parameters": {
+        "template": "/Panel/Control"
+      }
+    },
+    {
+      "id": "pc_right",
+      "type": "Group",
+      "label": "The sizes",
+      "x": 160,
+      "y": 2440,
+      "parent": "pc_controls",
+      "children": [
+        "pc_sizes"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)"
+      }
+    },
+    {
+      "id": "pc_sizes",
+      "type": "For Each",
+      "label": "One per control",
+      "x": 220,
+      "y": 2560,
+      "parent": "pc_right",
+      "parameters": {
+        "template": "/Panel/Control"
+      }
+    },
+    {
+      "id": "pc_in",
+      "type": "Component Inputs",
+      "label": "The project",
+      "x": 520,
+      "y": 40,
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "pc_read",
+      "type": "JavaScriptFunction",
+      "label": "Read the covers",
+      "x": 520,
+      "y": 160,
+      "parameters": {
+        "functionScript": "// The project's covers, from the engine, into this composer's own object: those in cover.json, or a blank one to start from.\nif (!Inputs.shown || !Inputs.engine || !Inputs.slug) return;\nconst base = Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug);\nOutputs.inChat = Boolean(window.sparkHost);\nlet found;\ntry {\n  const res = await fetch(base + '/cover?token=' + Inputs.token);\n  found = await res.json();\n  if (!res.ok) throw new Error(found.error);\n} catch (e) {\n  Outputs.said = 'Spark did not answer (' + e.message + '): is it open?';\n  return;\n}\nconst o = Component.Object;\no.base = base;\no.token = Inputs.token;\no.slug = Inputs.slug;\no.covers = found.covers.length ? found.covers : [found.blank];\no.blank = found.blank;\no.places = found.places;\no.duration = found.duration;\no.camera = found.camera;\no.drawn = found.drawn;\no.at = 0;\no.changed = false;\no.fresh = found.covers.length === 0;\nOutputs.said = '';\nOutputs.loaded();"
+      },
+      "ports": [
+        {
+          "name": "in-shown",
+          "displayName": "shown",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-loaded",
+          "displayName": "loaded",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-inChat",
+          "displayName": "inChat",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pc_view",
+      "type": "JavaScriptFunction",
+      "label": "The covers as the composer shows them",
+      "x": 520,
+      "y": 280,
+      "parameters": {
+        "functionScript": "// From this composer's object: the cover on the stage (its frames from the recording), the row of covers, and the controls with their values.\nconst o = Component.Object;\nif (!o.covers) return;\nconst frame = (source, at, width) => o.base + '/frame?t=' + at.t + '&source=' + source + (at.crop ? '&crop=' + at.crop.join(',') : '') + '&width=' + width + '&token=' + o.token;\nconst drawn = (c) => ({ ...c, screenUrl: frame('screen', c.screen, 1280), faceUrl: c.face ? frame('camera', c.face, 720) : '' });\nconst c = o.covers[o.at];\nconst L = c.layout;\nconst end = Math.floor(o.duration * 10) / 10;\nconst count = o.covers.length;\nOutputs.title = 'Covers for ' + o.slug;\nOutputs.cover = drawn(c);\nOutputs.thumbs = o.covers.map((x, i) => ({ id: 'c' + i, cover: drawn(x), name: 'Cover ' + (i + 1), ring: i === o.at ? 'var(--primary)' : 'var(--border)' }));\nOutputs.canAdd = count < 3;\nOutputs.canRemove = count > 1;\nOutputs.words = [\n  { id: 'top', label: 'Top line', kind: 'text', text: c.top, hint: c.top.length + ' / 60' },\n  { id: 'bottom', label: 'Big line', kind: 'text', text: c.bottom, hint: '*a word* is yellow · ' + c.bottom.length + ' / 40' },\n  { id: 'pill', label: 'Pill', kind: 'text', text: c.pill, hint: c.pill.length + ' / 30' },\n  { id: 'template', label: 'Look', kind: 'choice', value: c.template, options: [{ Label: 'Card: the screen on a tilted card', Value: 'card' }, { Label: 'Full: the screen fills the cover', Value: 'full' }] },\n  ...(o.camera ? [{ id: 'face.on', label: 'The face', kind: 'toggle', checked: Boolean(c.face) }] : []),\n  { id: 'screen.t', label: 'The screen at', kind: 'moment', unit: 'time', value: c.screen.t, min: 0, max: end, step: 0.5 },\n  ...(c.face ? [{ id: 'face.t', label: 'The face at', kind: 'moment', unit: 'time', value: c.face.t, min: 0, max: end, step: 0.5 }] : [])\n];\nOutputs.sizes = [\n  { id: 'layout.bottom.size', label: 'Big line size', kind: 'slider', unit: ' px', value: L.bottom.size, min: 24, max: 200, step: 1 },\n  { id: 'layout.top.size', label: 'Top line size', kind: 'slider', unit: ' px', value: L.top.size, min: 16, max: 120, step: 1 },\n  { id: 'layout.pill.size', label: 'Pill size', kind: 'slider', unit: ' px', value: L.pill.size, min: 12, max: 60, step: 1 },\n  { id: 'screen.size', label: 'Screen width', kind: 'slider', unit: ' px', value: L.screen.w, min: 200, max: 1600, step: 10 },\n  { id: 'layout.screen.rotate', label: 'Screen tilt', kind: 'slider', unit: 'deg', value: L.screen.rotate, min: -15, max: 15, step: 0.5 },\n  ...(c.face ? [{ id: 'face.size', label: 'Face width', kind: 'slider', unit: ' px', value: L.face.w, min: 160, max: 1000, step: 10 }] : [])\n];\nOutputs.status = o.changed ? 'Changed, not drawn yet: Draw them saves them.'\n  : o.fresh ? 'No covers yet: this one starts from the screen 30% in.'\n  : count + ' cover' + (count === 1 ? '' : 's') + (o.drawn.length ? ', drawn' : ', not drawn yet') + '.';"
+      },
+      "ports": [
+        {
+          "name": "out-title",
+          "displayName": "title",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-cover",
+          "displayName": "cover",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-thumbs",
+          "displayName": "thumbs",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canAdd",
+          "displayName": "canAdd",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canRemove",
+          "displayName": "canRemove",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-words",
+          "displayName": "words",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-sizes",
+          "displayName": "sizes",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-status",
+          "displayName": "status",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pc_change",
+      "type": "JavaScriptFunction",
+      "label": "Change the cover",
+      "x": 520,
+      "y": 400,
+      "parameters": {
+        "functionScript": "// A control changed: the cover being composed, changed to match. A moment waits for the slider to rest: each one is a frame read from the recording.\nconst o = Component.Object;\nif (!o.covers) return;\nconst field = Inputs.field;\nconst v = Inputs.value;\nif (field === 'screen.t' || field === 'face.t') {\n  const ticket = (this.ticket = (this.ticket || 0) + 1);\n  await new Promise((r) => setTimeout(r, 350));\n  if (ticket !== this.ticket) return;\n}\nconst was = o.covers[o.at];\nconst c = JSON.parse(JSON.stringify(was));\nconst L = c.layout;\nconst reset = () => (c.layout = JSON.parse(JSON.stringify(o.places[c.template][c.face ? 'face' : 'alone'])));\nconst most = { top: 60, bottom: 40, pill: 30 };\nif (field in most) c[field] = String(v).slice(0, most[field]);\nelse if (field === 'template') {\n  c.template = v === 'full' ? 'full' : 'card';\n  if (c.template !== was.template) reset();\n} else if (field === 'face.on') {\n  if (v && !c.face) c.face = o.faceWas || o.blank.face || { t: c.screen.t, crop: null };\n  if (!v && c.face) {\n    o.faceWas = c.face;\n    c.face = null;\n  }\n  if (Boolean(c.face) !== Boolean(was.face)) reset();\n} else if (field === 'screen.t') c.screen = { ...c.screen, t: Number(v) };\nelse if (field === 'face.t' && c.face) c.face = { ...c.face, t: Number(v) };\nelse if (field === 'screen.size' || field === 'face.size') {\n  // Wider and taller together, as the picture is.\n  const part = L[field.split('.')[0]];\n  const w = Number(v);\n  part.h = Math.max(40, Math.min(1080, Math.round((w * part.h) / part.w)));\n  part.w = w;\n} else if (field.startsWith('layout.')) {\n  const [, part, key] = field.split('.');\n  L[part][key] = Number(v);\n} else return;\n// A control saying back the value it was given (a text field filled when a cover is picked) is no change.\nif (JSON.stringify(c) === JSON.stringify(was)) return;\no.covers = o.covers.map((x, i) => (i === o.at ? c : x));\no.changed = true;\nOutputs.changed();",
+        "runOnChange-in-field": false,
+        "runOnChange-in-value": false
+      },
+      "ports": [
+        {
+          "name": "in-field",
+          "displayName": "field",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-value",
+          "displayName": "value",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pc_moved",
+      "type": "JavaScriptFunction",
+      "label": "Moved on the stage",
+      "x": 520,
+      "y": 520,
+      "parameters": {
+        "functionScript": "// A part was dragged and let go: the cover being composed takes the layout the stage says.\nconst o = Component.Object;\nif (!o.covers || !Inputs.layout) return;\no.covers = o.covers.map((x, i) => (i === o.at ? { ...x, layout: Inputs.layout } : x));\no.changed = true;\nOutputs.changed();",
+        "runOnChange-in-layout": false
+      },
+      "ports": [
+        {
+          "name": "in-layout",
+          "displayName": "layout",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pc_pick",
+      "type": "JavaScriptFunction",
+      "label": "Pick a cover",
+      "x": 520,
+      "y": 640,
+      "parameters": {
+        "functionScript": "// A cover in the row was clicked: it is the one on the stage now.\nconst o = Component.Object;\nconst i = Number(String(Inputs.id).slice(1));\nif (!o.covers || !(i >= 0 && i < o.covers.length)) return;\no.at = i;\nOutputs.picked();",
+        "runOnChange-in-id": false
+      },
+      "ports": [
+        {
+          "name": "in-id",
+          "displayName": "id",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-picked",
+          "displayName": "picked",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pc_add",
+      "type": "JavaScriptFunction",
+      "label": "Add a cover",
+      "x": 520,
+      "y": 760,
+      "parameters": {
+        "functionScript": "// A copy of the cover on the stage, to change one thing of it.\nconst o = Component.Object;\nif (!o.covers || o.covers.length >= 3) return;\no.covers = [...o.covers, JSON.parse(JSON.stringify(o.covers[o.at]))];\no.at = o.covers.length - 1;\no.changed = true;\nOutputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pc_remove",
+      "type": "JavaScriptFunction",
+      "label": "Remove this cover",
+      "x": 520,
+      "y": 880,
+      "parameters": {
+        "functionScript": "// The cover on the stage taken out; the one before it shown.\nconst o = Component.Object;\nif (!o.covers || o.covers.length < 2) return;\no.covers = o.covers.filter((x, i) => i !== o.at);\no.at = Math.max(0, o.at - 1);\no.changed = true;\nOutputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pc_draw",
+      "type": "JavaScriptFunction",
+      "label": "Draw them, and tell Claude",
+      "x": 520,
+      "y": 1000,
+      "parameters": {
+        "functionScript": "// Saved as cover.json and drawn by the engine (this same Cover component, at 1280×720); then Claude is told what the creator made.\nconst o = Component.Object;\nif (!o.covers) return;\nOutputs.idle = false;\nOutputs.said = 'Drawing the covers…';\nconst variants = o.covers.map(({ template, top, bottom, pill, screen, face, layout }) => ({ template, top, bottom, pill, screen, face, layout }));\nconst engine = o.base.split('/projects/')[0];\nlet job;\ntry {\n  const res = await fetch(o.base + '/cover?token=' + o.token, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ variants }) });\n  const r = await res.json();\n  if (!res.ok) throw new Error(r.error);\n  job = r.job;\n  for (let i = 0; i < 240 && !['done', 'failed', 'cancelled'].includes(job.state); i++) {\n    await new Promise((wait) => setTimeout(wait, 500));\n    job = await (await fetch(engine + '/jobs/' + job.id + '?token=' + o.token)).json();\n  }\n} catch (e) {\n  Outputs.idle = true;\n  Outputs.said = 'Not drawn: ' + e.message;\n  return;\n}\nOutputs.idle = true;\nif (job.state !== 'done') {\n  Outputs.said = 'Not drawn: ' + (job.error || 'it is still drawing');\n  return;\n}\no.changed = false;\no.fresh = false;\no.drawn = (job.outputs || []).map((p) => p.split('/').pop());\nOutputs.said = 'Drawn: ' + o.drawn.join(', ') + '.';\nconst each = o.covers.map((c, i) => 'cover ' + (i + 1) + ' (' + c.template + '): top \"' + c.top + '\", big \"' + c.bottom + '\", pill \"' + c.pill + '\", the screen at ' + c.screen.t + ' s' + (c.face ? ', the face at ' + c.face.t + ' s' : ', no face')).join('; ');\nif (window.sparkHost) window.sparkHost.tell('The creator composed the covers of \"' + o.slug + '\" in the composer in the chat and drew them (' + o.drawn.join(', ') + '): ' + each + '. Where each part sits is in cover.json; make_cover again would replace their work, so ask first.');\nOutputs.drawnNow();"
+      },
+      "ports": [
+        {
+          "name": "out-drawnNow",
+          "displayName": "drawnNow",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-idle",
+          "displayName": "idle",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pc_open",
+      "type": "JavaScriptFunction",
+      "label": "Open the project in Spark",
+      "x": 520,
+      "y": 1120,
+      "parameters": {
+        "functionScript": "const o = Component.Object;\nif (window.sparkHost && o.slug) window.sparkHost.open(o.slug);"
+      }
+    },
+    {
+      "id": "pc_scale",
+      "type": "Expression",
+      "label": "The cover's scale on the stage",
+      "x": 520,
+      "y": 1240,
+      "parameters": {
+        "expression": "wide / 1280"
+      }
+    },
+    {
+      "id": "pc_tall",
+      "type": "Expression",
+      "label": "The stage at 16:9",
+      "x": 520,
+      "y": 1360,
+      "parameters": {
+        "expression": "wide * 9 / 16"
+      }
+    }
+  ],
+  "visualRoots": [
+    "pc_root"
+  ]
+}

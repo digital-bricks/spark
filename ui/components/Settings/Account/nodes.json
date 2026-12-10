@@ -1,0 +1,187 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "d91a6f5d-3a00-553f-8117-33003018d1fc",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ac_section",
+      "type": "/Settings/Section",
+      "label": "This Mac",
+      "parameters": {
+        "title": "This Mac",
+        "note": "Spark has no account: your recordings and settings stay on this computer."
+      },
+      "children": [
+        "ac_meter",
+        "ac_claude"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ac_meter",
+      "type": "Group",
+      "label": "Minutes this month",
+      "parent": "ac_section",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "maxWidth": {
+          "value": 360,
+          "unit": "px"
+        },
+        "flexDirection": "column",
+        "rowGap": "var(--space-1-5)"
+      },
+      "children": [
+        "ac_meter_row"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "ac_meter_row",
+      "type": "Group",
+      "label": "Label and count",
+      "parent": "ac_meter",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "justifyContent": "space-between"
+      },
+      "children": [
+        "ac_meter_label",
+        "ac_meter_count"
+      ],
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "ac_meter_label",
+      "type": "Text",
+      "label": "Transcribed this month",
+      "parent": "ac_meter_row",
+      "parameters": {
+        "text": "Transcribed this month",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 220,
+      "y": 400
+    },
+    {
+      "id": "ac_meter_count",
+      "type": "Text",
+      "label": "Minutes this month",
+      "parent": "ac_meter_row",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "fontFamily": "var(--font-mono)",
+        "sizeMode": "contentSize"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "ac_claude",
+      "type": "Group",
+      "label": "Claude Desktop",
+      "parent": "ac_section",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)"
+      },
+      "children": [
+        "ac_dot",
+        "ac_claude_text"
+      ],
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "ac_dot",
+      "type": "Group",
+      "label": "Connected dot",
+      "parent": "ac_claude",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 8,
+          "unit": "px"
+        },
+        "height": {
+          "value": 8,
+          "unit": "px"
+        },
+        "borderRadius": "var(--radius-full)",
+        "backgroundColor": "var(--faint-foreground)"
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "ac_claude_text",
+      "type": "Text",
+      "label": "Claude Desktop state",
+      "parent": "ac_claude",
+      "parameters": {
+        "text": "Claude Desktop",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 1120
+    },
+    {
+      "id": "ac_read",
+      "type": "JavaScriptFunction",
+      "label": "Read the minutes and Claude",
+      "parameters": {
+        "functionScript": "const ask = (path) => fetch(Noodl.Variables.engineUrl + path + 'token=' + Noodl.Variables.engineToken).then((r) => r.json());\nlet projects, status;\ntry {\n  [projects, status] = await Promise.all([ask('/projects?'), ask('/status?')]);\n} catch (e) {\n  Outputs.minutes = '';\n  return;\n}\nconst month = new Date().toISOString().slice(0, 7);\nlet recorded = 0;\nfor (const p of projects || []) {\n  const rec = p.summary && p.summary.recording;\n  if (rec && new Date(p.modified * 1000).toISOString().slice(0, 7) === month) recorded += rec.duration;\n}\nOutputs.minutes = Math.round(recorded / 60) + ' min';\nconst seen = status && status.mcp_last_seen;\nconst ago = seen ? status.now - seen : null;\nOutputs.claudeText = ago === null ? 'Claude Desktop: not connected yet' : ago < 600 ? 'Claude Desktop connected' : 'Claude Desktop: last seen ' + Math.round(ago / 60) + ' min ago';\nOutputs.claudeColor = ago !== null && ago < 600 ? 'var(--live)' : 'var(--faint-foreground)';"
+      },
+      "metadata": {
+        "comment": "Runs once at load. The minutes are the recordings of this month's projects, as the projects page counted them before phase 2."
+      },
+      "x": 470,
+      "y": 520,
+      "ports": [
+        {
+          "name": "out-minutes",
+          "plug": "output",
+          "type": "*",
+          "displayName": "minutes",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-claudeText",
+          "plug": "output",
+          "type": "*",
+          "displayName": "claudeText",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-claudeColor",
+          "plug": "output",
+          "type": "*",
+          "displayName": "claudeColor",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "ac_section"
+  ]
+}

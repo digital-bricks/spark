@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "a241c3b6-db11-5edc-86bf-47d416acab3d",
+  "name": "SidePanel",
+  "path": "/Project/SidePanel",
+  "type": "visual",
+  "created": "2026-10-25T21:31:33.096Z",
+  "modified": "2026-10-25T21:31:33.096Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Project page's side panel: the jobs run on the project, with a dot lit while one works, then its flags."
+}

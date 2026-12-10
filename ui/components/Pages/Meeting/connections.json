@@ -1,0 +1,619 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "18259732-e0bd-5744-8c8e-4080f2f09c1c",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "mg_back",
+      "fromProperty": "onClick",
+      "toId": "mg_to_meetings",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "mg_engine_url",
+      "fromProperty": "value",
+      "toId": "mg_feed",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mg_engine_token",
+      "fromProperty": "value",
+      "toId": "mg_feed",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mg_params",
+      "fromProperty": "pm-slug",
+      "toId": "mg_feed",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "mg_engine_url",
+      "fromProperty": "value",
+      "toId": "mg_lines",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mg_engine_token",
+      "fromProperty": "value",
+      "toId": "mg_lines",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mg_params",
+      "fromProperty": "pm-slug",
+      "toId": "mg_lines",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "mg_feed",
+      "fromProperty": "out-key",
+      "toId": "mg_lines",
+      "toProperty": "in-key"
+    },
+    {
+      "fromId": "mg_screen",
+      "fromProperty": "didMount",
+      "toId": "mg_every",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "mg_screen",
+      "fromProperty": "didMount",
+      "toId": "mg_feed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_screen",
+      "fromProperty": "willUnmount",
+      "toId": "mg_every",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "mg_every",
+      "fromProperty": "tick",
+      "toId": "mg_feed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_feed",
+      "fromProperty": "out-down",
+      "toId": "mg_offline",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mg_feed",
+      "fromProperty": "out-meeting",
+      "toId": "mg_view",
+      "toProperty": "in-meeting"
+    },
+    {
+      "fromId": "mg_feed",
+      "fromProperty": "out-proposals",
+      "toId": "mg_view",
+      "toProperty": "in-proposals"
+    },
+    {
+      "fromId": "mg_lines",
+      "fromProperty": "out-transcript",
+      "toId": "mg_view",
+      "toProperty": "in-transcript"
+    },
+    {
+      "fromId": "mg_lines",
+      "fromProperty": "out-proposer",
+      "toId": "mg_view",
+      "toProperty": "in-proposer"
+    },
+    {
+      "fromId": "mg_engine_url",
+      "fromProperty": "value",
+      "toId": "mg_view",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mg_engine_token",
+      "fromProperty": "value",
+      "toId": "mg_view",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-title",
+      "toId": "mg_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mg_engine_url",
+      "fromProperty": "value",
+      "toId": "mg_go",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mg_engine_token",
+      "fromProperty": "value",
+      "toId": "mg_go",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mg_params",
+      "fromProperty": "pm-slug",
+      "toId": "mg_go",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "mg_transcribe",
+      "fromProperty": "onClick",
+      "toId": "mg_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_go",
+      "fromProperty": "out-started",
+      "toId": "mg_feed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_tab_v",
+      "fromProperty": "click",
+      "toId": "mg_show_v",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "mg_tab_v",
+      "fromProperty": "click",
+      "toId": "mg_show_p",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_v",
+      "fromProperty": "click",
+      "toId": "mg_show_t",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_v",
+      "fromProperty": "click",
+      "toId": "mg_show_s",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_p",
+      "fromProperty": "click",
+      "toId": "mg_show_p",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "mg_tab_p",
+      "fromProperty": "click",
+      "toId": "mg_show_v",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_p",
+      "fromProperty": "click",
+      "toId": "mg_show_t",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_p",
+      "fromProperty": "click",
+      "toId": "mg_show_s",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_t",
+      "fromProperty": "click",
+      "toId": "mg_show_t",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "mg_tab_t",
+      "fromProperty": "click",
+      "toId": "mg_show_v",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_t",
+      "fromProperty": "click",
+      "toId": "mg_show_p",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_t",
+      "fromProperty": "click",
+      "toId": "mg_show_s",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_s",
+      "fromProperty": "click",
+      "toId": "mg_show_s",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "mg_tab_s",
+      "fromProperty": "click",
+      "toId": "mg_show_v",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_s",
+      "fromProperty": "click",
+      "toId": "mg_show_p",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_tab_s",
+      "fromProperty": "click",
+      "toId": "mg_show_t",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "mg_show_v",
+      "fromProperty": "state",
+      "toId": "mg_tab_v",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "mg_show_p",
+      "fromProperty": "state",
+      "toId": "mg_tab_p",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "mg_show_t",
+      "fromProperty": "state",
+      "toId": "mg_tab_t",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "mg_show_s",
+      "fromProperty": "state",
+      "toId": "mg_tab_s",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-voicesTab",
+      "toId": "mg_tab_v",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-proposalsTab",
+      "toId": "mg_tab_p",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "mg_show_v",
+      "fromProperty": "state",
+      "toId": "mg_voices",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-voices",
+      "toId": "mg_voices",
+      "toProperty": "voices"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-how",
+      "toId": "mg_voices",
+      "toProperty": "how"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-noVoices",
+      "toId": "mg_voices",
+      "toProperty": "noVoices"
+    },
+    {
+      "fromId": "mg_voices",
+      "fromProperty": "changed",
+      "toId": "mg_feed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_voices",
+      "fromProperty": "changed",
+      "toId": "mg_lines",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_show_p",
+      "fromProperty": "state",
+      "toId": "mg_proposals",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-items",
+      "toId": "mg_proposals",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-counts",
+      "toId": "mg_proposals",
+      "toProperty": "counts"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-canPropose",
+      "toId": "mg_proposals",
+      "toProperty": "canPropose"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-proposeLabel",
+      "toId": "mg_proposals",
+      "toProperty": "proposeLabel"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-proposeNote",
+      "toId": "mg_proposals",
+      "toProperty": "proposeNote"
+    },
+    {
+      "fromId": "mg_engine_url",
+      "fromProperty": "value",
+      "toId": "mg_proposals",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mg_engine_token",
+      "fromProperty": "value",
+      "toId": "mg_proposals",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mg_params",
+      "fromProperty": "pm-slug",
+      "toId": "mg_proposals",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "mg_proposals",
+      "fromProperty": "changed",
+      "toId": "mg_feed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_show_t",
+      "fromProperty": "state",
+      "toId": "mg_transcript",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-turns",
+      "toId": "mg_transcript",
+      "toProperty": "turns"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-noTurns",
+      "toId": "mg_transcript",
+      "toProperty": "noTurns"
+    },
+    {
+      "fromId": "mg_transcript",
+      "fromProperty": "changed",
+      "toId": "mg_feed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_transcript",
+      "fromProperty": "changed",
+      "toId": "mg_lines",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_show_s",
+      "fromProperty": "state",
+      "toId": "mg_summary_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-summary",
+      "toId": "mg_summary",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mg_engine_url",
+      "fromProperty": "value",
+      "toId": "mg_export",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mg_engine_token",
+      "fromProperty": "value",
+      "toId": "mg_export",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mg_params",
+      "fromProperty": "pm-slug",
+      "toId": "mg_export",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-exportedLine",
+      "toId": "mg_export",
+      "toProperty": "exportedLine"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-canClean",
+      "toId": "mg_export",
+      "toProperty": "canClean"
+    },
+    {
+      "fromId": "mg_export",
+      "fromProperty": "changed",
+      "toId": "mg_feed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_feed",
+      "fromProperty": "out-meeting",
+      "toId": "mg_part_view",
+      "toProperty": "in-meeting"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-meta",
+      "toId": "mg_part_view",
+      "toProperty": "in-meta"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-status",
+      "toId": "mg_part_view",
+      "toProperty": "in-status"
+    },
+    {
+      "fromId": "mg_view",
+      "fromProperty": "out-canTranscribe",
+      "toId": "mg_part_view",
+      "toProperty": "in-canTranscribe"
+    },
+    {
+      "fromId": "mg_engine_url",
+      "fromProperty": "value",
+      "toId": "mg_part_view",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mg_engine_token",
+      "fromProperty": "value",
+      "toId": "mg_part_view",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mg_part_view",
+      "fromProperty": "out-meta",
+      "toId": "mg_meta",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mg_part_view",
+      "fromProperty": "out-status",
+      "toId": "mg_status",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mg_part_view",
+      "fromProperty": "out-canTranscribe",
+      "toId": "mg_transcribe",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mg_part_view",
+      "fromProperty": "out-canPick",
+      "toId": "mg_part",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "mg_part_view",
+      "fromProperty": "out-audioUrl",
+      "toId": "mg_part",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "mg_part_view",
+      "fromProperty": "out-duration",
+      "toId": "mg_part",
+      "toProperty": "duration"
+    },
+    {
+      "fromId": "mg_engine_url",
+      "fromProperty": "value",
+      "toId": "mg_part",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mg_engine_token",
+      "fromProperty": "value",
+      "toId": "mg_part",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mg_params",
+      "fromProperty": "pm-slug",
+      "toId": "mg_part",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "mg_part",
+      "fromProperty": "started",
+      "toId": "mg_feed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_part_view",
+      "fromProperty": "out-project",
+      "toId": "mg_project",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "mg_part_view",
+      "fromProperty": "out-project",
+      "toId": "mg_project_save",
+      "toProperty": "in-was"
+    },
+    {
+      "fromId": "mg_project",
+      "fromProperty": "onTextChanged",
+      "toId": "mg_project_save",
+      "toProperty": "in-name"
+    },
+    {
+      "fromId": "mg_engine_url",
+      "fromProperty": "value",
+      "toId": "mg_project_save",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mg_engine_token",
+      "fromProperty": "value",
+      "toId": "mg_project_save",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mg_params",
+      "fromProperty": "pm-slug",
+      "toId": "mg_project_save",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "mg_project",
+      "fromProperty": "onEnter",
+      "toId": "mg_project_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_project",
+      "fromProperty": "onBlur",
+      "toId": "mg_project_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_project_save",
+      "fromProperty": "out-said",
+      "toId": "mg_project_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mg_project_save",
+      "fromProperty": "out-saved",
+      "toId": "mg_feed",
+      "toProperty": "run"
+    }
+  ]
+}

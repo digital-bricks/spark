@@ -1,0 +1,178 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "7d2ad676-b2ba-5277-88b3-9b804ad0f6e3",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "dc_decide",
+      "type": "Group",
+      "label": "Decision",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row"
+      },
+      "children": [
+        "dc_approve",
+        "dc_approved"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "dc_approve",
+      "type": "net.noodl.controls.button",
+      "label": "Approve this draft",
+      "parent": "dc_decide",
+      "parameters": {
+        "label": "Approve this draft",
+        "mounted": false,
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "metadata": {
+        "comment": "Only for a draft made from the cut as it stands: approving an older one would approve something else."
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "dc_approved",
+      "type": "Group",
+      "label": "Approved",
+      "parent": "dc_decide",
+      "parameters": {
+        "mounted": false,
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "borderRadius": "var(--radius-md)",
+        "backgroundColor": "var(--chip-done)"
+      },
+      "metadata": {
+        "comment": "Approving is the creator's yes: the final is rendered from this cut at once (the redesign's phase 4), as render_final would."
+      },
+      "children": [
+        "dc_approved_icon",
+        "dc_approved_text"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "dc_approved_icon",
+      "type": "net.noodl.visual.icon",
+      "label": "Tick",
+      "parent": "dc_approved",
+      "parameters": {
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-check",
+          "codeAsClass": true
+        },
+        "iconSize": 16,
+        "iconColor": "var(--chip-done-foreground)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "dc_approved_text",
+      "type": "Text",
+      "label": "Approved",
+      "parent": "dc_approved",
+      "parameters": {
+        "text": "Approved",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "color": "var(--chip-done-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "dc_in",
+      "type": "Component Inputs",
+      "label": "Can it be approved, and the project",
+      "ports": [
+        {
+          "name": "canApprove",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 400
+    },
+    {
+      "id": "dc_is_approved",
+      "type": "Switch",
+      "label": "Approved",
+      "x": 410,
+      "y": 280
+    },
+    {
+      "id": "dc_can_approve",
+      "type": "Expression",
+      "label": "Approve shown",
+      "parameters": {
+        "expression": "current && !approved"
+      },
+      "x": 410,
+      "y": 160
+    },
+    {
+      "id": "dc_final",
+      "type": "JavaScriptFunction",
+      "label": "Make the final",
+      "parameters": {
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "functionScript": "Outputs.said = 'Approved · making the final…';\ntry {\n  const r = await fetch(Inputs.engine + '/jobs?token=' + Inputs.token, { method: 'POST', headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ kind: 'render', args: { slug: Inputs.slug } }) });\n  const b = await r.json();\n  Outputs.said = r.ok ? 'Approved · the final is being made (Home and the project show how far)' : 'Approved, but the final was not started: ' + b.error;\n} catch (e) { Outputs.said = 'Approved, but Spark\\'s engine does not answer: the final was not started'; }"
+      },
+      "metadata": {
+        "comment": "POST /jobs {kind: render, args: {slug}}: the final from the cut as it stands, as Claude's render_final."
+      },
+      "x": 410,
+      "y": 520
+    }
+  ],
+  "visualRoots": [
+    "dc_decide"
+  ]
+}

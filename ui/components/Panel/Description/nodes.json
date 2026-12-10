@@ -1,0 +1,530 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "c7b03c61-1079-55dc-8c26-120aaea47bab",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pd_root",
+      "type": "Group",
+      "label": "Title and description",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "pd_head",
+        "pd_said",
+        "pd_rows",
+        "pd_desc_label",
+        "pd_desc",
+        "pd_chapters_label",
+        "pd_chapters"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "pd_head",
+      "type": "Group",
+      "label": "What this is, and what to do",
+      "x": 100,
+      "y": 160,
+      "parent": "pd_root",
+      "children": [
+        "pd_titles",
+        "pd_actions"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "justifyContent": "space-between",
+        "alignItems": "center",
+        "rowGap": "var(--space-2)",
+        "columnGap": "var(--space-3)"
+      }
+    },
+    {
+      "id": "pd_titles",
+      "type": "Group",
+      "label": "Title and state",
+      "x": 160,
+      "y": 280,
+      "parent": "pd_head",
+      "children": [
+        "pd_title",
+        "pd_status"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)"
+      }
+    },
+    {
+      "id": "pd_title",
+      "type": "Text",
+      "label": "Whose",
+      "x": 220,
+      "y": 400,
+      "parent": "pd_titles",
+      "parameters": {
+        "text": "For YouTube",
+        "sizeMode": "contentSize",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "pd_status",
+      "type": "Text",
+      "label": "Where it stands",
+      "x": 220,
+      "y": 520,
+      "parent": "pd_titles",
+      "parameters": {
+        "text": "",
+        "sizeMode": "contentSize",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "pd_actions",
+      "type": "Group",
+      "label": "Actions",
+      "x": 160,
+      "y": 640,
+      "parent": "pd_head",
+      "children": [
+        "pd_save_btn",
+        "pd_open_btn"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-2-5)",
+        "rowGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "pd_save_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Save",
+      "x": 220,
+      "y": 760,
+      "parent": "pd_actions",
+      "parameters": {
+        "label": "Save",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "enabled": false
+      }
+    },
+    {
+      "id": "pd_open_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Open in Spark",
+      "x": 220,
+      "y": 880,
+      "parent": "pd_actions",
+      "parameters": {
+        "label": "Open in Spark",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "transparent",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      }
+    },
+    {
+      "id": "pd_said",
+      "type": "Text",
+      "label": "What the engine said",
+      "x": 100,
+      "y": 1000,
+      "parent": "pd_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--flag-foreground)"
+      }
+    },
+    {
+      "id": "pd_rows",
+      "type": "For Each",
+      "label": "The title and the tags",
+      "x": 100,
+      "y": 1120,
+      "parent": "pd_root",
+      "parameters": {
+        "template": "/Panel/Control"
+      }
+    },
+    {
+      "id": "pd_desc_label",
+      "type": "Text",
+      "label": "Description",
+      "x": 100,
+      "y": 1240,
+      "parent": "pd_root",
+      "parameters": {
+        "text": "Description",
+        "fontSize": 13,
+        "fontWeight": "var(--font-medium)",
+        "marginBottom": {
+          "value": -8,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "id": "pd_desc",
+      "type": "net.noodl.controls.textinput",
+      "label": "The description",
+      "x": 100,
+      "y": 1360,
+      "parent": "pd_root",
+      "parameters": {
+        "type": "textArea",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 220,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "runOnChange-startValue": true
+      },
+      "metadata": {
+        "comment": "{chapters} stands where the engine writes the chapters, as YouTube wants them."
+      }
+    },
+    {
+      "id": "pd_chapters_label",
+      "type": "Text",
+      "label": "Chapters",
+      "x": 100,
+      "y": 1480,
+      "parent": "pd_root",
+      "parameters": {
+        "text": "Chapters",
+        "fontSize": 13,
+        "fontWeight": "var(--font-medium)",
+        "marginBottom": {
+          "value": -8,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "id": "pd_chapters",
+      "type": "For Each",
+      "label": "One per chapter",
+      "x": 100,
+      "y": 1600,
+      "parent": "pd_root",
+      "parameters": {
+        "template": "/Panel/Control"
+      }
+    },
+    {
+      "id": "pd_in",
+      "type": "Component Inputs",
+      "label": "The project",
+      "x": 480,
+      "y": 40,
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "pd_read",
+      "type": "JavaScriptFunction",
+      "label": "Read the description",
+      "x": 480,
+      "y": 160,
+      "parameters": {
+        "functionScript": "// What write_metadata saved, from the engine, into this panel's own object.\nif (!Inputs.shown || !Inputs.engine || !Inputs.slug) return;\nconst base = Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug);\nOutputs.inChat = Boolean(window.sparkHost);\nconst o = Component.Object;\no.base = base;\no.token = Inputs.token;\no.slug = Inputs.slug;\ntry {\n  const res = await fetch(base + '/metadata?token=' + Inputs.token);\n  const m = await res.json();\n  if (res.status === 404) {\n    o.meta = { title: '', description: '', tags: [], chapters: [] };\n    o.stale = false;\n    o.none = true;\n  } else if (!res.ok) throw new Error(m.error);\n  else {\n    o.meta = { title: m.title, description: m.description, tags: m.tags, chapters: m.chapters.map((c) => ({ title: c.title, at: c.at })) };\n    o.stale = m.stale;\n    o.none = false;\n  }\n} catch (e) {\n  Outputs.said = 'Spark did not answer (' + e.message + '): is it open?';\n  return;\n}\no.changed = false;\nOutputs.said = '';\nOutputs.loaded();"
+      },
+      "ports": [
+        {
+          "name": "in-shown",
+          "displayName": "shown",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-loaded",
+          "displayName": "loaded",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-inChat",
+          "displayName": "inChat",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pd_view",
+      "type": "JavaScriptFunction",
+      "label": "The description as the panel shows it",
+      "x": 480,
+      "y": 280,
+      "parameters": {
+        "functionScript": "// From this panel's object: the fields with their counts against YouTube's limits.\nconst o = Component.Object;\nif (!o.meta) return;\nconst m = o.meta;\nconst stamp = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nconst tags = m.tags.join(', ');\nOutputs.title = 'For YouTube: ' + o.slug;\nOutputs.description = m.description;\nOutputs.rows = [\n  { id: 'title', label: 'Title', kind: 'text', text: m.title, hint: m.title.length + ' / 100' },\n  { id: 'tags', label: 'Tags, between commas', kind: 'text', text: tags, hint: tags.length + ' / 500' }\n];\nOutputs.chapters = m.chapters.map((c, i) => ({ id: 'ch' + i, label: stamp(c.at), kind: 'text', text: c.title, hint: '' }));\nOutputs.hasChapters = m.chapters.length > 0;\nOutputs.status = o.changed ? 'Changed, not saved: Save checks it against YouTube\\'s rules.'\n  : o.none ? 'Nothing written yet: write it here, or ask Claude.'\n  : o.stale ? 'Saved, but the cut has changed since: the chapters may be at the wrong moments.'\n  : 'Saved: description.txt is ready to paste.';\nOutputs.canSave = Boolean(o.changed) && !o.saving;"
+      },
+      "ports": [
+        {
+          "name": "out-title",
+          "displayName": "title",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-description",
+          "displayName": "description",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-rows",
+          "displayName": "rows",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-chapters",
+          "displayName": "chapters",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-hasChapters",
+          "displayName": "hasChapters",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-status",
+          "displayName": "status",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canSave",
+          "displayName": "canSave",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pd_change",
+      "type": "JavaScriptFunction",
+      "label": "Change a field",
+      "x": 480,
+      "y": 400,
+      "parameters": {
+        "functionScript": "// The title, the tags or a chapter's title was changed.\nconst o = Component.Object;\nif (!o.meta) return;\nconst m = { ...o.meta, chapters: o.meta.chapters.map((c) => ({ ...c })) };\nconst field = String(Inputs.field);\nconst v = Inputs.value == null ? '' : String(Inputs.value);\nif (field === 'title') m.title = v;\nelse if (field === 'tags') m.tags = v.split(',').map((t) => t.trim()).filter(Boolean);\nelse if (field.startsWith('ch') && m.chapters[Number(field.slice(2))]) m.chapters[Number(field.slice(2))].title = v;\nelse return;\nif (JSON.stringify(m) === JSON.stringify(o.meta)) return; // a field saying back what it was given\no.meta = m;\no.changed = true;\nOutputs.changed();",
+        "runOnChange-in-field": false,
+        "runOnChange-in-value": false
+      },
+      "ports": [
+        {
+          "name": "in-field",
+          "displayName": "field",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-value",
+          "displayName": "value",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pd_change_desc",
+      "type": "JavaScriptFunction",
+      "label": "Change the description",
+      "x": 480,
+      "y": 520,
+      "parameters": {
+        "functionScript": "const o = Component.Object;\nif (!o.meta || Inputs.text == null || Inputs.text === o.meta.description) return;\no.meta = { ...o.meta, description: String(Inputs.text) };\no.changed = true;\nOutputs.changed();",
+        "runOnChange-in-text": false
+      },
+      "ports": [
+        {
+          "name": "in-text",
+          "displayName": "text",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pd_save",
+      "type": "JavaScriptFunction",
+      "label": "Save, and tell Claude",
+      "x": 480,
+      "y": 640,
+      "parameters": {
+        "functionScript": "// The engine checks it against YouTube's rules and writes metadata.json and description.txt; what it refuses is said here.\nconst o = Component.Object;\nif (!o.meta || o.saving) return;\nconst m = o.meta;\no.saving = true;\nOutputs.redraw();\nlet r;\ntry {\n  const res = await fetch(o.base + '/metadata?token=' + o.token, {\n    method: 'POST', headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ title: m.title, description: m.description, tags: m.tags, chapters: m.chapters })\n  });\n  r = await res.json();\n  if (!res.ok) throw new Error(r.error);\n} catch (e) {\n  o.saving = false;\n  Outputs.said = 'Not saved: ' + e.message;\n  Outputs.redraw();\n  return;\n}\no.saving = false;\no.changed = false;\no.none = false;\no.stale = false;\nOutputs.said = 'Saved, ' + r.description_bytes + ' bytes with the chapters written in.';\nif (window.sparkHost) window.sparkHost.tell('The creator edited the YouTube text of \"' + o.slug + '\" in the panel in the chat and saved it (description.txt). Title: ' + m.title + '. Tags: ' + m.tags.join(', ') + '. Chapters: ' + r.chapters.join(' | ') + '. Description:\\n' + m.description);\nOutputs.redraw();"
+      },
+      "ports": [
+        {
+          "name": "out-redraw",
+          "displayName": "redraw",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pd_open",
+      "type": "JavaScriptFunction",
+      "label": "Open the project in Spark",
+      "x": 480,
+      "y": 760,
+      "parameters": {
+        "functionScript": "const o = Component.Object;\nif (window.sparkHost && o.slug) window.sparkHost.open(o.slug);"
+      }
+    }
+  ],
+  "visualRoots": [
+    "pd_root"
+  ]
+}

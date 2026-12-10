@@ -1,0 +1,340 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "1ba3cdc1-6844-5636-8d1a-aa31499a6946",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "cd_root",
+      "type": "Group",
+      "label": "Drawer",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "cd_head",
+        "cd_attached",
+        "cd_ask",
+        "cd_send",
+        "cd_said",
+        "cd_conn",
+        "cd_work_title",
+        "cd_work"
+      ],
+      "parameters": {
+        "position": "fixed",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 380,
+          "unit": "px"
+        },
+        "height": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-5)",
+        "paddingLeft": "var(--space-5)",
+        "paddingRight": "var(--space-5)",
+        "backgroundColor": "var(--surface)",
+        "borderLeftStyle": "solid",
+        "borderLeftWidth": "var(--border-1)",
+        "borderLeftColor": "var(--border)",
+        "zIndex": 50,
+        "mounted": false,
+        "styleCss": "box-sizing: border-box; overflow-y: auto; box-shadow: -12px 0 32px rgba(0,0,0,0.35)",
+        "alignX": "right",
+        "alignY": "top"
+      },
+      "metadata": {
+        "comment": "Fixed to the window's right edge, over the page, so every screen has it without making room for it."
+      }
+    },
+    {
+      "id": "cd_head",
+      "type": "Group",
+      "label": "Title and Close",
+      "x": 100,
+      "y": 160,
+      "parent": "cd_root",
+      "children": [
+        "cd_title",
+        "cd_close"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "justifyContent": "space-between"
+      }
+    },
+    {
+      "id": "cd_title",
+      "type": "Text",
+      "label": "Ask Claude",
+      "x": 160,
+      "y": 280,
+      "parent": "cd_head",
+      "parameters": {
+        "as": "h2",
+        "text": "Ask Claude",
+        "fontSize": 18,
+        "fontWeight": "var(--font-semibold)",
+        "sizeMode": "contentSize"
+      }
+    },
+    {
+      "id": "cd_close",
+      "type": "net.noodl.controls.button",
+      "label": "Close",
+      "x": 160,
+      "y": 400,
+      "parent": "cd_head",
+      "parameters": {
+        "label": "Close",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 32,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 13
+      }
+    },
+    {
+      "id": "cd_attached",
+      "type": "Text",
+      "label": "What is attached",
+      "x": 100,
+      "y": 520,
+      "parent": "cd_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "cd_ask",
+      "type": "net.noodl.controls.textinput",
+      "label": "What to ask",
+      "x": 100,
+      "y": 640,
+      "parent": "cd_root",
+      "parameters": {
+        "type": "textArea",
+        "placeholder": "Make it tighter in the middle. Three Shorts from the best moments. A for/since activity for tomorrow's lesson.",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 120,
+          "unit": "px"
+        },
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-2-5)",
+        "paddingRight": "var(--space-2-5)",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)"
+      }
+    },
+    {
+      "id": "cd_send",
+      "type": "net.noodl.controls.button",
+      "label": "Ask in Claude",
+      "x": 100,
+      "y": 760,
+      "parent": "cd_root",
+      "parameters": {
+        "label": "Ask in Claude",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "cd_said",
+      "type": "Text",
+      "label": "What asking said",
+      "x": 100,
+      "y": 880,
+      "parent": "cd_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--foreground)"
+      }
+    },
+    {
+      "id": "cd_conn",
+      "type": "Text",
+      "label": "How to connect Claude, when it never has",
+      "x": 100,
+      "y": 1000,
+      "parent": "cd_root",
+      "parameters": {
+        "text": "Claude hasn't worked in Spark yet. In Claude Desktop, add Spark's extension once (Settings, Extensions); then Claude can open your projects, recordings and sessions, and everything it does shows here.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--primary)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "cd_work_title",
+      "type": "Text",
+      "label": "What Claude did",
+      "x": 100,
+      "y": 1120,
+      "parent": "cd_root",
+      "parameters": {
+        "as": "h3",
+        "text": "What Claude did",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "marginTop": "var(--space-3)"
+      }
+    },
+    {
+      "id": "cd_work",
+      "type": "Text",
+      "label": "Its work, a line each",
+      "x": 100,
+      "y": 1240,
+      "parent": "cd_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "styleCss": "white-space: pre-line"
+      }
+    },
+    {
+      "id": "cd_shown",
+      "type": "Variable2",
+      "label": "Is the drawer open",
+      "x": 520,
+      "y": 40,
+      "parameters": {
+        "name": "claudeDrawer"
+      },
+      "metadata": {
+        "comment": "shared on purpose: one drawer for the window. Every page's sidebar holds a copy, and only the page on screen shows; open stays open when the creator moves to another page, with that page attached."
+      }
+    },
+    {
+      "id": "cd_every",
+      "type": "Repeat",
+      "label": "Every 5 seconds while open",
+      "x": 520,
+      "y": 160,
+      "parameters": {
+        "interval": 5000
+      }
+    },
+    {
+      "id": "cd_read",
+      "type": "JavaScriptFunction",
+      "label": "What is attached, and what Claude did",
+      "x": 520,
+      "y": 280,
+      "parameters": {
+        "functionScript": "// What the creator is looking at, from the page's path; then what Claude did, on it or everywhere (GET /activity).\nconst path = decodeURIComponent(location.pathname);\nconst m = path.match(/^\\/(project|review|meeting)\\/(.+)$/);\nconst named = { project: 'the project', review: 'the draft of', meeting: 'the recording' };\nconst item = m ? m[2] : null;\nconst place = { '/meet': 'Meet', '/projects': 'Make', '/library': 'the Library', '/home': 'Home' }[path];\nwindow.__sparkClaudeAbout = m ? named[m[1]] + ' “' + item + '”' : place ? place : '';\nOutputs.attached = m ? 'Attached: ' + named[m[1]] + ' “' + item + '”. Claude reads it through Spark.' : 'Nothing attached: open a project or a recording first to ask about it.';\nconst ago = (t) => { const s = Date.now() / 1000 - t; return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : new Date(t * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); };\ntry {\n  const ask = (p) => fetch(Noodl.Variables.engineUrl + p + (p.includes('?') ? '&' : '?') + 'token=' + Noodl.Variables.engineToken).then((r) => r.json());\n  const [status, act] = await Promise.all([ask('/status'), ask('/activity' + (item ? '?item=' + encodeURIComponent(item) : ''))]);\n  Outputs.never = !status.mcp_last_seen;\n  const lines = act.activity.map((a) => a.said + ' · ' + ago(a.at));\n  Outputs.work = lines.length ? lines.join('\\n') : item ? 'Nothing yet on this one.' : 'Nothing yet.';\n} catch (e) { Outputs.work = 'Spark\\'s engine is not answering.'; }"
+      },
+      "ports": [
+        {
+          "name": "out-attached",
+          "displayName": "attached",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-never",
+          "displayName": "never",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-work",
+          "displayName": "work",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "cd_go",
+      "type": "JavaScriptFunction",
+      "label": "Hand it to Claude Desktop",
+      "x": 520,
+      "y": 760,
+      "parameters": {
+        "functionScript": "const asked = String(Inputs.ask || '').trim();\nif (!asked) { Outputs.said = 'Say what Claude should do first.'; return; }\nconst about = window.__sparkClaudeAbout;\nconst text = (about ? 'In Spark, about ' + about + ': ' : 'In Spark: ') + asked;\nif (window.spark && window.spark.askClaude) {\n  const r = await window.spark.askClaude(text);\n  Outputs.said = r.opened ? 'Opened in Claude Desktop. It is copied too: paste it there if the chat opens empty.' : 'Copied. Open Claude Desktop and paste it into a new chat.';\n} else {\n  try { await navigator.clipboard.writeText(text); Outputs.said = 'Copied. Paste it into Claude.'; } catch (e) { Outputs.said = 'Ask Claude: ' + text; }\n}",
+        "runOnChange-in-ask": false
+      },
+      "ports": [
+        {
+          "name": "in-ask",
+          "displayName": "ask",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "cd_close_do",
+      "type": "JavaScriptFunction",
+      "label": "Close it",
+      "x": 520,
+      "y": 400,
+      "parameters": {
+        "functionScript": "Noodl.Variables.claudeDrawer = false;"
+      }
+    }
+  ],
+  "visualRoots": [
+    "cd_root"
+  ]
+}

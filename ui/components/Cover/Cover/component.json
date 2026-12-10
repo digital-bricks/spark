@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "610d1f90-a18e-5dae-8849-49f7651cf49d",
+  "name": "Cover",
+  "path": "/Cover/Cover",
+  "type": "visual",
+  "created": "2026-10-26T12:46:38.756Z",
+  "modified": "2026-10-26T12:48:38.337Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "A YouTube cover, 1280×720 (or a Short's, 1080×1920), as the engine draws it and the composer shows it: the screen, the face, the pill and the two lines, each where the cover's layout puts it, in its template's look. Editable, each part can be dragged; it says where the parts are when one is let go."
+}

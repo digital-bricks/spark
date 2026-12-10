@@ -1,0 +1,128 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "73bdf7b5-5551-56f3-812c-e46f5f65cfab",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "bg_badges",
+      "type": "Group",
+      "label": "Where this moment comes from",
+      "parameters": {
+        "position": "absolute",
+        "alignX": "right",
+        "alignY": "top",
+        "marginTop": "var(--space-3)",
+        "marginRight": "var(--space-3)",
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)"
+      },
+      "metadata": {
+        "comment": "Top right: a draft burns the source time into its own top left."
+      },
+      "children": [
+        "bg_src_chip",
+        "bg_pic_chip"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "bg_src_chip",
+      "type": "Group",
+      "label": "Source time",
+      "parent": "bg_badges",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "paddingTop": "var(--space-1)",
+        "paddingBottom": "var(--space-1)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)",
+        "borderRadius": "var(--radius-sm)",
+        "backgroundColor": "var(--background)",
+        "opacity": 0.85
+      },
+      "children": [
+        "bg_src_text"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "bg_src_text",
+      "type": "Text",
+      "label": "Source time",
+      "parent": "bg_src_chip",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 13,
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "bg_pic_chip",
+      "type": "Group",
+      "label": "Picture",
+      "parent": "bg_badges",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "paddingTop": "var(--space-1)",
+        "paddingBottom": "var(--space-1)",
+        "paddingLeft": "var(--space-2-5)",
+        "paddingRight": "var(--space-2-5)",
+        "borderRadius": "var(--radius-full)"
+      },
+      "children": [
+        "bg_pic_text"
+      ],
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "bg_pic_text",
+      "type": "Text",
+      "label": "Screen, camera or recording",
+      "parent": "bg_pic_chip",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "fontWeight": "var(--font-semibold)",
+        "color": "var(--background)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "bg_in",
+      "type": "Component Inputs",
+      "label": "This moment",
+      "ports": [
+        {
+          "name": "sourceTime",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "picture",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "pictureColor",
+          "plug": "output",
+          "type": "color"
+        }
+      ],
+      "x": 410,
+      "y": 280
+    }
+  ],
+  "visualRoots": [
+    "bg_badges"
+  ]
+}

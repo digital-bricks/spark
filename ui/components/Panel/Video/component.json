@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "60f433bb-066e-59d8-8a6e-3ce9b027c37c",
+  "name": "Video",
+  "path": "/Panel/Video",
+  "type": "visual",
+  "created": "2026-10-26T12:57:43.737Z",
+  "modified": "2026-12-10T19:38:43.714Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "A video of the project played in the chat: a draft, the final, the teaser or the end screen, with what it is, and Open in Spark for the review, where the cut is changed."
+}

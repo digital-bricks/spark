@@ -1,0 +1,79 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "4e1956a5-d104-500f-87af-3608d199d989",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ms_in",
+      "fromProperty": "n",
+      "toId": "ms_n",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ms_in",
+      "fromProperty": "label",
+      "toId": "ms_label",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ms_in",
+      "fromProperty": "state",
+      "toId": "ms_look",
+      "toProperty": "in-state"
+    },
+    {
+      "fromId": "ms_look",
+      "fromProperty": "out-ground",
+      "toId": "ms_root",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "ms_look",
+      "fromProperty": "out-edge",
+      "toId": "ms_root",
+      "toProperty": "borderColor"
+    },
+    {
+      "fromId": "ms_look",
+      "fromProperty": "out-ink",
+      "toId": "ms_label",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "ms_look",
+      "fromProperty": "out-weight",
+      "toId": "ms_label",
+      "toProperty": "fontWeight"
+    },
+    {
+      "fromId": "ms_look",
+      "fromProperty": "out-dot",
+      "toId": "ms_dot",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "ms_look",
+      "fromProperty": "out-dotInk",
+      "toId": "ms_n",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "ms_look",
+      "fromProperty": "out-dotInk",
+      "toId": "ms_tick",
+      "toProperty": "iconColor"
+    },
+    {
+      "fromId": "ms_look",
+      "fromProperty": "out-done",
+      "toId": "ms_tick",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ms_look",
+      "fromProperty": "out-notDone",
+      "toId": "ms_n",
+      "toProperty": "mounted"
+    }
+  ]
+}

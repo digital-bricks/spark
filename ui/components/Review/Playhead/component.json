@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "9aa84782-b7b0-5d34-8754-06cba073cdcc",
+  "name": "Playhead",
+  "path": "/Review/Playhead",
+  "type": "visual",
+  "created": "2026-10-25T20:22:20.584Z",
+  "modified": "2026-10-25T20:22:32.752Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Where the player is on a track: a line across the track's height at a share of its width."
+}

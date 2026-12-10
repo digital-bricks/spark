@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "a6683ffb-4797-5658-8cdc-7d638a561dd2",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "mr_in",
+      "fromProperty": "project",
+      "toId": "mr_where",
+      "toProperty": "in-project"
+    },
+    {
+      "fromId": "mr_where",
+      "fromProperty": "out-steps",
+      "toId": "mr_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "mr_where",
+      "fromProperty": "out-next",
+      "toId": "mr_next",
+      "toProperty": "text"
+    }
+  ]
+}

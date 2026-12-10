@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Spark's icon: Tumble, picked on 18 Nov 2026 after twelve rounds.
+     One ember tumbling as it rises, caught in three crisp frames: edge-on and faint (28 %), tilted (58 %), face-on and
+     solid. The motion is in the stepped opacity, like frames of film. The family style of the author's apps:
+     Apple's 1024 grid, an 824 tile 100 in from each edge, corner 185, a honey gradient, cream marks.
+     `npm run icon` makes icon.icns and icon.png from this file. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9982f"/><stop offset="1" stop-color="#a7661a"/></linearGradient><clipPath id="tc"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#t)"/>
+  <ellipse cx="0" cy="0" rx="112" ry="40" transform="translate(400 704) rotate(-22)" fill="#f7f4ef" fill-opacity="0.28"/>
+  <ellipse cx="0" cy="0" rx="98" ry="66" transform="translate(600 498) rotate(28)" fill="#f7f4ef" fill-opacity="0.58"/>
+  <ellipse cx="0" cy="0" rx="84" ry="84" transform="translate(456 290) rotate(0)" fill="#f7f4ef"/>
+</svg>

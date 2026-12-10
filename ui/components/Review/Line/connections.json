@@ -1,0 +1,115 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "8ba7b47a-1eb3-5943-8e46-401fff2e34df",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ln_in",
+      "fromProperty": "time",
+      "toId": "ln_time",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "text",
+      "toId": "ln_chapter",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "text",
+      "toId": "ln_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "text",
+      "toId": "ln_struck",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "isChapter",
+      "toId": "ln_chapter",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "isSaid",
+      "toId": "ln_said",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "isStruck",
+      "toId": "ln_struck",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "hasReason",
+      "toId": "ln_chip",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "reason",
+      "toId": "ln_chip_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "reasonColor",
+      "toId": "ln_chip_text",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "reasonColor",
+      "toId": "ln_chip_icon",
+      "toProperty": "iconColor"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "barColor",
+      "toId": "ln_body",
+      "toProperty": "borderLeftColor"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "rowId",
+      "toId": "ln_now",
+      "toProperty": "rowId"
+    },
+    {
+      "fromId": "ln_in",
+      "fromProperty": "rowId",
+      "toId": "ln_row",
+      "toProperty": "data-testid"
+    },
+    {
+      "fromId": "ln_now",
+      "fromProperty": "isTrue",
+      "toId": "ln_bg",
+      "toProperty": "input"
+    },
+    {
+      "fromId": "ln_bg",
+      "fromProperty": "currentValue",
+      "toId": "ln_row",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "ln_now",
+      "fromProperty": "isTrueEv",
+      "toId": "ln_row",
+      "toProperty": "scrollIntoView"
+    },
+    {
+      "fromId": "ln_row",
+      "fromProperty": "onClick",
+      "toId": "ln_out",
+      "toProperty": "pick"
+    }
+  ]
+}

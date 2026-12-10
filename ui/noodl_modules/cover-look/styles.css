@@ -1,0 +1,74 @@
+/*
+ * The look of a cover, as Cover/Cover's nodes carry it by class: engine/templates/card.html and full.html of
+ * moved here unchanged where a class can say it. Where a part sits and how big it is are the cover's own
+ * numbers (its layout), set on the nodes; what a part looks like is here. Anton is the lines' face (SIL OFL 1.1,
+ * Anton-OFL.txt); the pill is Inter, the project's own (noodl_modules/inter).
+ *
+ * `!important` where a Text node writes its own inline default (its font, colour, line height): the class is the
+ * cover's look and must win.
+ */
+@font-face {
+  font-family: 'Anton';
+  src: url('Anton-Regular.ttf') format('truetype');
+  font-display: block;
+}
+
+/* The background */
+.hc-card-bg { background: radial-gradient(ellipse 70% 90% at 72% 40%, #33404f 0%, #222b37 45%, #12161b 100%); }
+.hc-full-bg { background: #12161b; }
+.hc-short-bg { background: radial-gradient(ellipse 90% 60% at 50% 62%, #33404f 0%, #222b37 45%, #12161b 100%); }
+
+/* The screen: on a tilted card, or filling the cover and darkened towards the bottom */
+.hc-card-screen {
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 0 0 4px #4da3ff, 0 24px 60px rgba(0, 0, 0, .65), 0 0 80px rgba(77, 163, 255, .35);
+}
+.hc-card-screen img { object-position: top left; }
+.hc-full-shade {
+  background: linear-gradient(to bottom, rgba(18, 22, 27, 0) 15%, rgba(18, 22, 27, .88) 58%, rgba(18, 22, 27, .97) 100%);
+}
+
+/* The face, faded in from the left (and, full, from the top) */
+.hc-card-face { -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%); mask-image: linear-gradient(to right, transparent 0%, #000 22%); }
+.hc-full-face {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 25%), linear-gradient(to bottom, transparent 0%, #000 12%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 25%), linear-gradient(to bottom, transparent 0%, #000 12%);
+  mask-composite: intersect;
+}
+
+/* A Short's face, under the screen's card, faded in from both sides and the top */
+.hc-short-face {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 16%);
+  mask-composite: intersect;
+}
+
+/* The pill */
+.hc-pill {
+  background: #2e86e8; border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); white-space: nowrap;
+}
+.hc-pill-text { font-family: 'Inter', sans-serif !important; font-weight: 700 !important; color: #fff !important; line-height: 1.2 !important; white-space: nowrap; }
+.hc-card-pill-text { letter-spacing: .5px; }
+
+/* The lines: upper case, outlined in black, a word between stars lit yellow */
+.hc-line {
+  font-family: 'Anton', sans-serif !important; font-weight: 400 !important; color: #fff !important;
+  text-transform: uppercase; white-space: pre; -webkit-text-stroke: 3px #000; paint-order: stroke fill;
+}
+.hc-card-line { line-height: 1.05 !important; text-shadow: 0 0 6px #000, 4px 4px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; }
+.hc-full-line { line-height: 1.02 !important; text-shadow: 4px 4px 0 #000, 0 0 12px rgba(0, 0, 0, .8); }
+.hc-full-top { color: #e8edf3 !important; }
+.hc-bottom { -webkit-text-stroke: 4px #000; }
+.hc-line.hc-lit { color: #ffd84d !important; }
+
+/* Which part is over which: the card's face under the screen, the full template's over it; the words over both */
+.hc-z1 { z-index: 1; }
+.hc-z2 { z-index: 2; }
+.hc-z3 { z-index: 3; }
+
+/* In the composer, a part that can be moved says so */
+.hc-editable { cursor: grab; }
+.hc-editable:hover { outline: 3px dashed #f2b544; outline-offset: 6px; }
+.hc-editable:active { cursor: grabbing; }

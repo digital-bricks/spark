@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Your lesson</title>
+<link rel="stylesheet" href="replay/room.css">
+<link rel="stylesheet" href="replay/rrweb.css">
+<style>
+  body.replay { overflow: hidden; }
+  .replay .stage { background: var(--panel); }
+  .replay .rep { position: absolute; overflow: hidden; visibility: hidden; }
+  .replay .rep.on { visibility: visible; }
+  .replay .replayer-wrapper { position: absolute; left: 0; top: 0; }
+  .replay .replayer-wrapper iframe { border: 0; background: #fff; }
+  .replay .ink { pointer-events: none; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--bg); border-top: 1px solid var(--line); }
+  .track { position: relative; flex: 1; height: 34px; cursor: pointer; }
+  .track .seg { position: absolute; top: 12px; height: 10px; border-radius: 3px; opacity: .8; }
+  .track .mark { position: absolute; top: 4px; width: 6px; height: 6px; border-radius: 50%; transform: translateX(-3px); }
+  .track .mark.ok { background: var(--ok); } .track .mark.no { background: var(--no); }
+  .track .mark.ctl { top: 26px; background: var(--accent); }
+  .track .mark.look { top: 26px; width: 4px; height: 10px; border-radius: 2px; transform: translateX(-2px); box-shadow: 0 0 0 1px var(--bg); }
+  .track .head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--navy); }
+  .time { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; color: var(--muted); font-size: 13px; }
+  .side section { margin-bottom: 14px; }
+  .side h3 { font-size: 13px; margin: 6px 0; color: var(--muted); }
+  .lines li, .answers li { cursor: pointer; }
+  .lines li.now { outline: 2px solid var(--accent); }
+  .lines .who { font-weight: 600; margin-right: 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; padding: 0 12px 6px; background: var(--bg); }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .notyet { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+  pre.note-text { white-space: pre-wrap; font: inherit; margin: 0; }
+  .fields { font-size: 12px; }
+  .fields td { padding: 2px 6px; vertical-align: top; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body class="replay">
+<header class="top">
+  <strong id="title">Your lesson</strong>
+  <span id="when" class="small muted"></span>
+  <span class="grow"></span>
+  <label class="small"><input type="checkbox" id="voice"> Say what the pages said</label>
+</header>
+<nav class="tabs readonly" id="tabs" aria-label="Pages"></nav>
+<main class="room">
+  <section class="stage" id="stage">
+    <div class="mirror" id="mirror"></div>
+    <canvas class="ink" id="ink"></canvas>
+    <p class="notyet" id="notyet" hidden>This page was not open yet.</p>
+  </section>
+  <aside class="side" id="side"></aside>
+</main>
+<div class="legend" id="legend"></div>
+<div class="bar">
+  <button id="play" type="button" class="primary">Play</button>
+  <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select>
+  <div class="track" id="track" role="slider" aria-label="Time in the lesson" tabindex="0"></div>
+  <span class="time" id="time">0:00 / 0:00</span>
+</div>
+<script src="replay/rrweb.js"></script>
+<script src="replay/ink.js"></script>
+<script src="replay/data.js"></script>
+<script src="replay/replay.js"></script>
+</body>
+</html>

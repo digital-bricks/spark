@@ -1,0 +1,367 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "b5e2e756-3fb3-5774-85c6-e11b8ecaf283",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "st_engine_url",
+      "fromProperty": "value",
+      "toId": "st_read_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "st_engine_token",
+      "fromProperty": "value",
+      "toId": "st_read_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "st_read_url",
+      "fromProperty": "formatted",
+      "toId": "st_read",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "st_screen",
+      "fromProperty": "didMount",
+      "toId": "st_read",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "st_read",
+      "fromProperty": "failure",
+      "toId": "st_down",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "st_read",
+      "fromProperty": "done",
+      "toId": "st_down",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "st_down",
+      "fromProperty": "state",
+      "toId": "st_offline",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "st_read",
+      "fromProperty": "response",
+      "toId": "st_view",
+      "toProperty": "in-read"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-transcriber",
+      "toId": "st_who",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-model",
+      "toId": "st_model",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-smallLabel",
+      "toId": "st_small",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-smallDetail",
+      "toId": "st_small",
+      "toProperty": "detail"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-baseLabel",
+      "toId": "st_base",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-baseDetail",
+      "toId": "st_base",
+      "toProperty": "detail"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-maxText",
+      "toId": "st_max",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-keepText",
+      "toId": "st_keep",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-folderText",
+      "toId": "st_folder",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-folderPlaceholder",
+      "toId": "st_folder",
+      "toProperty": "placeholder"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-exportLine",
+      "toId": "st_folder_hint",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-canChoose",
+      "toId": "st_choose",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-current",
+      "toId": "st_save",
+      "toProperty": "in-current"
+    },
+    {
+      "fromId": "st_engine_url",
+      "fromProperty": "value",
+      "toId": "st_save",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "st_engine_token",
+      "fromProperty": "value",
+      "toId": "st_save",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "st_who",
+      "fromProperty": "value",
+      "toId": "st_save",
+      "toProperty": "in-transcriber"
+    },
+    {
+      "fromId": "st_model",
+      "fromProperty": "value",
+      "toId": "st_save",
+      "toProperty": "in-model"
+    },
+    {
+      "fromId": "st_max",
+      "fromProperty": "onTextChanged",
+      "toId": "st_save",
+      "toProperty": "in-maxText"
+    },
+    {
+      "fromId": "st_keep",
+      "fromProperty": "onTextChanged",
+      "toId": "st_save",
+      "toProperty": "in-keepText"
+    },
+    {
+      "fromId": "st_folder",
+      "fromProperty": "onTextChanged",
+      "toId": "st_save",
+      "toProperty": "in-folderText"
+    },
+    {
+      "fromId": "st_chooser",
+      "fromProperty": "out-folder",
+      "toId": "st_save",
+      "toProperty": "in-folderText"
+    },
+    {
+      "fromId": "st_chooser",
+      "fromProperty": "out-folder",
+      "toId": "st_folder",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "st_who",
+      "fromProperty": "onChange",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_model",
+      "fromProperty": "onChange",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_max",
+      "fromProperty": "onBlur",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_max",
+      "fromProperty": "onEnter",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_keep",
+      "fromProperty": "onBlur",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_keep",
+      "fromProperty": "onEnter",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_folder",
+      "fromProperty": "onBlur",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_folder",
+      "fromProperty": "onEnter",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_chooser",
+      "fromProperty": "out-chosen",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_choose",
+      "fromProperty": "onClick",
+      "toId": "st_chooser",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_folder",
+      "fromProperty": "onTextChanged",
+      "toId": "st_chooser",
+      "toProperty": "in-start"
+    },
+    {
+      "fromId": "st_save",
+      "fromProperty": "out-saved",
+      "toId": "st_read",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "st_save",
+      "fromProperty": "out-shown",
+      "toId": "st_said",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "st_save",
+      "fromProperty": "out-text",
+      "toId": "st_said_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "st_save",
+      "fromProperty": "out-ground",
+      "toId": "st_said",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "st_save",
+      "fromProperty": "out-ink",
+      "toId": "st_said_text",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-dubLang",
+      "toId": "st_dub",
+      "toProperty": "lang"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-dubVoice",
+      "toId": "st_dub",
+      "toProperty": "voice"
+    },
+    {
+      "fromId": "st_view",
+      "fromProperty": "out-voices",
+      "toId": "st_dub",
+      "toProperty": "voices"
+    },
+    {
+      "fromId": "st_dub",
+      "fromProperty": "lang",
+      "toId": "st_save",
+      "toProperty": "in-dubLang"
+    },
+    {
+      "fromId": "st_dub",
+      "fromProperty": "voice",
+      "toId": "st_save",
+      "toProperty": "in-dubVoice"
+    },
+    {
+      "fromId": "st_dub",
+      "fromProperty": "changed",
+      "toId": "st_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "st_read",
+      "fromProperty": "response",
+      "toId": "st_meetings",
+      "toProperty": "read"
+    },
+    {
+      "fromId": "st_engine_url",
+      "fromProperty": "value",
+      "toId": "st_meetings",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "st_engine_token",
+      "fromProperty": "value",
+      "toId": "st_meetings",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "st_meetings",
+      "fromProperty": "saved",
+      "toId": "st_read",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "st_read",
+      "fromProperty": "response",
+      "toId": "st_calls",
+      "toProperty": "read"
+    },
+    {
+      "fromId": "st_studios",
+      "fromProperty": "value",
+      "toId": "st_studio_look",
+      "toProperty": "in-studios"
+    },
+    {
+      "fromId": "st_studio_look",
+      "fromProperty": "out-showMeet",
+      "toId": "st_meet_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "st_studio_look",
+      "fromProperty": "out-showMake",
+      "toId": "st_make_box",
+      "toProperty": "mounted"
+    }
+  ]
+}

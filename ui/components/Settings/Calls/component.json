@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "74e73df8-76b6-5d00-8378-f9c85578ba1e",
+  "name": "Calls",
+  "path": "/Settings/Calls",
+  "type": "visual",
+  "created": "2026-11-20T19:56:17.486Z",
+  "modified": "2026-12-10T19:39:31.564Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Settings page's Calls section: the relay's address and its host key, which the shell keeps in the macOS Keychain (never the engine's settings file), and whether the relay answers and has TURN. Saved by its own button."
+}

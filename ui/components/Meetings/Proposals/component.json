@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "e16810a2-059d-5f61-8a24-fdf7d244a7ce",
+  "name": "Proposals",
+  "path": "/Meetings/Proposals",
+  "type": "visual",
+  "created": "2026-11-17T12:09:04.072Z",
+  "modified": "2026-11-17T12:20:26.723Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Meeting page's Proposals tab: what the local model proposed, item by item, to validate, correct or reject; how many are left; Make proposals (or again) with what it needs. Reports when an item changed or a proposal run started."
+}

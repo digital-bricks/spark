@@ -1,0 +1,79 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "1ba3cdc1-6844-5636-8d1a-aa31499a6946",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "cd_shown",
+      "fromProperty": "value",
+      "toId": "cd_root",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "cd_root",
+      "fromProperty": "didMount",
+      "toId": "cd_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "cd_root",
+      "fromProperty": "didMount",
+      "toId": "cd_every",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "cd_root",
+      "fromProperty": "willUnmount",
+      "toId": "cd_every",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "cd_every",
+      "fromProperty": "tick",
+      "toId": "cd_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "cd_read",
+      "fromProperty": "out-attached",
+      "toId": "cd_attached",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "cd_read",
+      "fromProperty": "out-never",
+      "toId": "cd_conn",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "cd_read",
+      "fromProperty": "out-work",
+      "toId": "cd_work",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "cd_close",
+      "fromProperty": "onClick",
+      "toId": "cd_close_do",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "cd_ask",
+      "fromProperty": "onTextChanged",
+      "toId": "cd_go",
+      "toProperty": "in-ask"
+    },
+    {
+      "fromId": "cd_send",
+      "fromProperty": "onClick",
+      "toId": "cd_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "cd_go",
+      "fromProperty": "out-said",
+      "toId": "cd_said",
+      "toProperty": "text"
+    }
+  ]
+}

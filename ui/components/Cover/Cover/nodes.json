@@ -1,0 +1,839 @@
+{
+ "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+ "componentId": "610d1f90-a18e-5dae-8849-49f7651cf49d",
+ "version": 1,
+ "nodes": [
+  {
+   "id": "cv_root",
+   "type": "Group",
+   "label": "The cover",
+   "x": 40,
+   "y": 40,
+   "children": [
+    "cv_screen_drag",
+    "cv_face_drag",
+    "cv_pill_drag",
+    "cv_top_drag",
+    "cv_bottom_drag"
+   ],
+   "parameters": {
+    "sizeMode": "explicit",
+    "width": {
+     "value": 1280,
+     "unit": "px"
+    },
+    "height": {
+     "value": 720,
+     "unit": "px"
+    },
+    "flexDirection": "none",
+    "clip": true,
+    "dataAttributes": "data-cover",
+    "data-cover": "cover"
+   },
+   "metadata": {
+    "comment": "YouTube's size, from the spec: 1280×720, or 1080×1920 for a Short's cover. The composer shows it smaller by scaling the box around it, never by drawing it smaller, so what is composed is what is drawn."
+   }
+  },
+  {
+   "id": "cv_screen_drag",
+   "type": "Drag",
+   "label": "Move the screen",
+   "x": 100,
+   "y": 160,
+   "parent": "cv_root",
+   "children": [
+    "cv_screen_hold"
+   ],
+   "parameters": {
+    "axis": "both",
+    "useParentBounds": false
+   }
+  },
+  {
+   "id": "cv_screen",
+   "type": "Group",
+   "label": "The screen",
+   "x": 160,
+   "y": 280,
+   "parent": "cv_screen_hold",
+   "children": [
+    "cv_screen_img",
+    "cv_shade"
+   ],
+   "parameters": {
+    "sizeMode": "explicit",
+    "width": {
+     "value": 610,
+     "unit": "px"
+    },
+    "height": {
+     "value": 420,
+     "unit": "px"
+    },
+    "flexDirection": "none",
+    "clip": true
+   }
+  },
+  {
+   "id": "cv_screen_img",
+   "type": "Image",
+   "label": "The frame of the screen",
+   "x": 220,
+   "y": 400,
+   "parent": "cv_screen",
+   "parameters": {
+    "sizeMode": "explicit",
+    "width": {
+     "value": 100,
+     "unit": "%"
+    },
+    "height": {
+     "value": 100,
+     "unit": "%"
+    },
+    "objectFit": "cover",
+    "alt": ""
+   }
+  },
+  {
+   "id": "cv_shade",
+   "type": "Group",
+   "label": "Darker towards the bottom",
+   "x": 220,
+   "y": 520,
+   "parent": "cv_screen",
+   "parameters": {
+    "position": "absolute",
+    "sizeMode": "explicit",
+    "width": {
+     "value": 100,
+     "unit": "%"
+    },
+    "height": {
+     "value": 100,
+     "unit": "%"
+    },
+    "cssClassName": "hc-full-shade",
+    "mounted": false
+   },
+   "metadata": {
+    "comment": "The full template only: the words sit on the bottom of the screen and need it dark."
+   }
+  },
+  {
+   "id": "cv_face_drag",
+   "type": "Drag",
+   "label": "Move the face",
+   "x": 100,
+   "y": 640,
+   "parent": "cv_root",
+   "children": [
+    "cv_face_hold"
+   ],
+   "parameters": {
+    "axis": "both",
+    "useParentBounds": false,
+    "mounted": false
+   }
+  },
+  {
+   "id": "cv_face",
+   "type": "Image",
+   "label": "The face",
+   "x": 160,
+   "y": 760,
+   "parent": "cv_face_hold",
+   "parameters": {
+    "sizeMode": "explicit",
+    "width": {
+     "value": 546,
+     "unit": "px"
+    },
+    "height": {
+     "value": 690,
+     "unit": "px"
+    },
+    "objectFit": "cover",
+    "alt": ""
+   }
+  },
+  {
+   "id": "cv_pill_drag",
+   "type": "Drag",
+   "label": "Move the pill",
+   "x": 100,
+   "y": 880,
+   "parent": "cv_root",
+   "children": [
+    "cv_pill_hold"
+   ],
+   "parameters": {
+    "axis": "both",
+    "useParentBounds": false,
+    "mounted": false
+   }
+  },
+  {
+   "id": "cv_pill",
+   "type": "Group",
+   "label": "The pill",
+   "x": 160,
+   "y": 1000,
+   "parent": "cv_pill_hold",
+   "children": [
+    "cv_pill_text"
+   ],
+   "parameters": {
+    "sizeMode": "contentSize",
+    "flexDirection": "row",
+    "cssClassName": "hc-pill"
+   }
+  },
+  {
+   "id": "cv_pill_text",
+   "type": "Text",
+   "label": "The pill's words",
+   "x": 220,
+   "y": 1120,
+   "parent": "cv_pill",
+   "parameters": {
+    "text": "",
+    "sizeMode": "contentSize",
+    "fontSize": 26
+   }
+  },
+  {
+   "id": "cv_top_drag",
+   "type": "Drag",
+   "label": "Move the top line",
+   "x": 100,
+   "y": 1240,
+   "parent": "cv_root",
+   "children": [
+    "cv_top_hold"
+   ],
+   "parameters": {
+    "axis": "both",
+    "useParentBounds": false
+   }
+  },
+  {
+   "id": "cv_top",
+   "type": "/Cover/Line",
+   "label": "The top line",
+   "x": 160,
+   "y": 1360,
+   "parent": "cv_top_hold",
+   "parameters": {
+    "part": "top"
+   }
+  },
+  {
+   "id": "cv_bottom_drag",
+   "type": "Drag",
+   "label": "Move the big line",
+   "x": 100,
+   "y": 1480,
+   "parent": "cv_root",
+   "children": [
+    "cv_bottom_hold"
+   ],
+   "parameters": {
+    "axis": "both",
+    "useParentBounds": false
+   }
+  },
+  {
+   "id": "cv_bottom",
+   "type": "/Cover/Line",
+   "label": "The big line",
+   "x": 160,
+   "y": 1600,
+   "parent": "cv_bottom_hold",
+   "parameters": {
+    "part": "bottom"
+   }
+  },
+  {
+   "id": "cv_in",
+   "type": "Component Inputs",
+   "label": "The cover",
+   "x": 520,
+   "y": 40,
+   "ports": [
+    {
+     "name": "cover",
+     "plug": "output",
+     "type": "*"
+    },
+    {
+     "name": "editable",
+     "plug": "output",
+     "type": "boolean"
+    },
+    {
+     "name": "scale",
+     "plug": "output",
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "id": "cv_lay",
+   "type": "JavaScriptFunction",
+   "label": "Lay out the cover",
+   "x": 520,
+   "y": 160,
+   "parameters": {
+    "functionScript": "// Each part where the cover's layout puts it, in its template's look (the classes in noodl_modules/cover-look).\nconst c = Inputs.cover;\nif (!c || !c.layout) return;\nconst L = c.layout;\n// A Short's cover is the card stood up: the card's screen, pill and lines, a background and face of its own.\nconst short = c.template === 'short';\nconst card = c.template !== 'full';\nconst look = card ? 'card' : 'full';\nconst own = short ? 'short' : look;\nconst edit = Inputs.editable ? ' hc-editable' : '';\nconst box = c.size || [1280, 720];\nOutputs.width = box[0];\nOutputs.height = box[1];\nOutputs.layout = L;\nOutputs.bg = 'hc-' + own + '-bg';\nOutputs.screenUrl = c.screenUrl || '';\nOutputs.screenX = L.screen.x;\nOutputs.screenY = L.screen.y;\nOutputs.screenW = L.screen.w;\nOutputs.screenH = L.screen.h;\nOutputs.screenTilt = L.screen.rotate || 0;\nOutputs.screenLook = card ? 'hc-card-screen' : '';\nOutputs.shade = !card;\n// The card's face is under the screen, the full template's over it.\nOutputs.screenLayer = (card ? 'hc-z2' : 'hc-z1') + edit;\nOutputs.faceLayer = (card ? 'hc-z1' : 'hc-z2') + edit;\nOutputs.lineLayer = 'hc-z3' + edit;\nOutputs.hasFace = Boolean(c.faceUrl);\nOutputs.faceUrl = c.faceUrl || '';\nOutputs.faceX = L.face.x;\nOutputs.faceY = L.face.y;\nOutputs.faceW = L.face.w;\nOutputs.faceH = L.face.h;\nOutputs.faceLook = 'hc-' + own + '-face';\nconst pill = (c.pill || '').trim();\nconst size = L.pill.size;\nOutputs.hasPill = pill.length > 0;\nOutputs.pill = pill;\nOutputs.pillX = L.pill.x;\nOutputs.pillY = L.pill.y;\nOutputs.pillTilt = L.pill.rotate || 0;\nOutputs.pillSize = size;\nOutputs.pillLook = 'hc-pill-text' + (card ? ' hc-card-pill-text' : '');\n// The templates' 8px 18px 6px at 26 px, grown with the words.\nOutputs.pillPadTop = Math.round((size * 8) / 26);\nOutputs.pillPadSide = Math.round((size * 18) / 26);\nOutputs.pillPadBottom = Math.round((size * 6) / 26);\nOutputs.look = look;\nOutputs.top = c.top || '';\nOutputs.topX = L.top.x;\nOutputs.topY = L.top.y;\nOutputs.topW = L.top.w;\nOutputs.topSize = L.top.size;\nOutputs.bottom = c.bottom || '';\nOutputs.bottomX = L.bottom.x;\nOutputs.bottomY = L.bottom.y;\nOutputs.bottomW = L.bottom.w;\nOutputs.bottomSize = L.bottom.size;"
+   },
+   "ports": [
+    {
+     "name": "in-cover",
+     "displayName": "cover",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-editable",
+     "displayName": "editable",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "out-layout",
+     "displayName": "layout",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-bg",
+     "displayName": "bg",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-screenUrl",
+     "displayName": "screenUrl",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-screenX",
+     "displayName": "screenX",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-screenY",
+     "displayName": "screenY",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-screenW",
+     "displayName": "screenW",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-screenH",
+     "displayName": "screenH",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-screenTilt",
+     "displayName": "screenTilt",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-screenLook",
+     "displayName": "screenLook",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-shade",
+     "displayName": "shade",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-screenLayer",
+     "displayName": "screenLayer",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-faceLayer",
+     "displayName": "faceLayer",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-lineLayer",
+     "displayName": "lineLayer",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-hasFace",
+     "displayName": "hasFace",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-faceUrl",
+     "displayName": "faceUrl",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-faceX",
+     "displayName": "faceX",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-faceY",
+     "displayName": "faceY",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-faceW",
+     "displayName": "faceW",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-faceH",
+     "displayName": "faceH",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-faceLook",
+     "displayName": "faceLook",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-hasPill",
+     "displayName": "hasPill",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-pill",
+     "displayName": "pill",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-pillX",
+     "displayName": "pillX",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-pillY",
+     "displayName": "pillY",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-pillTilt",
+     "displayName": "pillTilt",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-pillSize",
+     "displayName": "pillSize",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-pillLook",
+     "displayName": "pillLook",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-pillPadTop",
+     "displayName": "pillPadTop",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-pillPadSide",
+     "displayName": "pillPadSide",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-pillPadBottom",
+     "displayName": "pillPadBottom",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-look",
+     "displayName": "look",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-top",
+     "displayName": "top",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-topX",
+     "displayName": "topX",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-topY",
+     "displayName": "topY",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-topW",
+     "displayName": "topW",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-topSize",
+     "displayName": "topSize",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-bottom",
+     "displayName": "bottom",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-bottomX",
+     "displayName": "bottomX",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-bottomY",
+     "displayName": "bottomY",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-bottomW",
+     "displayName": "bottomW",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-bottomSize",
+     "displayName": "bottomSize",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-width",
+     "displayName": "width",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-height",
+     "displayName": "height",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    }
+   ]
+  },
+  {
+   "id": "cv_moved",
+   "type": "JavaScriptFunction",
+   "label": "Where the parts are now",
+   "x": 520,
+   "y": 1240,
+   "parameters": {
+    "functionScript": "// When a part is let go: the layout with the parts where they now are, in whole pixels of the cover.\nconst L = Inputs.layout;\nif (!L) return;\nconst at = {\n  screen: [Inputs.screenX, Inputs.screenY],\n  face: [Inputs.faceX, Inputs.faceY],\n  pill: [Inputs.pillX, Inputs.pillY],\n  top: [Inputs.topX, Inputs.topY],\n  bottom: [Inputs.bottomX, Inputs.bottomY]\n};\nconst keep = (v, most) => Math.max(-most, Math.min(most, Math.round(v)));\nconst next = {};\nlet moved = '';\nfor (const part of Object.keys(L)) {\n  next[part] = { ...L[part] };\n  const [x, y] = at[part] || [];\n  if (typeof x !== 'number' || typeof y !== 'number') continue;\n  if (keep(x, 1280) !== L[part].x || keep(y, 720) !== L[part].y) {\n    next[part].x = keep(x, 1280);\n    next[part].y = keep(y, 720);\n    moved = part;\n  }\n}\nif (!moved) return;\nOutputs.layout = next;\nOutputs.part = moved;\nOutputs.moved();",
+    "runOnChange-in-layout": false,
+    "runOnChange-in-screenX": false,
+    "runOnChange-in-screenY": false,
+    "runOnChange-in-faceX": false,
+    "runOnChange-in-faceY": false,
+    "runOnChange-in-pillX": false,
+    "runOnChange-in-pillY": false,
+    "runOnChange-in-topX": false,
+    "runOnChange-in-topY": false,
+    "runOnChange-in-bottomX": false,
+    "runOnChange-in-bottomY": false
+   },
+   "metadata": {
+    "comment": "Run only when a part is let go: while it is dragged its position changes every frame."
+   },
+   "ports": [
+    {
+     "name": "in-layout",
+     "displayName": "layout",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-screenX",
+     "displayName": "screenX",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-screenY",
+     "displayName": "screenY",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-faceX",
+     "displayName": "faceX",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-faceY",
+     "displayName": "faceY",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-pillX",
+     "displayName": "pillX",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-pillY",
+     "displayName": "pillY",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-topX",
+     "displayName": "topX",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-topY",
+     "displayName": "topY",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-bottomX",
+     "displayName": "bottomX",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "in-bottomY",
+     "displayName": "bottomY",
+     "plug": "input",
+     "type": "*",
+     "group": "Inputs"
+    },
+    {
+     "name": "out-moved",
+     "displayName": "moved",
+     "plug": "output",
+     "type": "signal",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-layout",
+     "displayName": "layout",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    },
+    {
+     "name": "out-part",
+     "displayName": "part",
+     "plug": "output",
+     "type": "*",
+     "group": "Outputs"
+    }
+   ]
+  },
+  {
+   "id": "cv_out",
+   "type": "Component Outputs",
+   "label": "A part was moved",
+   "x": 520,
+   "y": 1360,
+   "ports": [
+    {
+     "name": "layout",
+     "plug": "input",
+     "type": "*"
+    },
+    {
+     "name": "part",
+     "plug": "input",
+     "type": "string"
+    },
+    {
+     "name": "moved",
+     "plug": "input",
+     "type": "signal"
+    }
+   ]
+  },
+  {
+   "id": "cv_screen_hold",
+   "type": "Group",
+   "label": "Held by the drag",
+   "parent": "cv_screen_drag",
+   "parameters": {
+    "sizeMode": "contentSize",
+    "flexDirection": "column"
+   },
+   "metadata": {
+    "comment": "A Drag moves its child by setting the child's own transform, so the screen's tilt would be lost on it; and under React 19 a Drag can only hold a plain element (it fails on a component: findDOMNode). Every part sits in a Group like this one."
+   },
+   "children": [
+    "cv_screen"
+   ],
+   "x": 160,
+   "y": 400
+  },
+  {
+   "id": "cv_face_hold",
+   "type": "Group",
+   "label": "Held by the drag",
+   "parent": "cv_face_drag",
+   "parameters": {
+    "sizeMode": "contentSize",
+    "flexDirection": "column"
+   },
+   "children": [
+    "cv_face"
+   ],
+   "x": 160,
+   "y": 880
+  },
+  {
+   "id": "cv_pill_hold",
+   "type": "Group",
+   "label": "Held by the drag",
+   "parent": "cv_pill_drag",
+   "parameters": {
+    "sizeMode": "contentSize",
+    "flexDirection": "column"
+   },
+   "children": [
+    "cv_pill"
+   ],
+   "x": 160,
+   "y": 1120
+  },
+  {
+   "id": "cv_top_hold",
+   "type": "Group",
+   "label": "Held by the drag",
+   "parent": "cv_top_drag",
+   "parameters": {
+    "sizeMode": "contentSize",
+    "flexDirection": "column"
+   },
+   "children": [
+    "cv_top"
+   ],
+   "x": 160,
+   "y": 1480
+  },
+  {
+   "id": "cv_bottom_hold",
+   "type": "Group",
+   "label": "Held by the drag",
+   "parent": "cv_bottom_drag",
+   "parameters": {
+    "sizeMode": "contentSize",
+    "flexDirection": "column"
+   },
+   "children": [
+    "cv_bottom"
+   ],
+   "x": 160,
+   "y": 1720
+  }
+ ],
+ "visualRoots": [
+  "cv_root"
+ ]
+}

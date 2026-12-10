@@ -1,0 +1,372 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "e64d0053-a358-54f3-8cbb-c16dcb779a49",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "tr_root",
+      "type": "Group",
+      "label": "Transcript",
+      "children": [
+        "tr_head",
+        "tr_stale",
+        "tr_pauses",
+        "tr_hint",
+        "tr_list"
+      ],
+      "parameters": {
+        "as": "aside",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "%"
+        },
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-4)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--muted)",
+        "borderLeftStyle": "solid",
+        "borderLeftWidth": "var(--border-1)",
+        "borderLeftColor": "var(--border)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "tr_head",
+      "type": "Group",
+      "label": "Which lines",
+      "parent": "tr_root",
+      "children": [
+        "tr_all",
+        "tr_cut"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "columnGap": "var(--space-1)",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "var(--border-1)",
+        "borderBottomColor": "var(--border)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "tr_all",
+      "type": "/Project/Tab",
+      "label": "Everything",
+      "parent": "tr_head",
+      "parameters": {
+        "label": "Transcript"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "tr_cut",
+      "type": "/Project/Tab",
+      "label": "Only what was cut",
+      "parent": "tr_head",
+      "parameters": {
+        "label": "What was cut"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "tr_stale",
+      "type": "Text",
+      "label": "Chapters written for another cut",
+      "parent": "tr_root",
+      "parameters": {
+        "text": "The chapters were written for an earlier cut, so some may sit at the wrong line: ask Claude to write them again.",
+        "fontSize": 12,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--flag-foreground)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "tr_hint",
+      "type": "Text",
+      "label": "How to use it",
+      "parent": "tr_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--faint-foreground)"
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "tr_list",
+      "type": "Group",
+      "label": "The lines",
+      "parent": "tr_root",
+      "children": [
+        "tr_only_pauses",
+        "tr_rows"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 72,
+          "unit": "vh"
+        },
+        "flexDirection": "column",
+        "clip": true,
+        "scrollEnabled": true,
+        "styleCss": "overflow-x: hidden"
+      },
+      "metadata": {
+        "comment": "Its own scroll, so the line being played is brought into view here without moving the player off screen. Never sideways: a row brought into view would be centred across too."
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "tr_rows",
+      "type": "For Each",
+      "label": "One row per line, cut stretch or chapter",
+      "parent": "tr_list",
+      "parameters": {
+        "template": "/Review/Line"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "tr_in",
+      "type": "Component Inputs",
+      "label": "The lines",
+      "ports": [
+        {
+          "name": "rows",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "cutRows",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "allRows",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "allCutRows",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "hasPauses",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "onlyPauses",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "pauseLine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "cutLabel",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hint",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chaptersStale",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 410,
+      "y": 400
+    },
+    {
+      "id": "tr_only_cut",
+      "type": "Switch",
+      "label": "Only what was cut",
+      "x": 410,
+      "y": 520
+    },
+    {
+      "id": "tr_shown",
+      "type": "Expression",
+      "label": "The rows shown",
+      "parameters": {
+        "expression": "cutOnly ? (pauses ? allCutRows : cutRows) : (pauses ? allRows : rows)"
+      },
+      "x": 410,
+      "y": 880
+    },
+    {
+      "id": "tr_everything",
+      "type": "Inverter",
+      "label": "Everything",
+      "x": 410,
+      "y": 280
+    },
+    {
+      "id": "tr_out",
+      "type": "Component Outputs",
+      "label": "Picked",
+      "ports": [
+        {
+          "name": "picked",
+          "plug": "input",
+          "type": "string"
+        },
+        {
+          "name": "pick",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 1000
+    },
+    {
+      "id": "tr_pauses",
+      "type": "Group",
+      "label": "The pauses",
+      "parent": "tr_root",
+      "children": [
+        "tr_pauses_text",
+        "tr_pauses_toggle"
+      ],
+      "parameters": {
+        "mounted": false,
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)"
+      },
+      "metadata": {
+        "comment": "Pauses are most of what a cut takes out and the least worth checking: listed only when asked for. The recording's track still shows them, in grey."
+      },
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "tr_pauses_text",
+      "type": "Text",
+      "label": "How many",
+      "parent": "tr_pauses",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "tr_pauses_toggle",
+      "type": "net.noodl.controls.button",
+      "label": "Show or hide them",
+      "parent": "tr_pauses",
+      "parameters": {
+        "label": "Show them",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 32,
+          "unit": "px"
+        },
+        "paddingLeft": "0",
+        "paddingRight": "0",
+        "backgroundColor": "transparent",
+        "color": "var(--primary)",
+        "borderStyle": "none",
+        "fontSize": 12,
+        "fontWeight": "var(--font-medium)"
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "tr_show_pauses",
+      "type": "Switch",
+      "label": "Pauses shown",
+      "x": 410,
+      "y": 1120
+    },
+    {
+      "id": "tr_toggle_label",
+      "type": "Boolean To String",
+      "label": "Show or Hide",
+      "parameters": {
+        "trueString": "Hide them",
+        "falseString": "Show them"
+      },
+      "x": 410,
+      "y": 1240
+    },
+    {
+      "id": "tr_only_pauses",
+      "type": "Text",
+      "label": "Nothing but pauses",
+      "parent": "tr_list",
+      "parameters": {
+        "text": "The cut takes out nothing but pauses: no words, no code words, no takes. Show the pauses to check them one by one.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)",
+        "marginTop": "var(--space-3)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 1120
+    },
+    {
+      "id": "tr_empty",
+      "type": "Expression",
+      "label": "Only pauses, hidden",
+      "parameters": {
+        "expression": "cutOnly && onlyPauses && !pauses"
+      },
+      "x": 410,
+      "y": 1360
+    }
+  ],
+  "visualRoots": [
+    "tr_root"
+  ]
+}

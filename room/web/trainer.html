@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Lesson room</title>
+<link rel="stylesheet" href="/room/web/room.css">
+</head>
+<body class="trainer">
+<header class="top">
+  <strong id="title">Lesson room</strong>
+  <span id="who" class="chip">No learner yet</span>
+  <span id="looking" class="chip warn" role="status" hidden></span>
+  <span class="grow"></span>
+  <span id="consent" class="chip warn" hidden>Recorded for the learner's pack</span>
+  <input id="link" readonly aria-label="The learner's link" title="Send this to the learner (in the call's chat)">
+  <button id="copy" type="button">Copy link</button>
+  <button id="end" type="button" class="primary">End lesson</button>
+</header>
+<nav class="tabs" id="tabs" aria-label="Tabs"></nav>
+<div class="tools">
+  <button id="control" type="button" disabled>Give control to the learner</button>
+  <span id="ctl" class="chip" role="status">You have control</span>
+  <span class="sep"></span>
+  <span class="seg" role="group" aria-label="Ink">
+    <button type="button" data-tool="" class="on" title="No ink: use the page">Page</button>
+    <button type="button" data-tool="pen" title="Draw">Pen</button>
+    <button type="button" data-tool="highlight" title="Highlight">Highlight</button>
+    <button type="button" data-tool="erase" title="Erase a stroke: click or drag over it">Eraser</button>
+  </span>
+  <button id="clear" type="button" title="Clear this tab's ink">Clear ink</button>
+  <button id="inkWho" type="button" hidden aria-haspopup="menu" aria-expanded="false" title="Who may draw">Ink: everyone ▾</button>
+  <button id="everyone" type="button" hidden aria-pressed="false" title="Each learner does this activity on their own page; their answers come to you, with their names">Everyone does it</button>
+  <span class="grow"></span>
+  <span class="addwrap">
+    <button id="add" type="button" aria-haspopup="menu" aria-expanded="false">+ Add a tab</button>
+    <div class="addmenu" id="addMenu" role="menu" hidden>
+      <button type="button" role="menuitem" data-add="page">An activity <small>an .html file</small></button>
+      <button type="button" role="menuitem" data-add="youtube">A YouTube video <small>its link: it plays on both sides</small></button>
+      <form id="ytForm" class="ytform" hidden><input id="ytUrl" type="url" required placeholder="https://www.youtube.com/watch?v=…" aria-label="The YouTube video's link"><button class="primary" type="submit">Add</button></form>
+      <button type="button" role="menuitem" data-add="pdf">A PDF <small>a page at a time, ink on each page</small></button>
+      <button type="button" role="menuitem" data-add="image">A picture</button>
+      <button type="button" role="menuitem" data-add="media">A sound or a film <small>11 MB at most; longer: Present</small></button>
+      <button type="button" role="menuitem" data-add="web" hidden>A web page <small>a site you browse, they see it with you</small></button>
+      <form id="webForm" class="ytform" hidden><input id="webUrl" type="text" inputmode="url" required placeholder="bbc.co.uk/news, or words to search" aria-label="The web page's address"><button class="primary" type="submit">Add</button></form>
+    </div>
+    <input id="file" type="file" accept=".html,.htm,text/html" hidden>
+  </span>
+  <span id="status" class="small muted">connecting…</span>
+  <p class="relay-down" id="relayDown" role="alert" hidden></p>
+</div>
+<form class="webbar" id="webBar" hidden aria-label="The web page">
+  <button type="button" id="webBack" title="Back" aria-label="Back">‹</button>
+  <button type="button" id="webFwd" title="Forward" aria-label="Forward">›</button>
+  <button type="button" id="webReload" title="Reload" aria-label="Reload">↻</button>
+  <input id="webAt" type="text" inputmode="url" aria-label="The page's address, or words to search" spellcheck="false">
+  <button type="button" id="webVideo" title="If the learner's copy of the page looks wrong (a game, a map, a video player): send it as a video, with its sound">Show as video</button>
+</form>
+<main class="room">
+  <section class="stage" id="stage">
+    <div class="frames" id="frames"></div>
+    <div class="notes" id="notes" hidden>
+      <label>Notes <textarea data-field="notes" rows="6" placeholder="What we did, words to keep…"></textarea></label>
+      <label>Homework <textarea data-field="homework" rows="4" placeholder="For next time…"></textarea></label>
+      <label>Links <textarea data-field="links" rows="3" placeholder="One per line"></textarea></label>
+      <label>The learner's own notes <textarea data-field="learner" rows="4" readonly placeholder="The learner writes here"></textarea></label>
+    </div>
+    <canvas class="ink" id="ink"></canvas>
+    <div id="palette" hidden></div>
+    <div class="peer-pointer" id="peerPointer" hidden>learner</div>
+  </section>
+  <aside class="side">
+    <h2>In this lesson</h2>
+    <ol id="feed" class="feed"></ol>
+  </aside>
+</main>
+<section class="klass" id="klass" aria-label="The class" hidden><button type="button" id="klassTitle" aria-expanded="true" aria-controls="klassList">The class</button><ol id="klassList"></ol></section>
+<div class="ended" id="ended" hidden><div><h1>The lesson has ended</h1><p id="packMsg">Writing the pack…</p></div></div>
+<script src="/room/web/common.js"></script>
+<script src="/room/web/ink.js"></script>
+<script src="/room/web/trainer.js"></script>
+</body>
+</html>

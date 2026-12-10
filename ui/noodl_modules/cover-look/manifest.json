@@ -1,0 +1,7 @@
+{
+  "name": "Cover look",
+  "browser": {
+    "stylesheets": ["noodl_modules/cover-look/styles.css"]
+  },
+  "_note": "HC-045. The look of a YouTube cover as Cover/Cover draws it: Anton for the lines (SIL OFL, Anton-OFL.txt), and the two templates' artwork (the card's glow, the faded face, the outlined text) as classes the cover's nodes carry. It is the CSS of engine/templates/card.html and full.html moved here, so a cover the component draws matches the covers drawn before it. A cover's colours are its picture's, not the window's, so they are not design tokens."
+}

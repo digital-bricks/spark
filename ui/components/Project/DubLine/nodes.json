@@ -1,0 +1,316 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "c58d6c98-e44d-5638-8763-d64a37ba91ff",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "dl_row",
+      "type": "Group",
+      "label": "Line",
+      "children": [
+        "dl_time",
+        "dl_body"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "columnGap": "var(--space-3)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "borderTopStyle": "solid",
+        "borderTopWidth": "var(--border-1)",
+        "borderTopColor": "var(--border-subtle)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "dl_time",
+      "type": "Text",
+      "label": "Time in the final",
+      "parent": "dl_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 12,
+        "color": "var(--faint-foreground)",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 48,
+          "unit": "px"
+        },
+        "marginTop": "var(--space-0-5)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "dl_body",
+      "type": "Group",
+      "label": "Heard and said",
+      "parent": "dl_row",
+      "children": [
+        "dl_heard",
+        "dl_box",
+        "dl_state",
+        "dl_problem"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1-5)"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "dl_heard",
+      "type": "Text",
+      "label": "What is heard",
+      "parent": "dl_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "dl_box",
+      "type": "Group",
+      "label": "The dub and its length",
+      "parent": "dl_body",
+      "children": [
+        "dl_dub",
+        "dl_count"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "dl_dub",
+      "type": "net.noodl.controls.textinput",
+      "label": "What the voice says",
+      "parent": "dl_box",
+      "parameters": {
+        "type": "textArea",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 64,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-snug)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "dl_count",
+      "type": "Text",
+      "label": "Length against budget",
+      "parent": "dl_box",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 12
+      },
+      "x": 220,
+      "y": 760
+    },
+    {
+      "id": "dl_state",
+      "type": "Text",
+      "label": "Kept, silent, or to voice",
+      "parent": "dl_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "dl_in",
+      "type": "Component Inputs",
+      "label": "The line",
+      "ports": [
+        {
+          "name": "t",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "heard",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "dub",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "count",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "countInk",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "state",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "editable",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "lineId",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "url",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 470,
+      "y": 160
+    },
+    {
+      "id": "dl_save",
+      "type": "JavaScriptFunction",
+      "label": "Save the line",
+      "parameters": {
+        "functionScript": "// The line as typed, sent when the box is left: only when it changed, all of it or nothing.\nconst typed = Inputs.typed == null ? null : String(Inputs.typed).trim().split(/\\s+/).join(' ');\nif (typed == null || typed === Inputs.dub) return;\nlet res;\ntry {\n  res = await fetch(Inputs.url, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ lines: [{ id: Inputs.lineId, dub: typed }] })\n  });\n} catch (e) {\n  Outputs.problem = 'Not saved: the engine did not answer.';\n  Outputs.hasProblem = true;\n  return;\n}\nif (!res.ok) {\n  Outputs.problem = 'Not saved: ' + (await res.json()).error + '.';\n  Outputs.hasProblem = true;\n  return;\n}\nOutputs.hasProblem = false;\nOutputs.saved();",
+        "runOnChange-in-typed": false,
+        "runOnChange-in-dub": false,
+        "runOnChange-in-url": false,
+        "runOnChange-in-lineId": false
+      },
+      "metadata": {
+        "comment": "Run when the box is left, never by the line arriving: arriving is not a correction."
+      },
+      "x": 470,
+      "y": 1000,
+      "ports": [
+        {
+          "name": "in-typed",
+          "displayName": "typed",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-dub",
+          "displayName": "dub",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "displayName": "url",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lineId",
+          "displayName": "lineId",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-saved",
+          "displayName": "saved",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-problem",
+          "displayName": "problem",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "dl_problem",
+      "type": "Text",
+      "label": "Why it was not saved",
+      "parent": "dl_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--flag-foreground)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "dl_out",
+      "type": "Component Outputs",
+      "label": "Saved",
+      "ports": [
+        {
+          "name": "saved",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 1240
+    }
+  ],
+  "visualRoots": [
+    "dl_row"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "21145005-a3fc-547f-83f9-4d67cbc198a3",
+  "name": "Meter",
+  "path": "/Meetings/Meter",
+  "type": "visual",
+  "created": "2026-11-17T12:01:28.627Z",
+  "modified": "2026-11-17T12:01:28.627Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One track's level while a meeting records (us: the microphone; them: the computer's sound), so a side that is not coming through shows in the first seconds. Drawn by the Recording strip's repeater."
+}

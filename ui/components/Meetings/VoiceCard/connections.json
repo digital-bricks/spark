@@ -1,0 +1,199 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "251cddbd-91ce-5467-8cdc-614ccc8ab5ed",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "vc_in",
+      "fromProperty": "title",
+      "toId": "vc_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "share",
+      "toId": "vc_share",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "name",
+      "toId": "vc_name",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "kinds",
+      "toId": "vc_kind",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "kind",
+      "toId": "vc_kind",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "others",
+      "toId": "vc_into",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "canMerge",
+      "toId": "vc_into",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "canMerge",
+      "toId": "vc_merge",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "clips",
+      "toId": "vc_player",
+      "toProperty": "clips"
+    },
+    {
+      "fromId": "vc_play",
+      "fromProperty": "onClick",
+      "toId": "vc_player",
+      "toProperty": "play"
+    },
+    {
+      "fromId": "vc_name",
+      "fromProperty": "onTextChanged",
+      "toId": "vc_save",
+      "toProperty": "in-typed"
+    },
+    {
+      "fromId": "vc_kind",
+      "fromProperty": "value",
+      "toId": "vc_save",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "name",
+      "toId": "vc_save",
+      "toProperty": "in-name"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "kind",
+      "toId": "vc_save",
+      "toProperty": "in-kindNow"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "speaker",
+      "toId": "vc_save",
+      "toProperty": "in-speaker"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "url",
+      "toId": "vc_save",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "vc_name",
+      "fromProperty": "onBlur",
+      "toId": "vc_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "vc_name",
+      "fromProperty": "onEnter",
+      "toId": "vc_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "vc_kind",
+      "fromProperty": "onChange",
+      "toId": "vc_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "vc_into",
+      "fromProperty": "value",
+      "toId": "vc_join",
+      "toProperty": "in-into"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "speaker",
+      "toId": "vc_join",
+      "toProperty": "in-speaker"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "url",
+      "toId": "vc_join",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "vc_merge",
+      "fromProperty": "onClick",
+      "toId": "vc_join",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "speaker",
+      "toId": "vc_halve",
+      "toProperty": "in-speaker"
+    },
+    {
+      "fromId": "vc_in",
+      "fromProperty": "url",
+      "toId": "vc_halve",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "vc_split",
+      "fromProperty": "onClick",
+      "toId": "vc_halve",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "vc_save",
+      "fromProperty": "out-problem",
+      "toId": "vc_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "vc_join",
+      "fromProperty": "out-problem",
+      "toId": "vc_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "vc_halve",
+      "fromProperty": "out-problem",
+      "toId": "vc_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "vc_save",
+      "fromProperty": "out-changed",
+      "toId": "vc_out",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "vc_join",
+      "fromProperty": "out-changed",
+      "toId": "vc_out",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "vc_halve",
+      "fromProperty": "out-changed",
+      "toId": "vc_out",
+      "toProperty": "changed"
+    }
+  ]
+}

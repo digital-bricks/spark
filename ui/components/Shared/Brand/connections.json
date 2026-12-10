@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "3d37f2c9-0c12-568f-8514-7edb82c91491",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "brand_in",
+      "fromProperty": "textSize",
+      "toId": "word",
+      "toProperty": "fontSize"
+    }
+  ]
+}

@@ -1,0 +1,596 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "5c00870f-04e7-5445-8c1d-461352bd8c9f",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "lb_box",
+      "type": "Group",
+      "label": "Library list",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "lb_head",
+        "lb_tab",
+        "lb_note_box",
+        "lb_list",
+        "lb_empty"
+      ],
+      "parameters": {
+        "as": "section",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)"
+      }
+    },
+    {
+      "id": "lb_head",
+      "type": "Group",
+      "label": "Search and New note",
+      "x": 100,
+      "y": 160,
+      "parent": "lb_box",
+      "children": [
+        "lb_q",
+        "lb_new_btn"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "lb_q",
+      "type": "net.noodl.controls.textinput",
+      "label": "Search",
+      "x": 160,
+      "y": 280,
+      "parent": "lb_head",
+      "parameters": {
+        "placeholder": "Search every transcript and note",
+        "inputMode": "search",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-search",
+          "codeAsClass": true
+        },
+        "iconSize": 16,
+        "iconColor": "var(--muted-foreground)",
+        "iconSpacing": 8,
+        "sizeMode": "contentHeight",
+        "fontSize": 14,
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "styleCss": "min-width: 0; flex: 1 1 0"
+      }
+    },
+    {
+      "id": "lb_new_btn",
+      "type": "net.noodl.controls.button",
+      "label": "New note",
+      "x": 160,
+      "y": 400,
+      "parent": "lb_head",
+      "parameters": {
+        "label": "New note",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      }
+    },
+    {
+      "id": "lb_tab",
+      "type": "Radio Button Group",
+      "label": "Which kind",
+      "x": 100,
+      "y": 520,
+      "parent": "lb_box",
+      "children": [
+        "lb_t_all",
+        "lb_t_session",
+        "lb_t_meeting",
+        "lb_t_import",
+        "lb_t_note"
+      ],
+      "parameters": {
+        "value": "all",
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)",
+        "styleCss": "flex-wrap: wrap; row-gap: var(--space-2)"
+      }
+    },
+    {
+      "id": "lb_t_all",
+      "type": "/Meet/Pill",
+      "label": "All",
+      "x": 160,
+      "y": 640,
+      "parent": "lb_tab",
+      "parameters": {
+        "value": "all",
+        "label": "All"
+      }
+    },
+    {
+      "id": "lb_t_session",
+      "type": "/Meet/Pill",
+      "label": "Sessions",
+      "x": 160,
+      "y": 700,
+      "parent": "lb_tab",
+      "parameters": {
+        "value": "session",
+        "label": "Sessions"
+      }
+    },
+    {
+      "id": "lb_t_meeting",
+      "type": "/Meet/Pill",
+      "label": "Meetings",
+      "x": 160,
+      "y": 760,
+      "parent": "lb_tab",
+      "parameters": {
+        "value": "meeting",
+        "label": "Meetings"
+      }
+    },
+    {
+      "id": "lb_t_import",
+      "type": "/Meet/Pill",
+      "label": "Imports",
+      "x": 160,
+      "y": 820,
+      "parent": "lb_tab",
+      "parameters": {
+        "value": "import",
+        "label": "Imports"
+      }
+    },
+    {
+      "id": "lb_t_note",
+      "type": "/Meet/Pill",
+      "label": "Notes",
+      "x": 160,
+      "y": 880,
+      "parent": "lb_tab",
+      "parameters": {
+        "value": "note",
+        "label": "Notes"
+      }
+    },
+    {
+      "id": "lb_note_box",
+      "type": "Group",
+      "label": "A new note",
+      "x": 100,
+      "y": 1000,
+      "parent": "lb_box",
+      "children": [
+        "lb_n_title",
+        "lb_n_text",
+        "lb_n_bar",
+        "lb_n_said"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-4)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--primary)",
+        "borderRadius": "var(--radius-lg)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "lb_n_title",
+      "type": "net.noodl.controls.textinput",
+      "label": "Its title",
+      "x": 160,
+      "y": 1120,
+      "parent": "lb_note_box",
+      "parameters": {
+        "placeholder": "Title (or its first line is used)",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "fontSize": 14,
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-2-5)",
+        "paddingRight": "var(--space-2-5)",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)"
+      }
+    },
+    {
+      "id": "lb_n_text",
+      "type": "net.noodl.controls.textinput",
+      "label": "Its text",
+      "x": 160,
+      "y": 1240,
+      "parent": "lb_note_box",
+      "parameters": {
+        "type": "textArea",
+        "placeholder": "What to keep: an idea, what was said, what to do next",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 140,
+          "unit": "px"
+        },
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-2-5)",
+        "paddingRight": "var(--space-2-5)",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)"
+      }
+    },
+    {
+      "id": "lb_n_bar",
+      "type": "Group",
+      "label": "Save, Cancel",
+      "x": 160,
+      "y": 1360,
+      "parent": "lb_note_box",
+      "children": [
+        "lb_n_save",
+        "lb_n_cancel"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "lb_n_save",
+      "type": "net.noodl.controls.button",
+      "label": "Save",
+      "x": 220,
+      "y": 1480,
+      "parent": "lb_n_bar",
+      "parameters": {
+        "label": "Save the note",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "lb_n_cancel",
+      "type": "net.noodl.controls.button",
+      "label": "Cancel",
+      "x": 220,
+      "y": 1600,
+      "parent": "lb_n_bar",
+      "parameters": {
+        "label": "Cancel",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      }
+    },
+    {
+      "id": "lb_n_said",
+      "type": "Text",
+      "label": "What saving said",
+      "x": 160,
+      "y": 1720,
+      "parent": "lb_note_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "lb_list",
+      "type": "Group",
+      "label": "The items",
+      "x": 100,
+      "y": 1840,
+      "parent": "lb_box",
+      "children": [
+        "lb_rows"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "lb_rows",
+      "type": "For Each",
+      "label": "One row per item or line found",
+      "x": 160,
+      "y": 1960,
+      "parent": "lb_list",
+      "parameters": {
+        "template": "/Library/Row"
+      }
+    },
+    {
+      "id": "lb_empty",
+      "type": "Text",
+      "label": "None here",
+      "x": 100,
+      "y": 2080,
+      "parent": "lb_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "lb_every",
+      "type": "Repeat",
+      "label": "Every 5 seconds",
+      "x": 560,
+      "y": 40,
+      "parameters": {
+        "interval": 5000
+      }
+    },
+    {
+      "id": "lb_stamp",
+      "type": "Variable2",
+      "label": "Something in the Library changed",
+      "x": 560,
+      "y": 160,
+      "parameters": {
+        "name": "libraryStamp"
+      }
+    },
+    {
+      "id": "lb_fresh",
+      "type": "JavaScriptFunction",
+      "label": "A fresh list on each visit",
+      "x": 560,
+      "y": 280,
+      "parameters": {
+        "functionScript": "window.__sparkLibraryKey = null;\nwindow.__sparkNoteOpen = false;\nOutputs.go();"
+      },
+      "ports": [
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "lb_read",
+      "type": "JavaScriptFunction",
+      "label": "The Library from the engine",
+      "x": 560,
+      "y": 400,
+      "parameters": {
+        "functionScript": "// The list (GET /library), or, with two letters or more asked, where they were said (GET /library/search).\nvoid Inputs.stamp; // a note saved or deleted: read again\nconst tab = Inputs.tab || 'all';\nconst q = String(Inputs.q || '').trim();\nwindow.__sparkLibraryQ = q;\nif (q) await new Promise((r) => setTimeout(r, 250));\nif (window.__sparkLibraryQ !== q) return; // typed on since\nconst ask = (p) => fetch(Noodl.Variables.engineUrl + p + (p.includes('?') ? '&' : '?') + 'token=' + Noodl.Variables.engineToken).then((r) => r.json());\nconst icons = { session: 'video', meeting: 'mic', import: 'file-audio', note: 'sticky-note' };\nconst looks = {\n  recording: ['Recording', 'var(--destructive)', 'var(--destructive-foreground)'],\n  recorded: ['Not transcribed', 'var(--chip-draft)', 'var(--chip-draft-foreground)'],\n  transcribed: ['Name the voices', 'var(--flag)', 'var(--flag-foreground)'],\n  proposed: ['To review', 'var(--flag)', 'var(--flag-foreground)'],\n  reviewed: ['Reviewed', 'var(--chip-ready)', 'var(--chip-ready-foreground)'],\n  exported: ['Exported', 'var(--chip-ready)', 'var(--chip-ready-foreground)']\n};\nconst length = (s) => !s ? '' : s >= 3600 ? Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min' : s < 60 ? Math.round(s) + ' s' : Math.round(s / 60) + ' min';\nconst day = (t) => t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';\nconst row = (i, n, text) => {\n  const look = looks[i.stage];\n  return { id: 'lib:' + i.kind + ':' + i.id + (n == null ? '' : ':' + n), kind: i.kind, noteId: i.kind === 'note' && n == null ? i.id : '',\n    title: i.title, detail: [i.source, day(i.when), length(i.duration)].filter(Boolean).join(' · '), text: text || '', hasText: Boolean(text),\n    route: i.route || '', chip: look ? look[0] : '', hasChip: Boolean(look), chipBg: look ? look[1] : 'transparent', chipFg: look ? look[2] : 'var(--foreground)',\n    icon: icons[i.kind] || 'file-audio', noteTitle: i.note_title || '', noteText: i.text || '' };\n};\nlet shown, empty;\ntry {\n  if (q.length >= 2) {\n    const found = await ask('/library/search?q=' + encodeURIComponent(q));\n    shown = found.hits.filter((h) => tab === 'all' || h.kind === tab).map((h, n) => row(h, n, (h.clock ? h.clock + '  ' : '') + h.text));\n    empty = 'Nothing found for “' + q + '”' + (tab === 'all' ? '.' : ' here: try All.');\n  } else {\n    const got = await ask('/library' + (tab === 'all' ? '' : '?kind=' + tab));\n    shown = got.items.slice(0, 200).map((i) => row(i, null, i.kind === 'note' ? i.excerpt : ''));\n    empty = { all: 'Nothing in the Library yet. Record a meeting above, drop an audio file, or write a note. Calls, lessons and webinars you record land here too.',\n      session: 'No recorded sessions yet. A call, lesson or webinar you record in Meet lands here once it ends.',\n      meeting: 'No meetings yet. Record one above.', import: 'Nothing imported yet. Drop an audio file above; recordings dropped on Make show here too.',\n      note: 'No notes yet. New note keeps one here, beside your recordings.' }[tab];\n  }\n} catch (e) { Outputs.down = true; return; }\nOutputs.down = false;\nconst key = JSON.stringify(shown);\nif (key !== window.__sparkLibraryKey) { window.__sparkLibraryKey = key; Outputs.items = shown; }\nOutputs.isEmpty = shown.length === 0;\nOutputs.empty = empty;"
+      },
+      "metadata": {
+        "comment": "Rows are handed to For Each only when they changed, so a note being edited is not redrawn under the creator's fingers. Each row's id is prefixed (lib:kind:id, and the hit's number) so a For Each model never collides with one another page made for the same meeting."
+      },
+      "ports": [
+        {
+          "name": "in-stamp",
+          "displayName": "stamp",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-tab",
+          "displayName": "tab",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-q",
+          "displayName": "q",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-down",
+          "displayName": "down",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-items",
+          "displayName": "items",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-isEmpty",
+          "displayName": "isEmpty",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-empty",
+          "displayName": "empty",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "lb_toggle",
+      "type": "JavaScriptFunction",
+      "label": "Open or close New note",
+      "x": 560,
+      "y": 1000,
+      "parameters": {
+        "functionScript": "window.__sparkNoteOpen = !window.__sparkNoteOpen;\nOutputs.open = window.__sparkNoteOpen;\nOutputs.said = '';"
+      },
+      "ports": [
+        {
+          "name": "out-open",
+          "displayName": "open",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "lb_n_do",
+      "type": "JavaScriptFunction",
+      "label": "Save the new note",
+      "x": 560,
+      "y": 1240,
+      "parameters": {
+        "functionScript": "try {\n  const r = await fetch(Noodl.Variables.engineUrl + '/notes?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: Inputs.title || '', text: Inputs.text || '' }) });\n  const b = await r.json();\n  if (!r.ok) { Outputs.said = 'Not saved: ' + b.error; return; }\n  window.__sparkNoteOpen = false;\n  Outputs.open = false;\n  Outputs.said = '';\n  Outputs.saved();\n  Noodl.Variables.libraryStamp = Date.now();\n} catch (e) { Outputs.said = 'Spark\\'s engine does not answer.'; }",
+        "runOnChange-in-title": false,
+        "runOnChange-in-text": false
+      },
+      "ports": [
+        {
+          "name": "in-title",
+          "displayName": "title",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-text",
+          "displayName": "text",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-saved",
+          "displayName": "saved",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-open",
+          "displayName": "open",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "lb_box"
+  ]
+}

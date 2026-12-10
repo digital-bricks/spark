@@ -1,0 +1,1031 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "97afe51a-1a0b-59dd-8018-725662bcd222",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ps_root",
+      "type": "Group",
+      "label": "A Short",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "ps_head",
+        "ps_said",
+        "ps_body",
+        "ps_yt_head",
+        "ps_yt_body"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "ps_head",
+      "type": "Group",
+      "label": "What this is, and what to do",
+      "x": 100,
+      "y": 160,
+      "parent": "ps_root",
+      "children": [
+        "ps_titles",
+        "ps_actions"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "justifyContent": "space-between",
+        "alignItems": "center",
+        "rowGap": "var(--space-2)",
+        "columnGap": "var(--space-3)"
+      }
+    },
+    {
+      "id": "ps_titles",
+      "type": "Group",
+      "label": "Title and state",
+      "x": 160,
+      "y": 280,
+      "parent": "ps_head",
+      "children": [
+        "ps_title",
+        "ps_status"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)"
+      }
+    },
+    {
+      "id": "ps_title",
+      "type": "Text",
+      "label": "Which Short",
+      "x": 220,
+      "y": 400,
+      "parent": "ps_titles",
+      "parameters": {
+        "text": "A Short",
+        "sizeMode": "contentSize",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "ps_status",
+      "type": "Text",
+      "label": "Where it stands",
+      "x": 220,
+      "y": 520,
+      "parent": "ps_titles",
+      "parameters": {
+        "text": "",
+        "sizeMode": "contentSize",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "ps_actions",
+      "type": "Group",
+      "label": "Actions",
+      "x": 160,
+      "y": 640,
+      "parent": "ps_head",
+      "children": [
+        "ps_make_btn",
+        "ps_open_btn"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-2-5)",
+        "rowGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "ps_make_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Make it again",
+      "x": 220,
+      "y": 760,
+      "parent": "ps_actions",
+      "parameters": {
+        "label": "Make it again",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "enabled": false
+      },
+      "metadata": {
+        "comment": "Offered once something is changed: making a Short is a render."
+      }
+    },
+    {
+      "id": "ps_open_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Open in Spark",
+      "x": 220,
+      "y": 880,
+      "parent": "ps_actions",
+      "parameters": {
+        "label": "Open in Spark",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "transparent",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      }
+    },
+    {
+      "id": "ps_said",
+      "type": "Text",
+      "label": "What the engine said",
+      "x": 100,
+      "y": 1000,
+      "parent": "ps_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--flag-foreground)"
+      }
+    },
+    {
+      "id": "ps_body",
+      "type": "net.noodl.visual.columns",
+      "label": "The Short and what it is made of",
+      "x": 100,
+      "y": 1120,
+      "parent": "ps_root",
+      "children": [
+        "ps_frame",
+        "ps_side"
+      ],
+      "parameters": {
+        "layoutString": "1 1",
+        "marginX": {
+          "value": 24,
+          "unit": "px"
+        },
+        "marginY": {
+          "value": 16,
+          "unit": "px"
+        },
+        "smallBreakpoint": {
+          "value": 560,
+          "unit": "px"
+        },
+        "smallLayout": "1"
+      }
+    },
+    {
+      "id": "ps_frame",
+      "type": "Group",
+      "label": "The player",
+      "x": 160,
+      "y": 1240,
+      "parent": "ps_body",
+      "children": [
+        "ps_video",
+        "ps_none"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 480,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--muted)",
+        "borderRadius": "var(--radius-md)",
+        "clip": true,
+        "justifyContent": "center",
+        "alignItems": "center"
+      },
+      "metadata": {
+        "comment": "9:16 at 480 px tall, letterboxed: the Short as a phone shows it."
+      }
+    },
+    {
+      "id": "ps_video",
+      "type": "Video",
+      "label": "The Short",
+      "x": 220,
+      "y": 1360,
+      "parent": "ps_frame",
+      "parameters": {
+        "mounted": false,
+        "position": "absolute",
+        "controls": true,
+        "objectFit": "contain",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        },
+        "dataAttributes": "data-testid",
+        "data-testid": "short-video"
+      }
+    },
+    {
+      "id": "ps_none",
+      "type": "Text",
+      "label": "No Short yet",
+      "x": 220,
+      "y": 1480,
+      "parent": "ps_frame",
+      "parameters": {
+        "text": "No Short yet: ask Claude for one.",
+        "sizeMode": "contentHeight",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "textAlignX": "center",
+        "mounted": false
+      }
+    },
+    {
+      "id": "ps_side",
+      "type": "Group",
+      "label": "What it is made of",
+      "x": 160,
+      "y": 1600,
+      "parent": "ps_body",
+      "children": [
+        "ps_rows",
+        "ps_note"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)"
+      }
+    },
+    {
+      "id": "ps_rows",
+      "type": "For Each",
+      "label": "One per control",
+      "x": 220,
+      "y": 1720,
+      "parent": "ps_side",
+      "parameters": {
+        "template": "/Panel/Control"
+      }
+    },
+    {
+      "id": "ps_note",
+      "type": "Text",
+      "label": "How long it is",
+      "x": 220,
+      "y": 1840,
+      "parent": "ps_side",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "ps_in",
+      "type": "Component Inputs",
+      "label": "The project",
+      "x": 520,
+      "y": 40,
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "file",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "ps_read",
+      "type": "JavaScriptFunction",
+      "label": "Read the Short",
+      "x": 520,
+      "y": 160,
+      "parameters": {
+        "functionScript": "// The Short asked for (or the project's last one) and what it is made of, from its name: short-<layout>-<start>-<end>[-source].mp4.\nif (!Inputs.shown || !Inputs.engine || !Inputs.slug) return;\nconst base = Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug);\nOutputs.inChat = Boolean(window.sparkHost);\nlet p;\ntry {\n  const res = await fetch(base + '?token=' + Inputs.token);\n  p = await res.json();\n  if (!res.ok) throw new Error(p.error);\n} catch (e) {\n  Outputs.said = 'Spark did not answer (' + e.message + '): is it open?';\n  return;\n}\nconst shorts = p.files.filter((f) => f.startsWith('short-') && f.endsWith('.mp4'));\nconst file = shorts.includes(Inputs.file) ? Inputs.file : shorts[shorts.length - 1] || '';\nconst made = /^short-(stack|screen)-([\\d.]+)-([\\d.]+)(-source)?\\.mp4$/.exec(file);\nconst o = Component.Object;\nconst s = p.summary || {};\no.base = base;\no.token = Inputs.token;\no.slug = Inputs.slug;\no.camera = Boolean(s.recording && s.recording.camera);\no.lengths = { final: (s.edit && s.edit.length) || 0, source: (s.recording && s.recording.duration) || 0 };\no.file = file;\no.stamp = Date.now();\no.short = made ? { layout: made[1], start: Number(made[2]), end: Number(made[3]), of: made[4] ? 'source' : 'final', captions: true }\n  : { layout: o.camera ? 'stack' : 'screen', start: 0, end: Math.min(30, o.lengths.final), of: 'final', captions: true };\nconst mine = (p.shorts || []).find((x) => x.file === file) || {};\no.text = { title: mine.title || '', description: mine.description || '', tags: mine.tags || [] };\no.drawn = mine.drawn || '';\no.textChanged = false;\no.changed = false;\nOutputs.said = '';\nOutputs.loaded();"
+      },
+      "ports": [
+        {
+          "name": "in-shown",
+          "displayName": "shown",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-file",
+          "displayName": "file",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-loaded",
+          "displayName": "loaded",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-inChat",
+          "displayName": "inChat",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "ps_view",
+      "type": "JavaScriptFunction",
+      "label": "The Short as the panel shows it",
+      "x": 520,
+      "y": 280,
+      "parameters": {
+        "functionScript": "// From this panel's object: the player, and the controls with their values.\nconst o = Component.Object;\nif (!o.short) return;\nconst s = o.short;\nconst most = Math.floor((o.lengths[s.of] || 0) * 10) / 10;\nconst clock = s.of === 'source' ? 'of the recording' : 'of the final';\nconst long = Math.max(0, s.end - s.start);\nOutputs.title = 'Short of ' + o.slug;\nOutputs.has = Boolean(o.file);\nOutputs.video = o.file ? o.base + '/files/' + encodeURIComponent(o.file) + '?token=' + o.token + '&at=' + o.stamp : '';\nOutputs.status = o.file ? o.file : 'Not made yet';\nOutputs.rows = [\n  { id: 'start', label: 'Starts at (' + clock + ')', kind: 'moment', unit: 'time', value: s.start, min: 0, max: most, step: 0.5 },\n  { id: 'end', label: 'Ends at (' + clock + ')', kind: 'moment', unit: 'time', value: s.end, min: 0, max: most, step: 0.5 },\n  { id: 'layout', label: 'Layout', kind: 'choice', value: s.layout, options: [\n    ...(o.camera ? [{ Label: 'The screen over the camera', Value: 'stack' }] : []),\n    { Label: 'The screen alone', Value: 'screen' }] },\n  { id: 'captions', label: 'The words', kind: 'toggle', checked: s.captions }\n];\nOutputs.note = long.toFixed(1) + ' s long: a Short is 10 to 60 s.' + (o.changed ? ' Changed: Make it again makes it like this.' : '');\nOutputs.canMake = Boolean(o.changed) && !o.making && long >= 10 && long <= 60;"
+      },
+      "ports": [
+        {
+          "name": "out-title",
+          "displayName": "title",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-has",
+          "displayName": "has",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-video",
+          "displayName": "video",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-status",
+          "displayName": "status",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-rows",
+          "displayName": "rows",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-note",
+          "displayName": "note",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canMake",
+          "displayName": "canMake",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "ps_change",
+      "type": "JavaScriptFunction",
+      "label": "Change the Short",
+      "x": 520,
+      "y": 400,
+      "parameters": {
+        "functionScript": "// A control changed: what the Short will be made of next.\nconst o = Component.Object;\nif (!o.short) return;\nconst s = { ...o.short };\nif (Inputs.field === 'start' || Inputs.field === 'end') s[Inputs.field] = Number(Inputs.value);\nelse if (Inputs.field === 'layout') s.layout = Inputs.value === 'stack' && o.camera ? 'stack' : 'screen';\nelse if (Inputs.field === 'captions') s.captions = Boolean(Inputs.value);\nelse return;\nif (JSON.stringify(s) === JSON.stringify(o.short)) return; // a control saying back what it was given\no.short = s;\no.changed = true;\nOutputs.changed();",
+        "runOnChange-in-field": false,
+        "runOnChange-in-value": false
+      },
+      "ports": [
+        {
+          "name": "in-field",
+          "displayName": "field",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-value",
+          "displayName": "value",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "ps_make",
+      "type": "JavaScriptFunction",
+      "label": "Make it again, and tell Claude",
+      "x": 520,
+      "y": 520,
+      "parameters": {
+        "functionScript": "// The engine makes the Short from what the creator set; the new one plays, and Claude is told.\nconst o = Component.Object;\nif (!o.short || o.making) return;\nconst s = o.short;\no.textOf = o.file;\nconst engine = o.base.split('/projects/')[0];\nconst stop = (said) => {\n  o.making = false;\n  Outputs.said = said;\n  Outputs.redraw();\n};\no.making = true;\nOutputs.said = 'Making the Short…';\nOutputs.redraw();\nlet job, file;\ntry {\n  const res = await fetch(o.base + '/short?token=' + o.token, {\n    method: 'POST', headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ start: s.start, end: s.end, of: s.of, layout: s.layout, captions: s.captions })\n  });\n  const r = await res.json();\n  if (!res.ok) throw new Error(r.error);\n  job = r.job;\n  file = r.short.file;\n  for (let i = 0; i < 1200 && !['done', 'failed', 'cancelled'].includes(job.state); i++) {\n    await new Promise((wait) => setTimeout(wait, 500));\n    job = await (await fetch(engine + '/jobs/' + job.id + '?token=' + o.token)).json();\n    if (job.progress != null) Outputs.said = 'Making the Short… ' + Math.round(job.progress * 100) + '%';\n  }\n} catch (e) {\n  return stop('Not made: ' + e.message);\n}\nif (job.state !== 'done') return stop('Not made: ' + (job.error || 'it is still being made'));\no.file = file;\no.stamp = Date.now();\no.changed = false;\nif (file !== o.textOf) {\n  o.text = { title: '', description: '', tags: [] };\n  o.drawn = '';\n  o.textChanged = false;\n}\nif (window.sparkHost) window.sparkHost.tell('The creator remade a Short of \"' + o.slug + '\" from the panel in the chat: ' + file + ' (' + s.start + '–' + s.end + ' s of the ' + (s.of === 'source' ? 'recording' : 'final') + ', layout ' + s.layout + ', words ' + (s.captions ? 'burned in' : 'off') + ').');\nstop('Made: ' + file + '.');"
+      },
+      "ports": [
+        {
+          "name": "out-made",
+          "displayName": "made",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-idle",
+          "displayName": "idle",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "ps_open",
+      "type": "JavaScriptFunction",
+      "label": "Open the project in Spark",
+      "x": 520,
+      "y": 640,
+      "parameters": {
+        "functionScript": "const o = Component.Object;\nif (window.sparkHost && o.slug) window.sparkHost.open(o.slug);"
+      }
+    },
+    {
+      "id": "ps_none_shown",
+      "type": "Inverter",
+      "label": "No Short to play",
+      "x": 520,
+      "y": 760
+    },
+    {
+      "id": "ps_yt_head",
+      "type": "Group",
+      "label": "Its text for YouTube, and Save",
+      "x": 100,
+      "y": 1960,
+      "parent": "ps_root",
+      "children": [
+        "ps_yt_titles",
+        "ps_save_btn"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "justifyContent": "space-between",
+        "alignItems": "center",
+        "rowGap": "var(--space-2)",
+        "columnGap": "var(--space-3)",
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "a Short is published on its own, with a title, description, tags and cover of its own."
+      }
+    },
+    {
+      "id": "ps_yt_titles",
+      "type": "Group",
+      "label": "Title and state",
+      "x": 160,
+      "y": 2080,
+      "parent": "ps_yt_head",
+      "children": [
+        "ps_yt_title",
+        "ps_yt_status"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)"
+      }
+    },
+    {
+      "id": "ps_yt_title",
+      "type": "Text",
+      "label": "For YouTube",
+      "x": 220,
+      "y": 2080,
+      "parent": "ps_yt_titles",
+      "parameters": {
+        "text": "For YouTube",
+        "sizeMode": "contentSize",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "ps_yt_status",
+      "type": "Text",
+      "label": "Whether it is saved",
+      "x": 220,
+      "y": 2140,
+      "parent": "ps_yt_titles",
+      "parameters": {
+        "text": "",
+        "sizeMode": "contentSize",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "ps_save_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Save the text",
+      "x": 220,
+      "y": 2200,
+      "parent": "ps_yt_head",
+      "parameters": {
+        "label": "Save the text",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "enabled": false
+      }
+    },
+    {
+      "id": "ps_yt_body",
+      "type": "net.noodl.visual.columns",
+      "label": "Its cover, and its text",
+      "x": 100,
+      "y": 2320,
+      "parent": "ps_root",
+      "children": [
+        "ps_cover_frame",
+        "ps_fields"
+      ],
+      "parameters": {
+        "layoutString": "1 2",
+        "marginX": {
+          "value": 24,
+          "unit": "px"
+        },
+        "marginY": {
+          "value": 16,
+          "unit": "px"
+        },
+        "smallBreakpoint": {
+          "value": 560,
+          "unit": "px"
+        },
+        "smallLayout": "1",
+        "mounted": false
+      }
+    },
+    {
+      "id": "ps_cover_frame",
+      "type": "Group",
+      "label": "The cover",
+      "x": 160,
+      "y": 2440,
+      "parent": "ps_yt_body",
+      "children": [
+        "ps_cover",
+        "ps_cover_none"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 320,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--muted)",
+        "borderRadius": "var(--radius-md)",
+        "clip": true,
+        "justifyContent": "center",
+        "alignItems": "center"
+      },
+      "metadata": {
+        "comment": "9:16 at 320 px tall: the cover as the Shorts feed shows it."
+      }
+    },
+    {
+      "id": "ps_cover",
+      "type": "Image",
+      "label": "The Short's cover",
+      "x": 220,
+      "y": 2500,
+      "parent": "ps_cover_frame",
+      "parameters": {
+        "mounted": false,
+        "position": "absolute",
+        "objectFit": "contain",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        },
+        "alt": "The Short's cover"
+      }
+    },
+    {
+      "id": "ps_cover_none",
+      "type": "Text",
+      "label": "No cover yet",
+      "x": 220,
+      "y": 2560,
+      "parent": "ps_cover_frame",
+      "parameters": {
+        "text": "No cover yet: ask Claude for one.",
+        "sizeMode": "contentHeight",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "textAlignX": "center",
+        "mounted": true
+      }
+    },
+    {
+      "id": "ps_fields",
+      "type": "Group",
+      "label": "Its title, tags and description",
+      "x": 160,
+      "y": 2620,
+      "parent": "ps_yt_body",
+      "children": [
+        "ps_text_rows",
+        "ps_desc_label",
+        "ps_desc"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)"
+      }
+    },
+    {
+      "id": "ps_text_rows",
+      "type": "For Each",
+      "label": "The title and the tags",
+      "x": 220,
+      "y": 2680,
+      "parent": "ps_fields",
+      "parameters": {
+        "template": "/Panel/Control"
+      }
+    },
+    {
+      "id": "ps_desc_label",
+      "type": "Text",
+      "label": "Description",
+      "x": 220,
+      "y": 2740,
+      "parent": "ps_fields",
+      "parameters": {
+        "text": "Description",
+        "fontSize": 13,
+        "fontWeight": "var(--font-medium)",
+        "marginBottom": {
+          "value": -8,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "id": "ps_desc",
+      "type": "net.noodl.controls.textinput",
+      "label": "The Short's description",
+      "x": 220,
+      "y": 2800,
+      "parent": "ps_fields",
+      "parameters": {
+        "type": "textArea",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 160,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "runOnChange-startValue": true
+      },
+      "metadata": {
+        "comment": "A few lines, the hashtags at the end: the first three are shown with the Short."
+      }
+    },
+    {
+      "id": "ps_text_view",
+      "type": "JavaScriptFunction",
+      "label": "The Short's text and cover as the panel shows them",
+      "x": 520,
+      "y": 760,
+      "parameters": {
+        "functionScript": "// the Short's own text and cover, from this panel's object.\nconst o = Component.Object;\nif (!o.text) return;\nconst t = o.text;\nconst tags = t.tags.join(', ');\nconst bytes = new TextEncoder().encode(t.description).length;\nOutputs.shown = Boolean(o.file);\nOutputs.rows = [\n  { id: 'title', label: 'Title', kind: 'text', text: t.title, hint: t.title.length + ' / 100' },\n  { id: 'tags', label: 'Tags, between commas', kind: 'text', text: tags, hint: tags.length + ' / 500' }\n];\nOutputs.description = t.description;\nOutputs.descLabel = 'Description (' + bytes + ' / 5000 bytes)';\nOutputs.hasCover = Boolean(o.drawn);\nOutputs.noCover = !o.drawn;\nOutputs.cover = o.drawn ? o.base + '/files/' + encodeURIComponent(o.drawn) + '?token=' + o.token + '&at=' + o.stamp : '';\nOutputs.status = o.textChanged ? 'Changed, not saved: Save checks it against YouTube\\'s rules.'\n  : !t.title ? 'No title yet: write one here, or ask Claude.'\n  : 'Saved: export writes it beside the Short, to paste.';\nOutputs.canSave = Boolean(o.textChanged) && !o.saving;"
+      },
+      "ports": [
+        {
+          "name": "out-shown",
+          "displayName": "shown",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-rows",
+          "displayName": "rows",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-description",
+          "displayName": "description",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-descLabel",
+          "displayName": "descLabel",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-hasCover",
+          "displayName": "hasCover",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-noCover",
+          "displayName": "noCover",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-cover",
+          "displayName": "cover",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-status",
+          "displayName": "status",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canSave",
+          "displayName": "canSave",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "ps_text_change",
+      "type": "JavaScriptFunction",
+      "label": "Change its title or tags",
+      "x": 520,
+      "y": 880,
+      "parameters": {
+        "runOnChange-in-field": false,
+        "runOnChange-in-value": false,
+        "functionScript": "// The Short's title or tags were changed.\nconst o = Component.Object;\nif (!o.text) return;\nconst t = { ...o.text };\nconst v = Inputs.value == null ? '' : String(Inputs.value);\nif (Inputs.field === 'title') t.title = v;\nelse if (Inputs.field === 'tags') t.tags = v.split(',').map((x) => x.trim()).filter(Boolean);\nelse return;\nif (JSON.stringify(t) === JSON.stringify(o.text)) return; // a field saying back what it was given\no.text = t;\no.textChanged = true;\nOutputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-field",
+          "displayName": "field",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-value",
+          "displayName": "value",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "ps_desc_change",
+      "type": "JavaScriptFunction",
+      "label": "Change its description",
+      "x": 520,
+      "y": 1000,
+      "parameters": {
+        "runOnChange-in-text": false,
+        "functionScript": "const o = Component.Object;\nif (!o.text || Inputs.text == null || Inputs.text === o.text.description) return;\no.text = { ...o.text, description: String(Inputs.text) };\no.textChanged = true;\nOutputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-text",
+          "displayName": "text",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-changed",
+          "displayName": "changed",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "ps_save",
+      "type": "JavaScriptFunction",
+      "label": "Save the text, and tell Claude",
+      "x": 520,
+      "y": 1120,
+      "parameters": {
+        "functionScript": "// The engine checks the Short's text against YouTube's rules and keeps it with the Short; what it refuses is said here.\nconst o = Component.Object;\nif (!o.text || !o.file || o.saving) return;\nconst t = o.text;\no.saving = true;\nOutputs.redraw();\nlet r;\ntry {\n  const res = await fetch(o.base + '/shorts/' + encodeURIComponent(o.file) + '?token=' + o.token, {\n    method: 'POST', headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ title: t.title, description: t.description, tags: t.tags })\n  });\n  r = await res.json();\n  if (!res.ok) throw new Error(r.error);\n} catch (e) {\n  o.saving = false;\n  Outputs.said = 'Not saved: ' + e.message;\n  Outputs.redraw();\n  return;\n}\no.saving = false;\no.textChanged = false;\no.text = { title: r.title, description: r.description, tags: r.tags };\nOutputs.said = 'Saved the text of ' + o.file + '.';\nif (window.sparkHost) window.sparkHost.tell('The creator edited the YouTube text of the Short ' + o.file + ' of \"' + o.slug + '\" in the panel in the chat and saved it. Title: ' + t.title + '. Tags: ' + t.tags.join(', ') + '. Description:\\n' + t.description);\nOutputs.redraw();"
+      },
+      "ports": [
+        {
+          "name": "out-redraw",
+          "displayName": "redraw",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "ps_root"
+  ]
+}

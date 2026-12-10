@@ -1,0 +1,151 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "217e1b71-fa63-57ca-885d-cc816d9aba2f",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "es_in",
+      "fromProperty": "export",
+      "toId": "es_exporting",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "es_in",
+      "fromProperty": "export",
+      "toId": "es_do_export",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "es_do_export",
+      "fromProperty": "out-finished",
+      "toId": "es_exporting",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "es_exporting",
+      "fromProperty": "state",
+      "toId": "es_out",
+      "toProperty": "exporting"
+    },
+    {
+      "fromId": "es_do_export",
+      "fromProperty": "out-finished",
+      "toId": "es_out",
+      "toProperty": "finished"
+    },
+    {
+      "fromId": "es_do_clean",
+      "fromProperty": "out-finished",
+      "toId": "es_out",
+      "toProperty": "finished"
+    },
+    {
+      "fromId": "es_do_export",
+      "fromProperty": "out-result",
+      "toId": "es_say",
+      "toProperty": "in-result"
+    },
+    {
+      "fromId": "es_do_clean",
+      "fromProperty": "out-result",
+      "toId": "es_say",
+      "toProperty": "in-result"
+    },
+    {
+      "fromId": "es_in",
+      "fromProperty": "clean",
+      "toId": "es_confirm",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "es_clean_no",
+      "fromProperty": "onClick",
+      "toId": "es_confirm",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "es_clean_yes",
+      "fromProperty": "onClick",
+      "toId": "es_confirm",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "es_clean_yes",
+      "fromProperty": "onClick",
+      "toId": "es_do_clean",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "es_confirm",
+      "fromProperty": "state",
+      "toId": "es_confirm_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "es_in",
+      "fromProperty": "cleanText",
+      "toId": "es_confirm_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "es_say",
+      "fromProperty": "out-shown",
+      "toId": "es_notice",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "es_say",
+      "fromProperty": "out-text",
+      "toId": "es_notice_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "es_say",
+      "fromProperty": "out-ground",
+      "toId": "es_notice",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "es_say",
+      "fromProperty": "out-ink",
+      "toId": "es_notice_text",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "es_in",
+      "fromProperty": "slug",
+      "toId": "es_do_export",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "es_in",
+      "fromProperty": "engine",
+      "toId": "es_do_export",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "es_in",
+      "fromProperty": "token",
+      "toId": "es_do_export",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "es_in",
+      "fromProperty": "slug",
+      "toId": "es_do_clean",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "es_in",
+      "fromProperty": "engine",
+      "toId": "es_do_clean",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "es_in",
+      "fromProperty": "token",
+      "toId": "es_do_clean",
+      "toProperty": "in-token"
+    }
+  ]
+}

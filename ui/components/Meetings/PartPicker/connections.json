@@ -1,0 +1,205 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "f649517c-6d6b-5588-8367-1507fb39ab64",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pp_in-2",
+      "fromProperty": "shown",
+      "toId": "pp_card",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pp_in-2",
+      "fromProperty": "src",
+      "toId": "pp_player",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "pp_in-2",
+      "fromProperty": "duration",
+      "toId": "pp_set_all",
+      "toProperty": "in-duration"
+    },
+    {
+      "fromId": "pp_in-2",
+      "fromProperty": "duration",
+      "toId": "pp_set_last15",
+      "toProperty": "in-duration"
+    },
+    {
+      "fromId": "pp_in-2",
+      "fromProperty": "duration",
+      "toId": "pp_set_last30",
+      "toProperty": "in-duration"
+    },
+    {
+      "fromId": "pp_in-2",
+      "fromProperty": "duration",
+      "toId": "pp_sum",
+      "toProperty": "in-duration"
+    },
+    {
+      "fromId": "pp_all",
+      "fromProperty": "onClick",
+      "toId": "pp_set_all",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_last15",
+      "fromProperty": "onClick",
+      "toId": "pp_set_last15",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_last30",
+      "fromProperty": "onClick",
+      "toId": "pp_set_last30",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_player",
+      "fromProperty": "onTimeUpdate",
+      "toId": "pp_from_pos",
+      "toProperty": "in-position"
+    },
+    {
+      "fromId": "pp_player",
+      "fromProperty": "onTimeUpdate",
+      "toId": "pp_to_pos",
+      "toProperty": "in-position"
+    },
+    {
+      "fromId": "pp_from_here",
+      "fromProperty": "onClick",
+      "toId": "pp_from_pos",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_to_here",
+      "fromProperty": "onClick",
+      "toId": "pp_to_pos",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_set_all",
+      "fromProperty": "out-from",
+      "toId": "pp_from",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pp_set_all",
+      "fromProperty": "out-to",
+      "toId": "pp_to",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pp_set_last15",
+      "fromProperty": "out-from",
+      "toId": "pp_from",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pp_set_last15",
+      "fromProperty": "out-to",
+      "toId": "pp_to",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pp_set_last30",
+      "fromProperty": "out-from",
+      "toId": "pp_from",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pp_set_last30",
+      "fromProperty": "out-to",
+      "toId": "pp_to",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pp_from_pos",
+      "fromProperty": "out-from",
+      "toId": "pp_from",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pp_to_pos",
+      "fromProperty": "out-to",
+      "toId": "pp_to",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pp_from",
+      "fromProperty": "onTextChanged",
+      "toId": "pp_sum",
+      "toProperty": "in-from"
+    },
+    {
+      "fromId": "pp_to",
+      "fromProperty": "onTextChanged",
+      "toId": "pp_sum",
+      "toProperty": "in-to"
+    },
+    {
+      "fromId": "pp_sum",
+      "fromProperty": "out-note",
+      "toId": "pp_note-2",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pp_sum",
+      "fromProperty": "out-ok",
+      "toId": "pp_go-2",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "pp_in-2",
+      "fromProperty": "engine",
+      "toId": "pp_send",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "pp_in-2",
+      "fromProperty": "token",
+      "toId": "pp_send",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "pp_in-2",
+      "fromProperty": "slug",
+      "toId": "pp_send",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "pp_from",
+      "fromProperty": "onTextChanged",
+      "toId": "pp_send",
+      "toProperty": "in-from"
+    },
+    {
+      "fromId": "pp_to",
+      "fromProperty": "onTextChanged",
+      "toId": "pp_send",
+      "toProperty": "in-to"
+    },
+    {
+      "fromId": "pp_go-2",
+      "fromProperty": "onClick",
+      "toId": "pp_send",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_send",
+      "fromProperty": "out-message",
+      "toId": "pp_msg",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pp_send",
+      "fromProperty": "out-started",
+      "toId": "pp_out-2",
+      "toProperty": "started"
+    }
+  ]
+}

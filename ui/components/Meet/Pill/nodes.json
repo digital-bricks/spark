@@ -1,0 +1,113 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "526df1c1-a68d-5180-89a1-f140f9795387",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pl_in",
+      "type": "Component Inputs",
+      "label": "The choice",
+      "ports": [
+        {
+          "name": "value",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 160
+    },
+    {
+      "id": "pl_box",
+      "type": "Group",
+      "label": "Pill",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3-5)",
+        "paddingRight": "var(--space-4)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-full)",
+        "backgroundColor": "transparent",
+        "styleCss": "cursor: pointer"
+      },
+      "children": [
+        "pl_radio"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "pl_radio",
+      "type": "net.noodl.controls.radiobutton",
+      "label": "The radio",
+      "parent": "pl_box",
+      "parameters": {
+        "useLabel": true,
+        "label": "",
+        "value": "",
+        "width": 14,
+        "height": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-2)",
+        "borderColor": "var(--border-strong)",
+        "borderRadius": "var(--radius-full)",
+        "backgroundColor": "transparent",
+        "fillColor": "var(--primary)",
+        "fillSpacing": 3,
+        "labelSpacing": 8,
+        "labelcolor": "var(--foreground)",
+        "labelfontSize": 14,
+        "labelfontWeight": "var(--font-medium)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "pl_look",
+      "type": "JavaScriptFunction",
+      "label": "Chosen or not",
+      "parameters": {
+        "functionScript": "Outputs.border = Inputs.checked ? 'var(--primary)' : 'var(--border)';\nOutputs.bg = Inputs.checked ? 'var(--surface-raised)' : 'transparent';"
+      },
+      "x": 350,
+      "y": 40,
+      "ports": [
+        {
+          "name": "in-checked",
+          "displayName": "checked",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-border",
+          "displayName": "border",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-bg",
+          "displayName": "bg",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "pl_box"
+  ]
+}

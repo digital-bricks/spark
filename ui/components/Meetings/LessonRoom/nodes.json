@@ -1,0 +1,545 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "00108e2e-e209-5e89-84b5-421d5431ef5e",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "lr_card",
+      "type": "Group",
+      "label": "Card",
+      "children": [
+        "lr_head",
+        "lr_fields",
+        "lr_lan",
+        "lr_actions",
+        "lr_done",
+        "lr_problem"
+      ],
+      "parameters": {
+        "as": "section",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "backgroundColor": "var(--surface)",
+        "borderRadius": "var(--radius-xl)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "lr_head",
+      "type": "Group",
+      "label": "Title",
+      "parent": "lr_card",
+      "children": [
+        "lr_title",
+        "lr_sub"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1-5)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "lr_title",
+      "type": "Text",
+      "label": "Give a lesson",
+      "parent": "lr_head",
+      "parameters": {
+        "as": "h2",
+        "text": "A lesson in someone else's call",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "lr_sub",
+      "type": "Text",
+      "label": "What a lesson room is",
+      "parent": "lr_head",
+      "parameters": {
+        "text": "During a call in Zoom, Meet or Teams: your pages (an activity, slides, a word list) shown live to the learner, who opens a link in their browser, with nothing to install. You can hand them control and draw on the page. At the end, the learner gets a pack: each page as a replay, their answers, the notes, and the call's transcript if you record it here too.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "lr_fields",
+      "type": "net.noodl.visual.columns",
+      "label": "Lesson and learner",
+      "parent": "lr_card",
+      "children": [
+        "lr_name",
+        "lr_learner"
+      ],
+      "parameters": {
+        "layoutString": "2 2",
+        "smallBreakpoint": {
+          "value": 640,
+          "unit": "px"
+        },
+        "smallLayout": "1",
+        "marginX": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "lr_name",
+      "type": "net.noodl.controls.textinput",
+      "label": "Lesson",
+      "parent": "lr_fields",
+      "parameters": {
+        "useLabel": true,
+        "label": "Lesson",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "For or since?",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "lr_learner",
+      "type": "net.noodl.controls.textinput",
+      "label": "Learner's first name",
+      "parent": "lr_fields",
+      "parameters": {
+        "useLabel": true,
+        "label": "Learner's first name (optional)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "Sam",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "lr_lan",
+      "type": "net.noodl.controls.checkbox",
+      "label": "On this Wi-Fi",
+      "parent": "lr_card",
+      "parameters": {
+        "useLabel": true,
+        "label": "The learner is on this Mac's Wi-Fi (the lesson stays on your network; not end-to-end encrypted)",
+        "labelcolor": "var(--foreground)",
+        "labelfontSize": 14
+      },
+      "metadata": {
+        "comment": "Until a relay on the internet is set up, a learner elsewhere cannot reach this Mac: the room then works for a learner on the same network only, and over plain http it is not end-to-end encrypted."
+      },
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "lr_actions",
+      "type": "Group",
+      "label": "Open",
+      "parent": "lr_card",
+      "children": [
+        "lr_open"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)"
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "lr_open",
+      "type": "net.noodl.controls.button",
+      "label": "Open a lesson room",
+      "parent": "lr_actions",
+      "parameters": {
+        "label": "Open a lesson room",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-presentation",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 6,
+        "iconColor": "var(--primary-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 1120
+    },
+    {
+      "id": "lr_done",
+      "type": "Group",
+      "label": "The learner's link",
+      "parent": "lr_card",
+      "children": [
+        "lr_done_text",
+        "lr_link",
+        "lr_copy_row"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--background)",
+        "borderRadius": "var(--radius-md)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 1240
+    },
+    {
+      "id": "lr_done_text",
+      "type": "Text",
+      "label": "What to do now",
+      "parent": "lr_done",
+      "parameters": {
+        "text": "Your page opened in the browser. Send this link to the learner (in the call's chat): it holds the lesson's key, so send it to them alone.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 1360
+    },
+    {
+      "id": "lr_link",
+      "type": "Text",
+      "label": "The link",
+      "parent": "lr_done",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "fontFamily": "var(--font-mono)",
+        "color": "var(--foreground)",
+        "wordBreak": "break-all"
+      },
+      "x": 160,
+      "y": 1480
+    },
+    {
+      "id": "lr_copy_row",
+      "type": "Group",
+      "label": "Copy, open again",
+      "parent": "lr_done",
+      "children": [
+        "lr_copy",
+        "lr_again"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)"
+      },
+      "x": 160,
+      "y": 1600
+    },
+    {
+      "id": "lr_copy",
+      "type": "net.noodl.controls.button",
+      "label": "Copy the link",
+      "parent": "lr_copy_row",
+      "parameters": {
+        "label": "Copy the link",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14
+      },
+      "x": 220,
+      "y": 1720
+    },
+    {
+      "id": "lr_again",
+      "type": "net.noodl.controls.button",
+      "label": "Open my page again",
+      "parent": "lr_copy_row",
+      "parameters": {
+        "label": "Open my page again",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14
+      },
+      "x": 220,
+      "y": 1840
+    },
+    {
+      "id": "lr_problem",
+      "type": "Text",
+      "label": "What the engine said",
+      "parent": "lr_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 1960
+    },
+    {
+      "id": "lr_go",
+      "type": "JavaScriptFunction",
+      "label": "Open the room",
+      "parameters": {
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-title": false,
+        "runOnChange-in-learner": false,
+        "runOnChange-in-lan": false,
+        "functionScript": "Outputs.said = 'Opening…';\nlet res;\ntry {\n  res = await fetch(Inputs.engine + '/rooms?token=' + Inputs.token, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ title: (Inputs.title || '').trim(), learner: (Inputs.learner || '').trim(), lan: Inputs.lan === true })\n  });\n} catch (e) {\n  Outputs.said = 'Not opened: the engine did not answer.';\n  return;\n}\nconst body = await res.json();\nif (!res.ok) {\n  Outputs.said = 'Not opened: ' + body.error + '.';\n  return;\n}\nOutputs.page = body.trainer_url + '?token=' + encodeURIComponent(Inputs.token);\nOutputs.link = body.learner_link;\nOutputs.said = body.e2e ? 'End-to-end encrypted: the relay passes on what it cannot read.' : 'On this Wi-Fi, over plain http: not end-to-end encrypted.';\nOutputs.opened = true;\nwindow.open(Outputs.page, '_blank');"
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-title",
+          "plug": "input",
+          "type": "*",
+          "displayName": "title",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-learner",
+          "plug": "input",
+          "type": "*",
+          "displayName": "learner",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lan",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lan",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-link",
+          "plug": "output",
+          "type": "*",
+          "displayName": "link",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-page",
+          "plug": "output",
+          "type": "*",
+          "displayName": "page",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-opened",
+          "plug": "output",
+          "type": "*",
+          "displayName": "opened",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "The trainer's page is the engine's, on 127.0.0.1, and reads the token from ?token= once, then keeps it for the tab and takes it out of the address. In the app, window.open goes to the default browser (shell/main.cjs)."
+      },
+      "x": 470,
+      "y": 1960
+    },
+    {
+      "id": "lr_copy_fn",
+      "type": "JavaScriptFunction",
+      "label": "Copy the link",
+      "parameters": {
+        "runOnChange-in-link": false,
+        "functionScript": "try {\n  await navigator.clipboard.writeText(Inputs.link || '');\n  Outputs.said = 'Copied. Paste it in the call\\'s chat, for the learner.';\n} catch (e) {\n  Outputs.said = 'Not copied: select the link and copy it.';\n}"
+      },
+      "ports": [
+        {
+          "name": "in-link",
+          "plug": "input",
+          "type": "*",
+          "displayName": "link",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 2080
+    },
+    {
+      "id": "lr_again_fn",
+      "type": "JavaScriptFunction",
+      "label": "Open my page again",
+      "parameters": {
+        "runOnChange-in-page": false,
+        "functionScript": "if (Inputs.page) window.open(Inputs.page, '_blank');"
+      },
+      "ports": [
+        {
+          "name": "in-page",
+          "plug": "input",
+          "type": "*",
+          "displayName": "page",
+          "group": "Inputs"
+        }
+      ],
+      "x": 470,
+      "y": 1840
+    },
+    {
+      "id": "lr_in",
+      "type": "Component Inputs",
+      "label": "The engine",
+      "ports": [
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 470,
+      "y": 2200
+    }
+  ],
+  "visualRoots": [
+    "lr_card"
+  ]
+}

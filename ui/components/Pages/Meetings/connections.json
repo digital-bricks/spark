@@ -1,0 +1,199 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "c7265dfb-0812-584c-8319-c1051e89cc27",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "mp_engine_url",
+      "fromProperty": "value",
+      "toId": "mp_read",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mp_engine_token",
+      "fromProperty": "value",
+      "toId": "mp_read",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mp_engine_url",
+      "fromProperty": "value",
+      "toId": "mp_can",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "mp_engine_token",
+      "fromProperty": "value",
+      "toId": "mp_can",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "mp_screen",
+      "fromProperty": "didMount",
+      "toId": "mp_every",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "mp_screen",
+      "fromProperty": "didMount",
+      "toId": "mp_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mp_screen",
+      "fromProperty": "didMount",
+      "toId": "mp_can",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mp_screen",
+      "fromProperty": "willUnmount",
+      "toId": "mp_every",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "mp_every",
+      "fromProperty": "tick",
+      "toId": "mp_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mp_read",
+      "fromProperty": "out-down",
+      "toId": "mp_offline",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mp_read",
+      "fromProperty": "out-idle",
+      "toId": "mp_new_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mp_read",
+      "fromProperty": "out-recording",
+      "toId": "mp_rec_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mp_engine_url",
+      "fromProperty": "value",
+      "toId": "mp_new",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mp_engine_token",
+      "fromProperty": "value",
+      "toId": "mp_new",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mp_can",
+      "fromProperty": "out-ready",
+      "toId": "mp_new",
+      "toProperty": "ready"
+    },
+    {
+      "fromId": "mp_can",
+      "fromProperty": "out-languages",
+      "toId": "mp_new",
+      "toProperty": "languages"
+    },
+    {
+      "fromId": "mp_can",
+      "fromProperty": "out-language",
+      "toId": "mp_new",
+      "toProperty": "language"
+    },
+    {
+      "fromId": "mp_new",
+      "fromProperty": "started",
+      "toId": "mp_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mp_engine_url",
+      "fromProperty": "value",
+      "toId": "mp_rec",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mp_engine_token",
+      "fromProperty": "value",
+      "toId": "mp_rec",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mp_read",
+      "fromProperty": "out-recSlug",
+      "toId": "mp_rec",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "mp_read",
+      "fromProperty": "out-recTitle",
+      "toId": "mp_rec",
+      "toProperty": "title"
+    },
+    {
+      "fromId": "mp_read",
+      "fromProperty": "out-clock",
+      "toId": "mp_rec",
+      "toProperty": "clock"
+    },
+    {
+      "fromId": "mp_read",
+      "fromProperty": "out-meters",
+      "toId": "mp_rec",
+      "toProperty": "meters"
+    },
+    {
+      "fromId": "mp_read",
+      "fromProperty": "out-warning",
+      "toId": "mp_rec",
+      "toProperty": "warning"
+    },
+    {
+      "fromId": "mp_read",
+      "fromProperty": "out-hasWarning",
+      "toId": "mp_rec",
+      "toProperty": "hasWarning"
+    },
+    {
+      "fromId": "mp_rec",
+      "fromProperty": "stopped",
+      "toId": "mp_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mp_engine_url",
+      "fromProperty": "value",
+      "toId": "mp_import",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mp_engine_token",
+      "fromProperty": "value",
+      "toId": "mp_import",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "mp_can",
+      "fromProperty": "out-language",
+      "toId": "mp_import",
+      "toProperty": "language"
+    },
+    {
+      "fromId": "mp_import",
+      "fromProperty": "slug",
+      "toId": "mp_to_meeting",
+      "toProperty": "p-slug"
+    },
+    {
+      "fromId": "mp_import",
+      "fromProperty": "imported",
+      "toId": "mp_to_meeting",
+      "toProperty": "navigate"
+    }
+  ]
+}

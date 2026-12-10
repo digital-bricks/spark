@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "3710b798-a785-56a3-8e10-9235f474987d",
+  "name": "Render",
+  "path": "/Cover/Render",
+  "type": "visual",
+  "created": "2026-10-26T12:46:51.535Z",
+  "modified": "2026-12-10T19:37:54.047Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The page the app's renderer opens to draw a cover to a PNG (shell/render.cjs, cover.html): one Cover at the spec's size (1280×720, a Short's 1080×1920) from the spec the engine wrote (engine/covers.py), nothing else."
+}

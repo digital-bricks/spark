@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "3a0e2c95-a763-5989-815d-5edc912cb7d5",
+  "name": "Controls",
+  "path": "/Review/Controls",
+  "type": "visual",
+  "created": "2026-10-25T21:34:41.968Z",
+  "modified": "2026-12-08T22:21:26.245Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Under the review's player: Play or Pause, the clock, Copy this moment for Claude, and Cut this line / Bring it back for the line the player lights, with what came of it.",
+  "ports": {
+    "inputs": []
+  }
+}

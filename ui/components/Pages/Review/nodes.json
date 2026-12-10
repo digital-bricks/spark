@@ -1,0 +1,937 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "0d81fdf0-9698-52b5-8894-decce5a75996",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "rv_page",
+      "type": "Page",
+      "label": "Review",
+      "children": [
+        "rv_frame"
+      ],
+      "parameters": {
+        "title": "Review",
+        "urlPath": "review/{slug}"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "rv_screen",
+      "type": "Group",
+      "label": "Screen",
+      "parent": "rv_frame",
+      "children": [
+        "rv_topbar",
+        "rv_rail",
+        "rv_body"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "column",
+        "backgroundColor": "var(--background)",
+        "styleCss": "min-width: 0; flex: 1 1 0"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "rv_topbar",
+      "type": "/Shared/TopBar",
+      "label": "Top bar",
+      "parent": "rv_screen",
+      "children": [
+        "rv_where",
+        "rv_decision"
+      ],
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "rv_where",
+      "type": "Group",
+      "label": "Where we are",
+      "parent": "rv_topbar",
+      "children": [
+        "rv_back",
+        "rv_slash",
+        "rv_title",
+        "rv_badge"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-3-5)"
+      },
+      "x": 220,
+      "y": 400
+    },
+    {
+      "id": "rv_back",
+      "type": "net.noodl.controls.button",
+      "label": "Back to the project",
+      "parent": "rv_where",
+      "parameters": {
+        "label": "",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-chevron-left",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 6,
+        "iconColor": "var(--muted-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "paddingLeft": "0",
+        "paddingRight": "0",
+        "fontSize": 14
+      },
+      "x": 280,
+      "y": 520
+    },
+    {
+      "id": "rv_slash",
+      "type": "Text",
+      "label": "Slash",
+      "parent": "rv_where",
+      "parameters": {
+        "text": "/",
+        "color": "var(--border-strong)",
+        "sizeMode": "contentSize"
+      },
+      "x": 280,
+      "y": 640
+    },
+    {
+      "id": "rv_title",
+      "type": "Text",
+      "label": "Review",
+      "parent": "rv_where",
+      "parameters": {
+        "text": "Review",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)",
+        "sizeMode": "contentSize"
+      },
+      "x": 280,
+      "y": 760
+    },
+    {
+      "id": "rv_badge",
+      "type": "Group",
+      "label": "Which draft",
+      "parent": "rv_where",
+      "children": [
+        "rv_badge_text"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "paddingTop": "var(--space-0-5)",
+        "paddingBottom": "var(--space-0-5)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)",
+        "borderRadius": "var(--radius-full)",
+        "backgroundColor": "var(--surface-raised)"
+      },
+      "x": 280,
+      "y": 880
+    },
+    {
+      "id": "rv_badge_text",
+      "type": "Text",
+      "label": "Which draft it is",
+      "parent": "rv_badge",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 340,
+      "y": 1000
+    },
+    {
+      "id": "rv_body",
+      "type": "net.noodl.visual.columns",
+      "label": "Player and transcript",
+      "parent": "rv_screen",
+      "children": [
+        "rv_section",
+        "rv_transcript"
+      ],
+      "parameters": {
+        "layoutString": "3 2",
+        "marginX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "mediumBreakpoint": {
+          "value": 900,
+          "unit": "px"
+        },
+        "mediumLayout": "1",
+        "smallBreakpoint": {
+          "value": 640,
+          "unit": "px"
+        },
+        "smallLayout": "1"
+      },
+      "x": 160,
+      "y": 1720
+    },
+    {
+      "id": "rv_section",
+      "type": "Group",
+      "label": "Player",
+      "parent": "rv_body",
+      "children": [
+        "rv_draft_strip",
+        "rv_hearing_line",
+        "rv_player",
+        "rv_controls_view",
+        "rv_timelines"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)"
+      },
+      "x": 220,
+      "y": 1840
+    },
+    {
+      "id": "rv_player",
+      "type": "Group",
+      "label": "Video frame",
+      "parent": "rv_section",
+      "children": [
+        "rv_video",
+        "rv_original",
+        "rv_badges_view"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "position": "relative",
+        "clip": true,
+        "borderRadius": "var(--radius-lg)",
+        "backgroundColor": "var(--gray-950)",
+        "styleCss": "aspect-ratio: 16 / 9"
+      },
+      "metadata": {
+        "comment": "A fixed frame for two videos laid over each other: the draft, and the recording for what the cut takes out."
+      },
+      "x": 280,
+      "y": 2800
+    },
+    {
+      "id": "rv_video",
+      "type": "Video",
+      "label": "The draft",
+      "parent": "rv_player",
+      "parameters": {
+        "mounted": false,
+        "position": "absolute",
+        "controls": true,
+        "objectFit": "contain",
+        "dataAttributes": "data-testid",
+        "data-testid": "draft",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "x": 340,
+      "y": 2920
+    },
+    {
+      "id": "rv_original",
+      "type": "Video",
+      "label": "The recording",
+      "parent": "rv_player",
+      "parameters": {
+        "visible": false,
+        "position": "absolute",
+        "controls": true,
+        "objectFit": "contain",
+        "dataAttributes": "data-testid",
+        "data-testid": "recording",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "metadata": {
+        "comment": "Hidden, not unmounted, while the draft plays: it stays loaded, so a cut is heard at once. Sized to the frame: without a size a video draws at the recording's own pixels, its top left corner filling the frame."
+      },
+      "x": 340,
+      "y": 3040
+    },
+    {
+      "id": "rv_timelines",
+      "type": "/Review/Timelines",
+      "label": "Timelines",
+      "parent": "rv_section",
+      "parameters": {
+        "hint": "Coloured is what stays: blue the screen, amber the camera. Cut: grey a pause or a sound, purple a code word, red a take or an edit. Click a track to go there; click a cut to hear it."
+      },
+      "x": 280,
+      "y": 4360
+    },
+    {
+      "id": "rv_transcript",
+      "type": "/Review/Transcript",
+      "label": "Transcript",
+      "parent": "rv_body",
+      "parameters": {
+        "hint": "Click a line to play it from there. A struck line, or a cut with no words, plays from the recording with what is kept either side."
+      },
+      "x": 220,
+      "y": 4480
+    },
+    {
+      "id": "rv_params",
+      "type": "PageInputs",
+      "label": "The project in the URL",
+      "parameters": {
+        "pathParams": "slug",
+        "queryParams": "at"
+      },
+      "metadata": {
+        "comment": "at: seconds of the recording, when the Project page opens the review at a line."
+      },
+      "x": 710,
+      "y": 640
+    },
+    {
+      "id": "rv_video_url",
+      "type": "String Format",
+      "label": "The draft's URL",
+      "parameters": {
+        "format": "{url}/projects/{slug}/files/draft.mp4?token={token}&v={version}"
+      },
+      "metadata": {
+        "comment": "The token rides in the query: a video element cannot send a header. version: a draft made while the page is open is loaded, not the cached one."
+      },
+      "x": 710,
+      "y": 2920
+    },
+    {
+      "id": "rv_rec_url",
+      "type": "String Format",
+      "label": "The recording's URL",
+      "parameters": {
+        "format": "{url}/projects/{slug}/recording?token={token}"
+      },
+      "x": 710,
+      "y": 3280
+    },
+    {
+      "id": "rv_meta_url",
+      "type": "String Format",
+      "label": "Metadata URL",
+      "parameters": {
+        "format": "{url}/projects/{slug}/metadata?token={token}"
+      },
+      "x": 710,
+      "y": 5320
+    },
+    {
+      "id": "rv_get_meta",
+      "type": "net.noodl.HTTP",
+      "label": "Read the chapters",
+      "metadata": {
+        "comment": "404 until Claude writes the metadata: then there are no chapters to show."
+      },
+      "x": 710,
+      "y": 520
+    },
+    {
+      "id": "rv_layout",
+      "type": "JavaScriptFunction",
+      "label": "Lay out the review",
+      "parameters": {
+        "functionScript": "// The cut list, the transcript and the chapters, laid out once for the tracks, the transcript and the player.\nconst mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nconst secs = (s) => (s < 10 ? s.toFixed(1) : String(Math.round(s))) + ' s';\nconst cut = Inputs.cut;\nif (!cut || !cut.pieces) return;\nconst picture = { camera: 'var(--camera)', screen: 'var(--screen)', teaser: 'var(--teaser)' };\n// What the cut takes out, by why: on the recording's track, and the reason beside a line.\nconst cutBar = { pause: 'var(--border-strong)', sound: 'var(--border-strong)', code: 'var(--codeword)', take: 'var(--destructive)', edit: 'var(--destructive)' };\nconst cutInk = { pause: 'var(--muted-foreground)', sound: 'var(--muted-foreground)', code: 'var(--codeword-foreground)', take: 'var(--destructive)', edit: 'var(--destructive)' };\n// What the draft plays, in order, as the engine's publish.timeline: the teaser first, then the pieces, each lasting\n// (end - start) / speed.\nconst teaser = ((cut.teaser && cut.teaser.ranges) || []).map((r) => ({ ...r, source: 'teaser' }));\nlet at = 0;\nconst placed = teaser.concat(cut.pieces).map((q) => {\n  const speed = q.speed || 1;\n  const p = { start: q.start, end: q.end, speed, source: q.source, at, length: (q.end - q.start) / speed };\n  at += p.length;\n  return p;\n});\nconst total = at;\nconst pieces = placed.slice(teaser.length);\nconst recording = cut.stats.source;\nconst said = Inputs.transcript || { segments: [] };\nconst removed = said.removed || [];\n\n// A stretch on a track: before it, it, and after it, adding up to 100 (Review/Bar).\nconst stretch = (id, from, length, of, color, height) => {\n  const left = (from / of) * 100;\n  const width = Math.max((length / of) * 100, 0.15);\n  return { id, left, width, rest: Math.max(100 - left - width, 0), color, height };\n};\n// The end screen plays over the last seconds of the pieces; it changes no time (extras.py).\nconst opening = teaser.length ? pieces[0].at : 0;\nconst end = cut.end_screen ? Math.min(cut.end_screen.length || 10, total - opening) : 0;\n// A hairline between pieces, so neighbours of one picture read as two; a mark across the track where words were cut.\nconst worded = removed.filter((r) => r.out != null && r.kind !== 'pause' && r.kind !== 'sound');\nOutputs.videoBars = placed.map((q, i) => stretch('v' + i, q.at, Math.max(q.length - total * 0.0015, 0), total, picture[q.source], 28))\n  .concat(end ? [stretch('es', total - end, end, total, 'var(--foreground)', 6)] : [])\n  .concat(worded.map((r, i) => stretch('w' + i, r.out, 0, total, cutBar[r.kind], 40)));\nOutputs.recordingBars = pieces.map((q, i) => stretch('r' + i, q.start, q.end - q.start, recording, picture[q.source], 24))\n  .concat(removed.map((r, i) => stretch('x' + i, r.start, r.end - r.start, recording, cutBar[r.kind], 24)));\n\n// The rows: every line in the order it was said, the stretches with no words the cut takes out, and the chapters.\n// Each row's target is what the player does with a click on it.\nconst firstCut = {};\nremoved.forEach((r, i) => r.segments.forEach((id) => { if (!(id in firstCut)) firstCut[id] = i; }));\nconst nextPiece = (s) => pieces.filter((q) => q.start >= s).sort((a, b) => a.start - b.start)[0];\nconst rows = [];\nconst targets = {};\nconst spans = [];\nconst told = new Set(); // a cut stretch's reason is said once, on its first struck line\nsaid.segments.forEach((s) => {\n  const id = 'row:s' + s.id;\n  // Struck only when it was heard in a stretch the cut takes out: a line's own times are a second or two loose, and\n  // one that spans a pause can read as mostly cut while every word of it is kept.\n  const i = firstCut[s.id];\n  const struck = s.kept != null && s.kept < 0.5 && i != null;\n  const r = i == null ? null : removed[i];\n  const reason = struck && r && !told.has(i) ? r.reason + ' · ' + secs(r.end - r.start) : '';\n  if (reason) told.add(i);\n  const p = pieces.find((q) => q.start < s.end && q.end > s.start);\n  rows.push({\n    id, rowId: id, key: s.start, order: 2, cut: struck,\n    time: struck || s.out == null ? '' : mmss(s.out), text: s.text,\n    isSaid: !struck, isStruck: struck, isChapter: false, hasReason: reason !== '', reason,\n    reasonColor: r ? cutInk[r.kind] : 'var(--muted-foreground)',\n    barColor: struck || !p ? 'transparent' : picture[p.source]\n  });\n  if (struck) {\n    // The line's own stretch of what was cut: a long take is heard a line at a time.\n    const from = r ? Math.max(r.start, s.start) : s.start;\n    const to = r ? Math.min(r.end, s.end) : s.end;\n    const next = nextPiece(s.end);\n    targets[id] = { row: id, cut: true, start: to > from ? from : r.start, end: to > from ? to : r.end, reason: r ? r.reason : 'not in the video',\n      out: r ? r.out : next ? next.at : null };\n  } else {\n    targets[id] = { draft: s.out, source: p ? Math.max(p.start, s.start) : s.start };\n  }\n  spans.push({ id, start: s.start, end: s.end, cut: struck });\n});\nremoved.forEach((r, i) => {\n  if (told.has(i)) return;\n  const id = 'row:g' + i;\n  rows.push({\n    id, rowId: id, key: r.start, order: 1, cut: true, pause: r.kind === 'pause', time: '', text: '',\n    isSaid: false, isStruck: false, isChapter: false, hasReason: true,\n    reason: r.reason + ' · ' + secs(r.end - r.start), reasonColor: cutInk[r.kind], barColor: 'transparent'\n  });\n  targets[id] = { row: id, cut: true, start: r.start, end: r.end, out: r.out, reason: r.reason };\n  spans.push({ id, start: r.start, end: r.end, cut: true });\n});\n// The chapters Claude wrote (get_metadata), in the video's time, placed before the line they start on.\nconst meta = Inputs.meta;\nconst chapters = meta && Array.isArray(meta.chapters) ? meta.chapters : [];\nchapters.forEach((c, i) => {\n  const p = pieces.find((q) => c.at >= q.at && c.at < q.at + q.length) || pieces[0];\n  const source = p.start + Math.max(c.at - p.at, 0) * p.speed;\n  const id = 'row:c' + i;\n  rows.push({\n    id, rowId: id, key: source, order: 0, cut: false, time: mmss(c.at), text: c.title,\n    isSaid: false, isStruck: false, isChapter: true, hasReason: false, reason: '', reasonColor: '', barColor: 'transparent'\n  });\n  targets[id] = { draft: c.at, source };\n});\nrows.sort((a, b) => a.key - b.key || a.order - b.order);\n// The pauses the cut shortens are most of what it takes out and the least worth checking: folded away until asked for.\nconst pauses = removed.filter((r) => r.kind === 'pause');\nconst words = (list) => list.filter((row) => !row.pause);\nOutputs.allRows = rows;\nOutputs.rows = words(rows);\nOutputs.allCutRows = rows.filter((row) => row.cut);\nOutputs.cutRows = words(Outputs.allCutRows);\nconst worth = removed.length - pauses.length;\nOutputs.cutLabel = 'What was cut · ' + (pauses.length ? (worth ? worth + ' + ' : '') + pauses.length + ' pauses' : worth);\nOutputs.onlyPauses = worth === 0;\nOutputs.hasPauses = pauses.length > 0;\nOutputs.pauseLine = pauses.length + (pauses.length === 1 ? ' pause' : ' pauses') + ' shortened, '\n  + secs(pauses.reduce((sum, r) => sum + r.end - r.start, 0)) + ' in all';\nOutputs.chaptersStale = chapters.length > 0 && Boolean(meta.stale);\nconst away = removed.reduce((sum, r) => sum + r.end - r.start, 0);\nOutputs.videoCaption = 'The video · ' + mmss(total) + ' · ' + (teaser.length ? 'the teaser, then ' : '') + pieces.length + ' pieces'\n  + (end ? ', the end screen over the last ' + Math.round(end) + ' s' : '') + (worded.length ? ' · a mark where words were cut' : '');\nOutputs.recordingCaption = 'The recording · ' + mmss(recording) + ' · ' + removed.length + ' stretches cut, ' + secs(away) + ' in all';\nOutputs.model = { placed, teaserCount: teaser.length, total, recording, removed, targets, spans };\n"
+      },
+      "metadata": {
+        "comment": "Runs when the cut, the transcript or the chapters change, never as the video plays: the rows stay put."
+      },
+      "x": 710,
+      "y": 4360,
+      "ports": [
+        {
+          "name": "in-cut",
+          "displayName": "cut",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-transcript",
+          "displayName": "transcript",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-meta",
+          "displayName": "meta",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-videoBars",
+          "displayName": "videoBars",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-recordingBars",
+          "displayName": "recordingBars",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-rows",
+          "displayName": "rows",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-cutRows",
+          "displayName": "cutRows",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-cutLabel",
+          "displayName": "cutLabel",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-chaptersStale",
+          "displayName": "chaptersStale",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-videoCaption",
+          "displayName": "videoCaption",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-recordingCaption",
+          "displayName": "recordingCaption",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-model",
+          "displayName": "model",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "rv_status",
+      "type": "JavaScriptFunction",
+      "label": "Which draft",
+      "parameters": {
+        "functionScript": "// Which draft there is, as the player and the strip above it say it.\nconst p = Inputs.project;\nif (!p) return;\n// The draft the player plays (draft.mp4): made here or by Claude. A stretch Claude drafts (start/end) is another file.\nconst whole = (j) => j.kind === 'render' && j.args.draft && j.args.start == null && j.args.end == null;\nconst drafting = p.jobs.find((j) => whole(j) && (j.state === 'running' || j.state === 'queued'));\nconst made = p.jobs.filter((j) => whole(j) && j.state === 'done');\nconst hasDraft = Boolean(p.stages.draft) && !drafting;\n// summary.draft says whether draft.mp4 was rendered from the cut as it stands (absent: nothing to compare with).\nconst current = hasDraft && (!p.summary.draft || p.summary.draft.current);\nOutputs.hasDraft = hasDraft;\nOutputs.canApprove = current;\n// A new draft.mp4 each time one is made while the page is open, so the player loads it rather than its cache.\nOutputs.version = made.length ? made[made.length - 1].id : 'first';\nOutputs.badge = drafting ? 'making a new draft' : !hasDraft ? 'no draft yet' : current ? 'the latest draft' : 'made before the latest changes';\nOutputs.showStrip = !current;\nOutputs.strip = drafting\n  ? 'Making the draft' + (drafting.progress != null ? ' · ' + Math.round(drafting.progress * 100) + '%' : '') + '. Until it is done the player plays the recording; the transcript and the tracks show the cut as it stands.'\n  : !hasDraft\n    ? 'No draft yet: the player plays the recording as it was made, and the transcript and the tracks show what the cut keeps and takes out. Make a draft to watch the cut itself.'\n    : 'This draft was made before the latest changes to the cut, so it may not match the transcript and the tracks. Make it again to watch what you would publish.';\nOutputs.makeLabel = drafting ? 'Making the draft…' : hasDraft ? 'Make the draft again' : 'Make a draft';\nOutputs.canMake = !drafting && Boolean(p.stages.edit);\n"
+      },
+      "x": 710,
+      "y": 1000,
+      "ports": [
+        {
+          "name": "in-project",
+          "displayName": "project",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-hasDraft",
+          "displayName": "hasDraft",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canApprove",
+          "displayName": "canApprove",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-version",
+          "displayName": "version",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-badge",
+          "displayName": "badge",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-showStrip",
+          "displayName": "showStrip",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-strip",
+          "displayName": "strip",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-makeLabel",
+          "displayName": "makeLabel",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canMake",
+          "displayName": "canMake",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "rv_player_fn",
+      "type": "JavaScriptFunction",
+      "label": "The player",
+      "parameters": {
+        "functionScript": "// The two videos as one player: the draft, and the recording for what the cut takes out (and for everything until\n// there is a draft). Set up again when the cut or the draft changes; the controls call player.go(what).\nconst mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nconst m = Inputs.model;\nconst original = Inputs.original;\n// Waits for the draft's own video too: it is created only once the page knows there is a draft.\nif (!m || !original || Inputs.hasDraft == null || (Inputs.hasDraft && !Inputs.draft)) return;\nconst draft = Inputs.hasDraft ? Inputs.draft : null;\nconst CONTEXT = 2; // seconds at most heard either side of a stretch the cut takes out\nconst state = original.reviewState || (original.reviewState = {});\nconst pieces = m.placed.slice(m.teaserCount);\nconst toDraft = (s) => {\n  const p = pieces.find((q) => s >= q.start && s < q.end);\n  return p ? p.at + (s - p.start) / p.speed : null;\n};\nconst toSource = (t) => {\n  const p = m.placed.find((q) => t >= q.at && t < q.at + q.length) || m.placed[m.placed.length - 1];\n  return p.start + Math.max(t - p.at, 0) * p.speed;\n};\nconst setMode = (mode, banner) => {\n  state.mode = mode;\n  Outputs.mode = mode;\n  Outputs.draftShown = mode === 'draft';\n  Outputs.originalShown = mode === 'original';\n  Outputs.banner = banner || '';\n  Outputs.hearing = Boolean(banner);\n  if (!banner) Outputs.heldRow = null;\n};\nconst active = () => (state.mode === 'draft' && draft ? draft : original);\nconst seek = (el, t, play) => {\n  el.currentTime = Math.max(t, 0);\n  if (play) el.play().catch(() => {});\n  else el.pause();\n};\nconst stopHearing = () => {\n  if (state.stop) original.removeEventListener('timeupdate', state.stop);\n  state.stop = null;\n};\n// Past a cut by more than a frame, or the draft shows the last frame of the piece before.\nconst watchDraft = (t, play) => {\n  stopHearing();\n  original.pause();\n  setMode('draft');\n  seek(draft, t + 0.05, play);\n};\nconst watchRecording = (s, play) => {\n  stopHearing();\n  if (draft) draft.pause();\n  setMode('original');\n  seek(original, s, play);\n};\n// A stretch the cut takes out, from the recording with what is kept either side of it, up to CONTEXT and never into\n// the next stretch cut (pauses come a second apart); then back to where the video goes on. Its row stays lit.\nconst hear = (r, play) => {\n  stopHearing();\n  if (draft) draft.pause();\n  const before = m.removed.filter((x) => x.end <= r.start).reduce((t, x) => Math.max(t, x.end), 0);\n  const after = m.removed.filter((x) => x.start >= r.end).reduce((t, x) => Math.min(t, x.start), m.recording);\n  const from = Math.max(r.start - CONTEXT, before);\n  const until = Math.min(r.end + CONTEXT, after);\n  state.back = r.out;\n  setMode('original', 'From the recording: ' + mmss(r.start) + '–' + mmss(r.end) + ', which the cut takes out (' + r.reason + '), with what is kept either side.');\n  Outputs.heldRow = r.row || null;\n  state.stop = () => {\n    if (original.currentTime < until) return;\n    if (draft && r.out != null) watchDraft(r.out, false);\n    else {\n      stopHearing();\n      original.pause();\n      setMode('original');\n    }\n  };\n  original.addEventListener('timeupdate', state.stop);\n  seek(original, from, play);\n};\n// A moment of the recording: in the draft when the cut keeps it, heard in place when it takes it out.\nconst goSource = (s, play, cutPlays) => {\n  const t = toDraft(s);\n  const r = m.removed.find((x) => s >= x.start && s < x.end);\n  if (t == null && r) hear(r, cutPlays);\n  else if (draft && t != null) watchDraft(t, play);\n  else watchRecording(s, play);\n};\nstate.go = (what) => {\n  const playing = !active().paused;\n  const colon = what.indexOf(':');\n  const kind = colon < 0 ? what : what.slice(0, colon);\n  const value = Number(what.slice(colon + 1));\n  if (kind === 'toggle') {\n    const el = active();\n    if (el.paused) el.play().catch(() => {});\n    else el.pause();\n  } else if (kind === 'back') {\n    if (draft) watchDraft(state.back != null ? state.back : draft.currentTime, false);\n  } else if (kind === 'row') {\n    const t = m.targets[what];\n    if (!t) return;\n    if (t.cut) hear(t, true);\n    else if (draft && t.draft != null) watchDraft(t.draft, true);\n    else watchRecording(t.source, true);\n  } else if (kind === 'video') {\n    if (draft) watchDraft(value * m.total, playing);\n    else watchRecording(toSource(value * m.total), playing);\n  } else if (kind === 'recording') {\n    goSource(value * m.recording, playing, true);\n  } else if (kind === 'at') {\n    goSource(value, false, false);\n  }\n};\n// Which video shows: the draft once there is one. Said again only when that changes, not on every new cut.\nif (state.hasDraft !== Boolean(draft)) {\n  state.hasDraft = Boolean(draft);\n  stopHearing();\n  setMode(draft ? 'draft' : 'original');\n}\n// Opened at a line from the Project page (?at=, seconds of the recording): once.\nif (Inputs.at != null && Inputs.at !== '' && !state.arrived) {\n  state.arrived = true;\n  state.go('at:' + Inputs.at);\n}\n// Clicks on the tracks, at the place clicked (Review/Timelines marks them with data-track): one listener per track,\n// calling the go of the latest set-up.\nconst listen = (tries) => {\n  const missing = ['video', 'recording'].filter((name) => {\n    const el = document.querySelector('[data-track=\"' + name + '\"]');\n    if (!el) return true;\n    if (!el.reviewListening) {\n      el.reviewListening = true;\n      el.addEventListener('click', (e) => {\n        const box = el.getBoundingClientRect();\n        const share = Math.min(Math.max((e.clientX - box.left) / box.width, 0), 0.9999);\n        state.go(name + ':' + share);\n      });\n    }\n    return false;\n  });\n  if (missing.length && tries > 0) setTimeout(() => listen(tries - 1), 250);\n};\nlisten(20);\nif (!state.player) state.player = { go: (what) => state.go(what) };\nOutputs.player = state.player;\n"
+      },
+      "metadata": {
+        "comment": "Everything that moves the videos is here, so the two never play at once: the controls only call player.go."
+      },
+      "x": 710,
+      "y": 3040,
+      "ports": [
+        {
+          "name": "in-model",
+          "displayName": "model",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-original",
+          "displayName": "original",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-hasDraft",
+          "displayName": "hasDraft",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-draft",
+          "displayName": "draft",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-at",
+          "displayName": "at",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-mode",
+          "displayName": "mode",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-draftShown",
+          "displayName": "draftShown",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-originalShown",
+          "displayName": "originalShown",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-banner",
+          "displayName": "banner",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-hearing",
+          "displayName": "hearing",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-player",
+          "displayName": "player",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "rv_where_fn",
+      "type": "JavaScriptFunction",
+      "label": "Where we are",
+      "parameters": {
+        "functionScript": "// Where the player is, on both tracks, in the clock, and in the transcript (the row it lights).\nconst mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nconst m = Inputs.model;\nif (!m) return;\nconst colors = { camera: 'var(--camera)', screen: 'var(--screen)', teaser: 'var(--teaser)' };\nconst pieces = m.placed.slice(m.teaserCount);\nconst original = Inputs.mode === 'original';\nlet source, t, cut = false;\nif (original) {\n  source = Inputs.recordingTime || 0;\n  const p = pieces.find((q) => source >= q.start && source < q.end);\n  const r = m.removed.find((x) => source >= x.start && source < x.end);\n  cut = !p;\n  // In a stretch the cut takes out, the video's playhead waits where the video goes on from.\n  t = p ? p.at + (source - p.start) / p.speed : r && r.out != null ? r.out : null;\n  Outputs.picture = cut ? 'recording · cut' : 'recording';\n  Outputs.pictureColor = cut ? 'var(--destructive)' : 'var(--border-control)';\n} else {\n  t = Inputs.time || 0;\n  const cur = m.placed.find((q) => t >= q.at && t < q.at + q.length) || m.placed[m.placed.length - 1];\n  source = cur.start + Math.max(t - cur.at, 0) * cur.speed;\n  Outputs.picture = cur.source;\n  Outputs.pictureColor = colors[cur.source];\n}\nOutputs.videoHead = t == null ? 100 : Math.min((t / m.total) * 100, 100);\nOutputs.recordingHead = Math.min((source / m.recording) * 100, 100);\nOutputs.clock = original ? mmss(source) + ' / ' + mmss(m.recording) + ' of the recording' : mmss(t) + ' / ' + mmss(m.total);\nOutputs.sourceTime = 'source ' + mmss(source);\nOutputs.moment = original\n  ? mmss(source) + ' of the recording of ' + Inputs.slug + (cut ? ' (the cut takes it out)' : '')\n  : mmss(t) + ' in the draft of ' + Inputs.slug + ' (source ' + mmss(source) + ')';\n// The row being heard: a stretch that was cut before the line around it (a long line spans its own pauses).\n// While a cut is heard from its row, that row stays lit.\nconst here = m.spans.filter((s) => source >= s.start && source < s.end);\nconst row = here.find((s) => s.cut) || here[here.length - 1];\nconst id = Inputs.heldRow || (row ? row.id : null);\nif (Noodl.Variables.reviewNow !== id) Noodl.Variables.reviewNow = id;\n"
+      },
+      "x": 710,
+      "y": 4480,
+      "ports": [
+        {
+          "name": "in-model",
+          "displayName": "model",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-mode",
+          "displayName": "mode",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-recordingTime",
+          "displayName": "recordingTime",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-time",
+          "displayName": "time",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-picture",
+          "displayName": "picture",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-pictureColor",
+          "displayName": "pictureColor",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-videoHead",
+          "displayName": "videoHead",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-recordingHead",
+          "displayName": "recordingHead",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-clock",
+          "displayName": "clock",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-sourceTime",
+          "displayName": "sourceTime",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-moment",
+          "displayName": "moment",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "rv_toggle",
+      "type": "JavaScriptFunction",
+      "label": "Play or pause",
+      "parameters": {
+        "functionScript": "if (Inputs.player) Inputs.player.go('toggle');",
+        "runOnChange-in-player": false
+      },
+      "x": 710,
+      "y": 3880,
+      "ports": [
+        {
+          "name": "in-player",
+          "displayName": "player",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        }
+      ]
+    },
+    {
+      "id": "rv_back_fn",
+      "type": "JavaScriptFunction",
+      "label": "Back to the draft",
+      "parameters": {
+        "functionScript": "if (Inputs.player) Inputs.player.go('back');",
+        "runOnChange-in-player": false
+      },
+      "x": 710,
+      "y": 2680,
+      "ports": [
+        {
+          "name": "in-player",
+          "displayName": "player",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        }
+      ]
+    },
+    {
+      "id": "rv_go_row",
+      "type": "JavaScriptFunction",
+      "label": "Go to the row",
+      "parameters": {
+        "functionScript": "if (Inputs.player && Inputs.row) Inputs.player.go(Inputs.row);",
+        "runOnChange-in-player": false,
+        "runOnChange-in-row": false
+      },
+      "x": 710,
+      "y": 4600,
+      "ports": [
+        {
+          "name": "in-player",
+          "displayName": "player",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-row",
+          "displayName": "row",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        }
+      ]
+    },
+    {
+      "id": "rv_playing",
+      "type": "Switch",
+      "label": "Playing",
+      "x": 710,
+      "y": 3160
+    },
+    {
+      "id": "rv_to_project",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to the project",
+      "parameters": {
+        "path": "/project/{slug}"
+      },
+      "x": 710,
+      "y": 760
+    },
+    {
+      "id": "rv_feed",
+      "type": "/Shared/EngineFeed",
+      "label": "The project from the engine",
+      "parameters": {
+        "interval": 3000
+      },
+      "x": 590,
+      "y": 4360
+    },
+    {
+      "id": "rv_decision",
+      "type": "/Review/Decision",
+      "label": "Decision",
+      "parent": "rv_topbar",
+      "x": 220,
+      "y": 1120
+    },
+    {
+      "id": "rv_draft_strip",
+      "type": "/Review/DraftStrip",
+      "label": "Which draft, when it is not the cut",
+      "parent": "rv_section",
+      "x": 280,
+      "y": 1960
+    },
+    {
+      "id": "rv_hearing_line",
+      "type": "/Review/Hearing",
+      "label": "Hearing a cut",
+      "parent": "rv_section",
+      "x": 280,
+      "y": 2080
+    },
+    {
+      "id": "rv_controls_view",
+      "type": "/Review/Controls",
+      "label": "Controls",
+      "parent": "rv_section",
+      "x": 280,
+      "y": 3280
+    },
+    {
+      "id": "rv_badges_view",
+      "type": "/Review/Badges",
+      "label": "Where this moment comes from",
+      "parent": "rv_player",
+      "x": 340,
+      "y": 3160
+    },
+    {
+      "id": "rv_frame",
+      "type": "Group",
+      "label": "Sidebar and the page",
+      "parent": "rv_page",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "row",
+        "alignItems": "stretch",
+        "backgroundColor": "var(--background)"
+      },
+      "children": [
+        "rv_side",
+        "rv_screen"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "rv_side",
+      "type": "/Shared/Sidebar",
+      "label": "Sidebar",
+      "parent": "rv_frame",
+      "parameters": {
+        "place": "make"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "rv_rail",
+      "type": "/Make/StepRail",
+      "label": "Step rail",
+      "parent": "rv_screen",
+      "x": 220,
+      "y": 1240
+    }
+  ],
+  "visualRoots": [
+    "rv_page"
+  ]
+}

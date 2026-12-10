@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "ba0e8e92-bd6f-5447-8ce7-2bf5de438358",
+  "name": "Option",
+  "path": "/Settings/Option",
+  "type": "visual",
+  "created": "2026-10-26T10:13:15.419Z",
+  "modified": "2026-10-26T10:13:15.419Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One choice of a setting: a real radio button with its name, and what choosing it does under it. Inside a Radio Button Group, which reports the value chosen."
+}

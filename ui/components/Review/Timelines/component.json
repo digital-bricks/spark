@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "11027ac5-e40b-570d-878c-869b90a830e6",
+  "name": "Timelines",
+  "path": "/Review/Timelines",
+  "type": "visual",
+  "created": "2026-10-25T20:22:22.044Z",
+  "modified": "2026-10-25T20:22:22.044Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The two tracks of the review: the video as it plays (the teaser and the pieces, marks where words were cut) and the recording (what stays, coloured by picture, and what the cut takes out, coloured by why), each with its playhead. The page listens for clicks on them by their data-track."
+}

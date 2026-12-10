@@ -1,0 +1,163 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "e64d0053-a358-54f3-8cbb-c16dcb779a49",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "tr_in",
+      "fromProperty": "cutLabel",
+      "toId": "tr_cut",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "tr_in",
+      "fromProperty": "hint",
+      "toId": "tr_hint",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "tr_in",
+      "fromProperty": "chaptersStale",
+      "toId": "tr_stale",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "tr_all",
+      "fromProperty": "click",
+      "toId": "tr_only_cut",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "tr_cut",
+      "fromProperty": "click",
+      "toId": "tr_only_cut",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "tr_only_cut",
+      "fromProperty": "state",
+      "toId": "tr_cut",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "tr_only_cut",
+      "fromProperty": "state",
+      "toId": "tr_everything",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "tr_everything",
+      "fromProperty": "result",
+      "toId": "tr_all",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "tr_only_cut",
+      "fromProperty": "state",
+      "toId": "tr_shown",
+      "toProperty": "cutOnly"
+    },
+    {
+      "fromId": "tr_in",
+      "fromProperty": "rows",
+      "toId": "tr_shown",
+      "toProperty": "rows"
+    },
+    {
+      "fromId": "tr_in",
+      "fromProperty": "cutRows",
+      "toId": "tr_shown",
+      "toProperty": "cutRows"
+    },
+    {
+      "fromId": "tr_shown",
+      "fromProperty": "result",
+      "toId": "tr_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "tr_rows",
+      "fromProperty": "itemActionItemId",
+      "toId": "tr_out",
+      "toProperty": "picked"
+    },
+    {
+      "fromId": "tr_rows",
+      "fromProperty": "itemOutputSignal-pick",
+      "toId": "tr_out",
+      "toProperty": "pick"
+    },
+    {
+      "fromId": "tr_in",
+      "fromProperty": "hasPauses",
+      "toId": "tr_pauses",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "tr_in",
+      "fromProperty": "pauseLine",
+      "toId": "tr_pauses_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "tr_pauses_toggle",
+      "fromProperty": "onClick",
+      "toId": "tr_show_pauses",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "tr_show_pauses",
+      "fromProperty": "state",
+      "toId": "tr_toggle_label",
+      "toProperty": "input"
+    },
+    {
+      "fromId": "tr_toggle_label",
+      "fromProperty": "currentValue",
+      "toId": "tr_pauses_toggle",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "tr_show_pauses",
+      "fromProperty": "state",
+      "toId": "tr_shown",
+      "toProperty": "pauses"
+    },
+    {
+      "fromId": "tr_in",
+      "fromProperty": "allRows",
+      "toId": "tr_shown",
+      "toProperty": "allRows"
+    },
+    {
+      "fromId": "tr_in",
+      "fromProperty": "allCutRows",
+      "toId": "tr_shown",
+      "toProperty": "allCutRows"
+    },
+    {
+      "fromId": "tr_in",
+      "fromProperty": "onlyPauses",
+      "toId": "tr_empty",
+      "toProperty": "onlyPauses"
+    },
+    {
+      "fromId": "tr_only_cut",
+      "fromProperty": "state",
+      "toId": "tr_empty",
+      "toProperty": "cutOnly"
+    },
+    {
+      "fromId": "tr_show_pauses",
+      "fromProperty": "state",
+      "toId": "tr_empty",
+      "toProperty": "pauses"
+    },
+    {
+      "fromId": "tr_empty",
+      "fromProperty": "isTrue",
+      "toId": "tr_only_pauses",
+      "toProperty": "mounted"
+    }
+  ]
+}

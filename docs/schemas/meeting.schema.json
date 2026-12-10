@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/digital-bricks/spark/blob/main/docs/schemas/meeting.schema.json",
+  "title": "A meeting (spark-meeting/1)",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "title",
+    "language",
+    "started",
+    "duration",
+    "mode",
+    "tracks",
+    "made_by"
+  ],
+  "properties": {
+    "format": {
+      "const": "spark-meeting/1"
+    },
+    "id": {
+      "type": "string",
+      "description": "a UUID, never changed once exported"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "fr",
+        "en",
+        "auto"
+      ]
+    },
+    "started": {
+      "type": "string",
+      "description": "ISO 8601 with its zone"
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 0,
+      "description": "seconds"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "call",
+        "room",
+        "import"
+      ]
+    },
+    "consent": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "told_everyone",
+        "at"
+      ],
+      "properties": {
+        "told_everyone": {
+          "type": "boolean"
+        },
+        "at": {
+          "type": "string"
+        }
+      },
+      "description": "a recording's 'I have told everyone' tick and when; null for an imported file"
+    },
+    "excerpt": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "of"
+      ],
+      "properties": {
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0
+        },
+        "of": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "description": "an imported file of which only a part was kept: from start to end seconds of a file 'of' seconds long. The rest never entered the app; every time in the package counts from start"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "description": "the project's id in a task manager, when the person picked one there"
+        }
+      },
+      "description": "the project the meeting belongs to, so a reader (a notes or mail app) files what it says under that project and nowhere else"
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "file",
+          "offset"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "mic",
+              "system",
+              "import",
+              "guest2",
+              "guest3",
+              "guest4",
+              "guest5",
+              "guest6",
+              "guest7",
+              "guest8",
+              "guest9",
+              "guest10",
+              "guest11",
+              "guest12",
+              "guest13",
+              "guest14",
+              "guest15",
+              "guest16",
+              "guest17",
+              "guest18",
+              "guest19"
+            ],
+            "description": "mic: this side; system: the other side, or a group call's first guest; guest2…guest19: each other guest of a group call (§2i)"
+          },
+          "file": {
+            "type": "string",
+            "description": "relative to the package"
+          },
+          "offset": {
+            "type": "number",
+            "minimum": 0,
+            "description": "seconds after the meeting's start at which this track's first sample was recorded"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "a group call: whose voice the track is (the guest's name, as their page gave it)"
+          }
+        }
+      }
+    },
+    "videos": {
+      "type": "array",
+      "description": "a call through the SFU: the one speaking, and a shared screen, as recorded (WebM)",
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "offset"],
+        "properties": {
+          "id": { "type": "string", "enum": ["speaker", "screen"] },
+          "file": { "type": "string", "description": "relative to the package" },
+          "offset": { "type": "number", "description": "seconds after the meeting's start at which the video's first frame was recorded" }
+        }
+      }
+    },
+    "made_by": {
+      "type": "object",
+      "required": [
+        "app"
+      ],
+      "properties": {
+        "app": {
+          "type": "string"
+        },
+        "transcriber": {
+          "type": "string"
+        },
+        "proposer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exported": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

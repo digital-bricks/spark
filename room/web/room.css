@@ -1,0 +1,262 @@
+/* The lesson room, both sides. Plain CSS, system fonts: nothing loaded from elsewhere. */
+:root {
+  /* spark-tokens: written by shell/scripts/tokens.mjs from ui/nodegx.project.json; change them there */
+  --ink: #ece6de;
+  --muted: #b0a69c;
+  --line: #3d3740;
+  --panel: #18161a;
+  --bg: #1f1c21;
+  --raised: #26222a;
+  --accent: #F2B544;
+  --accent-fg: #1A1405;
+  --navy: #F2B544;
+  --ok: #5FD39A;
+  --ok-bg: #20331F;
+  --warn: #F2C66A;
+  --warn-bg: #3A2E14;
+  --no: #E5484D;
+  --serif: Georgia, 'Iowan Old Style', serif;
+  /* /spark-tokens */
+  color-scheme: dark;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--panel); }
+body { display: flex; flex-direction: column; overflow: hidden; }
+/* the learner's page never scrolls as a whole (iOS Safari scrolls a body that only says overflow: hidden): fixed to
+   the screen, out of its status bar and corners; only a tab's own content scrolls */
+html:has(body.learner) { overflow: hidden; overscroll-behavior: none; }
+body.learner { position: fixed; inset: 0; height: auto; overscroll-behavior: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+body.learner .room, body.learner .stage { min-height: 0; }
+body.learner.embedded { padding: 0; } /* inside the call's tile: the call page keeps out of the status bar */
+button { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--navy); border-color: var(--navy); color: var(--accent-fg); }
+button.on { background: var(--navy); border-color: var(--navy); color: var(--accent-fg); }
+input, textarea { font: inherit; background: var(--raised); color: var(--ink); border: 1px solid var(--line); }
+.small { font-size: 13px; }
+.muted { color: var(--muted); }
+.grow { flex: 1; }
+#inkBtn { display: none; }
+.inktools { display: contents; }
+.sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 4px; }
+.fail { color: var(--no); padding: 2em; }
+
+.top { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.top strong { font-size: 16px; }
+.chip { font-size: 13px; padding: 3px 10px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+.chip.ok { background: var(--ok-bg); border-color: var(--ok-bg); color: var(--ok); }
+.chip.warn { background: var(--warn-bg); border-color: var(--warn-bg); color: var(--warn); }
+#link { width: 22em; max-width: 40vw; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; color: var(--muted); }
+
+.tabs { display: flex; flex-wrap: nowrap; gap: 4px; padding: 6px 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; flex: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button, .tabs .tab { border-radius: 8px 8px 0 0; border-bottom: none; padding: 6px 14px; white-space: nowrap; font-size: 14px; }
+.tabs .tab { border: 1px solid var(--line); border-bottom: none; background: var(--panel); color: var(--muted); }
+.tabs .tab.on { background: var(--navy); color: var(--accent-fg); border-color: var(--navy); }
+/* the learner's tabs: any opens, to look at; the trainer's own, when the learner is elsewhere */
+.tabs .tab.theirs { color: var(--ink); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.tabs .tab.theirs::after { content: ' ·  trainer'; font-size: 11px; color: var(--muted); }
+.follow { position: absolute; z-index: 10; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 9px 16px; border-radius: 99px; border: 2px solid var(--accent); background: var(--navy); color: var(--accent-fg); font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabs button.looked { box-shadow: inset 0 -3px 0 var(--warn); }
+#looking { max-width: 22em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tools { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--bg); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+#control.on { background: var(--ok); border-color: var(--ok); color: #0f2a1c; }
+/* Add a tab: what a tab can be, a menu under the button */
+.addwrap { position: relative; }
+/* Anchored at the button's left, so it opens into the page whether the button ends the bar or wraps to the start of a
+   line (Spark's narrow lesson tile); trainer.js then keeps it inside the window, on both sides, and scrolls it if it is
+   taller than the room under the button. */
+.addmenu { position: absolute; top: calc(100% + 6px); left: 0; right: auto; z-index: 20; display: grid; gap: 2px; min-width: min(300px, calc(100vw - 16px)); max-width: calc(100vw - 16px); box-sizing: border-box; overflow: auto; overscroll-behavior: contain; padding: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.addmenu button { text-align: left; border: 0; border-radius: 8px; padding: 9px 12px; background: transparent; display: grid; }
+.addmenu button:hover { background: var(--panel); }
+.addmenu small { color: var(--muted); font-size: 12px; }
+.ytform { display: flex; gap: 6px; padding: 4px 6px 8px; }
+.ytform input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.ytform button { display: inline-block; }
+/* a YouTube tab: its player, 16:9 in the stage, the ink over it */
+.frames iframe.yt, .rep.yt iframe { background: #000; }
+.rep.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-tap { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 7; margin: 0; padding: 6px 12px; border-radius: 99px; background: rgba(0,0,0,.7); color: #fff; font-size: 13px; pointer-events: none; }
+
+.room { flex: 1; display: flex; min-height: 0; }
+.stage { position: relative; flex: 1; min-width: 0; overflow: hidden; background: var(--panel); }
+.frames { position: absolute; inset: 0; }
+.stage.narrow .frames { box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.4); }
+.frames iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; visibility: hidden; }
+.frames iframe.on { visibility: visible; }
+.learner-has-control .stage { box-shadow: inset 0 0 0 3px var(--ok); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; touch-action: none; }
+.stage.native .ink { display: none; }
+/* Everyone does it: the learner's own copy of the activity, over the mirror; nothing of the
+   trainer's page (the mirror, its hands, the ink) over it */
+.ownframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; display: none; z-index: 2; }
+.ownframe.on { display: block; }
+.stage.own-tab .mirror, .stage.own-tab .hands, .stage.own-tab .ink { visibility: hidden; }
+.peer-pointer { position: absolute; z-index: 6; pointer-events: none; transform: translate(-4px, -4px); font-size: 11px; color: #fff; background: var(--who, #1c7ed6); padding: 1px 6px 1px 12px; border-radius: 3px 8px 8px 8px; }
+.peer-pointer::before { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--who, #1c7ed6); box-shadow: 0 0 0 2px #fff; }
+/* "Give control to ▾" with several learners */
+.ctlmenu { position: fixed; z-index: 30; display: grid; min-width: 220px; max-height: min(60vh, 520px); overflow: auto; overscroll-behavior: contain; padding: 6px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.ctlmenu button { text-align: left; border: 0; background: transparent; padding: 8px 10px; border-radius: 6px; font: inherit; color: var(--ink); cursor: pointer; }
+.ctlmenu button:hover:not(:disabled) { background: rgba(255,255,255,.07); }
+.ctlmenu button:disabled { opacity: .6; cursor: default; }
+/* a class: who may draw, the activity each does on their own, the class view */
+.ctlmenu button[aria-checked="true"]::before { content: '✓ '; }
+.ctlmenu label.pick { display: flex; gap: 8px; align-items: center; padding: 6px 10px; font-size: 14px; }
+#everyone[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+/* the class view (§11k): a card over the page's corner, the trainer's alone; in Spark's call window too, where the side
+   column is not shown. Its title folds it away. */
+.klass { position: fixed; right: 16px; bottom: 16px; z-index: 12; width: min(320px, 45vw); max-height: 45vh; overflow: auto;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+body:not(.embedded) .klass { right: 324px; }
+@media (max-width: 700px) { body:not(.embedded) .klass { right: 16px; } }
+#klassTitle { all: unset; display: block; width: 100%; box-sizing: border-box; cursor: pointer; font-weight: 600; font-size: 14px; padding: 2px 0 6px; }
+#klassTitle::after { content: ' ▾'; color: var(--muted); }
+.klass.folded #klassTitle::after { content: ' ▸'; }
+.klass.folded ol { display: none; }
+.klass ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.klass li { font-size: 13px; padding: 4px 8px; border-radius: 8px; background: var(--panel); }
+.klass li.no summary { color: var(--bad, #d9534f); }
+.klass summary { cursor: pointer; }
+.klass p { margin: 4px 0 0; color: var(--muted); }
+body.no-ink #inkBtn, body.no-ink #inkTools { display: none !important; }
+.notes { position: absolute; inset: 0; z-index: 4; overflow: auto; background: var(--bg); padding: 20px 28px; display: grid; gap: 14px; align-content: start; }
+.notes label { display: grid; gap: 4px; font-weight: 600; }
+.notes textarea { width: 100%; font-weight: 400; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+.notes textarea[readonly] { background: var(--panel); }
+.notes .links { font-weight: 400; display: grid; gap: 4px; }
+.side { width: 300px; background: var(--bg); border-left: 1px solid var(--line); overflow: auto; padding: 8px 12px; }
+.side h2 { font-size: 14px; margin: 4px 0 8px; color: var(--muted); font-weight: 600; }
+.feed { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 13px; }
+.feed li { padding: 6px 8px; border-radius: 8px; background: var(--panel); }
+.feed li time { color: var(--muted); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.feed li.ok { background: var(--ok-bg); } .feed li.no { background: rgba(229,72,77,.16); } .feed li.warn { background: var(--warn-bg); }
+.feed li button { margin-left: 6px; padding: 2px 8px; font-size: 12px; }
+.ended { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); display: grid; place-items: center; z-index: 20; }
+.ended > div { background: var(--bg); padding: 24px 32px; border-radius: 12px; max-width: 640px; }
+
+/* the learner */
+.learner .mirror .rep { position: absolute; visibility: hidden; overflow: hidden; }
+.learner .mirror .rep.on { visibility: visible; }
+.learner .replayer-wrapper { position: absolute; left: 0; top: 0; }
+.learner .replayer-wrapper iframe { border: 0; background: #fff; }
+.hands { position: absolute; z-index: 4; touch-action: none; }
+.has-control .hands { cursor: default; box-shadow: 0 0 0 3px var(--ok); }
+.picker { position: absolute; z-index: 8; font: inherit; font-size: 15px; border: 1px solid var(--accent); border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); background: var(--bg); }
+.keys { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
+.waiting { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font-size: 18px; z-index: 3; }
+.over .hands, .over .ink { display: none !important; }
+.join { position: fixed; inset: 0; z-index: 30; background: var(--panel); display: grid; place-items: center; padding: 16px; }
+.join form { background: var(--bg); padding: 24px 28px; border-radius: 12px; max-width: 460px; display: grid; gap: 12px; border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+.join h1 { margin: 0; font-size: 22px; font-family: var(--serif); font-weight: 600; }
+.join p { margin: 0; }
+.join label { display: grid; gap: 4px; }
+.join input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.status { padding: 4px 12px; background: var(--bg); border-top: 1px solid var(--line); }
+@media (max-width: 700px) { .side { display: none; } #link { display: none; } }
+
+.relay-down { margin: 6px 0; padding: 10px 14px; border: 1px solid var(--warn-bg); border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+
+/* the ink's colours and sizes: over the stage's foot, so choosing a tool never changes the stage's size */
+.palette { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 9; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; box-sizing: border-box; padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 4px 16px rgba(0,0,0,.16); max-width: calc(100% - 16px); }
+.palette .swatches, .palette .sizes { display: inline-flex; gap: 6px; align-items: center; }
+.palette .sizes { padding-left: 8px; border-left: 1px solid var(--line); }
+.palette .swatch { width: 30px; height: 30px; padding: 0; border-radius: 50%; background: var(--c); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+.palette .swatch.on { box-shadow: 0 0 0 3px var(--navy); }
+.palette .size { width: 34px; height: 30px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 8px; }
+.palette .size i { display: block; width: 100%; opacity: .8; border-radius: 2px; }
+.palette .size.on { border-color: var(--navy); box-shadow: 0 0 0 2px var(--navy); }
+
+/* a learner without control taps the page: where (a ripple), what (a toast), and the way out (Ask for control pulses) */
+.ripple { position: absolute; z-index: 9; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; border: 3px solid var(--accent); background: rgba(242,181,68,.22); box-shadow: 0 0 0 2px rgba(255,255,255,.85), inset 0 0 0 2px rgba(255,255,255,.85); pointer-events: none; animation: ripple .8s ease-out forwards; }
+@keyframes ripple { from { transform: scale(.35); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.toast { position: absolute; z-index: 10; left: 50%; top: 10px; transform: translateX(-50%); margin: 0; max-width: min(92%, 460px); padding: 10px 14px; border-radius: 10px; background: var(--navy); color: var(--accent-fg); border: 2px solid var(--accent); box-shadow: 0 6px 20px rgba(0,0,0,.3); text-align: center; pointer-events: none; }
+#ask.pulse { animation: pulse .9s ease-out 3; border-color: var(--accent); }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(242,181,68,.85); } 100% { box-shadow: 0 0 0 14px rgba(242,181,68,0); } }
+
+/* a finger, not a mouse: every control at least 44 px (Apple's and Google's minimum) */
+@media (pointer: coarse) {
+  .top button, .tools button, .join button, .palette .size { min-height: 44px; min-width: 44px; }
+  .palette .swatch { width: 44px; height: 44px; }
+  .palette { gap: 4px; padding: 4px 6px; flex-wrap: wrap; justify-content: center; border-radius: 26px; }
+}
+/* the learner on a phone: one row, who has control, Draw and the way to ask; the ink's tools open
+   under it from Draw, and fold away again with Look. The lesson's title is the page's title; the tabs say where. */
+@media (max-width: 600px) {
+  .learner .top { gap: 6px; padding: 4px 6px; flex-wrap: wrap; }
+  .learner .top strong, .learner .top .grow { display: none; }
+  .learner .top #ctl { order: 1; flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; padding: 3px 8px; }
+  .learner .top #inkBtn { display: inline-block; order: 2; }
+  .learner .top #ask { order: 3; }
+  .learner .top .inktools { display: none; order: 4; flex: 1 0 100%; gap: 6px; align-items: center; }
+  .learner .top.inking .inktools { display: flex; }
+  .learner .top #inkBtn[aria-expanded="true"] { background: var(--navy); border-color: var(--navy); color: var(--accent-fg); }
+  .learner .top .seg button, .learner .top #clear, .learner .top #inkBtn, .learner .top #ask { padding: 4px 9px; font-size: 14px; }
+  .learner .top #clear { flex: 1; }
+  .learner .tabs { padding: 4px 6px 0; }
+  .learner .tabs .tab { padding: 5px 11px; font-size: 13px; }
+  .learner .follow { font-size: 14px; padding: 8px 14px; }
+}
+
+/* the call: the other person large, you small in their corner. On the learner's page it floats over
+   the stage's top corner, like the palette, so the page never changes size; on the trainer's, it heads the side panel */
+.call { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.learner .call { position: absolute; top: 8px; right: 8px; z-index: 11; max-width: calc(100% - 16px); }
+.trainer .call { align-items: stretch; margin-bottom: 10px; }
+.call.none, .call.ended { display: none; }
+.call .tiles { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.tile { position: relative; margin: 0; width: 240px; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--raised); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.trainer .tile { width: 100%; }
+.tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile.me video { transform: scaleX(-1); } /* you see yourself as in a mirror; the others see you the right way round */
+.call .tiles.has-them .tile.me { position: absolute; right: 6px; bottom: 6px; width: 30%; box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(0,0,0,.3); }
+.tile .card { position: absolute; inset: 0; display: none; place-items: center; color: #fff; font-size: 28px; font-weight: 600; background: #3a2e14; font-family: var(--serif); }
+.tile.me .card { font-size: 14px; }
+.tile.cam-off video { visibility: hidden; }
+.tile.cam-off .card { display: grid; }
+.tile figcaption { position: absolute; left: 8px; bottom: 6px; color: #fff; font-size: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+.tile.me figcaption { display: none; }
+.tile.mic-off figcaption::after { content: " · mic off"; color: #ffb3b5; }
+.tile .level { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: #40c057; transition: width .2s; }
+.tile .state { position: absolute; top: 6px; left: 8px; color: #fff; font-size: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+.tile.waiting { outline: 2px dashed rgba(255,255,255,.4); outline-offset: -4px; }
+.call .ctrls { display: flex; gap: 6px; justify-content: flex-end; }
+.call .ctrls button { padding: 4px 10px; font-size: 13px; background: var(--raised); }
+.call .ctrls button.off { background: var(--no); border-color: var(--no); color: #fff; }
+.call.mini .tiles { display: none; }
+.call.mini .ctrls .mic, .call.mini .ctrls .cam { display: none; }
+@media (pointer: coarse) { .call .ctrls button { min-height: 44px; min-width: 44px; } }
+@media (max-width: 600px) {
+  .learner .tile { width: 132px; }
+  .learner .call .tiles.has-them .tile.me { width: 36%; }
+  .learner .call .ctrls button { padding: 4px 8px; }
+}
+
+/* Inside a Spark call (calls/call.html's lesson tile, ?embed=1): nothing
+   the call already shows (its title, the link, which the call sends itself, the side feed: the people sit beside). */
+/* (the palette is the family's dark everywhere now, from the tokens at the top: shell/scripts/tokens.mjs) */
+body.embedded .top #title, body.embedded #link, body.embedded #copy, body.embedded .side { display: none; }
+body.embedded .notice { margin: 0; padding: 6px 12px; background: var(--warn-bg); color: var(--ink); border-bottom: 1px solid var(--line); }
+body.embedded .notice button { margin-left: 8px; padding: 2px 10px; }
+
+/* a web page tab: its address bar; the page itself is in Spark's call window, over the stage */
+.webbar { display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--line, #ddd); }
+.webbar[hidden] { display: none; }
+.webbar button { min-width: 36px; }
+.webbar input { flex: 1; min-width: 0; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line, #ccc); font: inherit; font-size: 14px; background: inherit; color: inherit; }
+.webbar #webVideo.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.frames .webnote { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; color: var(--muted); }
+.frames .webnote.on { display: grid; }
+
+/* the pack of a group lesson: whose answer, a filter by learner, a note for each */
+.answer-filter { display: inline-flex; gap: 6px; align-items: center; margin: 0 0 8px; font-size: 13px; }
+.answers .who { font-weight: 600; }
+.lesson-notes h3.for.picked { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }

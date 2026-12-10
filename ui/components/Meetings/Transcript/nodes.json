@@ -1,0 +1,132 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "9ed15f43-7a49-510e-812f-61d3165a7ad5",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "tv_box",
+      "type": "Group",
+      "label": "Transcript",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "mounted": false
+      },
+      "children": [
+        "tv_note",
+        "tv_none",
+        "tv_list"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "tv_note",
+      "type": "Text",
+      "label": "What it is",
+      "parent": "tv_box",
+      "parameters": {
+        "text": "As Whisper heard it on this Mac. A turn about someone's health is flagged and kept from the model unless you let it read it; the words stay in the transcript and the sound.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "maxWidth": {
+          "value": 680,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "tv_none",
+      "type": "Text",
+      "label": "No transcript yet",
+      "parent": "tv_box",
+      "parameters": {
+        "text": "No transcript yet.",
+        "fontSize": 14,
+        "color": "var(--muted-foreground)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "tv_list",
+      "type": "Group",
+      "label": "Turns",
+      "parent": "tv_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column"
+      },
+      "children": [
+        "tv_rows"
+      ],
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "tv_rows",
+      "type": "For Each",
+      "label": "A row per turn",
+      "parent": "tv_list",
+      "parameters": {
+        "template": "/Meetings/TurnRow"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "tv_in",
+      "type": "Component Inputs",
+      "label": "The turns",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "turns",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "noTurns",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 410,
+      "y": 40
+    },
+    {
+      "id": "tv_out",
+      "type": "Component Outputs",
+      "label": "Changed",
+      "ports": [
+        {
+          "name": "changed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 520
+    }
+  ],
+  "visualRoots": [
+    "tv_box"
+  ]
+}

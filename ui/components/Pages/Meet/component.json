@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "ce6be63b-4c3f-5366-8250-7bf6e14aeb0a",
+  "name": "Meet",
+  "path": "/Pages/Meet",
+  "type": "page",
+  "created": "2026-12-08T20:40:40.336Z",
+  "modified": "2026-12-08T21:16:36.667Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Meet studio's page (the redesign's phase 3): the New session sheet (call, lesson or webinar; now or later), the sessions upcoming and past, and the lesson room for someone else's call. ?new=lesson|webinar opens the sheet on that kind (Home's Start row)."
+}

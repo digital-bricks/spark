@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "4b2cfb60-7710-5230-8dfc-21d71e3cc96b",
+  "name": "Row",
+  "path": "/Home/Row",
+  "type": "visual",
+  "created": "2026-12-08T20:41:51.601Z",
+  "modified": "2026-12-08T20:41:51.601Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One line on Home: something processing (its progress) or waiting for you (its one next action, which opens it)."
+}

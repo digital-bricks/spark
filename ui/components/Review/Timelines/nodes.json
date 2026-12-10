@@ -1,0 +1,221 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "11027ac5-e40b-570d-878c-869b90a830e6",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "tl_root",
+      "type": "Group",
+      "label": "Timelines",
+      "children": [
+        "tl_video_caption",
+        "tl_video",
+        "tl_rec_caption",
+        "tl_rec",
+        "tl_hint"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1-5)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "tl_video_caption",
+      "type": "Text",
+      "label": "The video",
+      "parent": "tl_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "tl_video",
+      "type": "Group",
+      "label": "The video's track",
+      "parent": "tl_root",
+      "children": [
+        "tl_video_bars",
+        "tl_video_head"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 40,
+          "unit": "px"
+        },
+        "position": "relative",
+        "clip": true,
+        "flexDirection": "column",
+        "borderRadius": "var(--radius-md)",
+        "backgroundColor": "var(--surface)",
+        "styleCss": "cursor: pointer",
+        "dataAttributes": "data-track",
+        "data-track": "video"
+      },
+      "metadata": {
+        "comment": "data-track is how the page's player finds this track to take a click at the place clicked."
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "tl_video_bars",
+      "type": "For Each",
+      "label": "One stretch per piece, and a mark per cut",
+      "parent": "tl_video",
+      "parameters": {
+        "template": "/Review/Bar"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "tl_video_head",
+      "type": "/Review/Playhead",
+      "label": "Where the video is",
+      "parent": "tl_video",
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "tl_rec_caption",
+      "type": "Text",
+      "label": "The recording",
+      "parent": "tl_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)",
+        "marginTop": "var(--space-2)"
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "tl_rec",
+      "type": "Group",
+      "label": "The recording's track",
+      "parent": "tl_root",
+      "children": [
+        "tl_rec_bars",
+        "tl_rec_head"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 24,
+          "unit": "px"
+        },
+        "position": "relative",
+        "clip": true,
+        "flexDirection": "column",
+        "borderRadius": "var(--radius-sm)",
+        "backgroundColor": "var(--surface-raised)",
+        "styleCss": "cursor: pointer",
+        "dataAttributes": "data-track",
+        "data-track": "recording"
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "tl_rec_bars",
+      "type": "For Each",
+      "label": "What stays and what is cut, where it was recorded",
+      "parent": "tl_rec",
+      "parameters": {
+        "template": "/Review/Bar"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "tl_rec_head",
+      "type": "/Review/Playhead",
+      "label": "Where the recording is",
+      "parent": "tl_rec",
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "tl_hint",
+      "type": "Text",
+      "label": "How to use them",
+      "parent": "tl_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--faint-foreground)"
+      },
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "tl_in",
+      "type": "Component Inputs",
+      "label": "The tracks",
+      "ports": [
+        {
+          "name": "videoBars",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "recordingBars",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "videoHead",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "recordingHead",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "videoCaption",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "recordingCaption",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hint",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 400
+    }
+  ],
+  "visualRoots": [
+    "tl_root"
+  ]
+}

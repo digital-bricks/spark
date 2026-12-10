@@ -1,0 +1,223 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "f8a8db0f-fe8d-5dc9-892a-14b003292531",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "mm_in",
+      "fromProperty": "project",
+      "toId": "mm_view",
+      "toProperty": "in-project"
+    },
+    {
+      "fromId": "mm_view",
+      "fromProperty": "out-teaserState",
+      "toId": "mm_teaser",
+      "toProperty": "state"
+    },
+    {
+      "fromId": "mm_view",
+      "fromProperty": "out-teaserAction",
+      "toId": "mm_teaser",
+      "toProperty": "action"
+    },
+    {
+      "fromId": "mm_view",
+      "fromProperty": "out-canTeaser",
+      "toId": "mm_teaser",
+      "toProperty": "can"
+    },
+    {
+      "fromId": "mm_view",
+      "fromProperty": "out-hasTeaser",
+      "toId": "mm_ask_teaser",
+      "toProperty": "in-has"
+    },
+    {
+      "fromId": "mm_teaser",
+      "fromProperty": "pressed",
+      "toId": "mm_ask_teaser",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mm_ask_teaser",
+      "fromProperty": "out-pick",
+      "toId": "mm_t_on",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "mm_t_on",
+      "fromProperty": "state",
+      "toId": "mm_t_form",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mm_ask_teaser",
+      "fromProperty": "out-what",
+      "toId": "mm_act",
+      "toProperty": "in-what"
+    },
+    {
+      "fromId": "mm_ask_teaser",
+      "fromProperty": "out-go",
+      "toId": "mm_act",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mm_t_go",
+      "fromProperty": "onClick",
+      "toId": "mm_ask_t_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mm_ask_t_go",
+      "fromProperty": "out-what",
+      "toId": "mm_act",
+      "toProperty": "in-what"
+    },
+    {
+      "fromId": "mm_ask_t_go",
+      "fromProperty": "out-go",
+      "toId": "mm_act",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mm_t_from",
+      "fromProperty": "onTextChanged",
+      "toId": "mm_act",
+      "toProperty": "in-from"
+    },
+    {
+      "fromId": "mm_t_to",
+      "fromProperty": "onTextChanged",
+      "toId": "mm_act",
+      "toProperty": "in-to"
+    },
+    {
+      "fromId": "mm_view",
+      "fromProperty": "out-lastState",
+      "toId": "mm_last",
+      "toProperty": "state"
+    },
+    {
+      "fromId": "mm_view",
+      "fromProperty": "out-canLast",
+      "toId": "mm_last",
+      "toProperty": "can"
+    },
+    {
+      "fromId": "mm_last",
+      "fromProperty": "pressed",
+      "toId": "mm_s_on",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "mm_s_on",
+      "fromProperty": "state",
+      "toId": "mm_s_bar",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mm_s_on",
+      "fromProperty": "state",
+      "toId": "mm_short_ed",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "mm_in",
+      "fromProperty": "slug",
+      "toId": "mm_short_ed",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "mm_view",
+      "fromProperty": "out-file",
+      "toId": "mm_short_ed",
+      "toProperty": "file"
+    },
+    {
+      "fromId": "mm_view",
+      "fromProperty": "out-file",
+      "toId": "mm_act",
+      "toProperty": "in-file"
+    },
+    {
+      "fromId": "mm_view",
+      "fromProperty": "out-title",
+      "toId": "mm_act",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "mm_in",
+      "fromProperty": "slug",
+      "toId": "mm_act",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "mm_s_cover",
+      "fromProperty": "onClick",
+      "toId": "mm_ask_cover",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mm_ask_cover",
+      "fromProperty": "out-what",
+      "toId": "mm_act",
+      "toProperty": "in-what"
+    },
+    {
+      "fromId": "mm_ask_cover",
+      "fromProperty": "out-go",
+      "toId": "mm_act",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mm_s_rm",
+      "fromProperty": "onClick",
+      "toId": "mm_ask_rm",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mm_ask_rm",
+      "fromProperty": "out-what",
+      "toId": "mm_act",
+      "toProperty": "in-what"
+    },
+    {
+      "fromId": "mm_ask_rm",
+      "fromProperty": "out-go",
+      "toId": "mm_act",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mm_act",
+      "fromProperty": "out-said",
+      "toId": "mm_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mm_act",
+      "fromProperty": "out-saidShown",
+      "toId": "mm_said",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "mm_act",
+      "fromProperty": "out-made",
+      "toId": "mm_out",
+      "toProperty": "made"
+    },
+    {
+      "fromId": "mm_in",
+      "fromProperty": "engine",
+      "toId": "mm_short_ed",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "mm_in",
+      "fromProperty": "token",
+      "toId": "mm_short_ed",
+      "toProperty": "token"
+    }
+  ]
+}

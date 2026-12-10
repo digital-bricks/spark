@@ -1,0 +1,721 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "f649517c-6d6b-5588-8367-1507fb39ab64",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pp_card",
+      "type": "Group",
+      "label": "Which part",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "pp_title-2",
+        "pp_sub",
+        "pp_player",
+        "pp_row",
+        "pp_quick",
+        "pp_note-2",
+        "pp_go-2",
+        "pp_msg"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-5)",
+        "paddingLeft": "var(--space-5)",
+        "paddingRight": "var(--space-5)",
+        "backgroundColor": "var(--surface)",
+        "borderRadius": "var(--radius-xl)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "pp_title-2",
+      "type": "Text",
+      "label": "Question",
+      "parent": "pp_card",
+      "parameters": {
+        "as": "h2",
+        "text": "Which part should Spark transcribe?",
+        "fontSize": 18,
+        "fontWeight": "var(--font-semibold)",
+        "fontFamily": "var(--font-serif)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "pp_sub",
+      "type": "Text",
+      "label": "What happens to the rest",
+      "parent": "pp_card",
+      "parameters": {
+        "text": "Play it to find where the part starts and ends. Only that part is kept: the rest of the file is deleted from Spark before Whisper hears it, so none of it reaches the transcript, the proposals or the package.",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "lineHeight": "var(--leading-relaxed)"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "pp_player",
+      "type": "Video",
+      "label": "The file, to play",
+      "parent": "pp_card",
+      "parameters": {
+        "controls": true,
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 54,
+          "unit": "px"
+        }
+      },
+      "metadata": {
+        "comment": "A Video node plays an audio URL too, with the browser's own controls: scrubbing a 75-minute call is what this step needs."
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "pp_row",
+      "type": "Group",
+      "label": "From and to",
+      "parent": "pp_card",
+      "children": [
+        "pp_from",
+        "pp_from_here",
+        "pp_to",
+        "pp_to_here"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "flex-end",
+        "columnGap": "var(--space-2)",
+        "rowGap": "var(--space-2)"
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "pp_from",
+      "type": "net.noodl.controls.textinput",
+      "label": "From",
+      "parent": "pp_row",
+      "parameters": {
+        "useLabel": true,
+        "label": "From",
+        "startValue": "0:00",
+        "runOnChange-startValue": true,
+        "placeholder": "1:00:00",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 130,
+          "unit": "px"
+        },
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 14,
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "inputMode": "decimal",
+        "enterKeyHint": "done",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "pp_from_here",
+      "type": "net.noodl.controls.button",
+      "label": "Start where the player is",
+      "parent": "pp_row",
+      "parameters": {
+        "label": "Start here",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-strong)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "marginRight": "var(--space-4)"
+      },
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "pp_to",
+      "type": "net.noodl.controls.textinput",
+      "label": "To",
+      "parent": "pp_row",
+      "parameters": {
+        "useLabel": true,
+        "label": "To",
+        "startValue": "",
+        "runOnChange-startValue": true,
+        "placeholder": "1:15:00",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 130,
+          "unit": "px"
+        },
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 14,
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "inputMode": "decimal",
+        "enterKeyHint": "done",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "pp_to_here",
+      "type": "net.noodl.controls.button",
+      "label": "End where the player is",
+      "parent": "pp_row",
+      "parameters": {
+        "label": "End here",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-strong)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "pp_quick",
+      "type": "Group",
+      "label": "Quick parts",
+      "parent": "pp_card",
+      "children": [
+        "pp_all",
+        "pp_last15",
+        "pp_last30"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-2)",
+        "rowGap": "var(--space-2)"
+      },
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "pp_all",
+      "type": "net.noodl.controls.button",
+      "label": "All of it",
+      "parent": "pp_quick",
+      "parameters": {
+        "label": "All of it",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "var(--muted)",
+        "color": "var(--foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-full)",
+        "fontSize": 13
+      },
+      "x": 160,
+      "y": 1240
+    },
+    {
+      "id": "pp_last15",
+      "type": "net.noodl.controls.button",
+      "label": "The last 15 minutes",
+      "parent": "pp_quick",
+      "parameters": {
+        "label": "The last 15 minutes",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "var(--muted)",
+        "color": "var(--foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-full)",
+        "fontSize": 13
+      },
+      "x": 160,
+      "y": 1360
+    },
+    {
+      "id": "pp_last30",
+      "type": "net.noodl.controls.button",
+      "label": "The last 30 minutes",
+      "parent": "pp_quick",
+      "parameters": {
+        "label": "The last 30 minutes",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "var(--muted)",
+        "color": "var(--foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-full)",
+        "fontSize": 13
+      },
+      "x": 160,
+      "y": 1480
+    },
+    {
+      "id": "pp_note-2",
+      "type": "Text",
+      "label": "The part, how long",
+      "parent": "pp_card",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 13,
+        "color": "var(--foreground)"
+      },
+      "x": 100,
+      "y": 1600
+    },
+    {
+      "id": "pp_go-2",
+      "type": "net.noodl.controls.button",
+      "label": "Transcribe this part",
+      "parent": "pp_card",
+      "parameters": {
+        "label": "Transcribe this part on this Mac",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 100,
+      "y": 1720
+    },
+    {
+      "id": "pp_msg",
+      "type": "Text",
+      "label": "What went wrong",
+      "parent": "pp_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--flag-foreground)"
+      },
+      "x": 100,
+      "y": 1840
+    },
+    {
+      "id": "pp_in-2",
+      "type": "Component Inputs",
+      "label": "The file",
+      "ports": [
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "src",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 410,
+      "y": 40
+    },
+    {
+      "id": "pp_out-2",
+      "type": "Component Outputs",
+      "label": "Started",
+      "ports": [
+        {
+          "name": "started",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 1960
+    },
+    {
+      "id": "pp_set_all",
+      "type": "JavaScriptFunction",
+      "label": "All of it",
+      "parameters": {
+        "runOnChange-in-duration": true,
+        "functionScript": "const d = Inputs.duration || 0;\nconst fmt = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };\nOutputs.from = '0:00';\nOutputs.to = fmt(d);"
+      },
+      "ports": [
+        {
+          "name": "in-duration",
+          "plug": "input",
+          "type": "*",
+          "displayName": "duration",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-from",
+          "plug": "output",
+          "type": "*",
+          "displayName": "from",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-to",
+          "plug": "output",
+          "type": "*",
+          "displayName": "to",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Also runs when the duration arrives: the fields start on the whole file."
+      },
+      "x": 410,
+      "y": 640
+    },
+    {
+      "id": "pp_set_last15",
+      "type": "JavaScriptFunction",
+      "label": "The last 15 minutes",
+      "parameters": {
+        "runOnChange-in-duration": false,
+        "functionScript": "const d = Inputs.duration || 0;\nconst fmt = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };\nOutputs.from = fmt(d - 900);\nOutputs.to = fmt(d);"
+      },
+      "ports": [
+        {
+          "name": "in-duration",
+          "plug": "input",
+          "type": "*",
+          "displayName": "duration",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-from",
+          "plug": "output",
+          "type": "*",
+          "displayName": "from",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-to",
+          "plug": "output",
+          "type": "*",
+          "displayName": "to",
+          "group": "Outputs"
+        }
+      ],
+      "x": 410,
+      "y": 760
+    },
+    {
+      "id": "pp_set_last30",
+      "type": "JavaScriptFunction",
+      "label": "The last 30 minutes",
+      "parameters": {
+        "runOnChange-in-duration": false,
+        "functionScript": "const d = Inputs.duration || 0;\nconst fmt = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };\nOutputs.from = fmt(d - 1800);\nOutputs.to = fmt(d);"
+      },
+      "ports": [
+        {
+          "name": "in-duration",
+          "plug": "input",
+          "type": "*",
+          "displayName": "duration",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-from",
+          "plug": "output",
+          "type": "*",
+          "displayName": "from",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-to",
+          "plug": "output",
+          "type": "*",
+          "displayName": "to",
+          "group": "Outputs"
+        }
+      ],
+      "x": 410,
+      "y": 880
+    },
+    {
+      "id": "pp_from_pos",
+      "type": "JavaScriptFunction",
+      "label": "Start where the player is",
+      "parameters": {
+        "runOnChange-in-position": false,
+        "functionScript": "const fmt = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };\nOutputs.from = fmt(Inputs.position || 0);"
+      },
+      "ports": [
+        {
+          "name": "in-position",
+          "plug": "input",
+          "type": "*",
+          "displayName": "position",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-from",
+          "plug": "output",
+          "type": "*",
+          "displayName": "from",
+          "group": "Outputs"
+        }
+      ],
+      "x": 410,
+      "y": 1000
+    },
+    {
+      "id": "pp_to_pos",
+      "type": "JavaScriptFunction",
+      "label": "End where the player is",
+      "parameters": {
+        "runOnChange-in-position": false,
+        "functionScript": "const fmt = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };\nOutputs.to = fmt(Inputs.position || 0);"
+      },
+      "ports": [
+        {
+          "name": "in-position",
+          "plug": "input",
+          "type": "*",
+          "displayName": "position",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-to",
+          "plug": "output",
+          "type": "*",
+          "displayName": "to",
+          "group": "Outputs"
+        }
+      ],
+      "x": 410,
+      "y": 1120
+    },
+    {
+      "id": "pp_sum",
+      "type": "JavaScriptFunction",
+      "label": "Say the part",
+      "parameters": {
+        "functionScript": "const d = Inputs.duration || 0;\nconst secs = (v) => { v = String(v == null ? '' : v).trim().replace(',', '.'); if (!v) return null; if (!/^\\d+(\\.\\d+)?(:\\d{1,2}(\\.\\d+)?){0,2}$/.test(v)) return NaN; return v.split(':').reduce((a, b) => a * 60 + Number(b), 0); };\nconst fmt = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };\nconst a = secs(Inputs.from), b = secs(Inputs.to);\nconst s = a == null ? 0 : a, e = b == null ? d : Math.min(b, d);\nif (Number.isNaN(s) || Number.isNaN(e)) { Outputs.note = 'Write the times like 1:00:00 or 62:30.'; Outputs.ok = false; return; }\nif (e - s < 5) { Outputs.note = 'The end must come at least 5 seconds after the start.'; Outputs.ok = false; return; }\nconst whole = s < 0.5 && e > d - 0.5;\nOutputs.note = (whole ? 'All of it: ' + fmt(d) : fmt(s) + ' → ' + fmt(e) + ' · ' + fmt(e - s) + ' of ' + fmt(d)) + ' · about ' + Math.max(1, Math.round((e - s) * 0.4 / 60)) + ' min to transcribe on this Mac';\nOutputs.ok = true;"
+      },
+      "ports": [
+        {
+          "name": "in-from",
+          "plug": "input",
+          "type": "*",
+          "displayName": "from",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-to",
+          "plug": "input",
+          "type": "*",
+          "displayName": "to",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-duration",
+          "plug": "input",
+          "type": "*",
+          "displayName": "duration",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-note",
+          "plug": "output",
+          "type": "*",
+          "displayName": "note",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-ok",
+          "plug": "output",
+          "type": "*",
+          "displayName": "ok",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "0.4× real time: whisper.cpp large-v3-turbo on an M1, measured on the 16 Nov call."
+      },
+      "x": 410,
+      "y": 1600
+    },
+    {
+      "id": "pp_send",
+      "type": "JavaScriptFunction",
+      "label": "Transcribe the part",
+      "parameters": {
+        "runOnChange-in-from": false,
+        "runOnChange-in-to": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-slug": false,
+        "functionScript": "Outputs.message = '';\nlet res;\ntry {\n  res = await fetch(Inputs.engine + '/meetings/' + encodeURIComponent(Inputs.slug) + '/transcribe?token=' + Inputs.token, {\n    method: 'POST', headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ start: String(Inputs.from || '').trim() || undefined, end: String(Inputs.to || '').trim() || undefined })\n  });\n} catch (e) {\n  Outputs.message = 'The engine did not answer.';\n  return;\n}\nif (!res.ok) {\n  Outputs.message = 'Not started: ' + ((await res.json()).error || res.status) + '.';\n  return;\n}\nOutputs.started();"
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-from",
+          "plug": "input",
+          "type": "*",
+          "displayName": "from",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-to",
+          "plug": "input",
+          "type": "*",
+          "displayName": "to",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-message",
+          "plug": "output",
+          "type": "*",
+          "displayName": "message",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-started",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "started",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "The engine cuts the file to the part (meetings.part) and queues the transcription; all of it when the part is the whole file."
+      },
+      "x": 410,
+      "y": 1840
+    }
+  ],
+  "visualRoots": [
+    "pp_card"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "fd9e392f-e3bc-5117-8e65-5d1628f525ad",
+  "name": "NewMeeting",
+  "path": "/Meetings/NewMeeting",
+  "type": "visual",
+  "created": "2026-11-17T12:00:47.407Z",
+  "modified": "2026-12-10T20:04:53.794Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "New meeting on the Meetings page: its name, what it is about, its language, a call or a room; the sentence to say before starting, and Start, which stays off until \"I have told everyone\" is ticked (M3). Reports the meeting it started."
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "3a0e2c95-a763-5989-815d-5edc912cb7d5",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ct_in",
+      "fromProperty": "playing",
+      "toId": "ct_play_label",
+      "toProperty": "input"
+    },
+    {
+      "fromId": "ct_play_label",
+      "fromProperty": "currentValue",
+      "toId": "ct_play",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "ct_in",
+      "fromProperty": "clock",
+      "toId": "ct_clock",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ct_in",
+      "fromProperty": "moment",
+      "toId": "ct_copy_line",
+      "toProperty": "in-moment"
+    },
+    {
+      "fromId": "ct_copy",
+      "fromProperty": "onClick",
+      "toId": "ct_copy_line",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ct_copy_line",
+      "fromProperty": "out-copied",
+      "toId": "ct_copied",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ct_play",
+      "fromProperty": "onClick",
+      "toId": "ct_out",
+      "toProperty": "toggle"
+    },
+    {
+      "fromId": "ct_in",
+      "fromProperty": "model",
+      "toId": "ct_cut_plan",
+      "toProperty": "in-model"
+    },
+    {
+      "fromId": "ct_now",
+      "fromProperty": "value",
+      "toId": "ct_cut_plan",
+      "toProperty": "in-now"
+    },
+    {
+      "fromId": "ct_cut_plan",
+      "fromProperty": "out-plan",
+      "toId": "ct_cut_do",
+      "toProperty": "in-plan"
+    },
+    {
+      "fromId": "ct_cut_plan",
+      "fromProperty": "out-label",
+      "toId": "ct_cut",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "ct_cut_plan",
+      "fromProperty": "out-show",
+      "toId": "ct_cut",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ct_in",
+      "fromProperty": "slug",
+      "toId": "ct_cut_do",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "ct_in",
+      "fromProperty": "engine",
+      "toId": "ct_cut_do",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "ct_in",
+      "fromProperty": "token",
+      "toId": "ct_cut_do",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "ct_cut",
+      "fromProperty": "onClick",
+      "toId": "ct_cut_do",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ct_cut_do",
+      "fromProperty": "out-said",
+      "toId": "ct_copied",
+      "toProperty": "text"
+    }
+  ]
+}

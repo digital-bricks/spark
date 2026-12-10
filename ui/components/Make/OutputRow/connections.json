@@ -1,0 +1,73 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "909dfd36-5279-513e-82d9-dc5627a9966c",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "mo_in",
+      "fromProperty": "title",
+      "toId": "mo_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mo_in",
+      "fromProperty": "state",
+      "toId": "mo_state",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mo_in",
+      "fromProperty": "action",
+      "toId": "mo_go",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "mo_in",
+      "fromProperty": "can",
+      "toId": "mo_go",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "mo_in",
+      "fromProperty": "stale",
+      "toId": "mo_look",
+      "toProperty": "in-stale"
+    },
+    {
+      "fromId": "mo_in",
+      "fromProperty": "icon",
+      "toId": "mo_look",
+      "toProperty": "in-icon"
+    },
+    {
+      "fromId": "mo_in",
+      "fromProperty": "can",
+      "toId": "mo_look",
+      "toProperty": "in-can"
+    },
+    {
+      "fromId": "mo_look",
+      "fromProperty": "out-stateInk",
+      "toId": "mo_state",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "mo_look",
+      "fromProperty": "out-icon",
+      "toId": "mo_icon",
+      "toProperty": "iconIconSource"
+    },
+    {
+      "fromId": "mo_look",
+      "fromProperty": "out-opacity",
+      "toId": "mo_go",
+      "toProperty": "opacity"
+    },
+    {
+      "fromId": "mo_go",
+      "fromProperty": "onClick",
+      "toId": "mo_out",
+      "toProperty": "pressed"
+    }
+  ]
+}

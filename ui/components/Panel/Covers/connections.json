@@ -1,0 +1,265 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "36ed6337-5ee5-56a6-865a-95fee1c41a0f",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pc_in",
+      "fromProperty": "shown",
+      "toId": "pc_root",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pc_in",
+      "fromProperty": "shown",
+      "toId": "pc_read",
+      "toProperty": "in-shown"
+    },
+    {
+      "fromId": "pc_in",
+      "fromProperty": "slug",
+      "toId": "pc_read",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "pc_in",
+      "fromProperty": "engine",
+      "toId": "pc_read",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "pc_in",
+      "fromProperty": "token",
+      "toId": "pc_read",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "pc_read",
+      "fromProperty": "out-loaded",
+      "toId": "pc_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_read",
+      "fromProperty": "out-said",
+      "toId": "pc_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pc_read",
+      "fromProperty": "out-inChat",
+      "toId": "pc_open_btn",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pc_view",
+      "fromProperty": "out-title",
+      "toId": "pc_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pc_view",
+      "fromProperty": "out-status",
+      "toId": "pc_status",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pc_view",
+      "fromProperty": "out-cover",
+      "toId": "pc_cover",
+      "toProperty": "cover"
+    },
+    {
+      "fromId": "pc_view",
+      "fromProperty": "out-thumbs",
+      "toId": "pc_thumbs",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pc_view",
+      "fromProperty": "out-words",
+      "toId": "pc_words",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pc_view",
+      "fromProperty": "out-sizes",
+      "toId": "pc_sizes",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pc_view",
+      "fromProperty": "out-canAdd",
+      "toId": "pc_add_btn",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pc_view",
+      "fromProperty": "out-canRemove",
+      "toId": "pc_remove_btn",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pc_words",
+      "fromProperty": "itemOutputSignal-changed",
+      "toId": "pc_change",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_words",
+      "fromProperty": "itemActionItemId",
+      "toId": "pc_change",
+      "toProperty": "in-field"
+    },
+    {
+      "fromId": "pc_words",
+      "fromProperty": "itemOutput-value",
+      "toId": "pc_change",
+      "toProperty": "in-value"
+    },
+    {
+      "fromId": "pc_sizes",
+      "fromProperty": "itemOutputSignal-changed",
+      "toId": "pc_change",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_sizes",
+      "fromProperty": "itemActionItemId",
+      "toId": "pc_change",
+      "toProperty": "in-field"
+    },
+    {
+      "fromId": "pc_sizes",
+      "fromProperty": "itemOutput-value",
+      "toId": "pc_change",
+      "toProperty": "in-value"
+    },
+    {
+      "fromId": "pc_change",
+      "fromProperty": "out-changed",
+      "toId": "pc_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_cover",
+      "fromProperty": "moved",
+      "toId": "pc_moved",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_cover",
+      "fromProperty": "layout",
+      "toId": "pc_moved",
+      "toProperty": "in-layout"
+    },
+    {
+      "fromId": "pc_moved",
+      "fromProperty": "out-changed",
+      "toId": "pc_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_thumbs",
+      "fromProperty": "itemOutputSignal-pick",
+      "toId": "pc_pick",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_thumbs",
+      "fromProperty": "itemActionItemId",
+      "toId": "pc_pick",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "pc_pick",
+      "fromProperty": "out-picked",
+      "toId": "pc_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_add_btn",
+      "fromProperty": "onClick",
+      "toId": "pc_add",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_add",
+      "fromProperty": "out-changed",
+      "toId": "pc_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_remove_btn",
+      "fromProperty": "onClick",
+      "toId": "pc_remove",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_remove",
+      "fromProperty": "out-changed",
+      "toId": "pc_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_draw_btn",
+      "fromProperty": "onClick",
+      "toId": "pc_draw",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_draw",
+      "fromProperty": "out-said",
+      "toId": "pc_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pc_draw",
+      "fromProperty": "out-idle",
+      "toId": "pc_draw_btn",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "pc_draw",
+      "fromProperty": "out-drawnNow",
+      "toId": "pc_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_open_btn",
+      "fromProperty": "onClick",
+      "toId": "pc_open",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pc_stage",
+      "fromProperty": "boundingWidth",
+      "toId": "pc_scale",
+      "toProperty": "wide"
+    },
+    {
+      "fromId": "pc_stage",
+      "fromProperty": "boundingWidth",
+      "toId": "pc_tall",
+      "toProperty": "wide"
+    },
+    {
+      "fromId": "pc_scale",
+      "fromProperty": "asNumber",
+      "toId": "pc_scaler",
+      "toProperty": "transformScale"
+    },
+    {
+      "fromId": "pc_scale",
+      "fromProperty": "asNumber",
+      "toId": "pc_cover",
+      "toProperty": "scale"
+    },
+    {
+      "fromId": "pc_tall",
+      "fromProperty": "asNumber",
+      "toId": "pc_stage",
+      "toProperty": "height"
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "3c0d889a-c468-5d05-8bed-59b0e1bcd4d0",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "tr_row",
+      "type": "Group",
+      "label": "Turn",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "columnGap": "var(--space-3)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "borderTopStyle": "solid",
+        "borderTopWidth": "var(--border-1)",
+        "borderTopColor": "var(--border-subtle)"
+      },
+      "children": [
+        "tr_play",
+        "tr_body"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "tr_play",
+      "type": "net.noodl.controls.button",
+      "label": "Play the turn",
+      "parent": "tr_row",
+      "parameters": {
+        "label": "",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-play",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 12,
+        "iconSpacing": 4,
+        "iconColor": "var(--faint-foreground)",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 64,
+          "unit": "px"
+        },
+        "height": {
+          "value": 44,
+          "unit": "px"
+        },
+        "backgroundColor": "transparent",
+        "color": "var(--faint-foreground)",
+        "borderStyle": "none",
+        "fontSize": 12,
+        "fontFamily": "var(--font-mono)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "tr_body",
+      "type": "Group",
+      "label": "Who and what",
+      "parent": "tr_row",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)",
+        "paddingTop": "var(--space-2-5)"
+      },
+      "children": [
+        "tr_name",
+        "tr_text",
+        "tr_note",
+        "tr_actions",
+        "tr_problem"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "tr_name",
+      "type": "Text",
+      "label": "Who",
+      "parent": "tr_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "tr_text",
+      "type": "Text",
+      "label": "What was said",
+      "parent": "tr_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "tr_note",
+      "type": "Text",
+      "label": "Its flags",
+      "parent": "tr_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--flag-foreground)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "tr_actions",
+      "type": "Group",
+      "label": "Mask and move",
+      "parent": "tr_body",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "rowGap": "var(--space-1)"
+      },
+      "children": [
+        "tr_mask",
+        "tr_move"
+      ],
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "tr_mask",
+      "type": "net.noodl.controls.button",
+      "label": "Keep from the model",
+      "parent": "tr_actions",
+      "parameters": {
+        "label": "",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "fontSize": 12
+      },
+      "x": 220,
+      "y": 880
+    },
+    {
+      "id": "tr_move",
+      "type": "net.noodl.controls.options",
+      "label": "Said by another voice",
+      "parent": "tr_actions",
+      "parameters": {
+        "placeholder": "Said by someone else…",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 190,
+          "unit": "px"
+        },
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "fontSize": 12,
+        "borderStyle": "none",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)"
+      },
+      "x": 220,
+      "y": 1000
+    },
+    {
+      "id": "tr_problem",
+      "type": "Text",
+      "label": "Why it was refused",
+      "parent": "tr_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--destructive)"
+      },
+      "x": 160,
+      "y": 1120
+    },
+    {
+      "id": "tr_player",
+      "type": "/Meetings/PlayClips",
+      "label": "Play it",
+      "x": 470,
+      "y": 160
+    },
+    {
+      "id": "tr_masking",
+      "type": "JavaScriptFunction",
+      "label": "Mask or unmask its lines",
+      "parameters": {
+        "runOnChange-in-lines": false,
+        "runOnChange-in-masked": false,
+        "runOnChange-in-url": false,
+        "functionScript": "const op = Inputs.masked ? 'unmask' : 'mask';\nconst res = await fetch(Inputs.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ ops: (Inputs.lines || []).map((line) => ({ op, line })) }) });\nOutputs.problem = res.ok ? '' : 'Not changed: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-lines",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lines",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-masked",
+          "plug": "input",
+          "type": "*",
+          "displayName": "masked",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "plug": "input",
+          "type": "*",
+          "displayName": "url",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1120
+    },
+    {
+      "id": "tr_moving",
+      "type": "JavaScriptFunction",
+      "label": "Move its lines to the voice picked",
+      "parameters": {
+        "runOnChange-in-lines": false,
+        "runOnChange-in-to": false,
+        "runOnChange-in-url": false,
+        "functionScript": "if (!Inputs.to) return;\nconst res = await fetch(Inputs.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ ops: (Inputs.lines || []).map((line) => ({ op: 'move', line, to: Inputs.to })) }) });\nOutputs.problem = res.ok ? '' : 'Not moved: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-lines",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lines",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-to",
+          "plug": "input",
+          "type": "*",
+          "displayName": "to",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "plug": "input",
+          "type": "*",
+          "displayName": "url",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "All its lines in one call: the engine applies them all or none, and the lines moved to \"new\" go to one new voice."
+      },
+      "x": 470,
+      "y": 1240
+    },
+    {
+      "id": "tr_in-2",
+      "type": "Component Inputs",
+      "label": "The turn",
+      "ports": [
+        {
+          "name": "at",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "nameInk",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "textInk",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "note",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hasNote",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "masked",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "maskLabel",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "lines",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "others",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "clips",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "speakersUrl",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "linesUrl",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 470,
+      "y": 280
+    },
+    {
+      "id": "tr_out-2",
+      "type": "Component Outputs",
+      "label": "Changed",
+      "ports": [
+        {
+          "name": "changed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 1360
+    }
+  ],
+  "visualRoots": [
+    "tr_row"
+  ]
+}

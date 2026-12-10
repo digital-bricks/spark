@@ -1,0 +1,85 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "36ecda23-2192-5453-851f-5f8718cb4fdd",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "row",
+      "fromProperty": "title",
+      "toId": "title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "chip",
+      "toId": "chip_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "chipColor",
+      "toId": "chip",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "chipText",
+      "toId": "chip_text",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "meta",
+      "toId": "meta",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "detail",
+      "toId": "detail",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "image",
+      "toId": "photo",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "status",
+      "toId": "status",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "progress",
+      "toId": "fill",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "slug",
+      "toId": "open",
+      "toProperty": "p-slug"
+    },
+    {
+      "fromId": "card",
+      "fromProperty": "onClick",
+      "toId": "open",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "hasImage",
+      "toId": "photo",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "row",
+      "fromProperty": "working",
+      "toId": "working",
+      "toProperty": "mounted"
+    }
+  ]
+}

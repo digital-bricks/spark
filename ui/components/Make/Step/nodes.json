@@ -1,0 +1,204 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "4e1956a5-d104-500f-87af-3608d199d989",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ms_in",
+      "type": "Component Inputs",
+      "label": "One step",
+      "ports": [
+        {
+          "name": "n",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 280
+    },
+    {
+      "id": "ms_root",
+      "type": "Group",
+      "label": "Step",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "paddingTop": "var(--space-1-5)",
+        "paddingBottom": "var(--space-1-5)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-3)",
+        "borderRadius": "var(--radius-full)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)"
+      },
+      "children": [
+        "ms_dot",
+        "ms_label"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ms_dot",
+      "type": "Group",
+      "label": "Number or tick",
+      "parent": "ms_root",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 22,
+          "unit": "px"
+        },
+        "height": {
+          "value": 22,
+          "unit": "px"
+        },
+        "borderRadius": "var(--radius-full)",
+        "alignItems": "center",
+        "justifyContent": "center"
+      },
+      "children": [
+        "ms_n",
+        "ms_tick"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "ms_n",
+      "type": "Text",
+      "label": "Number",
+      "parent": "ms_dot",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "fontWeight": "var(--font-semibold)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "ms_tick",
+      "type": "net.noodl.visual.icon",
+      "label": "Tick",
+      "parent": "ms_dot",
+      "parameters": {
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-check",
+          "codeAsClass": true
+        },
+        "iconSize": 14,
+        "mounted": false
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "ms_label",
+      "type": "Text",
+      "label": "Name",
+      "parent": "ms_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "sizeMode": "contentSize"
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "ms_look",
+      "type": "JavaScriptFunction",
+      "label": "Lit, done or to come",
+      "parameters": {
+        "functionScript": "const s = Inputs.state;\nconst now = s === 'now', done = s === 'done';\nOutputs.ground = now ? 'var(--primary)' : 'transparent';\nOutputs.edge = now ? 'var(--primary)' : 'var(--border)';\nOutputs.ink = now ? 'var(--primary-foreground)' : done ? 'var(--foreground)' : 'var(--muted-foreground)';\nOutputs.dot = now ? 'var(--primary-foreground)' : done ? 'var(--chip-done)' : 'var(--surface-raised)';\nOutputs.dotInk = now ? 'var(--primary)' : done ? 'var(--chip-done-foreground)' : 'var(--muted-foreground)';\nOutputs.weight = now ? 'var(--font-semibold)' : 'var(--font-medium)';\nOutputs.done = done;\nOutputs.notDone = !done;"
+      },
+      "x": 410,
+      "y": 40,
+      "ports": [
+        {
+          "name": "in-state",
+          "displayName": "state",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-ground",
+          "displayName": "ground",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-edge",
+          "displayName": "edge",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-ink",
+          "displayName": "ink",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-dot",
+          "displayName": "dot",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-dotInk",
+          "displayName": "dotInk",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-weight",
+          "displayName": "weight",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-done",
+          "displayName": "done",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-notDone",
+          "displayName": "notDone",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "ms_root"
+  ]
+}

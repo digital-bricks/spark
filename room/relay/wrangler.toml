@@ -1,0 +1,20 @@
+# The lesson room's relay as a Cloudflare Worker + Durable Object (relay/worker.mjs).
+# Local only as it stands: no account_id, no routes. `wrangler dev --local --config room/relay/wrangler.toml`
+# (room/test/worker.mjs runs it and the protocol test against it).
+name = "spark-room-relay"
+main = "worker.mjs"
+compatibility_date = "2025-09-01"
+
+# learner.html, its scripts and rrweb's replayer are bundled into the Worker as text, so it serves them itself.
+[[rules]]
+type = "Text"
+globs = ["**/web/*.html", "**/web/*.js", "**/web/*.css", "**/rrweb/dist/*.cjs", "**/rrweb/dist/*.css"]
+fallthrough = false
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomObject"]

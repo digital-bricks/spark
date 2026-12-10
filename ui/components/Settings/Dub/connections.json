@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "f5d08035-a89f-5e49-80ba-1ed94bd71e09",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sd_in",
+      "fromProperty": "lang",
+      "toId": "sd_lang",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "sd_in",
+      "fromProperty": "voice",
+      "toId": "sd_voice",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "sd_in",
+      "fromProperty": "voices",
+      "toId": "sd_voice",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "sd_lang",
+      "fromProperty": "value",
+      "toId": "sd_out",
+      "toProperty": "lang"
+    },
+    {
+      "fromId": "sd_voice",
+      "fromProperty": "value",
+      "toId": "sd_out",
+      "toProperty": "voice"
+    },
+    {
+      "fromId": "sd_lang",
+      "fromProperty": "onChange",
+      "toId": "sd_out",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "sd_voice",
+      "fromProperty": "onChange",
+      "toId": "sd_out",
+      "toProperty": "changed"
+    }
+  ]
+}

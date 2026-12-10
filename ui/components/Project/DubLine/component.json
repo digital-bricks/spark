@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "c58d6c98-e44d-5638-8763-d64a37ba91ff",
+  "name": "DubLine",
+  "path": "/Project/DubLine",
+  "type": "visual",
+  "created": "2026-10-26T10:54:32.697Z",
+  "modified": "2026-10-26T10:54:40.094Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One line of a dub's script: its time in the final, what is heard, and what the voice says in a box that saves when it is left; its length against its budget; kept audio and silence said, not edited."
+}

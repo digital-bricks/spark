@@ -1,0 +1,898 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "e655fd3d-d890-5925-8b9f-d2092d75ec18",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pj_page",
+      "type": "Page",
+      "label": "Project",
+      "children": [
+        "pj_frame"
+      ],
+      "parameters": {
+        "title": "Project",
+        "urlPath": "project/{slug}"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "pj_screen",
+      "type": "Group",
+      "label": "Screen",
+      "parent": "pj_frame",
+      "children": [
+        "pj_topbar",
+        "pj_rail_box",
+        "pj_strips",
+        "pj_stats",
+        "pj_body"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "column",
+        "backgroundColor": "var(--background)",
+        "styleCss": "min-width: 0; flex: 1 1 0"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "pj_topbar",
+      "type": "/Shared/TopBar",
+      "label": "Top bar",
+      "parent": "pj_screen",
+      "children": [
+        "pj_where",
+        "pj_actions"
+      ],
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "pj_where",
+      "type": "Group",
+      "label": "Where we are",
+      "parent": "pj_topbar",
+      "children": [
+        "pj_back",
+        "pj_slash",
+        "pj_name"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-3-5)"
+      },
+      "x": 220,
+      "y": 400
+    },
+    {
+      "id": "pj_back",
+      "type": "net.noodl.controls.button",
+      "label": "Back to Make",
+      "parent": "pj_where",
+      "parameters": {
+        "label": "Make",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-chevron-left",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 6,
+        "iconColor": "var(--muted-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "paddingLeft": "0",
+        "paddingRight": "0",
+        "fontSize": 14
+      },
+      "x": 280,
+      "y": 520
+    },
+    {
+      "id": "pj_slash",
+      "type": "Text",
+      "label": "Slash",
+      "parent": "pj_where",
+      "parameters": {
+        "text": "/",
+        "color": "var(--border-strong)",
+        "sizeMode": "contentSize"
+      },
+      "x": 280,
+      "y": 640
+    },
+    {
+      "id": "pj_name",
+      "type": "Text",
+      "label": "Project name",
+      "parent": "pj_where",
+      "parameters": {
+        "text": "",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)",
+        "sizeMode": "contentSize"
+      },
+      "x": 280,
+      "y": 760
+    },
+    {
+      "id": "pj_actions",
+      "type": "Group",
+      "label": "Actions",
+      "parent": "pj_topbar",
+      "children": [
+        "pj_make_draft",
+        "pj_review",
+        "pj_export",
+        "pj_clean"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-2-5)"
+      },
+      "x": 220,
+      "y": 880
+    },
+    {
+      "id": "pj_review",
+      "type": "net.noodl.controls.button",
+      "label": "Review the draft",
+      "parent": "pj_actions",
+      "parameters": {
+        "label": "Review the draft",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-play",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 14,
+        "iconSpacing": 8,
+        "iconColor": "var(--primary-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "mounted": false
+      },
+      "x": 280,
+      "y": 1000
+    },
+    {
+      "id": "pj_export",
+      "type": "net.noodl.controls.button",
+      "label": "Export to folder",
+      "parent": "pj_actions",
+      "parameters": {
+        "label": "Export to folder",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "Once there is a final: the engine copies it, its captions, description, title, tags, Shorts and covers to <project> in the export folder of the Settings page (~/Movies/Spark unless chosen)."
+      },
+      "x": 280,
+      "y": 1120
+    },
+    {
+      "id": "pj_stats",
+      "type": "Group",
+      "label": "The numbers",
+      "parent": "pj_screen",
+      "children": [
+        "pj_stats_repeater"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-2-5)",
+        "rowGap": "var(--space-2-5)",
+        "paddingTop": "var(--space-3-5)",
+        "paddingBottom": "var(--space-3-5)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "var(--border-1)",
+        "borderBottomColor": "var(--border)"
+      },
+      "x": 160,
+      "y": 1240
+    },
+    {
+      "id": "pj_stats_repeater",
+      "type": "For Each",
+      "label": "One tile per number",
+      "parent": "pj_stats",
+      "parameters": {
+        "template": "/Project/StatTile"
+      },
+      "x": 220,
+      "y": 1360
+    },
+    {
+      "id": "pj_body",
+      "type": "net.noodl.visual.columns",
+      "label": "Views and side panel",
+      "parent": "pj_screen",
+      "children": [
+        "pj_section",
+        "pj_side"
+      ],
+      "parameters": {
+        "layoutString": "3 1",
+        "marginX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "mediumBreakpoint": {
+          "value": 900,
+          "unit": "px"
+        },
+        "mediumLayout": "1",
+        "smallBreakpoint": {
+          "value": 640,
+          "unit": "px"
+        },
+        "smallLayout": "1"
+      },
+      "x": 160,
+      "y": 1480
+    },
+    {
+      "id": "pj_section",
+      "type": "Group",
+      "label": "Views",
+      "parent": "pj_body",
+      "children": [
+        "pj_tabs",
+        "pj_transcript",
+        "pj_cutlist",
+        "pj_extras",
+        "pj_outputs_view",
+        "pj_dub_view"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column"
+      },
+      "x": 220,
+      "y": 1600
+    },
+    {
+      "id": "pj_tabs",
+      "type": "Group",
+      "label": "Tabs",
+      "parent": "pj_section",
+      "children": [
+        "pj_tab_t",
+        "pj_tab_c",
+        "pj_tab_m",
+        "pj_tab_o",
+        "pj_tab_d"
+      ],
+      "parameters": {
+        "as": "nav",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "columnGap": "var(--space-1)",
+        "paddingTop": "var(--space-2-5)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "var(--border-1)",
+        "borderBottomColor": "var(--border)"
+      },
+      "x": 280,
+      "y": 1720
+    },
+    {
+      "id": "pj_tab_t",
+      "type": "/Project/Tab",
+      "label": "Transcript tab",
+      "parent": "pj_tabs",
+      "parameters": {
+        "label": "Transcript"
+      },
+      "x": 340,
+      "y": 1840
+    },
+    {
+      "id": "pj_tab_c",
+      "type": "/Project/Tab",
+      "label": "Cut list tab",
+      "parent": "pj_tabs",
+      "parameters": {
+        "label": "Cut list"
+      },
+      "x": 340,
+      "y": 1960
+    },
+    {
+      "id": "pj_tab_o",
+      "type": "/Project/Tab",
+      "label": "Files tab",
+      "parent": "pj_tabs",
+      "parameters": {
+        "label": "Files"
+      },
+      "x": 340,
+      "y": 2080
+    },
+    {
+      "id": "pj_transcript",
+      "type": "Group",
+      "label": "Transcript",
+      "parent": "pj_section",
+      "children": [
+        "pj_segments"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)"
+      },
+      "x": 280,
+      "y": 2200
+    },
+    {
+      "id": "pj_segments",
+      "type": "For Each",
+      "label": "One row per segment",
+      "parent": "pj_transcript",
+      "parameters": {
+        "template": "/Project/SegmentRow"
+      },
+      "x": 340,
+      "y": 2320
+    },
+    {
+      "id": "pj_params",
+      "type": "PageInputs",
+      "label": "The project in the URL",
+      "parameters": {
+        "pathParams": "slug"
+      },
+      "x": 590,
+      "y": 760
+    },
+    {
+      "id": "pj_show_t",
+      "type": "Switch",
+      "label": "Transcript shown",
+      "parameters": {
+        "onFromStart": true
+      },
+      "x": 590,
+      "y": 1840
+    },
+    {
+      "id": "pj_show_c",
+      "type": "Switch",
+      "label": "Cut list shown",
+      "x": 590,
+      "y": 1960
+    },
+    {
+      "id": "pj_show_o",
+      "type": "Switch",
+      "label": "Outputs shown",
+      "x": 590,
+      "y": 2080
+    },
+    {
+      "id": "pj_to_projects",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to the projects",
+      "parameters": {
+        "path": "/projects"
+      },
+      "x": 590,
+      "y": 640
+    },
+    {
+      "id": "pj_view",
+      "type": "JavaScriptFunction",
+      "label": "Project into rows",
+      "parameters": {
+        "functionScript": "// One project from the engine, as the page draws it.\nconst mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nconst p = Inputs.project;\nconst pieces = Inputs.cut ? Inputs.cut.pieces : [];\nconst looks = {\n  camera: ['var(--chip-ready)', 'var(--chip-ready-foreground)', 'var(--camera)'],\n  screen: ['var(--chip-working)', 'var(--chip-working-foreground)', 'var(--screen)']\n};\nif (p) {\n  const rec = p.summary.recording || {};\n  const e = p.summary.edit || {};\n  const show = (v, unit) => (v == null ? '–' : v + (unit || ''));\n  // Which engine transcribed it: Gemini, this Mac's Whisper, or both when Gemini was lost part way.\n  const by = { gemini: 'By Gemini', whisper: 'On this Mac', 'gemini+whisper': 'Gemini, then this Mac' }[p.summary.transcriber];\n  Outputs.stats = [\n    { id: 'rec', label: 'Recording', value: rec.duration ? mmss(rec.duration) : '–' },\n    { id: 'now', label: 'Now', value: e.result != null ? mmss(e.result) : '–' },\n    { id: 'pieces', label: 'Pieces', value: show(e.pieces) },\n    { id: 'cuts', label: 'Cuts', value: show(e.cuts) },\n    { id: 'unheard', label: 'Unheard sound cut', value: show(e.unheard, ' s') },\n    { id: 'presentations', label: 'Presentations', value: show(e.presentations) }\n  ].concat(by ? [{ id: 'by', label: 'Transcribed', value: by }] : []);\n  const flags = e.flags || [];\n  Outputs.flags = flags.map((text, i) => ({ id: 'f' + i, text, ground: 'var(--flag)', ink: 'var(--flag-foreground)', font: 'var(--font-sans)' }));\n  Outputs.noFlags = flags.length === 0;\n  // What each file is, as [its place in the list, its name]: what export copies first, then what stays here.\n  // Anything else is a work file, shown by its file name after them.\n  const what = (f) => {\n    const n = (f.match(/\\d+/) || [''])[0];\n    if (f.endsWith('.part.mp4')) return null;\n    if (f === p.slug + '.mp4') return [0, 'The final'];\n    // A dub: <project>.<lang>.mp4, its sound alone for YouTube's audio tracks, its captions drawn on.\n    const dubbed = (f.startsWith(p.slug + '.') ? f.slice(p.slug.length + 1) : '').match(/^([a-z]{2})\\.(mp4|m4a|subtitled\\.mp4)$/);\n    if (dubbed) return { mp4: [0.5, 'The dub (' + dubbed[1] + ')'], m4a: [0.6, 'The dub\\'s sound alone (' + dubbed[1] + '), for YouTube\\'s audio tracks'],\n      'subtitled.mp4': [0.7, 'The dub with its captions drawn on (' + dubbed[1] + ')'] }[dubbed[2]];\n    if (f.endsWith('.srt') || f.endsWith('.vtt')) return [1, 'Captions (' + f.split('.').slice(-2).join(' ') + ')'];\n    if (f === 'description.txt') return [2, 'The description, with its chapters'];\n    if (f.startsWith('short-') && f.endsWith('.mp4')) return [3, 'Short ' + n];\n    if (f.startsWith('cover-') && (f.endsWith('.png') || f.endsWith('.jpg'))) return [4, 'Cover ' + n];\n    if (f === 'teaser.mp4') return [5, 'The teaser (the final plays it first)'];\n    if (f === 'end-screen.mp4') return [6, 'The end screen (the final plays it last)'];\n    if (f === 'draft.mp4') return [7, 'The draft'];\n    if (f.startsWith('draft-') && f.endsWith('.mp4')) return [8, 'A draft of a stretch'];\n    return null;\n  };\n  const made = p.files.filter((f) => what(f)).sort((a, b) => what(a)[0] - what(b)[0]);\n  const work = p.files.filter((f) => !made.includes(f));\n  // What was made opens in the Outputs view's preview: a video plays, a cover is looked at.\n  const opens = (f) => /\\.(mp4|m4a|png|jpg)$/.test(f);\n  Outputs.files = made.map((f) => ({ id: f, text: what(f)[1] + ' · ' + f, ground: 'var(--surface)', ink: 'var(--foreground)', font: 'var(--font-sans)',\n    canOpen: opens(f), openLabel: /\\.(png|jpg)$/.test(f) ? 'Look' : 'Play' }))\n    .concat(work.map((f) => ({ id: f, text: f, ground: 'var(--surface)', ink: 'var(--muted-foreground)', font: 'var(--font-mono)', canOpen: false, openLabel: '' })));\n  const says = (j) => {\n    if (j.state === 'running') return 'Working: ' + (j.stage || 'starting') + (j.progress != null ? ' · ' + Math.round(j.progress * 100) + '%' : '');\n    if (j.state === 'done') return 'Done' + (j.outputs.length ? ': ' + j.outputs[j.outputs.length - 1].split('/').pop() : '');\n    if (j.state === 'failed') return 'Failed: ' + j.error;\n    return j.state === 'queued' ? 'Waiting its turn' : 'Cancelled';\n  };\n  Outputs.activity = p.jobs.slice().reverse().map((j) => ({\n    id: j.id,\n    // in plain words, never the MCP tool's name (the redesign's phase 1)\n    tool: j.kind === 'render' ? (j.args.draft ? 'Draft' : 'Final video')\n      : { teaser: 'Teaser', short: 'Short', 'end-screen': 'End screen', cover: 'Covers', dub: 'Dub script', 'dub-speak': 'Dub voice' }[j.kind] || 'Import and transcription',\n    what: says(j)\n  }));\n  Outputs.noActivity = p.jobs.length === 0;\n  Outputs.busy = p.jobs.some((j) => j.state === 'running');\n  // The draft the review player plays (draft.mp4): made here or by Claude. A stretch Claude drafts (start/end) is\n  // another file, so it does not count.\n  const drafting = p.jobs.find((j) => j.kind === 'render' && j.args.draft && j.args.start == null && j.args.end == null\n    && (j.state === 'running' || j.state === 'queued'));\n  Outputs.hasCut = Boolean(p.stages.edit);\n  Outputs.hasDraft = Boolean(p.stages.draft) && !drafting;\n  // The review plays the recording until there is a draft, so it opens once there is a cut list to review.\n  Outputs.reviewLabel = Outputs.hasDraft ? 'Review the draft' : 'Review the cut';\n  Outputs.canDraft = Boolean(p.stages.edit) && !drafting;\n  Outputs.draftLabel = drafting ? 'Making the draft' + (drafting.progress != null ? ' · ' + Math.round(drafting.progress * 100) + '%' : '…')\n    : p.stages.draft ? 'Make the draft again' : 'Make a draft';\n  // Export once there is a final; Clean up once exported, until cleaned.\n  const x = p.summary.exported;\n  const day = (t) => new Date(t * 1000).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });\n  const waiting = p.jobs.some((j) => j.state === 'running' || j.state === 'queued');\n  Outputs.hasFinal = Boolean(p.stages.final);\n  Outputs.canExport = !Inputs.exporting;\n  Outputs.exportLabel = Inputs.exporting ? 'Exporting…' : x && !x.cleaned ? 'Export again' : 'Export to folder';\n  Outputs.canClean = Boolean(x) && !x.cleaned && !waiting;\n  Outputs.hasExported = Boolean(x);\n  Outputs.exportedLine = !x ? '' : x.cleaned\n    ? 'Exported ' + day(x.at) + ' to ' + x.folder + ', and cleaned up ' + day(x.cleaned) + ': the video, the sound and the pictures are there, not here.'\n    : 'Exported ' + day(x.at) + ' to ' + x.folder + '.';\n  Outputs.cleanText = !x ? '' : 'Clean up deletes this project\\'s video, sound and pictures from Spark\\'s work folder: the drafts, the final, the teaser, the Shorts, the covers and the sound sent to be transcribed. '\n    + 'The copies in ' + x.folder + ' stay, and so do the recording, the transcript, the cut list and the text, so the project can be opened and rendered again.';\n}\nlet at = 0;\nOutputs.pieces = pieces.map((q, i) => {\n  const row = {\n    id: 'p' + i,\n    n: String(i + 1),\n    source: q.source,\n    chipColor: looks[q.source][0],\n    chipText: looks[q.source][1],\n    from: mmss(q.start),\n    to: mmss(q.end),\n    len: (q.end - q.start).toFixed(1) + ' s',\n    zoom: q.zoom === 1 ? '—' : '+' + Math.round((q.zoom - 1) * 100) + '%',\n    at: mmss(at)\n  };\n  // A sped piece (the cut list's speed) plays in (end - start) / speed.\n  at += (q.end - q.start) / (q.speed || 1);\n  return row;\n});\nOutputs.cutLabel = 'Cut list · ' + pieces.length;\nconst codes = {\n  presentation: 'camera from here', screen: 'back to the screen', end_presentation: 'back to the screen',\n  note: 'a note', cut_that: 'cut the take before', say_again: 'say that again',\n  off_record: 'off the record', on_record: 'back on the record'\n};\nconst segments = Inputs.transcript ? Inputs.transcript.segments : [];\nOutputs.segments = segments.map((s) => {\n  const dropped = s.role === 'learner' && s.kept === 0;\n  const piece = pieces.find((q) => q.start < s.end && q.end > s.start);\n  let why = '';\n  if (s.role === 'cut') why = 'Cut: ' + s.why;\n  else if (s.role === 'code') why = 'Code word: ' + (codes[s.code] || s.code);\n  else if (dropped) why = 'Not in the video';\n  // A cut trims a little air at a segment's edges; only a real cut into the words is worth saying.\n  else if (s.kept > 0 && s.kept < 0.9) why = 'Partly kept';\n  return {\n    // The seconds it starts at in the recording: a click opens the review there.\n    id: String(s.start),\n    t: mmss(s.start),\n    text: s.text,\n    barColor: s.role === 'learner' && !dropped && piece ? looks[piece.source][2] : 'var(--border-strong)',\n    isCode: s.role === 'code',\n    isCut: s.role === 'cut' || dropped,\n    isSpoken: s.role === 'learner' && !dropped,\n    why,\n    hasWhy: why !== ''\n  };\n});"
+      },
+      "x": 590,
+      "y": 1360,
+      "ports": [
+        {
+          "name": "in-project",
+          "plug": "input",
+          "type": "*",
+          "displayName": "project",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-cut",
+          "plug": "input",
+          "type": "*",
+          "displayName": "cut",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-transcript",
+          "plug": "input",
+          "type": "*",
+          "displayName": "transcript",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-stats",
+          "plug": "output",
+          "type": "*",
+          "displayName": "stats",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-flags",
+          "plug": "output",
+          "type": "*",
+          "displayName": "flags",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-noFlags",
+          "plug": "output",
+          "type": "*",
+          "displayName": "noFlags",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-files",
+          "plug": "output",
+          "type": "*",
+          "displayName": "files",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-activity",
+          "plug": "output",
+          "type": "*",
+          "displayName": "activity",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-noActivity",
+          "plug": "output",
+          "type": "*",
+          "displayName": "noActivity",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-busy",
+          "plug": "output",
+          "type": "*",
+          "displayName": "busy",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-pieces",
+          "plug": "output",
+          "type": "*",
+          "displayName": "pieces",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-cutLabel",
+          "plug": "output",
+          "type": "*",
+          "displayName": "cutLabel",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-segments",
+          "plug": "output",
+          "type": "*",
+          "displayName": "segments",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-hasCut",
+          "plug": "output",
+          "type": "*",
+          "displayName": "hasCut",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-hasDraft",
+          "plug": "output",
+          "type": "*",
+          "displayName": "hasDraft",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canDraft",
+          "plug": "output",
+          "type": "*",
+          "displayName": "canDraft",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-draftLabel",
+          "plug": "output",
+          "type": "*",
+          "displayName": "draftLabel",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pj_to_review",
+      "type": "PageStackNavigateToPath",
+      "label": "Open the review player",
+      "parameters": {
+        "path": "/review/{slug}"
+      },
+      "x": 590,
+      "y": 880
+    },
+    {
+      "id": "pj_make_draft",
+      "type": "net.noodl.controls.button",
+      "label": "Make a draft",
+      "x": 280,
+      "y": 940,
+      "parent": "pj_actions",
+      "parameters": {
+        "label": "Make a draft",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-film",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 14,
+        "iconSpacing": 8,
+        "iconColor": "var(--foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "So the cut can be watched without Claude connected: the same render the MCP's render_draft asks for (24 October)."
+      }
+    },
+    {
+      "id": "pj_render",
+      "type": "JavaScriptFunction",
+      "label": "Ask the engine for a draft",
+      "x": 590,
+      "y": 1000,
+      "parameters": {
+        "functionScript": "const res = await fetch(Inputs.engine + '/jobs?token=' + Inputs.token, {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ kind: 'render', args: { slug: Inputs.slug, draft: true } })\n});\nif (!res.ok) throw new Error((await res.json()).error);",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "ports": [
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Only the click runs it: the slug or the engine address arriving must never start a render."
+      }
+    },
+    {
+      "id": "pj_clean",
+      "type": "net.noodl.controls.button",
+      "label": "Clean up",
+      "x": 280,
+      "y": 1180,
+      "parent": "pj_actions",
+      "parameters": {
+        "label": "Clean up",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "once exported and until cleaned: asks first, in the confirm strip, saying what it deletes."
+      }
+    },
+    {
+      "id": "pj_open_line",
+      "type": "PageStackNavigateToPath",
+      "label": "Open the review at a line",
+      "parameters": {
+        "path": "/review/{slug}",
+        "queryNames": "at"
+      },
+      "x": 590,
+      "y": 1240
+    },
+    {
+      "id": "pj_can_open",
+      "type": "Condition",
+      "label": "Is there a cut to review",
+      "parameters": {
+        "runOnChange-condition": false
+      },
+      "metadata": {
+        "comment": "Before the first cut list there is nothing to review: a line clicked then does nothing."
+      },
+      "x": 590,
+      "y": 2320
+    },
+    {
+      "id": "pj_feed",
+      "type": "/Shared/EngineFeed",
+      "label": "The project from the engine",
+      "x": 590,
+      "y": 160,
+      "parameters": {
+        "interval": 2000
+      }
+    },
+    {
+      "id": "pj_strips",
+      "type": "/Project/ExportStrips",
+      "label": "What Export or Clean up said, and are you sure",
+      "x": 160,
+      "y": 1210,
+      "parent": "pj_screen"
+    },
+    {
+      "id": "pj_cutlist",
+      "type": "/Project/CutList",
+      "label": "Cut list",
+      "x": 280,
+      "y": 2440,
+      "parent": "pj_section"
+    },
+    {
+      "id": "pj_outputs_view",
+      "type": "/Project/Outputs",
+      "label": "Outputs",
+      "x": 280,
+      "y": 2800,
+      "parent": "pj_section"
+    },
+    {
+      "id": "pj_side",
+      "type": "/Project/SidePanel",
+      "label": "Side panel",
+      "x": 220,
+      "y": 3160,
+      "parent": "pj_body"
+    },
+    {
+      "id": "pj_tab_d",
+      "type": "/Project/Tab",
+      "label": "Dub tab",
+      "parent": "pj_tabs",
+      "parameters": {
+        "label": "Dub"
+      },
+      "x": 340,
+      "y": 2200
+    },
+    {
+      "id": "pj_dub_view",
+      "type": "/Project/DubView",
+      "label": "Dub",
+      "parent": "pj_section",
+      "x": 280,
+      "y": 2920
+    },
+    {
+      "id": "pj_show_d",
+      "type": "Switch",
+      "label": "Dub shown",
+      "x": 590,
+      "y": 2200
+    },
+    {
+      "id": "pj_frame",
+      "type": "Group",
+      "label": "Sidebar and the page",
+      "parent": "pj_page",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "row",
+        "alignItems": "stretch",
+        "backgroundColor": "var(--background)"
+      },
+      "children": [
+        "pj_sidebar",
+        "pj_screen"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "pj_sidebar",
+      "type": "/Shared/Sidebar",
+      "label": "Sidebar",
+      "parent": "pj_frame",
+      "parameters": {
+        "place": "make"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "pj_rail_box",
+      "type": "Group",
+      "label": "Step rail",
+      "parent": "pj_screen",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-1)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)"
+      },
+      "children": [
+        "pj_rail"
+      ],
+      "x": 220,
+      "y": 1300
+    },
+    {
+      "id": "pj_rail",
+      "type": "/Make/StepRail",
+      "label": "Imported, Cut, Review, Extras, Publish",
+      "parent": "pj_rail_box",
+      "x": 280,
+      "y": 1420
+    },
+    {
+      "id": "pj_tab_m",
+      "type": "/Project/Tab",
+      "label": "Make from this tab",
+      "parent": "pj_tabs",
+      "parameters": {
+        "label": "Make from this"
+      },
+      "x": 400,
+      "y": 2080
+    },
+    {
+      "id": "pj_extras",
+      "type": "/Make/Extras",
+      "label": "Make from this",
+      "parent": "pj_section",
+      "x": 340,
+      "y": 2560
+    },
+    {
+      "id": "pj_show_m",
+      "type": "Switch",
+      "label": "Make from this shown",
+      "x": 650,
+      "y": 2560
+    }
+  ],
+  "visualRoots": [
+    "pj_page"
+  ]
+}

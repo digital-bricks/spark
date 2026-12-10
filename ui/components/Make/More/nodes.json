@@ -1,0 +1,635 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "f8a8db0f-fe8d-5dc9-892a-14b003292531",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "mm_in",
+      "type": "Component Inputs",
+      "label": "The project",
+      "x": 560,
+      "y": 40,
+      "ports": [
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "project",
+          "plug": "output",
+          "type": "object"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "mm_out",
+      "type": "Component Outputs",
+      "label": "Something was asked of the engine",
+      "x": 560,
+      "y": 1700,
+      "ports": [
+        {
+          "name": "made",
+          "plug": "input",
+          "type": "signal"
+        }
+      ]
+    },
+    {
+      "id": "mm_root",
+      "type": "Group",
+      "label": "Teaser and the last Short",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "mm_teaser",
+        "mm_t_form",
+        "mm_last",
+        "mm_s_bar",
+        "mm_short_ed",
+        "mm_said"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "mm_teaser",
+      "type": "/Make/OutputRow",
+      "label": "Teaser",
+      "x": 100,
+      "y": 160,
+      "parent": "mm_root",
+      "parameters": {
+        "title": "Teaser",
+        "icon": "zap",
+        "action": "Add a teaser"
+      }
+    },
+    {
+      "id": "mm_t_form",
+      "type": "Group",
+      "label": "Which seconds of the recording",
+      "x": 100,
+      "y": 280,
+      "parent": "mm_root",
+      "children": [
+        "mm_t_from",
+        "mm_t_to",
+        "mm_t_go",
+        "mm_t_hint"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "flex-end",
+        "columnGap": "var(--space-3)",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface-raised)",
+        "borderRadius": "var(--radius-lg)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "mm_t_from",
+      "type": "net.noodl.controls.textinput",
+      "label": "From",
+      "x": 160,
+      "y": 400,
+      "parent": "mm_t_form",
+      "parameters": {
+        "useLabel": true,
+        "label": "From (in the recording)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "1:20",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 170,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      }
+    },
+    {
+      "id": "mm_t_to",
+      "type": "net.noodl.controls.textinput",
+      "label": "To",
+      "x": 160,
+      "y": 520,
+      "parent": "mm_t_form",
+      "parameters": {
+        "useLabel": true,
+        "label": "To (a few seconds on)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "1:26",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 170,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      }
+    },
+    {
+      "id": "mm_t_go",
+      "type": "net.noodl.controls.button",
+      "label": "Add this teaser",
+      "x": 160,
+      "y": 640,
+      "parent": "mm_t_form",
+      "parameters": {
+        "label": "Add this teaser",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "mm_t_hint",
+      "type": "Text",
+      "label": "What a teaser is",
+      "x": 160,
+      "y": 760,
+      "parent": "mm_t_form",
+      "parameters": {
+        "text": "A cold open: a few seconds from later in the video, played before it starts. Times are the recording's (the transcript's). Make the final again after.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "mm_last",
+      "type": "/Make/OutputRow",
+      "label": "The last Short",
+      "x": 100,
+      "y": 880,
+      "parent": "mm_root",
+      "parameters": {
+        "title": "The last Short",
+        "icon": "smartphone",
+        "action": "Its text"
+      }
+    },
+    {
+      "id": "mm_s_bar",
+      "type": "Group",
+      "label": "Its cover, delete it",
+      "x": 100,
+      "y": 1000,
+      "parent": "mm_root",
+      "children": [
+        "mm_s_cover",
+        "mm_s_rm"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)",
+        "paddingLeft": "var(--space-4)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "mm_s_cover",
+      "type": "net.noodl.controls.button",
+      "label": "Draw its cover",
+      "x": 160,
+      "y": 1120,
+      "parent": "mm_s_bar",
+      "parameters": {
+        "label": "Draw its cover",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      }
+    },
+    {
+      "id": "mm_s_rm",
+      "type": "net.noodl.controls.button",
+      "label": "Delete it",
+      "x": 160,
+      "y": 1240,
+      "parent": "mm_s_bar",
+      "parameters": {
+        "label": "Delete this Short",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--destructive)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      }
+    },
+    {
+      "id": "mm_short_ed",
+      "type": "/Panel/Short",
+      "label": "The Short's editor, in place",
+      "x": 100,
+      "y": 1360,
+      "parent": "mm_root"
+    },
+    {
+      "id": "mm_said",
+      "type": "Text",
+      "label": "What the engine said",
+      "x": 100,
+      "y": 1480,
+      "parent": "mm_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--foreground)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "mm_t_on",
+      "type": "Switch",
+      "label": "Picking a teaser",
+      "x": 560,
+      "y": 280
+    },
+    {
+      "id": "mm_s_on",
+      "type": "Switch",
+      "label": "The last Short open",
+      "x": 560,
+      "y": 880
+    },
+    {
+      "id": "mm_view",
+      "type": "JavaScriptFunction",
+      "label": "Where each one stands",
+      "x": 560,
+      "y": 160,
+      "parameters": {
+        "functionScript": "const p = Inputs.project;\nif (!p || !p.stages) return;\nconst f = p.files || [];\nconst live = (k) => (p.jobs || []).find((j) => (j.state === 'running' || j.state === 'queued') && j.kind === k);\nconst teaser = f.includes('teaser.mp4');\nOutputs.teaserState = live('teaser') ? 'Being made' : teaser ? 'Made: the final plays it first (make the final again if it was made before)' : 'None: a few seconds from later in the video, played first';\nOutputs.teaserAction = teaser ? 'Take it out' : 'Add a teaser';\nOutputs.canTeaser = Boolean(p.stages.edit) && !live('teaser');\nOutputs.hasTeaser = teaser;\nconst shorts = (p.shorts || []).filter((s) => s.file && f.includes(s.file));\nconst last = shorts[shorts.length - 1];\nOutputs.hasShort = Boolean(last);\nOutputs.file = last ? last.file : '';\nOutputs.title = last && last.title ? last.title : '';\nOutputs.lastState = !last ? 'None yet: make one above' : last.file + (last.title ? ' · “' + last.title + '”' : ' · no title yet') + (last.drawn ? ' · its cover drawn' : '');\nOutputs.canLast = Boolean(last);"
+      },
+      "ports": [
+        {
+          "name": "in-project",
+          "displayName": "project",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-teaserState",
+          "displayName": "teaserState",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-teaserAction",
+          "displayName": "teaserAction",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canTeaser",
+          "displayName": "canTeaser",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-hasTeaser",
+          "displayName": "hasTeaser",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-hasShort",
+          "displayName": "hasShort",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-file",
+          "displayName": "file",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-title",
+          "displayName": "title",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-lastState",
+          "displayName": "lastState",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canLast",
+          "displayName": "canLast",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mm_ask_teaser",
+      "type": "JavaScriptFunction",
+      "label": "The teaser row's button",
+      "x": 560,
+      "y": 400,
+      "parameters": {
+        "functionScript": "if (Inputs.has) { Outputs.what = 'teaser-out'; Outputs.go(); } else Outputs.pick();",
+        "runOnChange-in-has": false
+      },
+      "ports": [
+        {
+          "name": "in-has",
+          "displayName": "has",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-pick",
+          "displayName": "pick",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-what",
+          "displayName": "what",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mm_ask_t_go",
+      "type": "JavaScriptFunction",
+      "label": "Add this teaser, then ask",
+      "x": 560,
+      "y": 520,
+      "parameters": {
+        "functionScript": "Outputs.what = 'teaser';\nOutputs.go();"
+      },
+      "ports": [
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-what",
+          "displayName": "what",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mm_ask_cover",
+      "type": "JavaScriptFunction",
+      "label": "Its cover, then ask",
+      "x": 560,
+      "y": 1120,
+      "parameters": {
+        "functionScript": "Outputs.what = 'short-cover';\nOutputs.go();"
+      },
+      "ports": [
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-what",
+          "displayName": "what",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mm_ask_rm",
+      "type": "JavaScriptFunction",
+      "label": "Delete it, then ask",
+      "x": 560,
+      "y": 1240,
+      "parameters": {
+        "functionScript": "Outputs.what = 'short-remove';\nOutputs.go();"
+      },
+      "ports": [
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-what",
+          "displayName": "what",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mm_act",
+      "type": "JavaScriptFunction",
+      "label": "Ask the engine",
+      "x": 560,
+      "y": 1600,
+      "parameters": {
+        "functionScript": "const what = Inputs.what;\nconst base = Noodl.Variables.engineUrl + '/projects/' + encodeURIComponent(Inputs.slug);\nconst post = async (url, body) => {\n  const r = await fetch(url + '?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });\n  return { ok: r.ok, body: await r.json() };\n};\nconst secs = (t) => { const m = String(t || '').trim().match(/^(?:(\\d+):)?(\\d+(?:\\.\\d+)?)$/); return m ? Number(m[1] || 0) * 60 + Number(m[2]) : NaN; };\nlet res;\ntry {\n  if (what === 'teaser') {\n    const start = secs(Inputs.from), end = secs(Inputs.to);\n    if (!(end > start)) { Outputs.said = 'A teaser: give From and To as minutes:seconds of the recording (1:20, 1:26), To after From.'; Outputs.saidShown = true; return; }\n    res = await post(base + '/teaser', { ranges: [{ start, end }] });\n  } else if (what === 'teaser-out') res = await post(base + '/teaser', { remove: true });\n  else if (what === 'short-cover') res = await post(base + '/shorts/' + encodeURIComponent(Inputs.file) + '/cover', Inputs.title ? { bottom: Inputs.title.slice(0, 30) } : {});\n  else if (what === 'short-remove') {\n    if (!window.confirm('Delete ' + Inputs.file + '? It cannot be brought back; you can make it again.')) return;\n    res = await post(base + '/short', { remove: Inputs.file });\n  }\n} catch (e) { Outputs.said = 'Spark\\'s engine does not answer.'; Outputs.saidShown = true; return; }\nif (!res) return;\nconst done = { teaser: 'The teaser is in the cut and being made: make the final again so it plays first.', 'teaser-out': 'The teaser is out of the cut: make the final again without it.',\n  'short-cover': 'Its cover is being drawn: Files shows it when it is done.', 'short-remove': 'The Short is deleted.' }[what];\nOutputs.said = res.ok ? done : 'Not done: ' + res.body.error;\nOutputs.saidShown = true;\nOutputs.made();",
+        "runOnChange-in-what": false,
+        "runOnChange-in-from": false,
+        "runOnChange-in-to": false,
+        "runOnChange-in-file": false,
+        "runOnChange-in-title": false,
+        "runOnChange-in-slug": false
+      },
+      "metadata": {
+        "comment": "The same calls Claude's tools make, with the defaults Claude would use: a teaser is one stretch of the recording; a Short's cover takes the Short's own title as its big words, and the screen at its middle."
+      },
+      "ports": [
+        {
+          "name": "in-what",
+          "displayName": "what",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-from",
+          "displayName": "from",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-to",
+          "displayName": "to",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-file",
+          "displayName": "file",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-title",
+          "displayName": "title",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-made",
+          "displayName": "made",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-saidShown",
+          "displayName": "saidShown",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "mm_root"
+  ]
+}

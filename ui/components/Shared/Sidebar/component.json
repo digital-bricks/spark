@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "b9d55eb3-4a0c-5d12-85f6-ba0377fd1878",
+  "name": "Sidebar",
+  "path": "/Shared/Sidebar",
+  "type": "visual",
+  "created": "2026-12-08T20:41:39.046Z",
+  "modified": "2026-12-08T22:14:52.127Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The window's frame (the redesign's phase 2): Home, Meet, Make and Library, Settings at the foot. Meet and Make show only when their studio is on (the engine's `studios` setting); the place the page is shows as here."
+}

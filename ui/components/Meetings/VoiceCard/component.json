@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "251cddbd-91ce-5467-8cdc-614ccc8ab5ed",
+  "name": "VoiceCard",
+  "path": "/Meetings/VoiceCard",
+  "type": "visual",
+  "created": "2026-11-17T12:06:22.216Z",
+  "modified": "2026-11-17T12:06:22.216Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One voice of a meeting on the Voices tab (\"Who was this?\"): ~10 s of it to play, its share of the talking, a name and whether they are on the team; Same person as another voice (merge) or Two people (split). Says when a change was refused."
+}

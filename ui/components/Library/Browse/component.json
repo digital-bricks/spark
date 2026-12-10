@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "5c00870f-04e7-5445-8c1d-461352bd8c9f",
+  "name": "Browse",
+  "path": "/Library/Browse",
+  "type": "visual",
+  "created": "2026-12-08T22:09:50.969Z",
+  "modified": "2026-12-08T22:09:50.969Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Library as one list: every recording whatever made it (Spark's sessions, meetings, imports, the OBS recordings behind Make projects) and the notes, filtered by chips, with a search through every transcript and note, and New note."
+}

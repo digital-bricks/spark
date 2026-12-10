@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>io.digitalbricks.spark.rec</string>
+	<key>CFBundleName</key><string>spark-rec</string>
+	<key>NSMicrophoneUsageDescription</key><string>Spark records your side of a meeting.</string>
+	<key>NSAudioCaptureUsageDescription</key><string>Spark records the other side of a meeting, as your Mac plays it.</string>
+</dict>
+</plist>

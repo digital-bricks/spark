@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "217e1b71-fa63-57ca-885d-cc816d9aba2f",
+  "name": "ExportStrips",
+  "path": "/Project/ExportStrips",
+  "type": "visual",
+  "created": "2026-10-25T21:32:18.215Z",
+  "modified": "2026-10-26T10:16:38.445Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Export and Clean up on the Project page: asks the engine, says what it answered in a strip, and asks before Clean up deletes anything."
+}

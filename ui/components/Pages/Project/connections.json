@@ -1,0 +1,589 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "e655fd3d-d890-5925-8b9f-d2092d75ec18",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pj_params",
+      "fromProperty": "pm-slug",
+      "toId": "pj_name",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-stats",
+      "toId": "pj_stats_repeater",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-segments",
+      "toId": "pj_segments",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-cutLabel",
+      "toId": "pj_tab_c",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "pj_tab_t",
+      "fromProperty": "click",
+      "toId": "pj_show_t",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_tab_t",
+      "fromProperty": "click",
+      "toId": "pj_show_c",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_t",
+      "fromProperty": "click",
+      "toId": "pj_show_o",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_c",
+      "fromProperty": "click",
+      "toId": "pj_show_c",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_tab_c",
+      "fromProperty": "click",
+      "toId": "pj_show_t",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_c",
+      "fromProperty": "click",
+      "toId": "pj_show_o",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_o",
+      "fromProperty": "click",
+      "toId": "pj_show_o",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_tab_o",
+      "fromProperty": "click",
+      "toId": "pj_show_t",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_o",
+      "fromProperty": "click",
+      "toId": "pj_show_c",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_show_t",
+      "fromProperty": "state",
+      "toId": "pj_tab_t",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_show_c",
+      "fromProperty": "state",
+      "toId": "pj_tab_c",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_show_o",
+      "fromProperty": "state",
+      "toId": "pj_tab_o",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_show_t",
+      "fromProperty": "state",
+      "toId": "pj_transcript",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pj_back",
+      "fromProperty": "onClick",
+      "toId": "pj_to_projects",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "pj_params",
+      "fromProperty": "pm-slug",
+      "toId": "pj_to_review",
+      "toProperty": "p-slug"
+    },
+    {
+      "fromId": "pj_review",
+      "fromProperty": "onClick",
+      "toId": "pj_to_review",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "pj_make_draft",
+      "fromProperty": "onClick",
+      "toId": "pj_render",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pj_params",
+      "fromProperty": "pm-slug",
+      "toId": "pj_render",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-hasCut",
+      "toId": "pj_make_draft",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-canDraft",
+      "toId": "pj_make_draft",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-draftLabel",
+      "toId": "pj_make_draft",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-hasFinal",
+      "toId": "pj_export",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-canExport",
+      "toId": "pj_export",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-exportLabel",
+      "toId": "pj_export",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-canClean",
+      "toId": "pj_clean",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-hasCut",
+      "toId": "pj_review",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-reviewLabel",
+      "toId": "pj_review",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "pj_params",
+      "fromProperty": "pm-slug",
+      "toId": "pj_open_line",
+      "toProperty": "p-slug"
+    },
+    {
+      "fromId": "pj_segments",
+      "fromProperty": "itemActionItemId",
+      "toId": "pj_open_line",
+      "toProperty": "q-at"
+    },
+    {
+      "fromId": "pj_segments",
+      "fromProperty": "itemOutputSignal-pick",
+      "toId": "pj_can_open",
+      "toProperty": "eval"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-hasCut",
+      "toId": "pj_can_open",
+      "toProperty": "condition"
+    },
+    {
+      "fromId": "pj_can_open",
+      "fromProperty": "ontrue",
+      "toId": "pj_open_line",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "pj_params",
+      "fromProperty": "pm-slug",
+      "toId": "pj_feed",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "pj_screen",
+      "fromProperty": "didMount",
+      "toId": "pj_feed",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "pj_screen",
+      "fromProperty": "willUnmount",
+      "toId": "pj_feed",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "project",
+      "toId": "pj_view",
+      "toProperty": "in-project"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "transcript",
+      "toId": "pj_view",
+      "toProperty": "in-transcript"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "cut",
+      "toId": "pj_view",
+      "toProperty": "in-cut"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "engine",
+      "toId": "pj_render",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "token",
+      "toId": "pj_render",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "pj_render",
+      "fromProperty": "success",
+      "toId": "pj_feed",
+      "toProperty": "refresh"
+    },
+    {
+      "fromId": "pj_params",
+      "fromProperty": "pm-slug",
+      "toId": "pj_strips",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "engine",
+      "toId": "pj_strips",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "token",
+      "toId": "pj_strips",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-cleanText",
+      "toId": "pj_strips",
+      "toProperty": "cleanText"
+    },
+    {
+      "fromId": "pj_export",
+      "fromProperty": "onClick",
+      "toId": "pj_strips",
+      "toProperty": "export"
+    },
+    {
+      "fromId": "pj_clean",
+      "fromProperty": "onClick",
+      "toId": "pj_strips",
+      "toProperty": "clean"
+    },
+    {
+      "fromId": "pj_strips",
+      "fromProperty": "exporting",
+      "toId": "pj_view",
+      "toProperty": "in-exporting"
+    },
+    {
+      "fromId": "pj_strips",
+      "fromProperty": "finished",
+      "toId": "pj_feed",
+      "toProperty": "refresh"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-activity",
+      "toId": "pj_side",
+      "toProperty": "activity"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-noActivity",
+      "toId": "pj_side",
+      "toProperty": "noActivity"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-busy",
+      "toId": "pj_side",
+      "toProperty": "busy"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-flags",
+      "toId": "pj_side",
+      "toProperty": "flags"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-noFlags",
+      "toId": "pj_side",
+      "toProperty": "noFlags"
+    },
+    {
+      "fromId": "pj_show_c",
+      "fromProperty": "state",
+      "toId": "pj_cutlist",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-pieces",
+      "toId": "pj_cutlist",
+      "toProperty": "pieces"
+    },
+    {
+      "fromId": "pj_show_o",
+      "fromProperty": "state",
+      "toId": "pj_outputs_view",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-files",
+      "toId": "pj_outputs_view",
+      "toProperty": "files"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-hasExported",
+      "toId": "pj_outputs_view",
+      "toProperty": "hasExported"
+    },
+    {
+      "fromId": "pj_view",
+      "fromProperty": "out-exportedLine",
+      "toId": "pj_outputs_view",
+      "toProperty": "exportedLine"
+    },
+    {
+      "fromId": "pj_params",
+      "fromProperty": "pm-slug",
+      "toId": "pj_outputs_view",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "engine",
+      "toId": "pj_outputs_view",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "token",
+      "toId": "pj_outputs_view",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "pj_tab_d",
+      "fromProperty": "click",
+      "toId": "pj_show_d",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_tab_d",
+      "fromProperty": "click",
+      "toId": "pj_show_t",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_d",
+      "fromProperty": "click",
+      "toId": "pj_show_c",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_d",
+      "fromProperty": "click",
+      "toId": "pj_show_o",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_t",
+      "fromProperty": "click",
+      "toId": "pj_show_d",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_c",
+      "fromProperty": "click",
+      "toId": "pj_show_d",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_o",
+      "fromProperty": "click",
+      "toId": "pj_show_d",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_show_d",
+      "fromProperty": "state",
+      "toId": "pj_tab_d",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_show_d",
+      "fromProperty": "state",
+      "toId": "pj_dub_view",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "pj_params",
+      "fromProperty": "pm-slug",
+      "toId": "pj_dub_view",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "engine",
+      "toId": "pj_dub_view",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "token",
+      "toId": "pj_dub_view",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "read",
+      "toId": "pj_dub_view",
+      "toProperty": "refresh"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "project",
+      "toId": "pj_rail",
+      "toProperty": "project"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "project",
+      "toId": "pj_extras",
+      "toProperty": "project"
+    },
+    {
+      "fromId": "pj_params",
+      "fromProperty": "pm-slug",
+      "toId": "pj_extras",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "engine",
+      "toId": "pj_extras",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "pj_feed",
+      "fromProperty": "token",
+      "toId": "pj_extras",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "pj_extras",
+      "fromProperty": "made",
+      "toId": "pj_feed",
+      "toProperty": "refresh"
+    },
+    {
+      "fromId": "pj_show_m",
+      "fromProperty": "state",
+      "toId": "pj_extras",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "pj_show_m",
+      "fromProperty": "state",
+      "toId": "pj_tab_m",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_tab_m",
+      "fromProperty": "click",
+      "toId": "pj_show_m",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "pj_tab_m",
+      "fromProperty": "click",
+      "toId": "pj_show_t",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_m",
+      "fromProperty": "click",
+      "toId": "pj_show_c",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_m",
+      "fromProperty": "click",
+      "toId": "pj_show_o",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_m",
+      "fromProperty": "click",
+      "toId": "pj_show_d",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_t",
+      "fromProperty": "click",
+      "toId": "pj_show_m",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_c",
+      "fromProperty": "click",
+      "toId": "pj_show_m",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_o",
+      "fromProperty": "click",
+      "toId": "pj_show_m",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "pj_tab_d",
+      "fromProperty": "click",
+      "toId": "pj_show_m",
+      "toProperty": "off"
+    }
+  ]
+}

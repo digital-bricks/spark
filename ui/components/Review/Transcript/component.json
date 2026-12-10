@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "e64d0053-a358-54f3-8cbb-c16dcb779a49",
+  "name": "Transcript",
+  "path": "/Review/Transcript",
+  "type": "visual",
+  "created": "2026-10-25T20:22:22.605Z",
+  "modified": "2026-10-25T20:54:14.883Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The review's transcript beside the player: every line, struck where the cut takes it out with why, the pauses cut and the chapters; or only what was cut. Says which row was picked."
+}

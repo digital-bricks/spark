@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "92345bb4-6f9d-58e7-8337-84761615e913",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "cr_text",
+      "type": "Text",
+      "label": "The words",
+      "x": 40,
+      "y": 40,
+      "parameters": {
+        "text": "",
+        "sizeMode": "contentSize",
+        "fontSize": 64
+      },
+      "metadata": {
+        "comment": "Its look (Anton, the black outline, upper case, white-space: pre so a space at either end is kept) is the class it is given: noodl_modules/cover-look."
+      }
+    },
+    {
+      "id": "cr_in",
+      "type": "Component Inputs",
+      "label": "One run",
+      "x": 300,
+      "y": 40,
+      "ports": [
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "cls",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "plug": "output",
+          "type": "number"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "cr_text"
+  ]
+}

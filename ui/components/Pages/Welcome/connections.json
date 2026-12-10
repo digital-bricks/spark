@@ -1,0 +1,103 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "01547fc0-ef1b-559c-80a0-dbdeac42c3ba",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "wl_make",
+      "fromProperty": "pressed",
+      "toId": "wl_make_on",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "wl_meet",
+      "fromProperty": "pressed",
+      "toId": "wl_meet_on",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "wl_rec",
+      "fromProperty": "pressed",
+      "toId": "wl_rec_on",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "wl_make_on",
+      "fromProperty": "state",
+      "toId": "wl_make",
+      "toProperty": "chosen"
+    },
+    {
+      "fromId": "wl_meet_on",
+      "fromProperty": "state",
+      "toId": "wl_meet",
+      "toProperty": "chosen"
+    },
+    {
+      "fromId": "wl_rec_on",
+      "fromProperty": "state",
+      "toId": "wl_rec",
+      "toProperty": "chosen"
+    },
+    {
+      "fromId": "wl_make_on",
+      "fromProperty": "state",
+      "toId": "wl_look",
+      "toProperty": "in-make"
+    },
+    {
+      "fromId": "wl_meet_on",
+      "fromProperty": "state",
+      "toId": "wl_look",
+      "toProperty": "in-meet"
+    },
+    {
+      "fromId": "wl_rec_on",
+      "fromProperty": "state",
+      "toId": "wl_look",
+      "toProperty": "in-rec"
+    },
+    {
+      "fromId": "wl_make_on",
+      "fromProperty": "state",
+      "toId": "wl_save",
+      "toProperty": "in-make"
+    },
+    {
+      "fromId": "wl_meet_on",
+      "fromProperty": "state",
+      "toId": "wl_save",
+      "toProperty": "in-meet"
+    },
+    {
+      "fromId": "wl_rec_on",
+      "fromProperty": "state",
+      "toId": "wl_save",
+      "toProperty": "in-rec"
+    },
+    {
+      "fromId": "wl_look",
+      "fromProperty": "out-hint",
+      "toId": "wl_hint",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "wl_save",
+      "fromProperty": "out-hint",
+      "toId": "wl_hint",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "wl_go",
+      "fromProperty": "onClick",
+      "toId": "wl_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "wl_save",
+      "fromProperty": "out-go",
+      "toId": "wl_to_home",
+      "toProperty": "navigate"
+    }
+  ]
+}

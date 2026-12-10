@@ -1,0 +1,285 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/project-v2.json",
+  "name": "Spark",
+  "id": "2edf9cf8-df88-4cd7-b9c4-fb7dcec2c9ff",
+  "version": "5",
+  "nodegxVersion": "0.2.5",
+  "runtimeVersion": "react19",
+  "created": "2026-10-24T07:25:51.932Z",
+  "modified": "2026-11-18T11:51:51.377Z",
+  "settings": {
+    "htmlTitle": "Spark",
+    "navigationPathType": "path",
+    "bodyScroll": true
+  },
+  "structure": {
+    "componentsDir": "components",
+    "assetsDir": "assets"
+  },
+  "rootNodeId": "87fda2bb-1f7b-449a-b91d-c3b100e865da",
+  "metadata": {
+    "designTokens": {
+      "version": 1,
+      "customTokens": [
+        {
+          "name": "--background",
+          "value": "#18161a",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Page/app background"
+        },
+        {
+          "name": "--foreground",
+          "value": "#ece6de",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Default text color"
+        },
+        {
+          "name": "--surface",
+          "value": "#1f1c21",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Card and panel surfaces"
+        },
+        {
+          "name": "--surface-raised",
+          "value": "#26222a",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Elevated surface (dialogs, dropdowns)"
+        },
+        {
+          "name": "--muted",
+          "value": "#141216",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Subtle backgrounds, disabled states"
+        },
+        {
+          "name": "--muted-foreground",
+          "value": "#b0a69c",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Text color on muted background"
+        },
+        {
+          "name": "--border",
+          "value": "#2e2a31",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Default border color"
+        },
+        {
+          "name": "--border-subtle",
+          "value": "#241f26",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Subtle/light border"
+        },
+        {
+          "name": "--border-strong",
+          "value": "#3d3740",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Strong/dark border"
+        },
+        {
+          "name": "--border-control",
+          "value": "#7a7068",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Border for controls — meets 3:1 against surface, unlike --border"
+        },
+        {
+          "name": "--primary",
+          "value": "#F2B544",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Main brand and action color"
+        },
+        {
+          "name": "--primary-hover",
+          "value": "#FFD27A",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Primary color on hover"
+        },
+        {
+          "name": "--primary-foreground",
+          "value": "#1A1405",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Text color on primary background"
+        },
+        {
+          "name": "--secondary",
+          "value": "#26222a",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Supporting action color"
+        },
+        {
+          "name": "--secondary-hover",
+          "value": "#2e2a31",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Secondary color on hover"
+        },
+        {
+          "name": "--secondary-foreground",
+          "value": "#ece6de",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Text color on secondary background"
+        },
+        {
+          "name": "--accent",
+          "value": "#6EA8FE",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Highlights and selections"
+        },
+        {
+          "name": "--accent-foreground",
+          "value": "#18161a",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Text color on accent background"
+        },
+        {
+          "name": "--destructive",
+          "value": "#E5484D",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Dangerous actions and errors"
+        },
+        {
+          "name": "--destructive-foreground",
+          "value": "#FFFFFF",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Text color on destructive background"
+        },
+        {
+          "name": "--ring",
+          "value": "#F2B544",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Focus ring color"
+        },
+        {
+          "name": "--ring-offset",
+          "value": "#18161a",
+          "category": "color-semantic",
+          "isCustom": true,
+          "description": "Focus ring offset color"
+        },
+        {
+          "name": "--font-mono",
+          "value": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+          "category": "typography-family",
+          "isCustom": true,
+          "description": "System monospace stack"
+        },
+        {
+          "name": "--faint-foreground",
+          "value": "#8a8078",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--camera",
+          "value": "#F2B544",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--screen",
+          "value": "#6EA8FE",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--codeword",
+          "value": "#C9A0FF",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--codeword-foreground",
+          "value": "#E2CCFF",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--chip-done",
+          "value": "#20331F",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--chip-done-foreground",
+          "value": "#8FE0A8",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--chip-working",
+          "value": "#1C2A40",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--chip-working-foreground",
+          "value": "#9CC2FF",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--chip-ready",
+          "value": "#3A2E14",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--chip-ready-foreground",
+          "value": "#F2C66A",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--flag",
+          "value": "#2A2314",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--flag-foreground",
+          "value": "#F2D9A0",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--live",
+          "value": "#5FD39A",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--teaser",
+          "value": "#EC8FC6",
+          "category": "color-semantic",
+          "isCustom": true
+        },
+        {
+          "name": "--font-serif",
+          "value": "Georgia, 'Iowan Old Style', serif",
+          "category": "typography-family",
+          "isCustom": true,
+          "description": "System serif stack"
+        }
+      ]
+    }
+  }
+}

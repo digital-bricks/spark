@@ -1,0 +1,295 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "97afe51a-1a0b-59dd-8018-725662bcd222",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ps_in",
+      "fromProperty": "shown",
+      "toId": "ps_root",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ps_in",
+      "fromProperty": "shown",
+      "toId": "ps_read",
+      "toProperty": "in-shown"
+    },
+    {
+      "fromId": "ps_in",
+      "fromProperty": "slug",
+      "toId": "ps_read",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "ps_in",
+      "fromProperty": "engine",
+      "toId": "ps_read",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "ps_in",
+      "fromProperty": "token",
+      "toId": "ps_read",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "ps_in",
+      "fromProperty": "file",
+      "toId": "ps_read",
+      "toProperty": "in-file"
+    },
+    {
+      "fromId": "ps_read",
+      "fromProperty": "out-loaded",
+      "toId": "ps_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_read",
+      "fromProperty": "out-said",
+      "toId": "ps_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ps_read",
+      "fromProperty": "out-inChat",
+      "toId": "ps_open_btn",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ps_view",
+      "fromProperty": "out-title",
+      "toId": "ps_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ps_view",
+      "fromProperty": "out-status",
+      "toId": "ps_status",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ps_view",
+      "fromProperty": "out-video",
+      "toId": "ps_video",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "ps_view",
+      "fromProperty": "out-has",
+      "toId": "ps_video",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ps_view",
+      "fromProperty": "out-has",
+      "toId": "ps_none_shown",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "ps_none_shown",
+      "fromProperty": "result",
+      "toId": "ps_none",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ps_view",
+      "fromProperty": "out-rows",
+      "toId": "ps_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "ps_view",
+      "fromProperty": "out-note",
+      "toId": "ps_note",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ps_view",
+      "fromProperty": "out-canMake",
+      "toId": "ps_make_btn",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "ps_rows",
+      "fromProperty": "itemOutputSignal-changed",
+      "toId": "ps_change",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_rows",
+      "fromProperty": "itemActionItemId",
+      "toId": "ps_change",
+      "toProperty": "in-field"
+    },
+    {
+      "fromId": "ps_rows",
+      "fromProperty": "itemOutput-value",
+      "toId": "ps_change",
+      "toProperty": "in-value"
+    },
+    {
+      "fromId": "ps_change",
+      "fromProperty": "out-changed",
+      "toId": "ps_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_make_btn",
+      "fromProperty": "onClick",
+      "toId": "ps_make",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_make",
+      "fromProperty": "out-said",
+      "toId": "ps_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ps_open_btn",
+      "fromProperty": "onClick",
+      "toId": "ps_open",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_make",
+      "fromProperty": "out-redraw",
+      "toId": "ps_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_read",
+      "fromProperty": "out-loaded",
+      "toId": "ps_text_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_make",
+      "fromProperty": "out-redraw",
+      "toId": "ps_text_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-shown",
+      "toId": "ps_yt_head",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-shown",
+      "toId": "ps_yt_body",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-status",
+      "toId": "ps_yt_status",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-rows",
+      "toId": "ps_text_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-description",
+      "toId": "ps_desc",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-descLabel",
+      "toId": "ps_desc_label",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-cover",
+      "toId": "ps_cover",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-hasCover",
+      "toId": "ps_cover",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-noCover",
+      "toId": "ps_cover_none",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ps_text_view",
+      "fromProperty": "out-canSave",
+      "toId": "ps_save_btn",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "ps_text_rows",
+      "fromProperty": "itemOutputSignal-changed",
+      "toId": "ps_text_change",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_text_rows",
+      "fromProperty": "itemActionItemId",
+      "toId": "ps_text_change",
+      "toProperty": "in-field"
+    },
+    {
+      "fromId": "ps_text_rows",
+      "fromProperty": "itemOutput-value",
+      "toId": "ps_text_change",
+      "toProperty": "in-value"
+    },
+    {
+      "fromId": "ps_text_change",
+      "fromProperty": "out-changed",
+      "toId": "ps_text_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_desc",
+      "fromProperty": "onTextChanged",
+      "toId": "ps_desc_change",
+      "toProperty": "in-text"
+    },
+    {
+      "fromId": "ps_desc",
+      "fromProperty": "textChanged",
+      "toId": "ps_desc_change",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_desc_change",
+      "fromProperty": "out-changed",
+      "toId": "ps_text_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_save_btn",
+      "fromProperty": "onClick",
+      "toId": "ps_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ps_save",
+      "fromProperty": "out-said",
+      "toId": "ps_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ps_save",
+      "fromProperty": "out-redraw",
+      "toId": "ps_text_view",
+      "toProperty": "run"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "2ac368a9-4ca4-5b5d-84dc-df694b3a7c1c",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sg_in",
+      "fromProperty": "t",
+      "toId": "sg_time",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sg_in",
+      "fromProperty": "text",
+      "toId": "sg_code_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sg_in",
+      "fromProperty": "text",
+      "toId": "sg_cut",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sg_in",
+      "fromProperty": "text",
+      "toId": "sg_spoken",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sg_in",
+      "fromProperty": "isCode",
+      "toId": "sg_code",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sg_in",
+      "fromProperty": "isCut",
+      "toId": "sg_cut",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sg_in",
+      "fromProperty": "isSpoken",
+      "toId": "sg_spoken",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sg_in",
+      "fromProperty": "why",
+      "toId": "sg_why",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sg_in",
+      "fromProperty": "hasWhy",
+      "toId": "sg_why",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sg_in",
+      "fromProperty": "barColor",
+      "toId": "sg_words",
+      "toProperty": "borderLeftColor"
+    },
+    {
+      "fromId": "sg_row",
+      "fromProperty": "onClick",
+      "toId": "sg_out",
+      "toProperty": "pick"
+    }
+  ]
+}

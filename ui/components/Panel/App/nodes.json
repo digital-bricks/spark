@@ -1,0 +1,163 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "17695896-8d06-550f-8899-9313c862f32b",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pa_root",
+      "type": "Group",
+      "label": "The panel",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "pa_wait",
+        "pa_covers",
+        "pa_short",
+        "pa_meta",
+        "pa_video"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-5)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--background)"
+      },
+      "metadata": {
+        "comment": "As tall as what it shows: the chat sizes the panel to it."
+      }
+    },
+    {
+      "id": "pa_wait",
+      "type": "Text",
+      "label": "Nothing asked for",
+      "x": 100,
+      "y": 160,
+      "parent": "pa_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "pa_covers",
+      "type": "/Panel/Covers",
+      "label": "The covers",
+      "x": 100,
+      "y": 280,
+      "parent": "pa_root"
+    },
+    {
+      "id": "pa_short",
+      "type": "/Panel/Short",
+      "label": "A Short",
+      "x": 100,
+      "y": 400,
+      "parent": "pa_root"
+    },
+    {
+      "id": "pa_meta",
+      "type": "/Panel/Description",
+      "label": "The YouTube text",
+      "x": 100,
+      "y": 520,
+      "parent": "pa_root"
+    },
+    {
+      "id": "pa_video",
+      "type": "/Panel/Video",
+      "label": "A video",
+      "x": 100,
+      "y": 640,
+      "parent": "pa_root"
+    },
+    {
+      "id": "pa_what",
+      "type": "JavaScriptFunction",
+      "label": "What to show",
+      "x": 420,
+      "y": 40,
+      "parameters": {
+        "functionScript": "// The extension's panel page puts the tool call's answer on the page before the app boots: the view, the project, the file,\n// and the engine as the extension forwards it. The window's own components read the engine from these same Variables.\nconst p = window.__spark || {};\nNoodl.Variables.engineUrl = p.engine || '';\nNoodl.Variables.engineToken = p.token || '';\nOutputs.engine = p.engine || '';\nOutputs.token = p.token || '';\nOutputs.slug = p.slug || '';\nOutputs.file = p.file || '';\nconst views = ['covers', 'short', 'description', 'video'];\nconst view = views.includes(p.view) && p.slug && p.engine ? p.view : '';\nOutputs.covers = view === 'covers';\nOutputs.short = view === 'short';\nOutputs.description = view === 'description';\nOutputs.video = view === 'video';\nOutputs.wait = view ? '' : p.problem || 'Waiting for Claude to say what to show.';"
+      },
+      "metadata": {
+        "comment": "Runs once at load (nothing is wired to run)."
+      },
+      "ports": [
+        {
+          "name": "out-engine",
+          "displayName": "engine",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-token",
+          "displayName": "token",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-slug",
+          "displayName": "slug",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-file",
+          "displayName": "file",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-covers",
+          "displayName": "covers",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-short",
+          "displayName": "short",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-description",
+          "displayName": "description",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-video",
+          "displayName": "video",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-wait",
+          "displayName": "wait",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "pa_root"
+  ]
+}

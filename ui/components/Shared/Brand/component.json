@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "3d37f2c9-0c12-568f-8514-7edb82c91491",
+  "name": "Brand",
+  "path": "/Shared/Brand",
+  "type": "visual",
+  "created": "2026-10-24T07:31:37.759Z",
+  "modified": "2026-12-10T19:37:55.360Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Spark's name in the window, set in Georgia (18 Nov 2026). It replaced an earlier amber hexagon mark."
+}

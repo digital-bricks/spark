@@ -1,0 +1,157 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "b9d55eb3-4a0c-5d12-85f6-ba0377fd1878",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sb_in",
+      "fromProperty": "place",
+      "toId": "sb_look",
+      "toProperty": "in-place"
+    },
+    {
+      "fromId": "sb_studios",
+      "fromProperty": "value",
+      "toId": "sb_look",
+      "toProperty": "in-studios"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-showMeet",
+      "toId": "sb_meet",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-showMake",
+      "toId": "sb_make",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-homeBg",
+      "toId": "sb_home",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-homeInk",
+      "toId": "sb_home",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-homeIcon",
+      "toId": "sb_home",
+      "toProperty": "iconColor"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-meetBg",
+      "toId": "sb_meet",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-meetInk",
+      "toId": "sb_meet",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-meetIcon",
+      "toId": "sb_meet",
+      "toProperty": "iconColor"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-makeBg",
+      "toId": "sb_make",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-makeInk",
+      "toId": "sb_make",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-makeIcon",
+      "toId": "sb_make",
+      "toProperty": "iconColor"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-libraryBg",
+      "toId": "sb_library",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-libraryInk",
+      "toId": "sb_library",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-libraryIcon",
+      "toId": "sb_library",
+      "toProperty": "iconColor"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-settingsBg",
+      "toId": "sb_settings",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-settingsInk",
+      "toId": "sb_settings",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "sb_look",
+      "fromProperty": "out-settingsIcon",
+      "toId": "sb_settings",
+      "toProperty": "iconColor"
+    },
+    {
+      "fromId": "sb_home",
+      "fromProperty": "onClick",
+      "toId": "sb_to_home",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "sb_meet",
+      "fromProperty": "onClick",
+      "toId": "sb_to_meet",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "sb_make",
+      "fromProperty": "onClick",
+      "toId": "sb_to_make",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "sb_library",
+      "fromProperty": "onClick",
+      "toId": "sb_to_library",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "sb_settings",
+      "fromProperty": "onClick",
+      "toId": "sb_to_settings",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "sb_claude",
+      "fromProperty": "onClick",
+      "toId": "sb_claude_do",
+      "toProperty": "run"
+    }
+  ]
+}

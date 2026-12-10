@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "f649517c-6d6b-5588-8367-1507fb39ab64",
+  "name": "PartPicker",
+  "path": "/Meetings/PartPicker",
+  "type": "visual",
+  "created": "2026-11-20T14:51:49.041Z",
+  "modified": "2026-11-20T14:54:11.901Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "On an imported file not yet transcribed: play it, choose the part to keep (from, to; all of it, the last 15 or 30 minutes), then transcribe only that part. The engine cuts the file to it first, so the rest never reaches Whisper, the model or the package."
+}

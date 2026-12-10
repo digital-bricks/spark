@@ -1,0 +1,270 @@
+{
+	"manifest_version": "0.3",
+	"name": "spark",
+	"display_name": "Spark",
+	"version": "0.2.2",
+	"description": "Spark. Edit your screen recordings with your AI, and read the meetings it transcribes: the cut, drafts, captions, chapters, a teaser, Shorts and the final video, on your own computer.",
+	"long_description": "Spark transcribes an OBS recording, applies your code words and writes a first cut list. This extension lets your AI chat app read the transcript, change the cut, look at frames, render drafts and the final video, and write the captions, the description with its chapters, a teaser, Shorts and an end screen, through the Spark app running on this computer. What it makes is shown inside the chat, where you compose the covers, remake a Short or correct the description yourself. Your video never leaves your computer.",
+	"author": {
+		"name": "Digital Bricks"
+	},
+	"license": "GPL-3.0-or-later",
+	"server": {
+		"type": "node",
+		"entry_point": "server.js",
+		"mcp_config": {
+			"command": "node",
+			"args": [
+				"${__dirname}/server.js"
+			],
+			"env": {
+				"SPARK_WORK": "${user_config.work_folder}"
+			}
+		}
+	},
+	"tools": [
+		{
+			"name": "list_projects",
+			"description": "List projects"
+		},
+		{
+			"name": "get_project",
+			"description": "Get a project"
+		},
+		{
+			"name": "import_recording",
+			"description": "Import a recording"
+		},
+		{
+			"name": "get_job",
+			"description": "Follow a job"
+		},
+		{
+			"name": "cancel_job",
+			"description": "Cancel a job"
+		},
+		{
+			"name": "get_transcript",
+			"description": "Read the transcript"
+		},
+		{
+			"name": "get_cut_list",
+			"description": "Read the cut list"
+		},
+		{
+			"name": "update_cut_list",
+			"description": "Change the cut list"
+		},
+		{
+			"name": "render_draft",
+			"description": "Render a draft"
+		},
+		{
+			"name": "render_final",
+			"description": "Render the final video"
+		},
+		{
+			"name": "get_frame",
+			"description": "Look at one frame"
+		},
+		{
+			"name": "contact_sheet",
+			"description": "Look at a stretch"
+		},
+		{
+			"name": "export_captions",
+			"description": "Export captions"
+		},
+		{
+			"name": "write_metadata",
+			"description": "Write the title, description, tags and chapters"
+		},
+		{
+			"name": "get_metadata",
+			"description": "Read the title, description, tags and chapters"
+		},
+		{
+			"name": "make_teaser",
+			"description": "Make a teaser"
+		},
+		{
+			"name": "make_short",
+			"description": "Make a Short"
+		},
+		{
+			"name": "remove_short",
+			"description": "Remove a Short"
+		},
+		{
+			"name": "describe_short",
+			"description": "Write a Short's title and description"
+		},
+		{
+			"name": "make_end_screen",
+			"description": "Make the end screen"
+		},
+		{
+			"name": "make_cover",
+			"description": "Make covers"
+		},
+		{
+			"name": "make_short_cover",
+			"description": "Make a Short's cover"
+		},
+		{
+			"name": "get_covers",
+			"description": "Look at the covers"
+		},
+		{
+			"name": "dub",
+			"description": "Start a dub"
+		},
+		{
+			"name": "get_dub",
+			"description": "Read a dub"
+		},
+		{
+			"name": "update_dub",
+			"description": "Correct a dub"
+		},
+		{
+			"name": "speak_dub",
+			"description": "Voice a dub"
+		},
+		{
+			"name": "export",
+			"description": "Export the finished files"
+		},
+		{
+			"name": "list_meetings",
+			"description": "List the meetings recorded or imported in Spark"
+		},
+		{
+			"name": "get_meeting",
+			"description": "Get a meeting: its voices and where it stands"
+		},
+		{
+			"name": "get_meeting_transcript",
+			"description": "Read what was said in a meeting, turn by turn"
+		},
+		{
+			"name": "get_meeting_summary",
+			"description": "Read a meeting's summary and its proposed and validated items"
+		},
+		{
+			"name": "import_meeting",
+			"description": "Import an audio file of a meeting, all of it or one part, and transcribe it on this computer"
+		},
+		{
+			"name": "update_meeting",
+			"description": "Rename a meeting or set the project it belongs to"
+		},
+		{
+			"name": "create_room",
+			"description": "Open a lesson room: the learner sees your pages live from a link"
+		},
+		{
+			"name": "add_room_tab",
+			"description": "Put a tab in a lesson room: a page, a picture, a PDF, a sound, a film or a YouTube video"
+		},
+		{
+			"name": "list_rooms",
+			"description": "List the lesson rooms"
+		},
+		{
+			"name": "get_room",
+			"description": "Get a lesson room: its tabs and the learner's link"
+		},
+		{
+			"name": "get_room_pack",
+			"description": "Read a lesson's pack: the learner's answers, notes and homework"
+		},
+		{
+			"name": "create_call",
+			"description": "Plan a Spark call and make its lesson now; returns the learner's link for the creator to send"
+		},
+		{
+			"name": "list_calls",
+			"description": "The Spark calls planned with create_call"
+		},
+		{
+			"name": "get_call",
+			"description": "One planned call: its link, its lesson's tabs, started or ended"
+		},
+		{
+			"name": "start_call",
+			"description": "Open the planned call's window in Spark, its lesson ready"
+		},
+		{
+			"name": "add_call_tab",
+			"description": "Put an activity, page, file, video or site in a call's lesson, before or during the call"
+		},
+		{
+			"name": "get_call_live",
+			"description": "During a call: the lesson's answers and mistakes so far, the tab shown, who has control"
+		},
+		{
+			"name": "get_call_pack",
+			"description": "After a call: the lesson's pack (answers, notes, chat, the call's transcript)"
+		},
+		{
+			"name": "save_lesson_notes",
+			"description": "Save Claude's notes: the learner's into their pack, the trainer's beside it"
+		},
+		{
+			"name": "create_webinar",
+			"description": "Plan a webinar (21 to about 1,000): its join link and panel link, for the creator to send"
+		},
+		{
+			"name": "list_webinars",
+			"description": "The webinars made with create_webinar"
+		},
+		{
+			"name": "start_webinar",
+			"description": "Open a webinar's host window in Spark"
+		},
+		{
+			"name": "get_webinar_live",
+			"description": "During a webinar: watching, chat, Q&A by votes, polls' combined results"
+		},
+		{
+			"name": "get_webinar_pack",
+			"description": "After a webinar: its chat, Q&A, polls, pages presented and recording"
+		},
+		{
+			"name": "share_webinar_pack",
+			"description": "Share a webinar's replay, sealed, through Spark Calls' relay (or revoke it)"
+		},
+		{
+			"name": "share_call_pack",
+			"description": "Share a lesson's pack with the learner, sealed, through Spark Calls' relay (or revoke it)"
+		},
+		{
+			"name": "show",
+			"description": "Show it in the chat: the covers composer, a Short, the YouTube text or a video"
+		}
+	],
+	"user_config": {
+		"work_folder": {
+			"type": "directory",
+			"title": "Spark work folder",
+			"description": "Where Spark keeps its projects (the folder with _engine.json in it while Spark runs). The app's is Spark in your home folder.",
+			"default": "${HOME}/Spark"
+		}
+	},
+	"compatibility": {
+		"platforms": [
+			"darwin",
+			"win32"
+		],
+		"runtimes": {
+			"node": ">=20.0.0"
+		}
+	},
+	"keywords": [
+		"video",
+		"youtube",
+		"screen recording",
+		"editing"
+	]
+}

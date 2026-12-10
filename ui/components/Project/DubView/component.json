@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "338a0f38-b9b0-5d5d-8eba-e9913782745e",
+  "name": "DubView",
+  "path": "/Project/DubView",
+  "type": "visual",
+  "created": "2026-10-26T10:55:33.414Z",
+  "modified": "2026-10-26T10:55:44.153Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Project page's Dub tab: the dub's script line by line to read and correct, where the dub stands, and Make a dub, Voice the dub or Start again. Read from the engine when shown and with each of the page's reads."
+}

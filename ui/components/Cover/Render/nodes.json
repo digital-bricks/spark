@@ -1,0 +1,82 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "3710b798-a785-56a3-8e10-9235f474987d",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "rn_root",
+      "type": "Group",
+      "label": "The picture",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "rn_cover"
+      ],
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 1280,
+          "unit": "px"
+        },
+        "height": {
+          "value": 720,
+          "unit": "px"
+        }
+      },
+      "metadata": {
+        "comment": "The root of cover.html, not a page of the window: the renderer captures this box, the spec's size (1280×720, a Short's 1080×1920)."
+      }
+    },
+    {
+      "id": "rn_cover",
+      "type": "/Cover/Cover",
+      "label": "The cover",
+      "x": 100,
+      "y": 160,
+      "parent": "rn_root",
+      "parameters": {
+        "editable": false,
+        "scale": 1
+      }
+    },
+    {
+      "id": "rn_spec",
+      "type": "JavaScriptFunction",
+      "label": "The cover to draw",
+      "x": 400,
+      "y": 40,
+      "parameters": {
+        "functionScript": "// The renderer puts the engine's spec (cover/cover-N.json) on the page before it boots, and serves the spec's folder at `files`.\nconst given = window.__sparkCover;\nif (!given || !given.spec) return;\nconst s = given.spec;\nOutputs.cover = { ...s, screenUrl: given.files + s.screen, faceUrl: s.face ? given.files + s.face : '' };\nOutputs.width = (s.size || [1280, 720])[0];\nOutputs.height = (s.size || [1280, 720])[1];"
+      },
+      "metadata": {
+        "comment": "Runs once at load (nothing is wired to run)."
+      },
+      "ports": [
+        {
+          "name": "out-cover",
+          "displayName": "cover",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-width",
+          "displayName": "width",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-height",
+          "displayName": "height",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "rn_root"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "7d2ad676-b2ba-5277-88b3-9b804ad0f6e3",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "dc_approve",
+      "fromProperty": "onClick",
+      "toId": "dc_is_approved",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "dc_is_approved",
+      "fromProperty": "state",
+      "toId": "dc_approved",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "dc_in",
+      "fromProperty": "canApprove",
+      "toId": "dc_can_approve",
+      "toProperty": "current"
+    },
+    {
+      "fromId": "dc_is_approved",
+      "fromProperty": "state",
+      "toId": "dc_can_approve",
+      "toProperty": "approved"
+    },
+    {
+      "fromId": "dc_can_approve",
+      "fromProperty": "isTrue",
+      "toId": "dc_approve",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "dc_approve",
+      "fromProperty": "onClick",
+      "toId": "dc_final",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "dc_in",
+      "fromProperty": "slug",
+      "toId": "dc_final",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "dc_in",
+      "fromProperty": "engine",
+      "toId": "dc_final",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "dc_in",
+      "fromProperty": "token",
+      "toId": "dc_final",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "dc_final",
+      "fromProperty": "out-said",
+      "toId": "dc_approved_text",
+      "toProperty": "text"
+    }
+  ]
+}

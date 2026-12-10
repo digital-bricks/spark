@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "f297f497-5d49-5922-8f42-7c2bde242326",
+  "name": "Control",
+  "path": "/Panel/Control",
+  "type": "visual",
+  "created": "2026-10-26T12:52:03.579Z",
+  "modified": "2026-10-26T13:40:42.527Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One control of a panel in the chat, drawn by a repeater from a row of data: a text field, a slider (a size, a tilt, a moment of the recording), a choice or a switch, with its label and what it is set to. Says what was set; the page applies it."
+}

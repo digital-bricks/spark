@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "01547fc0-ef1b-559c-80a0-dbdeac42c3ba",
+  "name": "Welcome",
+  "path": "/Pages/Welcome",
+  "type": "page",
+  "created": "2026-12-08T20:40:40.455Z",
+  "modified": "2026-12-08T20:47:33.413Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "First run (the redesign's phase 2): What will you use Spark for? Three cards, any mix."
+}

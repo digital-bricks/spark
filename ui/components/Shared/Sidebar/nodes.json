@@ -1,0 +1,610 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "b9d55eb3-4a0c-5d12-85f6-ba0377fd1878",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sb_in",
+      "type": "Component Inputs",
+      "label": "Which place this page is",
+      "ports": [
+        {
+          "name": "place",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 1120
+    },
+    {
+      "id": "sb_root",
+      "type": "Group",
+      "label": "Sidebar",
+      "parameters": {
+        "as": "nav",
+        "flexDirection": "column",
+        "width": {
+          "value": 220,
+          "unit": "px"
+        },
+        "height": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "rowGap": "var(--space-1)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-4)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "var(--muted)",
+        "borderRightStyle": "solid",
+        "borderRightWidth": "var(--border-1)",
+        "borderRightColor": "var(--border)",
+        "styleCss": "flex-shrink: 0; position: sticky; top: 0; box-sizing: border-box",
+        "zIndex": 40
+      },
+      "metadata": {
+        "comment": "Sticky and full height beside the page, never scrolling away; 220 px leaves the pages their width at 1280. Sticky makes its own stacking layer, so it sits above the page (z 40): the Claude drawer inside it then covers the page rather than slipping under it."
+      },
+      "children": [
+        "sb_brand_row",
+        "sb_home",
+        "sb_meet",
+        "sb_make",
+        "sb_library",
+        "sb_gap",
+        "sb_claude",
+        "sb_settings",
+        "sb_drawer"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "sb_brand_row",
+      "type": "Group",
+      "label": "The name",
+      "parent": "sb_root",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingBottom": "var(--space-5)"
+      },
+      "children": [
+        "sb_brand"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "sb_brand",
+      "type": "/Shared/Brand",
+      "label": "Brand",
+      "parent": "sb_brand_row",
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "sb_home",
+      "type": "net.noodl.controls.button",
+      "label": "Home",
+      "parent": "sb_root",
+      "parameters": {
+        "label": "Home",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-house",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 10,
+        "alignX": "left",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "styleCss": "justify-content: flex-start"
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "sb_meet",
+      "type": "net.noodl.controls.button",
+      "label": "Meet",
+      "parent": "sb_root",
+      "parameters": {
+        "label": "Meet",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-video",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 10,
+        "alignX": "left",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false,
+        "styleCss": "justify-content: flex-start"
+      },
+      "x": 100,
+      "y": 520,
+      "metadata": {
+        "comment": "Starts hidden: a Make-only setup never sees Meet, even for the moment before the studios are read."
+      }
+    },
+    {
+      "id": "sb_make",
+      "type": "net.noodl.controls.button",
+      "label": "Make",
+      "parent": "sb_root",
+      "parameters": {
+        "label": "Make",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-clapperboard",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 10,
+        "alignX": "left",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false,
+        "styleCss": "justify-content: flex-start"
+      },
+      "x": 100,
+      "y": 640,
+      "metadata": {
+        "comment": "Starts hidden, like Meet."
+      }
+    },
+    {
+      "id": "sb_library",
+      "type": "net.noodl.controls.button",
+      "label": "Library",
+      "parent": "sb_root",
+      "parameters": {
+        "label": "Library",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-library",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 10,
+        "alignX": "left",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "styleCss": "justify-content: flex-start"
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "sb_gap",
+      "type": "Group",
+      "label": "Pushes Settings to the foot",
+      "parent": "sb_root",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 0,
+          "unit": "px"
+        },
+        "styleCss": "flex: 1 1 auto"
+      },
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "sb_settings",
+      "type": "net.noodl.controls.button",
+      "label": "Settings",
+      "parent": "sb_root",
+      "parameters": {
+        "label": "Settings",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-settings",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 10,
+        "alignX": "left",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "styleCss": "justify-content: flex-start"
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "sb_studios",
+      "type": "Variable2",
+      "label": "The studios that are on",
+      "parameters": {
+        "name": "studios"
+      },
+      "x": 410,
+      "y": 1240,
+      "metadata": {
+        "comment": "shared on purpose: one choice for the whole window (Settings, under Studios, and first run set it), so every page's sidebar shows the same studios."
+      }
+    },
+    {
+      "id": "sb_load",
+      "type": "JavaScriptFunction",
+      "label": "Read the studios",
+      "parameters": {
+        "functionScript": "// The studios that are on: the engine's settings (GET /settings, studios), with this Mac's copy first.\nif (Noodl.Variables.studios === undefined) {\n  try {\n    const kept = localStorage.getItem('spark.studios');\n    if (kept) Noodl.Variables.studios = JSON.parse(kept);\n  } catch (e) { /* no storage: both studios show until the engine answers */ }\n}\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/settings?token=' + Noodl.Variables.engineToken);\n  const studios = (await r.json()).settings.studios;\n  Noodl.Variables.studios = studios === undefined ? null : studios;\n  localStorage.setItem('spark.studios', JSON.stringify(Noodl.Variables.studios));\n} catch (e) { /* the engine is not answering: the copy stands */ }"
+      },
+      "metadata": {
+        "comment": "Runs once at load (nothing wired to run). The engine keeps the choice (settings.studios), so Claude's MCP can read it too; this Mac keeps a copy so the sidebar is right at its first paint, and when the engine is not answering."
+      },
+      "x": 410,
+      "y": 1360
+    },
+    {
+      "id": "sb_look",
+      "type": "JavaScriptFunction",
+      "label": "Which places show, and which is here",
+      "parameters": {
+        "functionScript": "const s = Inputs.studios;\nOutputs.showMeet = !Array.isArray(s) || s.includes('meet');\nOutputs.showMake = !Array.isArray(s) || s.includes('make');\nconst here = (k) => Inputs.place === k;\nconst bg = (k) => (here(k) ? 'var(--surface-raised)' : 'transparent');\nconst ink = (k) => (here(k) ? 'var(--foreground)' : 'var(--muted-foreground)');\nconst icon = (k) => (here(k) ? 'var(--primary)' : 'var(--muted-foreground)');\nOutputs.homeBg = bg('home'); Outputs.homeInk = ink('home'); Outputs.homeIcon = icon('home');\nOutputs.meetBg = bg('meet'); Outputs.meetInk = ink('meet'); Outputs.meetIcon = icon('meet');\nOutputs.makeBg = bg('make'); Outputs.makeInk = ink('make'); Outputs.makeIcon = icon('make');\nOutputs.libraryBg = bg('library'); Outputs.libraryInk = ink('library'); Outputs.libraryIcon = icon('library');\nOutputs.settingsBg = bg('settings'); Outputs.settingsInk = ink('settings'); Outputs.settingsIcon = icon('settings');"
+      },
+      "metadata": {
+        "comment": "null (never chosen) shows both studios: first run asks, and nothing is hidden before it has."
+      },
+      "x": 410,
+      "y": 520,
+      "ports": [
+        {
+          "name": "in-studios",
+          "displayName": "studios",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-place",
+          "displayName": "place",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-showMeet",
+          "displayName": "showMeet",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-showMake",
+          "displayName": "showMake",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-homeBg",
+          "displayName": "homeBg",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-homeInk",
+          "displayName": "homeInk",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-homeIcon",
+          "displayName": "homeIcon",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-meetBg",
+          "displayName": "meetBg",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-meetInk",
+          "displayName": "meetInk",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-meetIcon",
+          "displayName": "meetIcon",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-makeBg",
+          "displayName": "makeBg",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-makeInk",
+          "displayName": "makeInk",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-makeIcon",
+          "displayName": "makeIcon",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-libraryBg",
+          "displayName": "libraryBg",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-libraryInk",
+          "displayName": "libraryInk",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-libraryIcon",
+          "displayName": "libraryIcon",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-settingsBg",
+          "displayName": "settingsBg",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-settingsInk",
+          "displayName": "settingsInk",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-settingsIcon",
+          "displayName": "settingsIcon",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "sb_to_home",
+      "type": "PageStackNavigateToPath",
+      "label": "Go Home",
+      "parameters": {
+        "path": "/home"
+      },
+      "x": 410,
+      "y": 400
+    },
+    {
+      "id": "sb_to_meet",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to Meet",
+      "parameters": {
+        "path": "/meet"
+      },
+      "x": 410,
+      "y": 640
+    },
+    {
+      "id": "sb_to_make",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to Make",
+      "parameters": {
+        "path": "/projects"
+      },
+      "x": 410,
+      "y": 760
+    },
+    {
+      "id": "sb_to_library",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to the Library",
+      "parameters": {
+        "path": "/library"
+      },
+      "x": 410,
+      "y": 880
+    },
+    {
+      "id": "sb_to_settings",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to Settings",
+      "parameters": {
+        "path": "/settings"
+      },
+      "x": 410,
+      "y": 1000
+    },
+    {
+      "id": "sb_claude",
+      "type": "net.noodl.controls.button",
+      "label": "Ask Claude",
+      "parent": "sb_root",
+      "parameters": {
+        "label": "Ask Claude  ⌘J",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-sparkles",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 10,
+        "iconColor": "var(--primary)",
+        "alignX": "left",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "styleCss": "justify-content: flex-start"
+      },
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "sb_drawer",
+      "type": "/Shared/ClaudeDrawer",
+      "label": "The Claude drawer",
+      "parent": "sb_root",
+      "x": 100,
+      "y": 1240
+    },
+    {
+      "id": "sb_claude_do",
+      "type": "JavaScriptFunction",
+      "label": "Open or close the drawer",
+      "x": 410,
+      "y": 1480,
+      "parameters": {
+        "functionScript": "Noodl.Variables.claudeDrawer = !Noodl.Variables.claudeDrawer;"
+      }
+    },
+    {
+      "id": "sb_keys",
+      "type": "JavaScriptFunction",
+      "label": "⌘J opens the drawer",
+      "x": 410,
+      "y": 1600,
+      "parameters": {
+        "functionScript": "if (!window.__sparkCmdJ) {\n  window.__sparkCmdJ = true;\n  window.addEventListener('keydown', (e) => {\n    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'j') { e.preventDefault(); Noodl.Variables.claudeDrawer = !Noodl.Variables.claudeDrawer; }\n    else if (e.key === 'Escape' && Noodl.Variables.claudeDrawer) Noodl.Variables.claudeDrawer = false;\n  });\n}"
+      },
+      "metadata": {
+        "comment": "Runs at load (nothing wired to run); installed once for the window, as every page has a sidebar."
+      }
+    }
+  ],
+  "visualRoots": [
+    "sb_root"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "1d129fbb-6597-5315-8f12-e163d1b8d50f",
+  "name": "NewCall",
+  "path": "/Meetings/NewCall",
+  "type": "visual",
+  "created": "2026-11-20T19:56:53.636Z",
+  "modified": "2026-12-10T20:04:54.030Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Call someone, on the Meetings page: the call's name and project, and Start a call, which opens the call in its own window and copies the link to send. Says when calls are not set up yet (Settings, Calls). A call recorded there arrives in Meetings by itself."
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "b9d81baa-8d02-5462-867b-448efbe90519",
+  "name": "StatTile",
+  "path": "/Project/StatTile",
+  "type": "visual",
+  "created": "2026-10-24T07:38:58.080Z",
+  "modified": "2026-10-24T07:38:58.080Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One of the project's numbers."
+}

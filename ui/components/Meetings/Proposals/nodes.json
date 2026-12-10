@@ -1,0 +1,351 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "e16810a2-059d-5f61-8a24-fdf7d244a7ce",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pp_box",
+      "type": "Group",
+      "label": "Proposals",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "mounted": false
+      },
+      "children": [
+        "pp_head",
+        "pp_list",
+        "pp_problem"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "pp_head",
+      "type": "Group",
+      "label": "Title, counts and Make",
+      "parent": "pp_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "flex-end",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-3)"
+      },
+      "children": [
+        "pp_words",
+        "pp_make_box"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "pp_words",
+      "type": "Group",
+      "label": "Title and counts",
+      "parent": "pp_head",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 560,
+          "unit": "px"
+        },
+        "maxWidth": {
+          "value": 100,
+          "unit": "%"
+        },
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)"
+      },
+      "children": [
+        "pp_title",
+        "pp_note",
+        "pp_counts"
+      ],
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "pp_title",
+      "type": "Text",
+      "label": "Proposed",
+      "parent": "pp_words",
+      "parameters": {
+        "as": "h2",
+        "text": "What the model proposes",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 220,
+      "y": 400
+    },
+    {
+      "id": "pp_note",
+      "type": "Text",
+      "label": "What a proposal is",
+      "parent": "pp_words",
+      "parameters": {
+        "text": "A model on this Mac read the transcript: a reading, not a record. Only what you validate counts as said; a decision the two sides did not both agree to is proposed as a question.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "pp_counts",
+      "type": "Text",
+      "label": "How many are left",
+      "parent": "pp_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "pp_make_box",
+      "type": "Group",
+      "label": "Make proposals",
+      "parent": "pp_head",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "column",
+        "alignItems": "flex-end",
+        "rowGap": "var(--space-1)"
+      },
+      "children": [
+        "pp_make",
+        "pp_make_note"
+      ],
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "pp_make",
+      "type": "net.noodl.controls.button",
+      "label": "Make proposals",
+      "parent": "pp_make_box",
+      "parameters": {
+        "label": "Make proposals",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14
+      },
+      "x": 220,
+      "y": 880
+    },
+    {
+      "id": "pp_make_note",
+      "type": "Text",
+      "label": "What making them needs",
+      "parent": "pp_make_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)",
+        "textAlignX": "right",
+        "sizeMode": "contentHeight",
+        "maxWidth": {
+          "value": 100,
+          "unit": "%"
+        },
+        "width": {
+          "value": 320,
+          "unit": "px"
+        }
+      },
+      "x": 220,
+      "y": 1000
+    },
+    {
+      "id": "pp_list",
+      "type": "Group",
+      "label": "The items",
+      "parent": "pp_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column"
+      },
+      "children": [
+        "pp_rows"
+      ],
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "pp_rows",
+      "type": "For Each",
+      "label": "A row per item",
+      "parent": "pp_list",
+      "parameters": {
+        "template": "/Meetings/ProposalRow"
+      },
+      "x": 160,
+      "y": 1240
+    },
+    {
+      "id": "pp_go",
+      "type": "JavaScriptFunction",
+      "label": "Ask the local model",
+      "parameters": {
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-slug": false,
+        "functionScript": "const res = await fetch(Inputs.engine + '/meetings/' + encodeURIComponent(Inputs.slug) + '/propose?token=' + Inputs.token, { method: 'POST' });\nOutputs.problem = res.ok ? '' : 'Not started: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.started();"
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-started",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "started",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1360
+    },
+    {
+      "id": "pp_problem",
+      "type": "Text",
+      "label": "Why it did not start",
+      "parent": "pp_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--destructive)"
+      },
+      "x": 100,
+      "y": 1360
+    },
+    {
+      "id": "pp_in",
+      "type": "Component Inputs",
+      "label": "The items",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "items",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "counts",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "canPropose",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "proposeLabel",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "proposeNote",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 470,
+      "y": 40
+    },
+    {
+      "id": "pp_out",
+      "type": "Component Outputs",
+      "label": "Changed",
+      "ports": [
+        {
+          "name": "changed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 1240
+    }
+  ],
+  "visualRoots": [
+    "pp_box"
+  ]
+}

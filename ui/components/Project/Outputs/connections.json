@@ -1,0 +1,145 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "f523afa2-7a9c-585f-802d-3b9e78f9e916",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "po_in",
+      "fromProperty": "shown",
+      "toId": "po_outputs",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "files",
+      "toId": "po_files",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "hasExported",
+      "toId": "po_exported_line",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "exportedLine",
+      "toId": "po_exported_line",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "po_files",
+      "fromProperty": "itemActionItemId",
+      "toId": "po_open",
+      "toProperty": "in-file"
+    },
+    {
+      "fromId": "po_files",
+      "fromProperty": "itemOutputSignal-open",
+      "toId": "po_open",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "files",
+      "toId": "po_open",
+      "toProperty": "in-files"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "slug",
+      "toId": "po_open",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "engine",
+      "toId": "po_open",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "token",
+      "toId": "po_open",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "po_open",
+      "fromProperty": "out-opened",
+      "toId": "po_previewing",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "po_preview",
+      "fromProperty": "close",
+      "toId": "po_previewing",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "po_previewing",
+      "fromProperty": "state",
+      "toId": "po_preview",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "po_open",
+      "fromProperty": "out-title",
+      "toId": "po_preview",
+      "toProperty": "title"
+    },
+    {
+      "fromId": "po_open",
+      "fromProperty": "out-video",
+      "toId": "po_preview",
+      "toProperty": "video"
+    },
+    {
+      "fromId": "po_open",
+      "fromProperty": "out-image",
+      "toId": "po_preview",
+      "toProperty": "image"
+    },
+    {
+      "fromId": "po_open",
+      "fromProperty": "out-isVideo",
+      "toId": "po_preview",
+      "toProperty": "isVideo"
+    },
+    {
+      "fromId": "po_open",
+      "fromProperty": "out-isImage",
+      "toId": "po_preview",
+      "toProperty": "isImage"
+    },
+    {
+      "fromId": "po_compose_btn",
+      "fromProperty": "onClick",
+      "toId": "po_composing",
+      "toProperty": "flip"
+    },
+    {
+      "fromId": "po_composing",
+      "fromProperty": "state",
+      "toId": "po_composer",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "slug",
+      "toId": "po_composer",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "engine",
+      "toId": "po_composer",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "po_in",
+      "fromProperty": "token",
+      "toId": "po_composer",
+      "toProperty": "token"
+    }
+  ]
+}

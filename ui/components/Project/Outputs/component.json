@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "f523afa2-7a9c-585f-802d-3b9e78f9e916",
+  "name": "Outputs",
+  "path": "/Project/Outputs",
+  "type": "visual",
+  "created": "2026-10-25T21:32:18.429Z",
+  "modified": "2026-10-26T13:43:59.530Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Project page's outputs view: what Claude made and the files it was made from, where and when it was exported; a Short, a cover, the final or the teaser opened here with Play or Look."
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "9c86ebe7-c8c3-5c2c-8369-a359a12d8532",
+  "name": "Preview",
+  "path": "/Project/Preview",
+  "type": "visual",
+  "created": "2026-10-26T10:20:17.107Z",
+  "modified": "2026-10-26T10:20:42.387Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "An output opened on the Project page: a Short, the final, the teaser or the end screen played, or a cover shown, fitted to a frame of its own whatever its shape, with Close."
+}

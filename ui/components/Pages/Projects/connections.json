@@ -1,0 +1,211 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "9897e29c-3317-57b6-8884-84fce959d8e7",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "engine_url",
+      "fromProperty": "value",
+      "toId": "projects_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "engine_token",
+      "fromProperty": "value",
+      "toId": "projects_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "engine_url",
+      "fromProperty": "value",
+      "toId": "jobs_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "engine_token",
+      "fromProperty": "value",
+      "toId": "jobs_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "engine_url",
+      "fromProperty": "value",
+      "toId": "status_url",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "engine_token",
+      "fromProperty": "value",
+      "toId": "status_url",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "projects_url",
+      "fromProperty": "formatted",
+      "toId": "get_projects",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "jobs_url",
+      "fromProperty": "formatted",
+      "toId": "get_jobs",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "status_url",
+      "fromProperty": "formatted",
+      "toId": "get_status",
+      "toProperty": "url"
+    },
+    {
+      "fromId": "screen",
+      "fromProperty": "didMount",
+      "toId": "every_2s",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "screen",
+      "fromProperty": "didMount",
+      "toId": "get_projects",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "screen",
+      "fromProperty": "didMount",
+      "toId": "get_jobs",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "screen",
+      "fromProperty": "didMount",
+      "toId": "get_status",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "screen",
+      "fromProperty": "willUnmount",
+      "toId": "every_2s",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "every_2s",
+      "fromProperty": "tick",
+      "toId": "get_projects",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "every_2s",
+      "fromProperty": "tick",
+      "toId": "get_jobs",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "every_2s",
+      "fromProperty": "tick",
+      "toId": "get_status",
+      "toProperty": "fetch"
+    },
+    {
+      "fromId": "get_projects",
+      "fromProperty": "failure",
+      "toId": "down",
+      "toProperty": "on"
+    },
+    {
+      "fromId": "get_projects",
+      "fromProperty": "done",
+      "toId": "down",
+      "toProperty": "off"
+    },
+    {
+      "fromId": "get_projects",
+      "fromProperty": "response",
+      "toId": "cards",
+      "toProperty": "in-projects"
+    },
+    {
+      "fromId": "get_jobs",
+      "fromProperty": "response",
+      "toId": "cards",
+      "toProperty": "in-jobs"
+    },
+    {
+      "fromId": "get_status",
+      "fromProperty": "response",
+      "toId": "cards",
+      "toProperty": "in-status"
+    },
+    {
+      "fromId": "engine_url",
+      "fromProperty": "value",
+      "toId": "cards",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "engine_token",
+      "fromProperty": "value",
+      "toId": "cards",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "cards",
+      "fromProperty": "out-cards",
+      "toId": "cards_repeater",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "cards",
+      "fromProperty": "out-claudeText",
+      "toId": "claude_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "cards",
+      "fromProperty": "out-claudeColor",
+      "toId": "claude_dot",
+      "toProperty": "fillColor"
+    },
+    {
+      "fromId": "drop",
+      "fromProperty": "droppedFile",
+      "toId": "import",
+      "toProperty": "in-file"
+    },
+    {
+      "fromId": "drop",
+      "fromProperty": "filesDropped",
+      "toId": "import",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "engine_url",
+      "fromProperty": "value",
+      "toId": "import",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "engine_token",
+      "fromProperty": "value",
+      "toId": "import",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "import",
+      "fromProperty": "out-message",
+      "toId": "drop_message",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "down",
+      "fromProperty": "state",
+      "toId": "offline",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "cards",
+      "fromProperty": "out-isEmpty",
+      "toId": "empty",
+      "toProperty": "mounted"
+    }
+  ]
+}

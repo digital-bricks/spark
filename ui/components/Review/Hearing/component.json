@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "40fcc370-851a-54f0-878e-c9bd77462f30",
+  "name": "Hearing",
+  "path": "/Review/Hearing",
+  "type": "visual",
+  "created": "2026-10-25T21:34:41.768Z",
+  "modified": "2026-10-25T21:34:41.768Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The red line over the review's player while a cut stretch plays from the recording: what it is and why, and Back to the draft."
+}

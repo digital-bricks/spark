@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "4ad5c318-47ec-50c3-8d8d-6caac9809bb1",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "id_drop",
+      "fromProperty": "droppedFile",
+      "toId": "id_go",
+      "toProperty": "in-file"
+    },
+    {
+      "fromId": "id_drop",
+      "fromProperty": "filesDropped",
+      "toId": "id_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "id_in",
+      "fromProperty": "engine",
+      "toId": "id_go",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "id_in",
+      "fromProperty": "token",
+      "toId": "id_go",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "id_in",
+      "fromProperty": "language",
+      "toId": "id_go",
+      "toProperty": "in-language"
+    },
+    {
+      "fromId": "id_go",
+      "fromProperty": "out-message",
+      "toId": "id_message",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "id_go",
+      "fromProperty": "out-imported",
+      "toId": "id_out",
+      "toProperty": "imported"
+    },
+    {
+      "fromId": "id_go",
+      "fromProperty": "out-slug",
+      "toId": "id_out",
+      "toProperty": "slug"
+    }
+  ]
+}

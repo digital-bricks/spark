@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "28279451-13b9-56f9-8c7c-e25680320db2",
+  "name": "SessionRow",
+  "path": "/Meet/SessionRow",
+  "type": "visual",
+  "created": "2026-12-08T21:15:35.485Z",
+  "modified": "2026-12-08T21:16:08.332Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One session in Meet's list: a call, a lesson or a webinar, upcoming, live or past, with its next action (Start, Copy the link, Share the replay)."
+}

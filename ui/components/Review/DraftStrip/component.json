@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "95a47463-40f8-5b4c-8b94-314ed7e6691d",
+  "name": "DraftStrip",
+  "path": "/Review/DraftStrip",
+  "type": "visual",
+  "created": "2026-10-25T21:34:41.701Z",
+  "modified": "2026-10-25T21:34:41.701Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The strip over the review's player when it is not playing the cut as it stands: no draft yet, or one made before the latest changes, with a button to make it."
+}

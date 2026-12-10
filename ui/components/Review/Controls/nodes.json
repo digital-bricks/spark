@@ -1,0 +1,401 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "3a0e2c95-a763-5989-815d-5edc912cb7d5",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ct_root",
+      "type": "Group",
+      "label": "Controls and what was copied",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)"
+      },
+      "metadata": {
+        "comment": "The section's own gap between the two, as when they sat in it."
+      },
+      "children": [
+        "ct_controls",
+        "ct_copied"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ct_controls",
+      "type": "Group",
+      "label": "Controls",
+      "parent": "ct_root",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-3-5)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "ct_play",
+        "ct_clock",
+        "ct_copy",
+        "ct_cut"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "ct_play",
+      "type": "net.noodl.controls.button",
+      "label": "Play or pause",
+      "parent": "ct_controls",
+      "parameters": {
+        "label": "Play",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "minWidth": {
+          "value": 72,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--foreground)",
+        "color": "var(--background)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-full)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "ct_clock",
+      "type": "Text",
+      "label": "Now and the length",
+      "parent": "ct_controls",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 14,
+        "sizeMode": "contentSize",
+        "marginRight": "var(--space-6)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "ct_copy",
+      "type": "net.noodl.controls.button",
+      "label": "Copy this moment for Claude",
+      "parent": "ct_controls",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3-5)",
+        "paddingRight": "var(--space-3-5)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "label": "Copy this moment for Claude",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-copy",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 8,
+        "iconColor": "var(--foreground)"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "ct_copied",
+      "type": "Text",
+      "label": "What was copied",
+      "parent": "ct_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "ct_play_label",
+      "type": "Boolean To String",
+      "label": "Play or Pause",
+      "parameters": {
+        "trueString": "Pause",
+        "falseString": "Play"
+      },
+      "x": 410,
+      "y": 280
+    },
+    {
+      "id": "ct_copy_line",
+      "type": "JavaScriptFunction",
+      "label": "Copy this moment",
+      "parameters": {
+        "functionScript": "await navigator.clipboard.writeText(Inputs.moment);\nOutputs.copied = 'Copied “' + Inputs.moment + '”. Paste it in your Claude chat with what to change.';",
+        "runOnChange-in-moment": false
+      },
+      "ports": [
+        {
+          "name": "in-moment",
+          "plug": "input",
+          "type": "*",
+          "displayName": "moment",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-copied",
+          "plug": "output",
+          "type": "*",
+          "displayName": "copied",
+          "group": "Outputs"
+        }
+      ],
+      "x": 410,
+      "y": 640
+    },
+    {
+      "id": "ct_in",
+      "type": "Component Inputs",
+      "label": "The player's state",
+      "ports": [
+        {
+          "name": "playing",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "clock",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "moment",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "plug": "output",
+          "type": "*"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 520
+    },
+    {
+      "id": "ct_out",
+      "type": "Component Outputs",
+      "label": "Play or pause",
+      "ports": [
+        {
+          "name": "toggle",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 400
+    },
+    {
+      "id": "ct_cut",
+      "type": "net.noodl.controls.button",
+      "label": "Cut this line, or bring it back",
+      "x": 160,
+      "y": 760,
+      "parent": "ct_controls",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3-5)",
+        "paddingRight": "var(--space-3-5)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "label": "Cut this line",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-scissors",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 8,
+        "iconColor": "var(--foreground)",
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "The redesign's phase 5 gate: the cut changes from the window, not only through Claude. It acts on the line the player lights."
+      }
+    },
+    {
+      "id": "ct_now",
+      "type": "Variable2",
+      "label": "The line the player lights",
+      "x": 700,
+      "y": 640,
+      "parameters": {
+        "name": "reviewNow"
+      }
+    },
+    {
+      "id": "ct_cut_plan",
+      "type": "JavaScriptFunction",
+      "label": "What the cut button would do",
+      "x": 700,
+      "y": 760,
+      "parameters": {
+        "functionScript": "const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nconst r3 = (x) => Math.round(x * 1000) / 1000;\nconst m = Inputs.model, id = Inputs.now;\nconst none = () => { Outputs.show = false; Outputs.plan = null; };\nif (!m || !id || !m.spans) return none();\nconst span = m.spans.find((s) => s.id === id);\nif (!span) return none();\nconst pieces = m.placed.slice(m.teaserCount);\nconst EDGE = 0.1;\nif (span.cut) {\n  const t = (m.targets && m.targets[id]) || span;\n  let a = t.start, b = t.end;\n  pieces.forEach((p) => { if (p.start <= a && p.end > a) a = p.end; if (p.start < b && p.end >= b) b = p.start; });\n  if (!(b - a > EDGE)) return none();\n  const before = pieces.filter((p) => p.start < a).sort((x, y) => y.start - x.start)[0];\n  Outputs.plan = { ops: [{ op: 'insert', start: r3(a), end: r3(b), source: before ? before.source : 'screen' }],\n    done: 'Brought back ' + mmss(a) + '–' + mmss(b) + ' of the recording. Make a draft to hear it in the video.' };\n  Outputs.label = 'Bring it back';\n} else {\n  const a = span.start, b = span.end;\n  const ops = [];\n  const why = 'cut in the review';\n  for (let i = pieces.length - 1; i >= 0; i--) {\n    const p = pieces[i];\n    if (p.end <= a || p.start >= b) continue;\n    const fromStart = a - p.start <= EDGE, toEnd = p.end - b <= EDGE;\n    if (fromStart && toEnd) ops.push({ op: 'drop', piece: i, why });\n    else if (fromStart) ops.push({ op: 'trim', piece: i, start: r3(b), why });\n    else if (toEnd) ops.push({ op: 'trim', piece: i, end: r3(a), why });\n    else { ops.push({ op: 'split', piece: i, at: r3(a) }); ops.push({ op: 'trim', piece: i + 1, start: r3(b), why }); }\n  }\n  if (!ops.length) return none();\n  Outputs.plan = { ops, done: 'Cut ' + mmss(a) + '–' + mmss(b) + ' of the recording. The draft still has it: make a draft to watch the video without it.' };\n  Outputs.label = 'Cut this line';\n}\nOutputs.show = true;"
+      },
+      "ports": [
+        {
+          "name": "in-model",
+          "plug": "input",
+          "type": "*",
+          "displayName": "model",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-now",
+          "plug": "input",
+          "type": "*",
+          "displayName": "now",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-plan",
+          "plug": "output",
+          "type": "*",
+          "displayName": "plan",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-label",
+          "plug": "output",
+          "type": "*",
+          "displayName": "label",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-show",
+          "plug": "output",
+          "type": "*",
+          "displayName": "show",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "The lit line's stretch of the recording, as the cut list's own operations: pieces it covers dropped, pieces it overlaps trimmed, a piece it sits inside split around it, in descending order so the piece numbers hold. A struck line or stretch is inserted back, minus whatever a piece already plays."
+      }
+    },
+    {
+      "id": "ct_cut_do",
+      "type": "JavaScriptFunction",
+      "label": "Change the cut",
+      "x": 700,
+      "y": 880,
+      "parameters": {
+        "functionScript": "const p = Inputs.plan;\nif (!p) return;\nOutputs.said = 'Changing the cut…';\ntry {\n  const r = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/cut?token=' + Inputs.token, {\n    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ops: p.ops })\n  });\n  const j = await r.json().catch(() => ({}));\n  Outputs.said = r.ok ? p.done : 'Not changed: ' + String(j.error || 'the engine said ' + r.status).replace(/^operation \\d+ \\(\\w+\\): /, '');\n} catch (e) {\n  Outputs.said = 'Not changed: Spark\\'s engine did not answer.';\n}",
+        "runOnChange-in-plan": false,
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "ports": [
+        {
+          "name": "in-plan",
+          "plug": "input",
+          "type": "*",
+          "displayName": "plan",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "POST /projects/<slug>/cut {ops}, as Claude's update_cut_list; the review's feed re-reads the cut within seconds."
+      }
+    }
+  ],
+  "visualRoots": [
+    "ct_root"
+  ]
+}

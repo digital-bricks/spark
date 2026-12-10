@@ -1,0 +1,97 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "c58d6c98-e44d-5638-8763-d64a37ba91ff",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "dl_in",
+      "fromProperty": "t",
+      "toId": "dl_time",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dl_in",
+      "fromProperty": "heard",
+      "toId": "dl_heard",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dl_in",
+      "fromProperty": "dub",
+      "toId": "dl_dub",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "dl_in",
+      "fromProperty": "count",
+      "toId": "dl_count",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dl_in",
+      "fromProperty": "countInk",
+      "toId": "dl_count",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "dl_in",
+      "fromProperty": "state",
+      "toId": "dl_state",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dl_in",
+      "fromProperty": "editable",
+      "toId": "dl_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "dl_in",
+      "fromProperty": "dub",
+      "toId": "dl_save",
+      "toProperty": "in-dub"
+    },
+    {
+      "fromId": "dl_in",
+      "fromProperty": "url",
+      "toId": "dl_save",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "dl_in",
+      "fromProperty": "lineId",
+      "toId": "dl_save",
+      "toProperty": "in-lineId"
+    },
+    {
+      "fromId": "dl_dub",
+      "fromProperty": "onTextChanged",
+      "toId": "dl_save",
+      "toProperty": "in-typed"
+    },
+    {
+      "fromId": "dl_dub",
+      "fromProperty": "onBlur",
+      "toId": "dl_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "dl_save",
+      "fromProperty": "out-saved",
+      "toId": "dl_out",
+      "toProperty": "saved"
+    },
+    {
+      "fromId": "dl_save",
+      "fromProperty": "out-problem",
+      "toId": "dl_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dl_save",
+      "fromProperty": "out-hasProblem",
+      "toId": "dl_problem",
+      "toProperty": "mounted"
+    }
+  ]
+}

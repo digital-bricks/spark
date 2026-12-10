@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "b5e2e756-3fb3-5774-85c6-e11b8ecaf283",
+  "name": "Settings",
+  "path": "/Pages/Settings",
+  "type": "page",
+  "created": "2026-10-26T10:14:39.749Z",
+  "modified": "2026-12-10T19:39:52.709Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Settings (the redesign's phase 2): Account, Studios, Transcription and Recordings always; Meet's and Make's settings only while that studio is on."
+}

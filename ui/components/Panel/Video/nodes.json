@@ -1,0 +1,378 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "60f433bb-066e-59d8-8a6e-3ce9b027c37c",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pv2_root",
+      "type": "Group",
+      "label": "A video",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "pv2_head",
+        "pv2_said",
+        "pv2_frame",
+        "pv2_note"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "pv2_head",
+      "type": "Group",
+      "label": "What it is, and the way to change it",
+      "x": 100,
+      "y": 160,
+      "parent": "pv2_root",
+      "children": [
+        "pv2_titles",
+        "pv2_open_btn"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "justifyContent": "space-between",
+        "alignItems": "center",
+        "rowGap": "var(--space-2)",
+        "columnGap": "var(--space-3)"
+      }
+    },
+    {
+      "id": "pv2_titles",
+      "type": "Group",
+      "label": "Title and file",
+      "x": 160,
+      "y": 280,
+      "parent": "pv2_head",
+      "children": [
+        "pv2_title",
+        "pv2_status"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)"
+      }
+    },
+    {
+      "id": "pv2_title",
+      "type": "Text",
+      "label": "What it is",
+      "x": 220,
+      "y": 400,
+      "parent": "pv2_titles",
+      "parameters": {
+        "text": "",
+        "sizeMode": "contentSize",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "pv2_status",
+      "type": "Text",
+      "label": "Its file",
+      "x": 220,
+      "y": 520,
+      "parent": "pv2_titles",
+      "parameters": {
+        "text": "",
+        "sizeMode": "contentSize",
+        "fontSize": 13,
+        "fontFamily": "var(--font-mono)",
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "pv2_open_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Open in Spark",
+      "x": 160,
+      "y": 640,
+      "parent": "pv2_head",
+      "parameters": {
+        "label": "Open in Spark",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "transparent",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      }
+    },
+    {
+      "id": "pv2_said",
+      "type": "Text",
+      "label": "What the engine said",
+      "x": 100,
+      "y": 760,
+      "parent": "pv2_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--flag-foreground)"
+      }
+    },
+    {
+      "id": "pv2_frame",
+      "type": "Group",
+      "label": "The player",
+      "x": 100,
+      "y": 880,
+      "parent": "pv2_root",
+      "children": [
+        "pv2_video"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 380,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--muted)",
+        "borderRadius": "var(--radius-md)",
+        "clip": true
+      },
+      "metadata": {
+        "comment": "16:9 at the panel's width."
+      }
+    },
+    {
+      "id": "pv2_video",
+      "type": "Video",
+      "label": "The video",
+      "x": 160,
+      "y": 1000,
+      "parent": "pv2_frame",
+      "parameters": {
+        "mounted": false,
+        "position": "absolute",
+        "controls": true,
+        "objectFit": "contain",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        },
+        "dataAttributes": "data-testid",
+        "data-testid": "panel-video"
+      }
+    },
+    {
+      "id": "pv2_note",
+      "type": "Text",
+      "label": "What to do next",
+      "x": 100,
+      "y": 1120,
+      "parent": "pv2_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "pv2_in",
+      "type": "Component Inputs",
+      "label": "The video",
+      "x": 480,
+      "y": 40,
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "file",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "pv2_read",
+      "type": "JavaScriptFunction",
+      "label": "The video to play",
+      "x": 480,
+      "y": 160,
+      "parameters": {
+        "functionScript": "// The file asked for, if the project has it: what it is, and where it plays from.\nif (!Inputs.shown || !Inputs.engine || !Inputs.slug) return;\nconst base = Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug);\nOutputs.inChat = Boolean(window.sparkHost);\nlet p;\ntry {\n  const res = await fetch(base + '?token=' + Inputs.token);\n  p = await res.json();\n  if (!res.ok) throw new Error(p.error);\n} catch (e) {\n  Outputs.said = 'Spark did not answer (' + e.message + '): is it open?';\n  return;\n}\nconst file = Inputs.file || 'draft.mp4';\nconst final = Inputs.slug + '.mp4';\nconst names = { 'draft.mp4': 'The draft', 'teaser.mp4': 'The teaser', 'end-screen.mp4': 'The end screen' };\nconst isDraft = file.startsWith('draft');\nOutputs.title = file === final ? 'The final video' : names[file] || (isDraft ? 'A draft' : file);\nOutputs.status = file;\nOutputs.has = p.files.includes(file);\nOutputs.video = Outputs.has ? base + '/files/' + encodeURIComponent(file) + '?token=' + Inputs.token + '&at=' + Date.now() : '';\nOutputs.said = Outputs.has ? '' : 'There is no ' + file + ' in this project yet.';\nconst current = p.summary && p.summary.draft ? p.summary.draft.current : true;\nOutputs.note = isDraft\n  ? (current ? 'The recording\\'s time is burned in, so you can name a moment to Claude. ' : 'This draft is older than the cut: ask Claude for a new one. ')\n    + 'In Spark the review shows what was cut and why, and plays any of it.'\n  : 'In Spark it is in the project\\'s Outputs.';"
+      },
+      "ports": [
+        {
+          "name": "in-shown",
+          "displayName": "shown",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-file",
+          "displayName": "file",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-inChat",
+          "displayName": "inChat",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-title",
+          "displayName": "title",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-status",
+          "displayName": "status",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-has",
+          "displayName": "has",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-video",
+          "displayName": "video",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-note",
+          "displayName": "note",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "pv2_open",
+      "type": "JavaScriptFunction",
+      "label": "Open it in Spark",
+      "x": 480,
+      "y": 280,
+      "parameters": {
+        "functionScript": "// A draft opens on the review, anything else on the project.\nif (!window.sparkHost || !Inputs.slug) return;\nwindow.sparkHost.open(Inputs.slug, String(Inputs.file || 'draft.mp4').startsWith('draft') ? 'review' : 'project');",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-file": false
+      },
+      "ports": [
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-file",
+          "displayName": "file",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        }
+      ]
+    },
+    {
+      "id": "pv2_tall",
+      "type": "Expression",
+      "label": "The player at 16:9",
+      "x": 480,
+      "y": 400,
+      "parameters": {
+        "expression": "wide * 9 / 16"
+      }
+    }
+  ],
+  "visualRoots": [
+    "pv2_root"
+  ]
+}

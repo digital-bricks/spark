@@ -1,0 +1,189 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "c8268e3a-490f-581e-8d4f-db78d4d98b64",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "vv_box",
+      "type": "Group",
+      "label": "Voices",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)"
+      },
+      "children": [
+        "vv_head",
+        "vv_none",
+        "vv_grid"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "vv_head",
+      "type": "Group",
+      "label": "Title and what to do",
+      "parent": "vv_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)"
+      },
+      "children": [
+        "vv_title",
+        "vv_note",
+        "vv_how"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "vv_title",
+      "type": "Text",
+      "label": "Who was this?",
+      "parent": "vv_head",
+      "parameters": {
+        "as": "h2",
+        "text": "Who was this?",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "vv_note",
+      "type": "Text",
+      "label": "What to do",
+      "parent": "vv_head",
+      "parameters": {
+        "text": "Play each voice and give it a name: the proposals use them, so name them first. Two cards that are one person: pick the other and Merge. A card that is two people: Two people. A turn said by someone else is moved on the Transcript tab.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "maxWidth": {
+          "value": 680,
+          "unit": "px"
+        }
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "vv_how",
+      "type": "Text",
+      "label": "How they were told apart",
+      "parent": "vv_head",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "fontFamily": "var(--font-mono)",
+        "color": "var(--faint-foreground)"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "vv_none",
+      "type": "Text",
+      "label": "No voices yet",
+      "parent": "vv_box",
+      "parameters": {
+        "text": "The voices are told apart once the meeting is transcribed.",
+        "fontSize": 14,
+        "color": "var(--muted-foreground)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "vv_grid",
+      "type": "net.noodl.visual.columns",
+      "label": "Cards",
+      "parent": "vv_box",
+      "parameters": {
+        "sizing": "autoFit",
+        "minWidth": {
+          "value": 300,
+          "unit": "px"
+        },
+        "marginX": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "children": [
+        "vv_cards"
+      ],
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "vv_cards",
+      "type": "For Each",
+      "label": "A card per voice",
+      "parent": "vv_grid",
+      "parameters": {
+        "template": "/Meetings/VoiceCard"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "vv_in",
+      "type": "Component Inputs",
+      "label": "The voices",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "voices",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "how",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "noVoices",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 410,
+      "y": 40
+    },
+    {
+      "id": "vv_out",
+      "type": "Component Outputs",
+      "label": "Changed",
+      "ports": [
+        {
+          "name": "changed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 880
+    }
+  ],
+  "visualRoots": [
+    "vv_box"
+  ]
+}

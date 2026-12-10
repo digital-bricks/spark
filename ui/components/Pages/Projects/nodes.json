@@ -1,0 +1,603 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "9897e29c-3317-57b6-8884-84fce959d8e7",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "page",
+      "type": "Page",
+      "label": "Projects",
+      "children": [
+        "mk_frame"
+      ],
+      "parameters": {
+        "title": "Make",
+        "urlPath": "projects"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "screen",
+      "type": "Group",
+      "label": "Screen",
+      "parent": "mk_frame",
+      "children": [
+        "main"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "column",
+        "alignItems": "center",
+        "backgroundColor": "var(--background)",
+        "styleCss": "min-width: 0; flex: 1 1 0"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "claude",
+      "type": "Group",
+      "label": "Claude Desktop",
+      "parent": "head",
+      "children": [
+        "claude_dot",
+        "claude_text"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "paddingTop": "var(--space-1-5)",
+        "paddingBottom": "var(--space-1-5)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "borderRadius": "var(--radius-full)",
+        "backgroundColor": "var(--surface)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)"
+      },
+      "metadata": {
+        "comment": "Real, not drawn: the engine notes each call the MCP makes (X-Spark-Client: mcp) and /status says when the last one was."
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "claude_dot",
+      "type": "Circle",
+      "label": "Connected dot",
+      "parent": "claude",
+      "parameters": {
+        "shape": "circle",
+        "size": 8,
+        "fillEnabled": true,
+        "fillColor": "var(--faint-foreground)",
+        "strokeEnabled": false
+      },
+      "x": 280,
+      "y": 640
+    },
+    {
+      "id": "claude_text",
+      "type": "Text",
+      "label": "Claude Desktop state",
+      "parent": "claude",
+      "parameters": {
+        "text": "Claude Desktop",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 280,
+      "y": 760
+    },
+    {
+      "id": "main",
+      "type": "Group",
+      "label": "Main",
+      "parent": "screen",
+      "children": [
+        "head",
+        "drop",
+        "offline",
+        "empty",
+        "grid"
+      ],
+      "parameters": {
+        "as": "main",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "maxWidth": {
+          "value": 1120,
+          "unit": "px"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-7)",
+        "paddingTop": "var(--space-8)",
+        "paddingBottom": "var(--space-12)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "head",
+      "type": "Group",
+      "label": "Title and minutes",
+      "parent": "main",
+      "children": [
+        "title-2",
+        "claude"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "flex-end",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-4)"
+      },
+      "x": 220,
+      "y": 1000
+    },
+    {
+      "id": "title-2",
+      "type": "Text",
+      "label": "Make",
+      "parent": "head",
+      "parameters": {
+        "as": "h1",
+        "text": "Make",
+        "fontSize": 28,
+        "fontWeight": "var(--font-bold)",
+        "letterSpacing": "var(--tracking-tight)",
+        "sizeMode": "contentSize",
+        "fontFamily": "var(--font-serif)"
+      },
+      "x": 280,
+      "y": 1120
+    },
+    {
+      "id": "drop",
+      "type": "Group",
+      "label": "Drop a recording",
+      "parent": "main",
+      "children": [
+        "drop_icon",
+        "drop_title",
+        "drop_sub",
+        "drop_message"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "rowGap": "var(--space-2-5)",
+        "paddingTop": "var(--space-9)",
+        "paddingBottom": "var(--space-9)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "borderStyle": "dashed",
+        "borderWidth": "var(--border-2)",
+        "borderColor": "var(--border-strong)",
+        "borderRadius": "var(--radius-xl)",
+        "backgroundColor": "var(--muted)",
+        "acceptFileDrops": true,
+        "acceptedFileTypes": ".mkv,.mp4,.mov"
+      },
+      "x": 220,
+      "y": 1960
+    },
+    {
+      "id": "drop_icon",
+      "type": "net.noodl.visual.icon",
+      "label": "Upload",
+      "parent": "drop",
+      "parameters": {
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-arrow-up",
+          "codeAsClass": true
+        },
+        "iconSize": 28,
+        "iconColor": "var(--primary)"
+      },
+      "x": 280,
+      "y": 2080
+    },
+    {
+      "id": "drop_title",
+      "type": "Text",
+      "label": "Drop here",
+      "parent": "drop",
+      "parameters": {
+        "text": "Drop an OBS recording here",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)",
+        "textAlignX": "center"
+      },
+      "x": 280,
+      "y": 2200
+    },
+    {
+      "id": "drop_sub",
+      "type": "Text",
+      "label": "What it takes",
+      "parent": "drop",
+      "parameters": {
+        "text": "MKV, MP4 or MOV · screen only, or screen and camera side by side",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "textAlignX": "center"
+      },
+      "x": 280,
+      "y": 2320
+    },
+    {
+      "id": "drop_message",
+      "type": "Text",
+      "label": "What happened to the drop",
+      "parent": "drop",
+      "parameters": {
+        "fontSize": 13,
+        "color": "var(--primary)",
+        "textAlignX": "center",
+        "text": ""
+      },
+      "x": 280,
+      "y": 2440
+    },
+    {
+      "id": "offline",
+      "type": "Text",
+      "label": "Engine not answering",
+      "parent": "main",
+      "parameters": {
+        "text": "Spark's engine isn't answering. Quit Spark and open it again.",
+        "fontSize": 14,
+        "color": "var(--flag-foreground)",
+        "mounted": false
+      },
+      "x": 220,
+      "y": 2560
+    },
+    {
+      "id": "empty",
+      "type": "Text",
+      "label": "No projects yet",
+      "parent": "main",
+      "parameters": {
+        "text": "No projects yet. Drop a recording above, or ask Claude to import one.",
+        "fontSize": 14,
+        "color": "var(--muted-foreground)",
+        "mounted": false
+      },
+      "x": 220,
+      "y": 2680
+    },
+    {
+      "id": "grid",
+      "type": "net.noodl.visual.columns",
+      "label": "Cards",
+      "parent": "main",
+      "children": [
+        "cards_repeater"
+      ],
+      "parameters": {
+        "sizing": "autoFit",
+        "minWidth": {
+          "value": 320,
+          "unit": "px"
+        },
+        "marginX": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "x": 220,
+      "y": 2800
+    },
+    {
+      "id": "cards_repeater",
+      "type": "For Each",
+      "label": "One card per project",
+      "parent": "grid",
+      "parameters": {
+        "template": "/Projects/ProjectCard"
+      },
+      "x": 280,
+      "y": 2920
+    },
+    {
+      "id": "engine_url",
+      "type": "Variable2",
+      "label": "Engine address",
+      "parameters": {
+        "name": "engineUrl"
+      },
+      "x": 650,
+      "y": 3040
+    },
+    {
+      "id": "engine_token",
+      "type": "Variable2",
+      "label": "Engine token",
+      "parameters": {
+        "name": "engineToken"
+      },
+      "x": 650,
+      "y": 3160
+    },
+    {
+      "id": "projects_url",
+      "type": "String Format",
+      "label": "Projects URL",
+      "parameters": {
+        "format": "{url}/projects?token={token}"
+      },
+      "x": 650,
+      "y": 3280
+    },
+    {
+      "id": "jobs_url",
+      "type": "String Format",
+      "label": "Jobs URL",
+      "parameters": {
+        "format": "{url}/jobs?token={token}"
+      },
+      "x": 650,
+      "y": 3400
+    },
+    {
+      "id": "status_url",
+      "type": "String Format",
+      "label": "Status URL",
+      "parameters": {
+        "format": "{url}/status?token={token}"
+      },
+      "x": 650,
+      "y": 3520
+    },
+    {
+      "id": "get_projects",
+      "type": "net.noodl.HTTP",
+      "label": "Read the projects",
+      "x": 650,
+      "y": 160
+    },
+    {
+      "id": "get_jobs",
+      "type": "net.noodl.HTTP",
+      "label": "Read the jobs",
+      "x": 650,
+      "y": 280
+    },
+    {
+      "id": "get_status",
+      "type": "net.noodl.HTTP",
+      "label": "Read the status",
+      "x": 650,
+      "y": 400
+    },
+    {
+      "id": "every_2s",
+      "type": "Repeat",
+      "label": "Every 2 seconds",
+      "parameters": {
+        "interval": 2000
+      },
+      "metadata": {
+        "comment": "A job's progress moves at the speed of a render; faster gains nothing."
+      },
+      "x": 650,
+      "y": 520
+    },
+    {
+      "id": "down",
+      "type": "Switch",
+      "label": "Engine down",
+      "x": 650,
+      "y": 2560
+    },
+    {
+      "id": "cards",
+      "type": "JavaScriptFunction",
+      "label": "Projects into cards",
+      "parameters": {
+        "functionScript": "// The engine's projects and jobs, as the cards draw them.\nconst projects = Inputs.projects || [];\nconst jobs = Inputs.jobs || [];\nconst mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nconst busy = {};\nconst last = {};\nfor (const j of jobs) {\n  if (j.state === 'running' || j.state === 'queued') busy[j.slug] = j;\n  last[j.slug] = j;\n}\nconst looks = {\n  working: ['Working', 'var(--chip-working)', 'var(--chip-working-foreground)'],\n  failed: ['Failed', 'var(--destructive)', 'var(--destructive-foreground)'],\n  final: ['Final ready', 'var(--chip-done)', 'var(--chip-done-foreground)'],\n  cut: ['Cut list ready', 'var(--chip-ready)', 'var(--chip-ready-foreground)'],\n  started: ['Started', 'var(--secondary)', 'var(--muted-foreground)']\n};\nconst stages = {\n  model: 'Getting the transcriber (once)',\n  signals: 'Measuring the sound and the screen',\n  transcribe: 'Transcribing',\n  codewords: 'Applying the code words',\n  edit: 'Writing the cut list',\n  render: 'Rendering',\n  // A dub\n  dub: 'Starting the dub',\n  retime: 'Timing the dub',\n  translate: 'Translating',\n  review: 'Dub script written',\n  splitwaits: 'Timing the dub',\n  speak: 'Voicing the dub',\n  assemble: 'Assembling the dub',\n  mux: 'Putting the dub on the final'\n};\nOutputs.cards = projects.map((p) => {\n  const rec = p.summary.recording;\n  const edit = p.summary.edit;\n  const job = busy[p.slug];\n  // The latest job of this launch failing is said on the card, with the engine's reason: otherwise the card\n  // just goes back to Started and the creator never learns why.\n  const failed = !job && last[p.slug] && last[p.slug].state === 'failed' ? last[p.slug] : null;\n  const state = job ? 'working' : failed ? 'failed' : p.stages.final ? 'final' : p.stages.edit ? 'cut' : 'started';\n  const made = ['draft', 'final'].filter((s) => p.stages[s]);\n  if (p.files.some((f) => f.includes('teaser'))) made.push('teaser');\n  if (p.files.some((f) => /^[a-z]{2}\\.mp4$/.test(f.slice(p.slug.length + 1)) && f.startsWith(p.slug + '.'))) made.push('dub');\n  const flags = edit ? edit.flags.length : 0;\n  return {\n    id: p.slug,\n    slug: p.slug,\n    title: p.slug,\n    chip: looks[state][0],\n    chipColor: looks[state][1],\n    chipText: looks[state][2],\n    meta: rec ? mmss(rec.duration) + (edit ? ' → ' + mmss(edit.result) : '') + ' · ' + (rec.camera ? 'screen + camera' : 'screen only') : 'Not measured yet',\n    detail: failed ? (stages[failed.stage] || 'The job') + ' failed: ' + (failed.error || 'no reason given') : flags ? flags + ' to check · ' + (made.join(' · ') || 'no draft yet') : made.length ? made.join(' · ') : 'Ask Claude to finish it',\n    image: rec ? Inputs.engine + '/projects/' + encodeURIComponent(p.slug) + '/frame?t=' + Math.round(rec.duration * 0.3) + '&width=640&token=' + Inputs.token : '',\n    hasImage: Boolean(rec) && !job,\n    working: Boolean(job),\n    status: job ? (stages[job.stage] || 'Waiting its turn') + (job.progress != null ? ' · ' + Math.round(job.progress * 100) + '%' : '') : '',\n    progress: job && job.progress != null ? Math.round(job.progress * 100) : 0\n  };\n});\nOutputs.isEmpty = Array.isArray(Inputs.projects) && Inputs.projects.length === 0;\nconst seen = Inputs.status && Inputs.status.mcp_last_seen;\nconst ago = seen ? Inputs.status.now - seen : null;\nOutputs.claudeText = ago === null ? 'Claude Desktop: not connected yet' : ago < 600 ? 'Claude Desktop connected' : 'Claude Desktop: last seen ' + Math.round(ago / 60) + ' min ago';\nOutputs.claudeColor = ago !== null && ago < 600 ? 'var(--live)' : 'var(--faint-foreground)';"
+      },
+      "x": 650,
+      "y": 2920,
+      "ports": [
+        {
+          "name": "in-projects",
+          "displayName": "projects",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-jobs",
+          "displayName": "jobs",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-status",
+          "displayName": "status",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-cards",
+          "displayName": "cards",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-minutes",
+          "displayName": "minutes",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-used",
+          "displayName": "used",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-isEmpty",
+          "displayName": "isEmpty",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-claudeText",
+          "displayName": "claudeText",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-claudeColor",
+          "displayName": "claudeColor",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "import",
+      "type": "JavaScriptFunction",
+      "label": "Import the dropped recording",
+      "parameters": {
+        "functionScript": "const file = Inputs.file;\nif (!file) return;\n// The engine needs the file's path. In the Spark app the shell's preload gives it (window.spark.pathForFile:\n// Electron 32 removed File.path); a browser never gives it.\nconst path = (window.spark && window.spark.pathForFile(file)) || file.path;\nif (!path) {\n  Outputs.message = 'Dropping a file works in the Spark app. Here, ask Claude to import the recording, giving it the file\\'s full path.';\n  return;\n}\nconst res = await fetch(Inputs.engine + '/jobs?token=' + Inputs.token, {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ kind: 'yt', args: { video: path, no_render: true } })\n});\nconst answer = await res.json();\nOutputs.message = res.ok ? 'Importing ' + file.name + ': it appears below while it works.' : answer.error;",
+        "runOnChange-in-file": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "metadata": {
+        "comment": "Only the drop runs it: the engine address arriving must never start a transcription, which spends the creator's minutes."
+      },
+      "x": 650,
+      "y": 2440,
+      "ports": [
+        {
+          "name": "in-file",
+          "displayName": "file",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-message",
+          "displayName": "message",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mk_frame",
+      "type": "Group",
+      "label": "Sidebar and the page",
+      "parent": "page",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "row",
+        "alignItems": "stretch",
+        "backgroundColor": "var(--background)"
+      },
+      "children": [
+        "mk_side",
+        "screen"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "mk_side",
+      "type": "/Shared/Sidebar",
+      "label": "Sidebar",
+      "parent": "mk_frame",
+      "parameters": {
+        "place": "make"
+      },
+      "x": 160,
+      "y": 280
+    }
+  ],
+  "visualRoots": [
+    "page"
+  ]
+}

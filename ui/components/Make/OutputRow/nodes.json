@@ -1,0 +1,239 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "909dfd36-5279-513e-82d9-dc5627a9966c",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "mo_in",
+      "type": "Component Inputs",
+      "label": "One output",
+      "ports": [
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "can",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "stale",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "icon",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 400
+    },
+    {
+      "id": "mo_out",
+      "type": "Component Outputs",
+      "label": "Pressed",
+      "ports": [
+        {
+          "name": "pressed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 640
+    },
+    {
+      "id": "mo_root",
+      "type": "Group",
+      "label": "Output",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-lg)"
+      },
+      "children": [
+        "mo_icon",
+        "mo_words",
+        "mo_go"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "mo_icon",
+      "type": "net.noodl.visual.icon",
+      "label": "What it is",
+      "parent": "mo_root",
+      "parameters": {
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-film",
+          "codeAsClass": true
+        },
+        "iconSize": 18,
+        "iconColor": "var(--primary)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "mo_words",
+      "type": "Group",
+      "label": "Name and state",
+      "parent": "mo_root",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-0-5)",
+        "styleCss": "min-width: 0; flex: 1 1 260px"
+      },
+      "children": [
+        "mo_title",
+        "mo_state"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "mo_title",
+      "type": "Text",
+      "label": "Name",
+      "parent": "mo_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "mo_state",
+      "type": "Text",
+      "label": "Where it stands",
+      "parent": "mo_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "mo_go",
+      "type": "net.noodl.controls.button",
+      "label": "Its one action",
+      "parent": "mo_root",
+      "parameters": {
+        "label": "",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "mo_look",
+      "type": "JavaScriptFunction",
+      "label": "Out of date in the flag colour",
+      "parameters": {
+        "functionScript": "Outputs.stateInk = Inputs.stale ? 'var(--flag-foreground)' : 'var(--muted-foreground)';\nOutputs.icon = { class: 'lucide', code: 'icon-' + (Inputs.icon || 'film'), codeAsClass: true };\nOutputs.opacity = Inputs.can === false ? 0.45 : 1;"
+      },
+      "x": 410,
+      "y": 520,
+      "ports": [
+        {
+          "name": "in-stale",
+          "displayName": "stale",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-icon",
+          "displayName": "icon",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-can",
+          "displayName": "can",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-stateInk",
+          "displayName": "stateInk",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-icon",
+          "displayName": "icon",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-opacity",
+          "displayName": "opacity",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "mo_root"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "4b2cfb60-7710-5230-8dfc-21d71e3cc96b",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "hr_in-2",
+      "fromProperty": "title",
+      "toId": "hr_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "hr_in-2",
+      "fromProperty": "detail",
+      "toId": "hr_detail",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "hr_in-2",
+      "fromProperty": "action",
+      "toId": "hr_go",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "hr_in-2",
+      "fromProperty": "hasAction",
+      "toId": "hr_go",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hr_in-2",
+      "fromProperty": "hasProgress",
+      "toId": "hr_track",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hr_in-2",
+      "fromProperty": "progress",
+      "toId": "hr_fill",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "hr_in-2",
+      "fromProperty": "path",
+      "toId": "hr_open",
+      "toProperty": "path"
+    },
+    {
+      "fromId": "hr_go",
+      "fromProperty": "onClick",
+      "toId": "hr_open",
+      "toProperty": "navigate"
+    }
+  ]
+}

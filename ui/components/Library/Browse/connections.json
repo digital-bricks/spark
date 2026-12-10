@@ -1,0 +1,139 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "5c00870f-04e7-5445-8c1d-461352bd8c9f",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "lb_box",
+      "fromProperty": "didMount",
+      "toId": "lb_every",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "lb_box",
+      "fromProperty": "willUnmount",
+      "toId": "lb_every",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "lb_box",
+      "fromProperty": "didMount",
+      "toId": "lb_fresh",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lb_fresh",
+      "fromProperty": "out-go",
+      "toId": "lb_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lb_every",
+      "fromProperty": "tick",
+      "toId": "lb_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lb_tab",
+      "fromProperty": "value",
+      "toId": "lb_read",
+      "toProperty": "in-tab"
+    },
+    {
+      "fromId": "lb_q",
+      "fromProperty": "onTextChanged",
+      "toId": "lb_read",
+      "toProperty": "in-q"
+    },
+    {
+      "fromId": "lb_stamp",
+      "fromProperty": "value",
+      "toId": "lb_read",
+      "toProperty": "in-stamp"
+    },
+    {
+      "fromId": "lb_read",
+      "fromProperty": "out-items",
+      "toId": "lb_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "lb_read",
+      "fromProperty": "out-isEmpty",
+      "toId": "lb_empty",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "lb_read",
+      "fromProperty": "out-empty",
+      "toId": "lb_empty",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "lb_new_btn",
+      "fromProperty": "onClick",
+      "toId": "lb_toggle",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lb_n_cancel",
+      "fromProperty": "onClick",
+      "toId": "lb_toggle",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lb_toggle",
+      "fromProperty": "out-open",
+      "toId": "lb_note_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "lb_toggle",
+      "fromProperty": "out-said",
+      "toId": "lb_n_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "lb_n_title",
+      "fromProperty": "onTextChanged",
+      "toId": "lb_n_do",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "lb_n_text",
+      "fromProperty": "onTextChanged",
+      "toId": "lb_n_do",
+      "toProperty": "in-text"
+    },
+    {
+      "fromId": "lb_n_save",
+      "fromProperty": "onClick",
+      "toId": "lb_n_do",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lb_n_do",
+      "fromProperty": "out-open",
+      "toId": "lb_note_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "lb_n_do",
+      "fromProperty": "out-said",
+      "toId": "lb_n_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "lb_n_do",
+      "fromProperty": "out-saved",
+      "toId": "lb_n_title",
+      "toProperty": "clear"
+    },
+    {
+      "fromId": "lb_n_do",
+      "fromProperty": "out-saved",
+      "toId": "lb_n_text",
+      "toProperty": "clear"
+    }
+  ]
+}

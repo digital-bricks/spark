@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "92345bb4-6f9d-58e7-8337-84761615e913",
+  "name": "Run",
+  "path": "/Cover/Run",
+  "type": "visual",
+  "created": "2026-10-26T12:45:23.350Z",
+  "modified": "2026-10-26T12:45:23.350Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "A stretch of one of a cover's lines in one colour: the words between two stars are a run of their own, lit yellow. Drawn by Cover/Line's repeater."
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "426e7507-1200-59e0-8c94-69c008c8e8d8",
+  "name": "EngineFeed",
+  "path": "/Shared/EngineFeed",
+  "type": "logic",
+  "created": "2026-10-25T21:31:05.429Z",
+  "modified": "2026-10-25T21:35:17.869Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One project read from the engine on a timer: the project, its transcript and its cut list, and the engine's address and token for anything else the page asks it."
+}

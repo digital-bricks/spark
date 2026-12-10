@@ -1,0 +1,181 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "c7b03c61-1079-55dc-8c26-120aaea47bab",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pd_in",
+      "fromProperty": "shown",
+      "toId": "pd_root",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pd_in",
+      "fromProperty": "shown",
+      "toId": "pd_read",
+      "toProperty": "in-shown"
+    },
+    {
+      "fromId": "pd_in",
+      "fromProperty": "slug",
+      "toId": "pd_read",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "pd_in",
+      "fromProperty": "engine",
+      "toId": "pd_read",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "pd_in",
+      "fromProperty": "token",
+      "toId": "pd_read",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "pd_read",
+      "fromProperty": "out-loaded",
+      "toId": "pd_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pd_read",
+      "fromProperty": "out-said",
+      "toId": "pd_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pd_read",
+      "fromProperty": "out-inChat",
+      "toId": "pd_open_btn",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pd_view",
+      "fromProperty": "out-title",
+      "toId": "pd_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pd_view",
+      "fromProperty": "out-status",
+      "toId": "pd_status",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pd_view",
+      "fromProperty": "out-rows",
+      "toId": "pd_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pd_view",
+      "fromProperty": "out-description",
+      "toId": "pd_desc",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pd_view",
+      "fromProperty": "out-chapters",
+      "toId": "pd_chapters",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pd_view",
+      "fromProperty": "out-hasChapters",
+      "toId": "pd_chapters_label",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pd_view",
+      "fromProperty": "out-canSave",
+      "toId": "pd_save_btn",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "pd_rows",
+      "fromProperty": "itemOutputSignal-changed",
+      "toId": "pd_change",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pd_rows",
+      "fromProperty": "itemActionItemId",
+      "toId": "pd_change",
+      "toProperty": "in-field"
+    },
+    {
+      "fromId": "pd_rows",
+      "fromProperty": "itemOutput-value",
+      "toId": "pd_change",
+      "toProperty": "in-value"
+    },
+    {
+      "fromId": "pd_chapters",
+      "fromProperty": "itemOutputSignal-changed",
+      "toId": "pd_change",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pd_chapters",
+      "fromProperty": "itemActionItemId",
+      "toId": "pd_change",
+      "toProperty": "in-field"
+    },
+    {
+      "fromId": "pd_chapters",
+      "fromProperty": "itemOutput-value",
+      "toId": "pd_change",
+      "toProperty": "in-value"
+    },
+    {
+      "fromId": "pd_change",
+      "fromProperty": "out-changed",
+      "toId": "pd_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pd_desc",
+      "fromProperty": "onTextChanged",
+      "toId": "pd_change_desc",
+      "toProperty": "in-text"
+    },
+    {
+      "fromId": "pd_desc",
+      "fromProperty": "textChanged",
+      "toId": "pd_change_desc",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pd_change_desc",
+      "fromProperty": "out-changed",
+      "toId": "pd_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pd_save_btn",
+      "fromProperty": "onClick",
+      "toId": "pd_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pd_save",
+      "fromProperty": "out-said",
+      "toId": "pd_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pd_save",
+      "fromProperty": "out-redraw",
+      "toId": "pd_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pd_open_btn",
+      "fromProperty": "onClick",
+      "toId": "pd_open",
+      "toProperty": "run"
+    }
+  ]
+}

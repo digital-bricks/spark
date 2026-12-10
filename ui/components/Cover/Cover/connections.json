@@ -1,0 +1,469 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "610d1f90-a18e-5dae-8849-49f7651cf49d",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "cv_in",
+      "fromProperty": "cover",
+      "toId": "cv_lay",
+      "toProperty": "in-cover"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "editable",
+      "toId": "cv_lay",
+      "toProperty": "in-editable"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-bg",
+      "toId": "cv_root",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-screenUrl",
+      "toId": "cv_screen_img",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-screenX",
+      "toId": "cv_screen_drag",
+      "toProperty": "inputPositionX"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-screenY",
+      "toId": "cv_screen_drag",
+      "toProperty": "inputPositionY"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-screenW",
+      "toId": "cv_screen",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-screenH",
+      "toId": "cv_screen",
+      "toProperty": "height"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-screenTilt",
+      "toId": "cv_screen",
+      "toProperty": "transformRotation"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-screenLook",
+      "toId": "cv_screen",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-shade",
+      "toId": "cv_shade",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-screenLayer",
+      "toId": "cv_screen_drag",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-faceLayer",
+      "toId": "cv_face_drag",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-hasFace",
+      "toId": "cv_face_drag",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-faceUrl",
+      "toId": "cv_face",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-faceX",
+      "toId": "cv_face_drag",
+      "toProperty": "inputPositionX"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-faceY",
+      "toId": "cv_face_drag",
+      "toProperty": "inputPositionY"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-faceW",
+      "toId": "cv_face",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-faceH",
+      "toId": "cv_face",
+      "toProperty": "height"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-faceLook",
+      "toId": "cv_face",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-hasPill",
+      "toId": "cv_pill_drag",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-lineLayer",
+      "toId": "cv_pill_drag",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pill",
+      "toId": "cv_pill_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pillX",
+      "toId": "cv_pill_drag",
+      "toProperty": "inputPositionX"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pillY",
+      "toId": "cv_pill_drag",
+      "toProperty": "inputPositionY"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pillTilt",
+      "toId": "cv_pill",
+      "toProperty": "transformRotation"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pillSize",
+      "toId": "cv_pill_text",
+      "toProperty": "fontSize"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pillLook",
+      "toId": "cv_pill_text",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pillPadTop",
+      "toId": "cv_pill",
+      "toProperty": "paddingTop"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pillPadSide",
+      "toId": "cv_pill",
+      "toProperty": "paddingLeft"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pillPadSide",
+      "toId": "cv_pill",
+      "toProperty": "paddingRight"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-pillPadBottom",
+      "toId": "cv_pill",
+      "toProperty": "paddingBottom"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-lineLayer",
+      "toId": "cv_top_drag",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-lineLayer",
+      "toId": "cv_bottom_drag",
+      "toProperty": "cssClassName"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-look",
+      "toId": "cv_top",
+      "toProperty": "look"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-top",
+      "toId": "cv_top",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-topX",
+      "toId": "cv_top_drag",
+      "toProperty": "inputPositionX"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-topY",
+      "toId": "cv_top_drag",
+      "toProperty": "inputPositionY"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-topW",
+      "toId": "cv_top",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-topSize",
+      "toId": "cv_top",
+      "toProperty": "size"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-look",
+      "toId": "cv_bottom",
+      "toProperty": "look"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-bottom",
+      "toId": "cv_bottom",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-bottomX",
+      "toId": "cv_bottom_drag",
+      "toProperty": "inputPositionX"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-bottomY",
+      "toId": "cv_bottom_drag",
+      "toProperty": "inputPositionY"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-bottomW",
+      "toId": "cv_bottom",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-bottomSize",
+      "toId": "cv_bottom",
+      "toProperty": "size"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "editable",
+      "toId": "cv_screen_drag",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "editable",
+      "toId": "cv_face_drag",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "editable",
+      "toId": "cv_pill_drag",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "editable",
+      "toId": "cv_top_drag",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "editable",
+      "toId": "cv_bottom_drag",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "scale",
+      "toId": "cv_screen_drag",
+      "toProperty": "scale"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "scale",
+      "toId": "cv_face_drag",
+      "toProperty": "scale"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "scale",
+      "toId": "cv_pill_drag",
+      "toProperty": "scale"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "scale",
+      "toId": "cv_top_drag",
+      "toProperty": "scale"
+    },
+    {
+      "fromId": "cv_in",
+      "fromProperty": "scale",
+      "toId": "cv_bottom_drag",
+      "toProperty": "scale"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-layout",
+      "toId": "cv_moved",
+      "toProperty": "in-layout"
+    },
+    {
+      "fromId": "cv_screen_drag",
+      "fromProperty": "positionX",
+      "toId": "cv_moved",
+      "toProperty": "in-screenX"
+    },
+    {
+      "fromId": "cv_screen_drag",
+      "fromProperty": "positionY",
+      "toId": "cv_moved",
+      "toProperty": "in-screenY"
+    },
+    {
+      "fromId": "cv_face_drag",
+      "fromProperty": "positionX",
+      "toId": "cv_moved",
+      "toProperty": "in-faceX"
+    },
+    {
+      "fromId": "cv_face_drag",
+      "fromProperty": "positionY",
+      "toId": "cv_moved",
+      "toProperty": "in-faceY"
+    },
+    {
+      "fromId": "cv_pill_drag",
+      "fromProperty": "positionX",
+      "toId": "cv_moved",
+      "toProperty": "in-pillX"
+    },
+    {
+      "fromId": "cv_pill_drag",
+      "fromProperty": "positionY",
+      "toId": "cv_moved",
+      "toProperty": "in-pillY"
+    },
+    {
+      "fromId": "cv_top_drag",
+      "fromProperty": "positionX",
+      "toId": "cv_moved",
+      "toProperty": "in-topX"
+    },
+    {
+      "fromId": "cv_top_drag",
+      "fromProperty": "positionY",
+      "toId": "cv_moved",
+      "toProperty": "in-topY"
+    },
+    {
+      "fromId": "cv_bottom_drag",
+      "fromProperty": "positionX",
+      "toId": "cv_moved",
+      "toProperty": "in-bottomX"
+    },
+    {
+      "fromId": "cv_bottom_drag",
+      "fromProperty": "positionY",
+      "toId": "cv_moved",
+      "toProperty": "in-bottomY"
+    },
+    {
+      "fromId": "cv_screen_drag",
+      "fromProperty": "onStop",
+      "toId": "cv_moved",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "cv_face_drag",
+      "fromProperty": "onStop",
+      "toId": "cv_moved",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "cv_pill_drag",
+      "fromProperty": "onStop",
+      "toId": "cv_moved",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "cv_top_drag",
+      "fromProperty": "onStop",
+      "toId": "cv_moved",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "cv_bottom_drag",
+      "fromProperty": "onStop",
+      "toId": "cv_moved",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "cv_moved",
+      "fromProperty": "out-layout",
+      "toId": "cv_out",
+      "toProperty": "layout"
+    },
+    {
+      "fromId": "cv_moved",
+      "fromProperty": "out-part",
+      "toId": "cv_out",
+      "toProperty": "part"
+    },
+    {
+      "fromId": "cv_moved",
+      "fromProperty": "out-moved",
+      "toId": "cv_out",
+      "toProperty": "moved"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-width",
+      "toId": "cv_root",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "cv_lay",
+      "fromProperty": "out-height",
+      "toId": "cv_root",
+      "toProperty": "height"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "338a0f38-b9b0-5d5d-8eba-e9913782745e",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "dv_in",
+      "fromProperty": "shown",
+      "toId": "dv_root",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "shown",
+      "toId": "dv_read",
+      "toProperty": "in-shown"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "slug",
+      "toId": "dv_read",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "engine",
+      "toId": "dv_read",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "token",
+      "toId": "dv_read",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "refresh",
+      "toId": "dv_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "dv_read",
+      "fromProperty": "out-title",
+      "toId": "dv_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dv_read",
+      "fromProperty": "out-note",
+      "toId": "dv_note",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dv_read",
+      "fromProperty": "out-rows",
+      "toId": "dv_lines",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "dv_read",
+      "fromProperty": "out-canStart",
+      "toId": "dv_start",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "dv_read",
+      "fromProperty": "out-canAgain",
+      "toId": "dv_again",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "dv_read",
+      "fromProperty": "out-canVoice",
+      "toId": "dv_voice",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "dv_read",
+      "fromProperty": "out-voiceLabel",
+      "toId": "dv_voice",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "dv_lines",
+      "fromProperty": "itemOutputSignal-saved",
+      "toId": "dv_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "slug",
+      "toId": "dv_do_start",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "engine",
+      "toId": "dv_do_start",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "token",
+      "toId": "dv_do_start",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "dv_start",
+      "fromProperty": "onClick",
+      "toId": "dv_do_start",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "slug",
+      "toId": "dv_do_again",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "engine",
+      "toId": "dv_do_again",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "token",
+      "toId": "dv_do_again",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "dv_read",
+      "fromProperty": "out-lang",
+      "toId": "dv_do_again",
+      "toProperty": "in-lang"
+    },
+    {
+      "fromId": "dv_again",
+      "fromProperty": "onClick",
+      "toId": "dv_do_again",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "slug",
+      "toId": "dv_do_voice",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "engine",
+      "toId": "dv_do_voice",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "token",
+      "toId": "dv_do_voice",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "dv_read",
+      "fromProperty": "out-lang",
+      "toId": "dv_do_voice",
+      "toProperty": "in-lang"
+    },
+    {
+      "fromId": "dv_voice",
+      "fromProperty": "onClick",
+      "toId": "dv_do_voice",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "dv_do_start",
+      "fromProperty": "out-said",
+      "toId": "dv_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dv_do_again",
+      "fromProperty": "out-said",
+      "toId": "dv_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dv_do_voice",
+      "fromProperty": "out-said",
+      "toId": "dv_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "dv_do_start",
+      "fromProperty": "out-asked",
+      "toId": "dv_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "dv_do_again",
+      "fromProperty": "out-asked",
+      "toId": "dv_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "dv_do_voice",
+      "fromProperty": "out-asked",
+      "toId": "dv_read",
+      "toProperty": "run"
+    }
+  ]
+}

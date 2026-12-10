@@ -1,0 +1,129 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "a6683ffb-4797-5658-8cdc-7d638a561dd2",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "mr_in",
+      "type": "Component Inputs",
+      "label": "The project",
+      "ports": [
+        {
+          "name": "project",
+          "plug": "output",
+          "type": "object"
+        }
+      ],
+      "x": 410,
+      "y": 400
+    },
+    {
+      "id": "mr_root",
+      "type": "Group",
+      "label": "Step rail",
+      "parameters": {
+        "as": "nav",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "mr_steps",
+        "mr_next"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "mr_steps",
+      "type": "Group",
+      "label": "The five steps",
+      "parent": "mr_root",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "mr_rows"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "mr_rows",
+      "type": "For Each",
+      "label": "One per step",
+      "parent": "mr_steps",
+      "parameters": {
+        "template": "/Make/Step"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "mr_next",
+      "type": "Text",
+      "label": "What to do next",
+      "parent": "mr_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "mr_where",
+      "type": "JavaScriptFunction",
+      "label": "Which step the project is on",
+      "parameters": {
+        "functionScript": "const p = Inputs.project;\nif (!p || !p.stages) return;\nconst f = p.files || [];\nconst busy = (p.jobs || []).find((j) => j.state === 'running' || j.state === 'queued');\nconst extras = f.some((x) => /^(cover-|short-).*\\.(png|jpg|mp4)$/.test(x) || x.endsWith('.srt'));\nconst exported = p.summary && p.summary.exported;\nconst done = [Boolean(p.stages.edit), Boolean(p.stages.draft), Boolean(p.stages.final), extras, Boolean(exported)];\nlet now = done.indexOf(false);\nif (exported) now = -1;\nconst names = ['Imported', 'Cut', 'Review', 'Extras', 'Publish'];\nOutputs.steps = names.map((label, i) => ({ id: 's' + i, n: String(i + 1), label, state: i === now ? 'now' : done[i] || (now === -1) || i < now ? 'done' : 'todo' }));\nconst next = [\n  'Spark is transcribing the recording and writing its first cut: Home shows how far it is.',\n  'The first cut is written. Read it in the transcript and the cut list, then Make a draft to watch it.',\n  'Review the draft: every cut plays with its reason. Approve it and Spark makes the final.',\n  'The final is made. Make what goes with it below: covers, a Short, the captions and the YouTube text.',\n  'Export to folder copies the final with its captions, text, covers and Shorts, ready to upload.'\n];\nOutputs.next = now === -1 ? 'Exported to ' + exported.folder + '. Make anything again and export again to update it.'\n  : (busy && now === 0 ? next[0] : next[now]) + (busy && now > 0 ? ' (Spark is working on it now.)' : '');"
+      },
+      "metadata": {
+        "comment": "From the engine's project: the first cut (04-edit.json) ends Imported, a draft ends Cut, the final ends Review, a cover, Short or captions end Extras, an export ends Publish."
+      },
+      "x": 410,
+      "y": 280,
+      "ports": [
+        {
+          "name": "in-project",
+          "displayName": "project",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-steps",
+          "displayName": "steps",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-next",
+          "displayName": "next",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "mr_root"
+  ]
+}

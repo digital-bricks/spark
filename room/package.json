@@ -1,0 +1,16 @@
+{
+  "name": "spark-room",
+  "version": "0.1.0",
+  "private": true,
+  "description": "the lesson room. A trainer's HTML tabs mirrored live to a learner (rrweb live mode), control handed over, ink on top, and a pack for the learner afterwards",
+  "type": "module",
+  "scripts": {
+    "relay": "node relay/node.mjs",
+    "test": "node --test test/*.test.mjs",
+    "drive": "node test/drive.mjs"
+  },
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "rrweb": "2.2.0"
+  }
+}

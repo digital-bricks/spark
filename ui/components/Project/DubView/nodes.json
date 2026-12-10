@@ -1,0 +1,527 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "338a0f38-b9b0-5d5d-8eba-e9913782745e",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "dv_root",
+      "type": "Group",
+      "label": "Dub",
+      "children": [
+        "dv_head",
+        "dv_note",
+        "dv_said",
+        "dv_lines"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "mounted": false
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "dv_head",
+      "type": "Group",
+      "label": "Where the dub stands, and what to do",
+      "parent": "dv_root",
+      "children": [
+        "dv_title",
+        "dv_actions"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-3)",
+        "rowGap": "var(--space-2)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "dv_title",
+      "type": "Text",
+      "label": "The dub",
+      "parent": "dv_head",
+      "parameters": {
+        "text": "",
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "dv_actions",
+      "type": "Group",
+      "label": "Actions",
+      "parent": "dv_head",
+      "children": [
+        "dv_start",
+        "dv_again",
+        "dv_voice"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-2-5)",
+        "maxWidth": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "dv_start",
+      "type": "net.noodl.controls.button",
+      "label": "Make a dub",
+      "parent": "dv_actions",
+      "parameters": {
+        "label": "Make a dub",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "mounted": false
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "dv_again",
+      "type": "net.noodl.controls.button",
+      "label": "Start again",
+      "parent": "dv_actions",
+      "parameters": {
+        "label": "Start again",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "When the final was rendered again since the dub began: its script and voice are of the final before."
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "dv_voice",
+      "type": "net.noodl.controls.button",
+      "label": "Voice the dub",
+      "parent": "dv_actions",
+      "parameters": {
+        "label": "Voice the dub",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "After the script is read: it spends the creator's dub minutes."
+      },
+      "x": 220,
+      "y": 760
+    },
+    {
+      "id": "dv_note",
+      "type": "Text",
+      "label": "What to know",
+      "parent": "dv_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "maxWidth": {
+          "value": 720,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "dv_said",
+      "type": "Text",
+      "label": "What the engine answered",
+      "parent": "dv_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--flag-foreground)"
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "dv_lines",
+      "type": "For Each",
+      "label": "One row per line",
+      "parent": "dv_root",
+      "parameters": {
+        "template": "/Project/DubLine"
+      },
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "dv_in",
+      "type": "Component Inputs",
+      "label": "The project and the page's reads",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "refresh",
+          "plug": "output",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 40
+    },
+    {
+      "id": "dv_read",
+      "type": "JavaScriptFunction",
+      "label": "The dub as the tab shows it",
+      "parameters": {
+        "functionScript": "// The project's dub, read from the engine: where it stands, and its script as rows.\nif (!Inputs.shown || !Inputs.engine || !Inputs.slug) return;\nconst base = Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug);\nconst token = '?token=' + Inputs.token;\nconst names = { fr: 'French', en: 'English' };\nconst mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nlet p, d = null;\ntry {\n  p = await (await fetch(base + token)).json();\n} catch (e) {\n  return;\n}\nconst dubs = (p.summary && p.summary.dubs) || {};\nconst lang = Object.keys(dubs)[0] || '';\nconst job = (p.jobs || []).find((j) => (j.kind === 'dub' || j.kind === 'dub-speak') && (j.state === 'running' || j.state === 'queued'));\nconst stages = { dub: 'starting', retime: 'timing the lines on the final', translate: 'translating', review: 'writing the script',\n  splitwaits: 'timing the lines', speak: 'voicing', assemble: 'assembling', mux: 'putting it on the final', render: 'drawing the captions' };\nconst working = job ? 'Working: ' + (stages[job.stage] || 'waiting its turn') + (job.progress != null ? ' · ' + Math.round(job.progress * 100) + '%' : '') + '.' : '';\nif (lang && dubs[lang].script) {\n  try {\n    d = await (await fetch(base + '/dub/' + lang + token)).json();\n  } catch (e) {\n    return;\n  }\n}\nconst hasFinal = Boolean(p.stages && p.stages.final);\nconst stale = lang ? dubs[lang].stale : null;\nOutputs.lang = lang;\nOutputs.canStart = hasFinal && !lang && !job;\nOutputs.canAgain = Boolean(stale) && !job;\nOutputs.canVoice = Boolean(d) && !stale && !job && (d.to_voice.length > 0 || d.stage !== 'dubbed');\nOutputs.voiceLabel = d && d.stage === 'dubbed' ? 'Voice ' + d.to_voice.length + ' changed line' + (d.to_voice.length === 1 ? '' : 's') : 'Voice the dub';\nif (!hasFinal) {\n  Outputs.title = 'No dub';\n  Outputs.note = 'A dub is made from the final video: once you have approved a draft, ask Claude to render the final.';\n} else if (!lang) {\n  Outputs.title = 'No dub yet';\n  Outputs.note = working || 'Make a dub writes its script (what the viewer hears, line by line, translated to fit each line\\'s time) and stops, for you to read it here before it is voiced. The language and the voice are in Settings.';\n} else if (!d) {\n  Outputs.title = names[lang] + ' dub';\n  Outputs.note = working || 'The script is not written: the last try stopped. Start again, or ask Claude why.';\n} else {\n  const over = d.over_budget.length;\n  Outputs.title = d.language + ' dub · ' + d.lines.length + ' lines' + (d.voice ? ' · voiced by ' + d.voice : '');\n  Outputs.note = working || (stale ? 'Made from an earlier final (' + stale + '): Start again to dub this one.'\n    : (over ? over + ' line' + (over === 1 ? ' is' : 's are') + ' over budget (in red): the voice would have to hurry; shorten ' + (over === 1 ? 'it' : 'them') + '. ' : '')\n      + (d.stage === 'dubbed' ? (d.to_voice.length ? 'A changed line is voiced again on its own.' : 'Dubbed: it is in Outputs.') : 'Read each line; a change is saved when you leave its box. Then Voice the dub.'));\n}\nconst url = base + '/dub/' + lang + token;\nOutputs.rows = d ? d.lines.map((s) => ({\n  id: 'l' + s.id,\n  lineId: s.id,\n  t: mmss(s.start),\n  heard: s.heard,\n  dub: s.dub,\n  count: s.chars + ' / ' + s.budget,\n  countInk: d.over_budget.includes(s.id) ? 'var(--flag-foreground)' : 'var(--faint-foreground)',\n  state: s.keep ? 'The recording\\'s own sound plays here (demonstration audio).' : s.mute ? 'Silence here.' : d.to_voice.includes(s.id) && d.stage !== 'review' ? 'To voice.' : '',\n  editable: !s.keep && !s.mute,\n  url\n})) : [];",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "metadata": {
+        "comment": "Run when the tab is shown, with each of the page's reads (every 2 s) and after an action; not on the address arriving."
+      },
+      "x": 470,
+      "y": 280,
+      "ports": [
+        {
+          "name": "in-shown",
+          "displayName": "shown",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-lang",
+          "displayName": "lang",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canStart",
+          "displayName": "canStart",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canAgain",
+          "displayName": "canAgain",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canVoice",
+          "displayName": "canVoice",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-voiceLabel",
+          "displayName": "voiceLabel",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-title",
+          "displayName": "title",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-note",
+          "displayName": "note",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-rows",
+          "displayName": "rows",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "dv_do_start",
+      "type": "JavaScriptFunction",
+      "label": "Ask for a dub",
+      "parameters": {
+        "functionScript": "const res = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/dub?token=' + Inputs.token, { method: 'POST' });\nOutputs.said = res.ok ? '' : (await res.json()).error;\nOutputs.asked();",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "metadata": {
+        "comment": "No language is sent: the engine takes the one in Settings."
+      },
+      "x": 470,
+      "y": 1000,
+      "ports": [
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-asked",
+          "displayName": "asked",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "dv_do_again",
+      "type": "JavaScriptFunction",
+      "label": "Ask to start again",
+      "parameters": {
+        "functionScript": "const res = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/dub?token=' + Inputs.token, {\n  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: Inputs.lang, again: true })\n});\nOutputs.said = res.ok ? '' : (await res.json()).error;\nOutputs.asked();",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-lang": false
+      },
+      "x": 470,
+      "y": 1120,
+      "ports": [
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lang",
+          "displayName": "lang",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-asked",
+          "displayName": "asked",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "dv_do_voice",
+      "type": "JavaScriptFunction",
+      "label": "Ask for the voice",
+      "parameters": {
+        "functionScript": "const res = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/dub/' + Inputs.lang + '/speak?token=' + Inputs.token, { method: 'POST' });\nOutputs.said = res.ok ? '' : (await res.json()).error;\nOutputs.asked();",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-lang": false
+      },
+      "x": 470,
+      "y": 1240,
+      "ports": [
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lang",
+          "displayName": "lang",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-asked",
+          "displayName": "asked",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "dv_root"
+  ]
+}

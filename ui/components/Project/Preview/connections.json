@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "9c86ebe7-c8c3-5c2c-8369-a359a12d8532",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pv_in",
+      "fromProperty": "title",
+      "toId": "pv_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pv_in",
+      "fromProperty": "video",
+      "toId": "pv_video",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "pv_in",
+      "fromProperty": "image",
+      "toId": "pv_image",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "pv_in",
+      "fromProperty": "isVideo",
+      "toId": "pv_video",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pv_in",
+      "fromProperty": "isImage",
+      "toId": "pv_image",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pv_close",
+      "fromProperty": "onClick",
+      "toId": "pv_out",
+      "toProperty": "close"
+    },
+    {
+      "fromId": "pv_in",
+      "fromProperty": "shown",
+      "toId": "pv_card",
+      "toProperty": "mounted"
+    }
+  ]
+}

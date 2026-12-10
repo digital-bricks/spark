@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "c8268e3a-490f-581e-8d4f-db78d4d98b64",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "vv_in",
+      "fromProperty": "shown",
+      "toId": "vv_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "vv_in",
+      "fromProperty": "voices",
+      "toId": "vv_cards",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "vv_in",
+      "fromProperty": "how",
+      "toId": "vv_how",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "vv_in",
+      "fromProperty": "noVoices",
+      "toId": "vv_none",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "vv_cards",
+      "fromProperty": "itemOutputSignal-changed",
+      "toId": "vv_out",
+      "toProperty": "changed"
+    }
+  ]
+}

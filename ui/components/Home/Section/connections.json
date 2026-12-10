@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "a1344bb6-a7a2-5e14-8bba-7eb337782ef2",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "hs_in",
+      "fromProperty": "title",
+      "toId": "hs_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "hs_in",
+      "fromProperty": "items",
+      "toId": "hs_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "hs_in",
+      "fromProperty": "shown",
+      "toId": "hs_box",
+      "toProperty": "mounted"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "11027ac5-e40b-570d-878c-869b90a830e6",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "tl_in",
+      "fromProperty": "videoBars",
+      "toId": "tl_video_bars",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "tl_in",
+      "fromProperty": "recordingBars",
+      "toId": "tl_rec_bars",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "tl_in",
+      "fromProperty": "videoHead",
+      "toId": "tl_video_head",
+      "toProperty": "at"
+    },
+    {
+      "fromId": "tl_in",
+      "fromProperty": "recordingHead",
+      "toId": "tl_rec_head",
+      "toProperty": "at"
+    },
+    {
+      "fromId": "tl_in",
+      "fromProperty": "videoCaption",
+      "toId": "tl_video_caption",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "tl_in",
+      "fromProperty": "recordingCaption",
+      "toId": "tl_rec_caption",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "tl_in",
+      "fromProperty": "hint",
+      "toId": "tl_hint",
+      "toProperty": "text"
+    }
+  ]
+}

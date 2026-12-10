@@ -1,0 +1,575 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "83533502-3688-54ad-84ca-88c6624f6eae",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "hm_page",
+      "type": "Page",
+      "label": "Home",
+      "parameters": {
+        "title": "Home",
+        "urlPath": "home"
+      },
+      "children": [
+        "hm_frame"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "hm_frame",
+      "type": "Group",
+      "label": "Frame",
+      "parent": "hm_page",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "row",
+        "backgroundColor": "var(--background)"
+      },
+      "x": 100,
+      "y": 160,
+      "children": [
+        "hm_side",
+        "hm_screen"
+      ]
+    },
+    {
+      "id": "hm_side",
+      "type": "/Shared/Sidebar",
+      "label": "Sidebar",
+      "parent": "hm_frame",
+      "parameters": {
+        "place": "home"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "hm_screen",
+      "type": "Group",
+      "label": "Screen",
+      "parent": "hm_frame",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "styleCss": "min-width: 0; flex: 1 1 0"
+      },
+      "children": [
+        "hm_main"
+      ],
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "hm_main",
+      "type": "Group",
+      "label": "Main",
+      "parent": "hm_screen",
+      "parameters": {
+        "as": "main",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "maxWidth": {
+          "value": 960,
+          "unit": "px"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-7)",
+        "paddingTop": "var(--space-8)",
+        "paddingBottom": "var(--space-12)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)"
+      },
+      "children": [
+        "hm_title",
+        "hm_offline",
+        "hm_start_box",
+        "hm_next",
+        "hm_proc",
+        "hm_wait",
+        "hm_empty"
+      ],
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "hm_title",
+      "type": "Text",
+      "label": "Today",
+      "parent": "hm_main",
+      "parameters": {
+        "as": "h1",
+        "text": "Today",
+        "fontSize": 28,
+        "fontWeight": "var(--font-bold)",
+        "letterSpacing": "var(--tracking-tight)",
+        "fontFamily": "var(--font-serif)",
+        "sizeMode": "contentSize"
+      },
+      "x": 280,
+      "y": 640
+    },
+    {
+      "id": "hm_offline",
+      "type": "Text",
+      "label": "Engine not answering",
+      "parent": "hm_main",
+      "parameters": {
+        "text": "Spark's engine isn't answering. Quit Spark and open it again.",
+        "fontSize": 14,
+        "color": "var(--flag-foreground)",
+        "mounted": false
+      },
+      "x": 280,
+      "y": 760
+    },
+    {
+      "id": "hm_start_box",
+      "type": "Group",
+      "label": "Start",
+      "parent": "hm_main",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)"
+      },
+      "children": [
+        "hm_start_label",
+        "hm_start"
+      ],
+      "x": 280,
+      "y": 880
+    },
+    {
+      "id": "hm_start_label",
+      "type": "Text",
+      "label": "Start",
+      "parent": "hm_start_box",
+      "parameters": {
+        "as": "h2",
+        "text": "Start",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 340,
+      "y": 1000
+    },
+    {
+      "id": "hm_start",
+      "type": "Group",
+      "label": "One button per thing to start",
+      "parent": "hm_start_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-3)",
+        "rowGap": "var(--space-3)"
+      },
+      "children": [
+        "hm_import",
+        "hm_call",
+        "hm_lesson",
+        "hm_webinar",
+        "hm_record"
+      ],
+      "x": 340,
+      "y": 1120
+    },
+    {
+      "id": "hm_import",
+      "type": "net.noodl.controls.button",
+      "label": "Import a recording (Make)",
+      "parent": "hm_start",
+      "parameters": {
+        "label": "Import a recording",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-upload",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 8,
+        "iconColor": "var(--primary)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 48,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-5)",
+        "paddingRight": "var(--space-5)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-lg)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "x": 400,
+      "y": 1240
+    },
+    {
+      "id": "hm_call",
+      "type": "net.noodl.controls.button",
+      "label": "Call now (Meet)",
+      "parent": "hm_start",
+      "parameters": {
+        "label": "Call now",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-video",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 8,
+        "iconColor": "var(--primary)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 48,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-5)",
+        "paddingRight": "var(--space-5)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-lg)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "x": 400,
+      "y": 1360
+    },
+    {
+      "id": "hm_lesson",
+      "type": "net.noodl.controls.button",
+      "label": "Lesson (Meet)",
+      "parent": "hm_start",
+      "parameters": {
+        "label": "Lesson",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-presentation",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 8,
+        "iconColor": "var(--primary)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 48,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-5)",
+        "paddingRight": "var(--space-5)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-lg)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "x": 400,
+      "y": 1480
+    },
+    {
+      "id": "hm_record",
+      "type": "net.noodl.controls.button",
+      "label": "Record a meeting (Library, always)",
+      "parent": "hm_start",
+      "parameters": {
+        "label": "Record a meeting",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-mic",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 8,
+        "iconColor": "var(--primary)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 48,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-5)",
+        "paddingRight": "var(--space-5)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-lg)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      },
+      "x": 400,
+      "y": 1600
+    },
+    {
+      "id": "hm_empty",
+      "type": "Text",
+      "label": "Nothing processing or waiting",
+      "parent": "hm_main",
+      "parameters": {
+        "text": "Nothing is processing, and nothing is waiting for you. Start something above, or ask Claude: it can do all of this for you.",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "mounted": false
+      },
+      "x": 280,
+      "y": 2680
+    },
+    {
+      "id": "hm_engine_url",
+      "type": "Variable2",
+      "label": "Engine address",
+      "parameters": {
+        "name": "engineUrl"
+      },
+      "x": 650,
+      "y": 1840
+    },
+    {
+      "id": "hm_engine_token",
+      "type": "Variable2",
+      "label": "Engine token",
+      "parameters": {
+        "name": "engineToken"
+      },
+      "x": 650,
+      "y": 1960
+    },
+    {
+      "id": "hm_studios",
+      "type": "Variable2",
+      "label": "The studios that are on",
+      "parameters": {
+        "name": "studios"
+      },
+      "metadata": {
+        "comment": "The sidebar reads it (engine, with this Mac's copy first); Home's Start row follows the same value."
+      },
+      "x": 650,
+      "y": 2080
+    },
+    {
+      "id": "hm_look",
+      "type": "JavaScriptFunction",
+      "label": "Which Start buttons show",
+      "parameters": {
+        "functionScript": "const s = Inputs.studios;\nOutputs.showMake = !Array.isArray(s) || s.includes('make');\nOutputs.showMeet = !Array.isArray(s) || s.includes('meet');"
+      },
+      "x": 650,
+      "y": 1240
+    },
+    {
+      "id": "hm_every",
+      "type": "Repeat",
+      "label": "Every 2 seconds",
+      "parameters": {
+        "interval": 2000
+      },
+      "x": 650,
+      "y": 400
+    },
+    {
+      "id": "hm_read",
+      "type": "JavaScriptFunction",
+      "label": "Home from the engine",
+      "parameters": {
+        "functionScript": "// Home: the engine's projects, meetings, jobs and sessions, as what is live and next, processing, and waiting for you.\nconst ask = (path) => fetch(Inputs.engine + path + 'token=' + Inputs.token).then((r) => r.json());\nlet settings, projects, meetings, jobs, calls = [], webinars = [];\ntry {\n  [settings, projects, { meetings }, jobs] = await Promise.all([ask('/settings?'), ask('/projects?'), ask('/meetings?'), ask('/jobs?')]);\n} catch (e) {\n  Outputs.down = true;\n  return;\n}\nOutputs.down = false;\nconst studios = settings.settings.studios;\nconst meet = studios === null || studios.includes('meet');\nif (meet) {\n  // Live and next: what Meet has running or planned (phase 3); either list missing is no list, not an error.\n  [calls, webinars] = await Promise.all([ask('/calls?').then((b) => b.calls || []).catch(() => []), ask('/webinars?').then((b) => b.webinars || []).catch(() => [])]);\n}\n// Never chosen: first run asks (Welcome), before anything is hidden.\nif (studios === null) { Outputs.firstRun(); return; }\nconst make = studios.includes('make');\nconst named = {};\nfor (const m of meetings) named[m.slug] = m.title || m.slug;\nconst isMeeting = (j) => j.kind === 'meeting' || j.kind === 'meeting-propose';\nconst what = (j) => j.kind === 'render' ? (j.args && j.args.draft ? 'Draft' : 'Final video')\n  : { teaser: 'Teaser', short: 'Short', 'end-screen': 'End screen', cover: 'Covers', 'short-cover': 'Covers',\n      dub: 'Dub script', 'dub-speak': 'Dub voice', meeting: 'Transcription', 'meeting-propose': 'Summary' }[j.kind]\n  || 'Import and transcription';\nconst stages = { model: 'getting the transcriber (once)', signals: 'measuring the sound and the screen', transcribe: 'transcribing',\n  codewords: 'applying the code words', edit: 'writing the cut list', render: 'rendering', dub: 'starting', retime: 'timing',\n  translate: 'translating', review: 'script written', splitwaits: 'timing', speak: 'voicing', assemble: 'assembling', mux: 'finishing' };\nconst busy = {};\nconst last = {};\nconst processing = [];\nfor (const j of jobs) {\n  last[j.slug] = j;\n  if (j.state !== 'running' && j.state !== 'queued') continue;\n  busy[j.slug] = j;\n  if (!isMeeting(j) && !make) continue;\n  const pct = j.progress != null ? Math.round(j.progress * 100) : null;\n  processing.push({ id: j.id, title: isMeeting(j) ? named[j.slug] || j.slug : j.slug,\n    detail: what(j) + ' · ' + (j.state === 'queued' ? 'waiting its turn' : (stages[j.stage] || 'working') + (pct != null ? ' · ' + pct + '%' : '')),\n    action: '', path: '', hasAction: false, progress: pct || 0, hasProgress: pct != null });\n}\nconst waiting = [];\nfor (const m of meetings) {\n  if (busy[m.slug]) continue;\n  const items = m.items || {};\n  const next = { recorded: ['Not transcribed yet', 'Transcribe'], transcribed: ['The voices are not named', 'Name the voices'],\n    proposed: [(items.proposed || 'Some') + ' proposals from the summary to validate', 'Review'] }[m.stage];\n  if (next) waiting.push({ id: 'm-' + m.slug, title: m.title || m.slug, detail: next[0], action: next[1], path: '/meeting/' + m.slug, hasAction: true, progress: 0, hasProgress: false });\n}\nif (make) {\n  for (const p of projects) {\n    if (busy[p.slug]) continue;\n    const failed = last[p.slug] && last[p.slug].state === 'failed' ? last[p.slug] : null;\n    const row = (detail, action, path) => waiting.push({ id: 'p-' + p.slug, title: p.slug, detail, action, path, hasAction: true, progress: 0, hasProgress: false });\n    if (failed) row(what(failed) + ' failed: ' + (failed.error || 'no reason given'), 'Open', '/project/' + p.slug);\n    else if (p.stages.final) continue;\n    else if (p.stages.draft) row('The draft is ready', 'Review the draft', '/review/' + p.slug);\n    else if (p.stages.edit) row('The cut list is ready', 'Review the cut', '/project/' + p.slug);\n  }\n}\nconst iso = (t) => t ? String(t).replace(/([+-]\\d\\d)(\\d\\d)$/, '$1:$2') : null;\nconst kindName = { call: 'Call', lesson: 'Lesson', webinar: 'Webinar' };\nconst ahead = [];\nfor (const s of [...calls.map((c) => ({ ...c, _k: c.kind || (c.lesson ? 'lesson' : 'call') })), ...webinars.map((w) => ({ ...w, _k: 'webinar' }))]) {\n  if (s.ended || (s._k === 'call' && s.started)) continue;\n  if (s.started) { ahead.push({ id: 's-' + s.id, title: s.title, detail: 'Live now · ' + kindName[s._k], action: 'Open Meet', path: '/meet', hasAction: true, progress: 0, hasProgress: false, at: 0 }); continue; }\n  if (!s.starts || (s.expires && Date.parse(s.expires) < Date.now())) continue;\n  const at = new Date(iso(s.starts));\n  ahead.push({ id: 's-' + s.id, title: s.title, detail: kindName[s._k] + ' · ' + at.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),\n    action: 'Open Meet', path: '/meet', hasAction: true, progress: 0, hasProgress: false, at: at.getTime() });\n}\nahead.sort((a, b) => a.at - b.at);\nOutputs.next = ahead.slice(0, 5).map(({ at: _a, ...r }) => r);\nOutputs.hasNext = ahead.length > 0;\nOutputs.processing = processing;\nOutputs.waiting = waiting.slice(0, 12);\nOutputs.hasProcessing = processing.length > 0;\nOutputs.hasWaiting = waiting.length > 0;\nOutputs.isEmpty = processing.length === 0 && waiting.length === 0 && ahead.length === 0;",
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "metadata": {
+        "comment": "One read of the settings, projects, meetings, jobs and (Meet on) sessions; a studio that is off contributes nothing (the phase 2 gate). Job and stage names in plain words, as the project page says them (phase 1)."
+      },
+      "x": 650,
+      "y": 760
+    },
+    {
+      "id": "hm_to_welcome",
+      "type": "PageStackNavigateToPath",
+      "label": "First run: Welcome",
+      "parameters": {
+        "path": "/welcome"
+      },
+      "x": 650,
+      "y": 2200
+    },
+    {
+      "id": "hm_to_make",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to Make",
+      "parameters": {
+        "path": "/projects"
+      },
+      "x": 650,
+      "y": 1360
+    },
+    {
+      "id": "hm_to_meet_call",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to Meet (a call)",
+      "parameters": {
+        "path": "/meet",
+        "queryNames": "new",
+        "q-new": "call"
+      },
+      "x": 650,
+      "y": 1480
+    },
+    {
+      "id": "hm_to_meet_lesson",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to Meet (a lesson)",
+      "parameters": {
+        "path": "/meet",
+        "queryNames": "new",
+        "q-new": "lesson"
+      },
+      "x": 650,
+      "y": 1600
+    },
+    {
+      "id": "hm_to_library",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to the Library",
+      "parameters": {
+        "path": "/library"
+      },
+      "x": 650,
+      "y": 1720
+    },
+    {
+      "id": "hm_next",
+      "type": "/Home/Section",
+      "label": "Live and next",
+      "parent": "hm_main",
+      "parameters": {
+        "title": "Live and next"
+      },
+      "x": 280,
+      "y": 1720
+    },
+    {
+      "id": "hm_proc",
+      "type": "/Home/Section",
+      "label": "Processing",
+      "parent": "hm_main",
+      "parameters": {
+        "title": "Processing"
+      },
+      "x": 280,
+      "y": 1840
+    },
+    {
+      "id": "hm_wait",
+      "type": "/Home/Section",
+      "label": "Waiting for you",
+      "parent": "hm_main",
+      "parameters": {
+        "title": "Waiting for you"
+      },
+      "x": 280,
+      "y": 1960
+    },
+    {
+      "id": "hm_webinar",
+      "type": "net.noodl.controls.button",
+      "label": "Webinar (Meet)",
+      "parent": "hm_start",
+      "parameters": {
+        "label": "Webinar",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-radio",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 18,
+        "iconSpacing": 8,
+        "iconColor": "var(--primary)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 48,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-5)",
+        "paddingRight": "var(--space-5)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-lg)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "x": 400,
+      "y": 1720
+    },
+    {
+      "id": "hm_to_meet_webinar",
+      "type": "PageStackNavigateToPath",
+      "label": "Go to Meet (a webinar)",
+      "x": 650,
+      "y": 2320,
+      "parameters": {
+        "path": "/meet",
+        "queryNames": "new",
+        "q-new": "webinar"
+      }
+    }
+  ],
+  "visualRoots": [
+    "hm_page"
+  ]
+}

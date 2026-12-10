@@ -1,0 +1,191 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "b9439059-3435-53bf-8c58-7e40863c7eac",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "mtc_card",
+      "type": "Group",
+      "label": "Card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3-5)",
+        "paddingBottom": "var(--space-4)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "borderRadius": "var(--radius-xl)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "marginBottom": "var(--space-4)"
+      },
+      "children": [
+        "mtc_title_row",
+        "mtc_meta",
+        "mtc_detail"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "mtc_title_row",
+      "type": "Group",
+      "label": "Name and stage",
+      "parent": "mtc_card",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-2)"
+      },
+      "children": [
+        "mtc_title",
+        "mtc_chip"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "mtc_title",
+      "type": "Text",
+      "label": "Name",
+      "parent": "mtc_title_row",
+      "parameters": {
+        "text": "",
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)",
+        "textOverflow": "ellipsis"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "mtc_chip",
+      "type": "Group",
+      "label": "Stage chip",
+      "parent": "mtc_title_row",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "borderRadius": "var(--radius-full)",
+        "paddingTop": "var(--space-0-5)",
+        "paddingBottom": "var(--space-0-5)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)"
+      },
+      "children": [
+        "mtc_chip_text"
+      ],
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "mtc_chip_text",
+      "type": "Text",
+      "label": "Stage",
+      "parent": "mtc_chip",
+      "parameters": {
+        "text": "",
+        "fontSize": "var(--text-xs)",
+        "sizeMode": "contentSize"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "mtc_meta",
+      "type": "Text",
+      "label": "When, how long, how",
+      "parent": "mtc_card",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": "var(--text-xs)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "mtc_detail",
+      "type": "Text",
+      "label": "Who spoke, what is left",
+      "parent": "mtc_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "mtc_open",
+      "type": "PageStackNavigateToPath",
+      "label": "Open the meeting",
+      "parameters": {
+        "path": "/meeting/{slug}"
+      },
+      "x": 470,
+      "y": 40
+    },
+    {
+      "id": "mtc_row",
+      "type": "Component Inputs",
+      "label": "The meeting's row",
+      "ports": [
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chip",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chipColor",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "chipText",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "meta",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 470,
+      "y": 280
+    }
+  ],
+  "visualRoots": [
+    "mtc_card"
+  ]
+}

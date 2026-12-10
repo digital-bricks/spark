@@ -1,0 +1,406 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "217e1b71-fa63-57ca-885d-cc816d9aba2f",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "es_root",
+      "type": "Group",
+      "label": "Export and Clean up strips",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column"
+      },
+      "children": [
+        "es_notice",
+        "es_confirm_box"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "es_notice",
+      "type": "Group",
+      "label": "What Export or Clean up said",
+      "parent": "es_root",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "mounted": false
+      },
+      "children": [
+        "es_notice_text"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "es_notice_text",
+      "type": "Text",
+      "label": "Said",
+      "parent": "es_notice",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "es_confirm_box",
+      "type": "Group",
+      "label": "Clean up: are you sure",
+      "parent": "es_root",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-4)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "backgroundColor": "var(--muted)",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "var(--border-1)",
+        "borderBottomColor": "var(--border)",
+        "mounted": false
+      },
+      "children": [
+        "es_confirm_text",
+        "es_confirm_row"
+      ],
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "es_confirm_text",
+      "type": "Text",
+      "label": "What it deletes",
+      "parent": "es_confirm_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "maxWidth": {
+          "value": 720,
+          "unit": "px"
+        }
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "es_confirm_row",
+      "type": "Group",
+      "label": "Yes or no",
+      "parent": "es_confirm_box",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "columnGap": "var(--space-2-5)"
+      },
+      "children": [
+        "es_clean_yes",
+        "es_clean_no"
+      ],
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "es_clean_yes",
+      "type": "net.noodl.controls.button",
+      "label": "Delete them",
+      "parent": "es_confirm_row",
+      "parameters": {
+        "label": "Delete them",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--destructive)",
+        "color": "var(--destructive-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 220,
+      "y": 760
+    },
+    {
+      "id": "es_clean_no",
+      "type": "net.noodl.controls.button",
+      "label": "Keep them",
+      "parent": "es_confirm_row",
+      "parameters": {
+        "label": "Keep them",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14
+      },
+      "x": 220,
+      "y": 880
+    },
+    {
+      "id": "es_in",
+      "type": "Component Inputs",
+      "label": "The project and the clicks",
+      "ports": [
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "cleanText",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "export",
+          "plug": "output",
+          "type": "signal"
+        },
+        {
+          "name": "clean",
+          "plug": "output",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 520
+    },
+    {
+      "id": "es_exporting",
+      "type": "Switch",
+      "label": "Exporting",
+      "x": 470,
+      "y": 880
+    },
+    {
+      "id": "es_confirm",
+      "type": "Switch",
+      "label": "Asking about Clean up",
+      "x": 470,
+      "y": 400
+    },
+    {
+      "id": "es_do_export",
+      "type": "JavaScriptFunction",
+      "label": "Ask the engine to export",
+      "parameters": {
+        "functionScript": "let said;\ntry {\n  const res = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/export?token=' + Inputs.token, { method: 'POST' });\n  const body = await res.json();\n  said = res.ok\n    ? { ok: true, text: 'Exported ' + body.files.length + ' files to ' + body.folder + '.' + body.notes.map((n) => ' ' + n[0].toUpperCase() + n.slice(1) + '.').join('') }\n    : { ok: false, text: 'Not exported: ' + body.error };\n} catch (e) {\n  said = { ok: false, text: 'Not exported: the engine did not answer (' + e.message + ')' };\n}\nOutputs.result = said;\nOutputs.finished();",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "metadata": {
+        "comment": "Only the click runs it. No folder is sent: the engine uses the Settings page's export folder."
+      },
+      "x": 470,
+      "y": 1000,
+      "ports": [
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-finished",
+          "displayName": "finished",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-result",
+          "displayName": "result",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "es_do_clean",
+      "type": "JavaScriptFunction",
+      "label": "Ask the engine to clean up",
+      "parameters": {
+        "functionScript": "let said;\nconst size = (b) => (b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB');\ntry {\n  const res = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/clean?token=' + Inputs.token, { method: 'POST' });\n  const body = await res.json();\n  said = res.ok\n    ? { ok: true, text: 'Cleaned up: ' + body.deleted.length + ' files deleted, ' + size(body.freed) + ' freed. The exported copies are in ' + body.folder + '.' }\n    : { ok: false, text: 'Not cleaned up: ' + body.error };\n} catch (e) {\n  said = { ok: false, text: 'Not cleaned up: the engine did not answer (' + e.message + ')' };\n}\nOutputs.result = said;\nOutputs.finished();",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "metadata": {
+        "comment": "Only Delete them runs it. The engine refuses while a job of the project waits or runs, or when an exported copy is missing or changed, and names the file."
+      },
+      "x": 470,
+      "y": 760,
+      "ports": [
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-finished",
+          "displayName": "finished",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-result",
+          "displayName": "result",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "es_say",
+      "type": "JavaScriptFunction",
+      "label": "What the last one said",
+      "parameters": {
+        "functionScript": "const r = Inputs.result;\nOutputs.shown = Boolean(r);\nif (r) {\n  Outputs.text = r.text;\n  Outputs.ground = r.ok ? 'var(--chip-done)' : 'var(--flag)';\n  Outputs.ink = r.ok ? 'var(--chip-done-foreground)' : 'var(--flag-foreground)';\n}"
+      },
+      "metadata": {
+        "comment": "Each answer is a new object, so the same words twice still arrive."
+      },
+      "x": 470,
+      "y": 160,
+      "ports": [
+        {
+          "name": "in-result",
+          "displayName": "result",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-shown",
+          "displayName": "shown",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-text",
+          "displayName": "text",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-ground",
+          "displayName": "ground",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-ink",
+          "displayName": "ink",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "es_out",
+      "type": "Component Outputs",
+      "label": "While exporting, and when done",
+      "ports": [
+        {
+          "name": "exporting",
+          "plug": "input",
+          "type": "boolean"
+        },
+        {
+          "name": "finished",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 1120
+    }
+  ],
+  "visualRoots": [
+    "es_root"
+  ]
+}

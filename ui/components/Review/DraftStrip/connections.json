@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "95a47463-40f8-5b4c-8b94-314ed7e6691d",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ds_in",
+      "fromProperty": "shown",
+      "toId": "ds_strip",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ds_in",
+      "fromProperty": "text",
+      "toId": "ds_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ds_in",
+      "fromProperty": "makeLabel",
+      "toId": "ds_make",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "ds_in",
+      "fromProperty": "canMake",
+      "toId": "ds_make",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "ds_make",
+      "fromProperty": "onClick",
+      "toId": "ds_ask",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "ds_in",
+      "fromProperty": "slug",
+      "toId": "ds_ask",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "ds_in",
+      "fromProperty": "engine",
+      "toId": "ds_ask",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "ds_in",
+      "fromProperty": "token",
+      "toId": "ds_ask",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "ds_ask",
+      "fromProperty": "success",
+      "toId": "ds_out",
+      "toProperty": "asked"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "c319b9ab-efa2-545d-8556-9915c891e92a",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pc_in-2",
+      "type": "Component Inputs",
+      "label": "What to play",
+      "ports": [
+        {
+          "name": "clips",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "play",
+          "plug": "output",
+          "type": "signal"
+        }
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "pc_run",
+      "type": "JavaScriptFunction",
+      "label": "Play the clips",
+      "parameters": {
+        "runOnChange-in-clips": false,
+        "functionScript": "const clips = Inputs.clips || [];\nif (!clips.length) return;\nif (window.sparkClip) window.sparkClip.pause();\nconst player = new Audio();\nwindow.sparkClip = player;\nlet i = 0;\nconst next = () => {\n  if (window.sparkClip !== player || i >= clips.length) {\n    player.pause();\n    Outputs.done();\n    return;\n  }\n  const c = clips[i++];\n  player.src = c.url;\n  player.currentTime = c.start;\n  player.play();\n  player.ontimeupdate = () => {\n    if (player.currentTime >= c.end) {\n      player.ontimeupdate = null;\n      next();\n    }\n  };\n};\nplayer.onloadedmetadata = null;\nnext();"
+      },
+      "ports": [
+        {
+          "name": "in-clips",
+          "plug": "input",
+          "type": "*",
+          "displayName": "clips",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-done",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "done",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "One player for the whole window (window.sparkClip), so a second Play stops the first rather than talking over it. A clip is {url, start, end} in seconds of that track."
+      },
+      "x": 40,
+      "y": 160
+    },
+    {
+      "id": "pc_out",
+      "type": "Component Outputs",
+      "label": "Played",
+      "ports": [
+        {
+          "name": "done",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 40,
+      "y": 280
+    }
+  ]
+}

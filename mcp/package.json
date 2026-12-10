@@ -1,0 +1,28 @@
+{
+  "name": "spark-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spark's MCP server: the creator's AI chat app edits their recordings through the engine's local API.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "spark-mcp": "server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "pack": "rm -rf ../dist/mcp && mkdir -p ../dist/mcp && cp package.json package-lock.json server.js panel.js manifest.json ../dist/mcp/ && test -f ../shell/ui-dist/index.html && cp -R ../shell/ui-dist ../dist/mcp/ui && npm ci --omit=dev --silent --prefix ../dist/mcp && mcpb pack ../dist/mcp ../dist/spark.mcpb",
+    "drive": "env -u ELECTRON_RUN_AS_NODE ../shell/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron test/drive-panel.mjs"
+  },
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2"
+  }
+}

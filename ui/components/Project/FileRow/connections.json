@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "95eda454-0bc8-5196-8c12-e636eff88c2d",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "fr_in",
+      "fromProperty": "text",
+      "toId": "fr_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "fr_in",
+      "fromProperty": "ground",
+      "toId": "fr_box",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "fr_in",
+      "fromProperty": "ink",
+      "toId": "fr_text",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "fr_in",
+      "fromProperty": "font",
+      "toId": "fr_text",
+      "toProperty": "fontFamily"
+    },
+    {
+      "fromId": "fr_in",
+      "fromProperty": "canOpen",
+      "toId": "fr_open",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "fr_in",
+      "fromProperty": "openLabel",
+      "toId": "fr_open",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "fr_open",
+      "fromProperty": "onClick",
+      "toId": "fr_out",
+      "toProperty": "open"
+    }
+  ]
+}

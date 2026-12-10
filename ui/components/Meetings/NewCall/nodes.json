@@ -1,0 +1,329 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "1d129fbb-6597-5315-8f12-e163d1b8d50f",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "nc_card",
+      "type": "Group",
+      "label": "Card",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "nc_title",
+        "nc_what",
+        "nc_fields",
+        "nc_actions",
+        "nc_said"
+      ],
+      "parameters": {
+        "as": "section",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "marginTop": "var(--space-6)",
+        "backgroundColor": "var(--surface)",
+        "borderRadius": "var(--radius-xl)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)"
+      }
+    },
+    {
+      "id": "nc_title",
+      "type": "Text",
+      "label": "Call someone",
+      "x": 100,
+      "y": 160,
+      "parent": "nc_card",
+      "parameters": {
+        "as": "h2",
+        "text": "Call someone",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "nc_what",
+      "type": "Text",
+      "label": "What a call is",
+      "x": 100,
+      "y": 280,
+      "parent": "nc_card",
+      "parameters": {
+        "text": "A video call straight from Spark to their browser: you send a link, they need nothing else. If you record it, each voice is kept apart for the transcript, and their page tells them it is recorded.",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "nc_fields",
+      "type": "net.noodl.visual.columns",
+      "label": "Name and project",
+      "x": 100,
+      "y": 400,
+      "parent": "nc_card",
+      "children": [
+        "nc_name",
+        "nc_project"
+      ],
+      "parameters": {
+        "layoutString": "1 1",
+        "smallBreakpoint": {
+          "value": 640,
+          "unit": "px"
+        },
+        "smallLayout": "1",
+        "marginX": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "id": "nc_name",
+      "type": "net.noodl.controls.textinput",
+      "label": "Name",
+      "x": 160,
+      "y": 520,
+      "parent": "nc_fields",
+      "parameters": {
+        "useLabel": true,
+        "label": "Name",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "Call with Léo",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      }
+    },
+    {
+      "id": "nc_project",
+      "type": "net.noodl.controls.textinput",
+      "label": "Project",
+      "x": 160,
+      "y": 640,
+      "parent": "nc_fields",
+      "parameters": {
+        "useLabel": true,
+        "label": "Project (optional)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "Orchard",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      }
+    },
+    {
+      "id": "nc_actions",
+      "type": "Group",
+      "label": "Start a call",
+      "x": 100,
+      "y": 760,
+      "parent": "nc_card",
+      "children": [
+        "nc_start",
+        "nc_note"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "nc_start",
+      "type": "net.noodl.controls.button",
+      "label": "Start a call",
+      "x": 160,
+      "y": 880,
+      "parent": "nc_actions",
+      "parameters": {
+        "label": "Start a call",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-video",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 6,
+        "iconColor": "var(--primary-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "nc_note",
+      "type": "Text",
+      "label": "Set up or not",
+      "x": 160,
+      "y": 1000,
+      "parent": "nc_actions",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      }
+    },
+    {
+      "id": "nc_said",
+      "type": "Text",
+      "label": "What starting said",
+      "x": 100,
+      "y": 1120,
+      "parent": "nc_card",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--foreground)"
+      }
+    },
+    {
+      "id": "nc_check",
+      "type": "JavaScriptFunction",
+      "label": "Are calls set up",
+      "x": 410,
+      "y": 760,
+      "parameters": {
+        "functionScript": "const calls = window.spark && window.spark.calls;\nif (!calls) { Outputs.ready = false; Outputs.note = 'Calls work in the Spark app.'; return; }\nconst s = await calls.status();\nOutputs.ready = Boolean(s && s.relay && s.key && s.keyOk !== false);\nOutputs.note = !(s && s.relay && s.key) ? 'Set up calls first: Settings, Calls.'\n  : s.keyOk === false ? 'The relay does not take the saved key: Settings, Calls.'\n  : s.reachable ? '' : 'The relay is not answering (' + s.relay + ').';"
+      },
+      "ports": [
+        {
+          "name": "out-ready",
+          "plug": "output",
+          "type": "*",
+          "displayName": "ready",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-note",
+          "plug": "output",
+          "type": "*",
+          "displayName": "note",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "On opening the page: the relay's settings live in the shell (window.spark.calls), not in the engine."
+      }
+    },
+    {
+      "id": "nc_go",
+      "type": "JavaScriptFunction",
+      "label": "Start the call",
+      "x": 410,
+      "y": 880,
+      "parameters": {
+        "runOnChange-in-title": false,
+        "runOnChange-in-project": false,
+        "functionScript": "const calls = window.spark && window.spark.calls;\nif (!calls) { Outputs.said = 'Calls work in the Spark app.'; return; }\nOutputs.said = 'Opening the call…';\nconst project = (Inputs.project || '').trim();\nconst res = await calls.start({ title: (Inputs.title || '').trim(), project: project || undefined });\nOutputs.said = res.error ? 'Not started: ' + res.error + '.' : 'The call is open in its own window, and the link to send is copied: ' + res.guest;"
+      },
+      "ports": [
+        {
+          "name": "in-title",
+          "plug": "input",
+          "type": "*",
+          "displayName": "title",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-project",
+          "plug": "input",
+          "type": "*",
+          "displayName": "project",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Run by its button alone. The recording, if any, is posted to the engine by the shell when it stops, so nothing here waits for the call."
+      }
+    },
+    {
+      "id": "nc_dim",
+      "type": "Expression",
+      "label": "Dimmed while off",
+      "x": 410,
+      "y": 1000,
+      "parameters": {
+        "expression": "ready === true ? 1 : 0.4"
+      },
+      "metadata": {
+        "comment": "A disabled button keeps its look in this runtime, so Start is dimmed by hand, as on Record a meeting."
+      }
+    }
+  ],
+  "visualRoots": [
+    "nc_card"
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "28279451-13b9-56f9-8c7c-e25680320db2",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sr_in",
+      "type": "Component Inputs",
+      "label": "One session",
+      "ports": [
+        {
+          "name": "id",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "link",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hasLink",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "canStart",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "canShare",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "shareLabel",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "said",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 470,
+      "y": 400
+    },
+    {
+      "id": "sr_root",
+      "type": "Group",
+      "label": "Session",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-lg)"
+      },
+      "children": [
+        "sr_line",
+        "sr_said"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "sr_line",
+      "type": "Group",
+      "label": "What it is and what to do",
+      "parent": "sr_root",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-3)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "sr_words",
+        "sr_start",
+        "sr_copy",
+        "sr_share"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "sr_words",
+      "type": "Group",
+      "label": "What it is",
+      "parent": "sr_line",
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-0-5)",
+        "styleCss": "min-width: 0; flex: 1 1 260px"
+      },
+      "children": [
+        "sr_title",
+        "sr_detail"
+      ],
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "sr_title",
+      "type": "Text",
+      "label": "Title",
+      "parent": "sr_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 220,
+      "y": 400
+    },
+    {
+      "id": "sr_detail",
+      "type": "Text",
+      "label": "Kind, when, state",
+      "parent": "sr_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "sr_start",
+      "type": "net.noodl.controls.button",
+      "label": "Start it",
+      "parent": "sr_line",
+      "parameters": {
+        "label": "Start",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "sr_copy",
+      "type": "net.noodl.controls.button",
+      "label": "Copy the link",
+      "parent": "sr_line",
+      "parameters": {
+        "label": "Copy the link",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "sr_share",
+      "type": "net.noodl.controls.button",
+      "label": "Share the replay",
+      "parent": "sr_line",
+      "parameters": {
+        "label": "Share the replay",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "sr_said",
+      "type": "Text",
+      "label": "What came of it",
+      "parent": "sr_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--foreground)",
+        "styleCss": "overflow-wrap: anywhere",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "sr_has_said",
+      "type": "Expression",
+      "label": "Anything said",
+      "parameters": {
+        "expression": "said ? true : false"
+      },
+      "x": 470,
+      "y": 1000
+    },
+    {
+      "id": "sr_go",
+      "type": "JavaScriptFunction",
+      "label": "Start it",
+      "parameters": {
+        "runOnChange-in-id": false,
+        "runOnChange-in-kind": false,
+        "functionScript": "const base = Inputs.kind === 'webinar' ? '/webinars/' : '/calls/';\nconst say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nsay('Opening it…');\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + base + Inputs.id + '/start?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });\n  const b = await r.json();\n  say(r.ok ? 'It opens in its own window.' : 'Not started: ' + b.error + '.');\n} catch (e) { say('Not started: Spark\\'s engine does not answer.'); }"
+      },
+      "metadata": {
+        "comment": "The engine asks the shell to open its window (a lesson's call or the webinar's host page) within 2 s."
+      },
+      "x": 470,
+      "y": 1120,
+      "ports": [
+        {
+          "name": "in-kind",
+          "displayName": "kind",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-id",
+          "displayName": "id",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "sr_copy_fn",
+      "type": "JavaScriptFunction",
+      "label": "Copy the link",
+      "parameters": {
+        "runOnChange-in-id": false,
+        "runOnChange-in-link": false,
+        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\ntry { await navigator.clipboard.writeText(Inputs.link); say('The link to send is copied: ' + Inputs.link); }\ncatch (e) { say('The link to send: ' + Inputs.link); }"
+      },
+      "x": 470,
+      "y": 1240,
+      "ports": [
+        {
+          "name": "in-id",
+          "displayName": "id",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-link",
+          "displayName": "link",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "sr_share_fn",
+      "type": "JavaScriptFunction",
+      "label": "Share the replay",
+      "parameters": {
+        "runOnChange-in-id": false,
+        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nsay('Sealing the replay and putting it on Spark Calls…');\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/webinars/' + Inputs.id + '/share?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ days: 30 }) });\n  const b = await r.json();\n  if (!r.ok) { say('Not shared: ' + b.error + '.'); return; }\n  const until = new Date(b.expires).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });\n  let copied = false;\n  try { await navigator.clipboard.writeText(b.link); copied = true; } catch (e) { /* the window was not focused */ }\n  say('The replay is shared until ' + until + ' (the chat, the questions, the polls and the pages; never who registered), and ' + (copied ? 'its link is copied: ' : 'its link: ') + b.link);\n} catch (e) { say('Not shared: Spark\\'s engine does not answer.'); }"
+      },
+      "metadata": {
+        "comment": "Sealed on the relay for 30 days (POST /webinars/<id>/share); sharing again keeps the same link. The relay never reads it, and the registrations never go."
+      },
+      "x": 470,
+      "y": 1360,
+      "ports": [
+        {
+          "name": "in-id",
+          "displayName": "id",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "sr_root"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "35ae52ad-a50c-59dd-81df-0b165ab02b20",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "wc_in",
+      "fromProperty": "title",
+      "toId": "wc_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "wc_in",
+      "fromProperty": "detail",
+      "toId": "wc_detail",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "wc_in",
+      "fromProperty": "chosen",
+      "toId": "wc_tick",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "wc_in",
+      "fromProperty": "chosen",
+      "toId": "wc_look",
+      "toProperty": "in-chosen"
+    },
+    {
+      "fromId": "wc_look",
+      "fromProperty": "out-border",
+      "toId": "wc_card",
+      "toProperty": "borderColor"
+    },
+    {
+      "fromId": "wc_look",
+      "fromProperty": "out-bg",
+      "toId": "wc_card",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "wc_card",
+      "fromProperty": "onClick",
+      "toId": "wc_out",
+      "toProperty": "pressed"
+    }
+  ]
+}

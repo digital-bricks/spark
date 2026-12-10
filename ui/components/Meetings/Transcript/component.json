@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "9ed15f43-7a49-510e-812f-61d3165a7ad5",
+  "name": "Transcript",
+  "path": "/Meetings/Transcript",
+  "type": "visual",
+  "created": "2026-11-17T12:09:04.157Z",
+  "modified": "2026-11-17T12:09:04.157Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Meeting page's Transcript tab: the meeting turn by turn, each with who said it, to play, keep from the model, or give to another voice. Reports when a turn changed."
+}

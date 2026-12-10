@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "e51869fc-0f5b-54ae-8632-0be4913e9cc8",
+  "name": "ExportStrip",
+  "path": "/Meetings/ExportStrip",
+  "type": "visual",
+  "created": "2026-11-17T12:09:04.267Z",
+  "modified": "2026-11-17T12:09:04.267Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Export and Clean up on the Meeting page: Export writes the meeting package (docs/MEETING-PACKAGE.md) to the export folder's Meetings/; once exported, Clean up deletes the WAVs and the voiceprints, asked first. Says what the engine answered."
+}

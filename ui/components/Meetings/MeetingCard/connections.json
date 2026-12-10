@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "b9439059-3435-53bf-8c58-7e40863c7eac",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "mtc_row",
+      "fromProperty": "title",
+      "toId": "mtc_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mtc_row",
+      "fromProperty": "chip",
+      "toId": "mtc_chip_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mtc_row",
+      "fromProperty": "chipColor",
+      "toId": "mtc_chip",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "mtc_row",
+      "fromProperty": "chipText",
+      "toId": "mtc_chip_text",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "mtc_row",
+      "fromProperty": "meta",
+      "toId": "mtc_meta",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mtc_row",
+      "fromProperty": "detail",
+      "toId": "mtc_detail",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "mtc_row",
+      "fromProperty": "slug",
+      "toId": "mtc_open",
+      "toProperty": "p-slug"
+    },
+    {
+      "fromId": "mtc_card",
+      "fromProperty": "onClick",
+      "toId": "mtc_open",
+      "toProperty": "navigate"
+    }
+  ]
+}

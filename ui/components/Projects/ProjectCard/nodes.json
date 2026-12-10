@@ -1,0 +1,369 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "36ecda23-2192-5453-851f-5f8718cb4fdd",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "card",
+      "type": "Group",
+      "label": "Card",
+      "children": [
+        "media",
+        "body"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "backgroundColor": "var(--surface)",
+        "borderRadius": "var(--radius-xl)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "clip": true,
+        "marginBottom": "var(--space-4)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "media",
+      "type": "Group",
+      "label": "Frame or progress",
+      "parent": "card",
+      "children": [
+        "photo",
+        "working"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 190,
+          "unit": "px"
+        },
+        "position": "relative",
+        "clip": true,
+        "backgroundColor": "var(--surface-raised)",
+        "flexDirection": "column",
+        "justifyContent": "center"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "photo",
+      "type": "Image",
+      "label": "A frame of the recording",
+      "parent": "media",
+      "parameters": {
+        "sizeMode": "explicit",
+        "objectFit": "cover",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "metadata": {
+        "comment": "Asked of the engine (/frame) at 30% of the recording: past the intro, usually on the screen."
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "working",
+      "type": "Group",
+      "label": "While a job runs",
+      "parent": "media",
+      "children": [
+        "status",
+        "track"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)"
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "status",
+      "type": "Text",
+      "label": "What the job is doing",
+      "parent": "working",
+      "parameters": {
+        "fontSize": "var(--text-sm)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "track",
+      "type": "Group",
+      "label": "Progress track",
+      "parent": "working",
+      "children": [
+        "fill"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "explicit",
+        "height": {
+          "value": 6,
+          "unit": "px"
+        },
+        "borderRadius": "var(--radius-full)",
+        "backgroundColor": "var(--border)",
+        "clip": true,
+        "flexDirection": "column",
+        "alignItems": "flex-start"
+      },
+      "metadata": {
+        "comment": "A column, so the fill's wired width is a real percentage: along a row it would become flex-grow."
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "fill",
+      "type": "Group",
+      "label": "Progress",
+      "parent": "track",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 0,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--screen)"
+      },
+      "x": 280,
+      "y": 760
+    },
+    {
+      "id": "body",
+      "type": "Group",
+      "label": "Body",
+      "parent": "card",
+      "children": [
+        "title_row",
+        "meta",
+        "detail"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3-5)",
+        "paddingBottom": "var(--space-4)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)"
+      },
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "title_row",
+      "type": "Group",
+      "label": "Name and state",
+      "parent": "body",
+      "children": [
+        "title",
+        "chip"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-2)"
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "title",
+      "type": "Text",
+      "label": "Name",
+      "parent": "title_row",
+      "parameters": {
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)",
+        "textOverflow": "ellipsis"
+      },
+      "x": 220,
+      "y": 1120
+    },
+    {
+      "id": "chip",
+      "type": "Group",
+      "label": "State chip",
+      "parent": "title_row",
+      "children": [
+        "chip_text"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "borderRadius": "var(--radius-full)",
+        "paddingTop": "var(--space-0-5)",
+        "paddingBottom": "var(--space-0-5)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)"
+      },
+      "x": 220,
+      "y": 1240
+    },
+    {
+      "id": "chip_text",
+      "type": "Text",
+      "label": "State",
+      "parent": "chip",
+      "parameters": {
+        "fontSize": "var(--text-xs)",
+        "sizeMode": "contentSize"
+      },
+      "x": 280,
+      "y": 1360
+    },
+    {
+      "id": "meta",
+      "type": "Text",
+      "label": "Lengths and layout",
+      "parent": "body",
+      "parameters": {
+        "fontFamily": "var(--font-mono)",
+        "fontSize": "var(--text-xs)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 1480
+    },
+    {
+      "id": "detail",
+      "type": "Text",
+      "label": "What exists",
+      "parent": "body",
+      "parameters": {
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 1600
+    },
+    {
+      "id": "open",
+      "type": "PageStackNavigateToPath",
+      "label": "Open the project",
+      "parameters": {
+        "path": "/project/{slug}"
+      },
+      "x": 530,
+      "y": 40
+    },
+    {
+      "id": "row",
+      "type": "Component Inputs",
+      "label": "The project's row",
+      "ports": [
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chip",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chipColor",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chipText",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "meta",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hasImage",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "working",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "status",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "progress",
+          "plug": "output",
+          "type": "number"
+        }
+      ],
+      "x": 530,
+      "y": 1120
+    }
+  ],
+  "visualRoots": [
+    "card"
+  ]
+}

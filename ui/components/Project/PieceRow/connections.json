@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "7b760a49-5fdc-5c83-8ebd-51000092e4a7",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pr_in",
+      "fromProperty": "n",
+      "toId": "pr_n",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_in",
+      "fromProperty": "source",
+      "toId": "pr_source",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_in",
+      "fromProperty": "chipColor",
+      "toId": "pr_chip",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "pr_in",
+      "fromProperty": "chipText",
+      "toId": "pr_source",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "pr_in",
+      "fromProperty": "from",
+      "toId": "pr_from",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_in",
+      "fromProperty": "to",
+      "toId": "pr_to",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_in",
+      "fromProperty": "len",
+      "toId": "pr_len",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_in",
+      "fromProperty": "zoom",
+      "toId": "pr_zoom",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_in",
+      "fromProperty": "at",
+      "toId": "pr_at",
+      "toProperty": "text"
+    }
+  ]
+}

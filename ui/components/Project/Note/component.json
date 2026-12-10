@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "072822ee-b4b5-5916-8758-b6b64446b7bd",
+  "name": "Note",
+  "path": "/Project/Note",
+  "type": "visual",
+  "created": "2026-10-24T07:38:58.242Z",
+  "modified": "2026-10-24T21:28:41.246Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "A line in a tinted box: a flag, or a file."
+}

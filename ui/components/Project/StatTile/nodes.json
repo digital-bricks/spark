@@ -1,0 +1,83 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "b9d81baa-8d02-5462-867b-448efbe90519",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "st_tile",
+      "type": "Group",
+      "label": "Tile",
+      "children": [
+        "st_label",
+        "st_value"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "minWidth": {
+          "value": 96,
+          "unit": "px"
+        },
+        "flexDirection": "column",
+        "rowGap": "var(--space-0-5)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3-5)",
+        "paddingRight": "var(--space-3-5)",
+        "borderRadius": "var(--radius-md)",
+        "backgroundColor": "var(--surface)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "st_label",
+      "type": "Text",
+      "label": "Label",
+      "parent": "st_tile",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "st_value",
+      "type": "Text",
+      "label": "Value",
+      "parent": "st_tile",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 15,
+        "sizeMode": "contentSize"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "st_in",
+      "type": "Component Inputs",
+      "label": "The number",
+      "ports": [
+        {
+          "name": "label",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 160
+    }
+  ],
+  "visualRoots": [
+    "st_tile"
+  ]
+}

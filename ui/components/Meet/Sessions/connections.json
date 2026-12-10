@@ -1,0 +1,67 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "01aee395-67d1-59d1-8397-52aac7087be7",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "se_box",
+      "fromProperty": "didMount",
+      "toId": "se_every",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "se_box",
+      "fromProperty": "willUnmount",
+      "toId": "se_every",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "se_every",
+      "fromProperty": "tick",
+      "toId": "se_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "se_in",
+      "fromProperty": "refresh",
+      "toId": "se_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "se_tab",
+      "fromProperty": "value",
+      "toId": "se_read",
+      "toProperty": "in-tab"
+    },
+    {
+      "fromId": "se_read",
+      "fromProperty": "out-items",
+      "toId": "se_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "se_read",
+      "fromProperty": "out-isEmpty",
+      "toId": "se_empty",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "se_read",
+      "fromProperty": "out-empty",
+      "toId": "se_empty",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "se_box",
+      "fromProperty": "didMount",
+      "toId": "se_fresh",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "se_fresh",
+      "fromProperty": "out-go",
+      "toId": "se_read",
+      "toProperty": "run"
+    }
+  ]
+}

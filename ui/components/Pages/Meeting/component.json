@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "18259732-e0bd-5744-8c8e-4080f2f09c1c",
+  "name": "Meeting",
+  "path": "/Pages/Meeting",
+  "type": "page",
+  "created": "2026-11-17T12:11:14.230Z",
+  "modified": "2026-12-10T19:37:54.857Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One meeting, live from the engine every 2 s: where it stands; the Voices tab (\"Who was this?\") first, then the proposals to review one by one, the transcript turn by turn and the summary; Export and Clean up."
+}

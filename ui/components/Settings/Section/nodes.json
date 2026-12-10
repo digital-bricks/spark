@@ -1,0 +1,120 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "f7d08636-4b88-5fd4-835f-2787b7a7588a",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ss_card",
+      "type": "Group",
+      "label": "Section",
+      "children": [
+        "ss_head",
+        "ss_slot"
+      ],
+      "parameters": {
+        "as": "section",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-4)",
+        "paddingTop": "var(--space-5)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "backgroundColor": "var(--surface)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-xl)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ss_head",
+      "type": "Group",
+      "label": "Title and note",
+      "parent": "ss_card",
+      "children": [
+        "ss_title",
+        "ss_note"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "ss_title",
+      "type": "Text",
+      "label": "Title",
+      "parent": "ss_head",
+      "parameters": {
+        "as": "h2",
+        "text": "",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "ss_note",
+      "type": "Text",
+      "label": "What it governs",
+      "parent": "ss_head",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "maxWidth": {
+          "value": 620,
+          "unit": "px"
+        }
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "ss_slot",
+      "type": "Component Children",
+      "label": "The section's controls",
+      "parent": "ss_card",
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "ss_in",
+      "type": "Component Inputs",
+      "label": "The section",
+      "ports": [
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "note",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 410,
+      "y": 280
+    }
+  ],
+  "visualRoots": [
+    "ss_card"
+  ]
+}

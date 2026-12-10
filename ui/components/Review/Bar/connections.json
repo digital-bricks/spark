@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "2f1d01d7-8979-5eee-81fa-35bbbab1d999",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "bar_in",
+      "fromProperty": "left",
+      "toId": "bar_before",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "bar_in",
+      "fromProperty": "width",
+      "toId": "bar_stretch",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "bar_in",
+      "fromProperty": "rest",
+      "toId": "bar_after",
+      "toProperty": "width"
+    },
+    {
+      "fromId": "bar_in",
+      "fromProperty": "color",
+      "toId": "bar_stretch",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "bar_in",
+      "fromProperty": "height",
+      "toId": "bar_stretch",
+      "toProperty": "height"
+    }
+  ]
+}

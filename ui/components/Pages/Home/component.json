@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "83533502-3688-54ad-84ca-88c6624f6eae",
+  "name": "Home",
+  "path": "/Pages/Home",
+  "type": "page",
+  "created": "2026-12-08T20:40:40.188Z",
+  "modified": "2026-12-08T21:20:03.639Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The first screen (the redesign's phase 2): a Start row for the studios that are on, what is processing, and what is waiting for you."
+}

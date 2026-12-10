@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Activity</title></head><body><script>
+/* A learner's own copy of an activity ("Everyone does it"). The learner's page frames this, and its
+   policy keeps the activity's scripts out: so the relay serves this empty page with a policy of its own (sandboxed:
+   an origin of its own, no way into the learner's page; inline scripts allowed; no connections), and the learner's page
+   hands it the activity to write in. */
+(function () {
+  addEventListener('message', function on(e) {
+    var m = e.data;
+    if (e.source !== parent || !m || m.spark !== 'own' || typeof m.html !== 'string') return;
+    removeEventListener('message', on);
+    // the shim inside answers the page that framed it: no referrer comes with this page, so it is told
+    try { Object.defineProperty(document, 'referrer', { value: String(m.origin || '') }); } catch (x) {}
+    document.open(); document.write(m.html); document.close();
+  });
+  parent.postMessage({ spark: 'own-ready' }, '*');
+})();
+</script></body></html>

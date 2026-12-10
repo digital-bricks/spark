@@ -1,0 +1,603 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "e826fac2-1295-5a7d-88a7-d261dd9341e1",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pr_row-2",
+      "type": "Group",
+      "label": "Item",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-4)",
+        "borderTopStyle": "solid",
+        "borderTopWidth": "var(--border-1)",
+        "borderTopColor": "var(--border-subtle)"
+      },
+      "children": [
+        "pr_top",
+        "pr_text",
+        "pr_sensitive",
+        "pr_bottom",
+        "pr_problem"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "pr_top",
+      "type": "Group",
+      "label": "Kind and state",
+      "parent": "pr_row-2",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "rowGap": "var(--space-1)"
+      },
+      "children": [
+        "pr_kind",
+        "pr_chip-2",
+        "pr_firm"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "pr_kind",
+      "type": "Text",
+      "label": "Kind",
+      "parent": "pr_top",
+      "parameters": {
+        "text": "",
+        "fontSize": "var(--text-xs)",
+        "fontWeight": "var(--font-semibold)",
+        "letterSpacing": "var(--tracking-widest)",
+        "textTransform": "uppercase",
+        "color": "var(--primary)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "pr_chip-2",
+      "type": "Group",
+      "label": "State chip",
+      "parent": "pr_top",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "borderRadius": "var(--radius-full)",
+        "paddingTop": "var(--space-0-5)",
+        "paddingBottom": "var(--space-0-5)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)"
+      },
+      "children": [
+        "pr_chip_text"
+      ],
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "pr_chip_text",
+      "type": "Text",
+      "label": "State",
+      "parent": "pr_chip-2",
+      "parameters": {
+        "text": "",
+        "fontSize": "var(--text-xs)",
+        "sizeMode": "contentSize"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "pr_firm",
+      "type": "Text",
+      "label": "How firm",
+      "parent": "pr_top",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "pr_text",
+      "type": "net.noodl.controls.textinput",
+      "label": "What it says",
+      "parent": "pr_row-2",
+      "parameters": {
+        "type": "textArea",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 64,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-snug)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "pr_sensitive",
+      "type": "Text",
+      "label": "Cites a health line",
+      "parent": "pr_row-2",
+      "parameters": {
+        "text": "Cites a line about someone's health or a disability: keep it out of anything shared, or reject it.",
+        "fontSize": 12,
+        "color": "var(--flag-foreground)",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "pr_bottom",
+      "type": "Group",
+      "label": "Moments and decision",
+      "parent": "pr_row-2",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "pr_play",
+        "pr_validate",
+        "pr_reject",
+        "pr_reopen"
+      ],
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "pr_play",
+      "type": "net.noodl.controls.button",
+      "label": "Play the moments",
+      "parent": "pr_bottom",
+      "parameters": {
+        "label": "",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-play",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 14,
+        "iconSpacing": 6,
+        "iconColor": "var(--muted-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 13,
+        "fontFamily": "var(--font-mono)"
+      },
+      "x": 160,
+      "y": 1120
+    },
+    {
+      "id": "pr_validate",
+      "type": "net.noodl.controls.button",
+      "label": "Validate",
+      "parent": "pr_bottom",
+      "parameters": {
+        "label": "Validate",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 1240
+    },
+    {
+      "id": "pr_reject",
+      "type": "net.noodl.controls.button",
+      "label": "Reject",
+      "parent": "pr_bottom",
+      "parameters": {
+        "label": "Reject",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "x": 160,
+      "y": 1360
+    },
+    {
+      "id": "pr_reopen",
+      "type": "net.noodl.controls.button",
+      "label": "Reopen",
+      "parent": "pr_bottom",
+      "parameters": {
+        "label": "Reopen",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 13,
+        "mounted": false
+      },
+      "x": 160,
+      "y": 1480
+    },
+    {
+      "id": "pr_problem",
+      "type": "Text",
+      "label": "Why it was refused",
+      "parent": "pr_row-2",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--destructive)"
+      },
+      "x": 100,
+      "y": 1600
+    },
+    {
+      "id": "pr_player",
+      "type": "/Meetings/PlayClips",
+      "label": "Play the cited lines",
+      "x": 470,
+      "y": 1120
+    },
+    {
+      "id": "pr_edit",
+      "type": "JavaScriptFunction",
+      "label": "Save the correction",
+      "parameters": {
+        "runOnChange-in-typed": false,
+        "runOnChange-in-text": false,
+        "runOnChange-in-item": false,
+        "runOnChange-in-url": false,
+        "functionScript": "const typed = Inputs.typed == null ? null : String(Inputs.typed).trim();\nif (!typed || typed === Inputs.text) return;\nconst res = await fetch(Inputs.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ ops: [{ op: 'edit', item: Inputs.item, text: typed }] }) });\nOutputs.problem = res.ok ? '' : 'Not saved: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-typed",
+          "plug": "input",
+          "type": "*",
+          "displayName": "typed",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-text",
+          "plug": "input",
+          "type": "*",
+          "displayName": "text",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-item",
+          "plug": "input",
+          "type": "*",
+          "displayName": "item",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "plug": "input",
+          "type": "*",
+          "displayName": "url",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Sent when the box is left and only when the words changed; the engine keeps what the model wrote in edited_from."
+      },
+      "x": 470,
+      "y": 1600
+    },
+    {
+      "id": "pr_yes",
+      "type": "JavaScriptFunction",
+      "label": "Validate it",
+      "parameters": {
+        "runOnChange-in-item": false,
+        "runOnChange-in-url": false,
+        "functionScript": "const res = await fetch(Inputs.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ ops: [{ op: 'validate', item: Inputs.item }] }) });\nOutputs.problem = res.ok ? '' : 'Not validated: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-item",
+          "plug": "input",
+          "type": "*",
+          "displayName": "item",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "plug": "input",
+          "type": "*",
+          "displayName": "url",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1720
+    },
+    {
+      "id": "pr_no",
+      "type": "JavaScriptFunction",
+      "label": "Reject it",
+      "parameters": {
+        "runOnChange-in-item": false,
+        "runOnChange-in-url": false,
+        "functionScript": "const res = await fetch(Inputs.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ ops: [{ op: 'reject', item: Inputs.item }] }) });\nOutputs.problem = res.ok ? '' : 'Not rejected: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-item",
+          "plug": "input",
+          "type": "*",
+          "displayName": "item",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "plug": "input",
+          "type": "*",
+          "displayName": "url",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1840
+    },
+    {
+      "id": "pr_again",
+      "type": "JavaScriptFunction",
+      "label": "Reopen it",
+      "parameters": {
+        "runOnChange-in-item": false,
+        "runOnChange-in-url": false,
+        "functionScript": "const res = await fetch(Inputs.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ ops: [{ op: 'reopen', item: Inputs.item }] }) });\nOutputs.problem = res.ok ? '' : 'Not reopened: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-item",
+          "plug": "input",
+          "type": "*",
+          "displayName": "item",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-url",
+          "plug": "input",
+          "type": "*",
+          "displayName": "url",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-problem",
+          "plug": "output",
+          "type": "*",
+          "displayName": "problem",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1960
+    },
+    {
+      "id": "pr_in-2",
+      "type": "Component Inputs",
+      "label": "The item",
+      "ports": [
+        {
+          "name": "item",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "kindLabel",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "stateColor",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "stateText",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "firmness",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "moments",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "clips",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "sensitive",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "isProposed",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "isDecided",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "url",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 470,
+      "y": 280
+    },
+    {
+      "id": "pr_out",
+      "type": "Component Outputs",
+      "label": "Changed",
+      "ports": [
+        {
+          "name": "changed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 2080
+    }
+  ],
+  "visualRoots": [
+    "pr_row-2"
+  ]
+}

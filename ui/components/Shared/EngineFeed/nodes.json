@@ -1,0 +1,167 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "426e7507-1200-59e0-8c94-69c008c8e8d8",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ef_in",
+      "type": "Component Inputs",
+      "label": "Which project, how often",
+      "ports": [
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "interval",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "start",
+          "plug": "output",
+          "type": "signal"
+        },
+        {
+          "name": "stop",
+          "plug": "output",
+          "type": "signal"
+        },
+        {
+          "name": "refresh",
+          "plug": "output",
+          "type": "signal"
+        }
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ef_engine_url",
+      "type": "Variable2",
+      "label": "Engine address",
+      "parameters": {
+        "name": "engineUrl"
+      },
+      "x": 40,
+      "y": 160,
+      "metadata": {
+        "comment": "One engine for the whole app, shared on purpose: the window learns its address once, from its URL."
+      }
+    },
+    {
+      "id": "ef_engine_token",
+      "type": "Variable2",
+      "label": "Engine token",
+      "parameters": {
+        "name": "engineToken"
+      },
+      "x": 40,
+      "y": 280,
+      "metadata": {
+        "comment": "One engine for the whole app, shared on purpose: the window learns its token once, from its URL."
+      }
+    },
+    {
+      "id": "ef_project_url",
+      "type": "String Format",
+      "label": "Project URL",
+      "parameters": {
+        "format": "{url}/projects/{slug}?token={token}"
+      },
+      "x": 40,
+      "y": 400
+    },
+    {
+      "id": "ef_transcript_url",
+      "type": "String Format",
+      "label": "Transcript URL",
+      "parameters": {
+        "format": "{url}/projects/{slug}/transcript?token={token}"
+      },
+      "x": 40,
+      "y": 520
+    },
+    {
+      "id": "ef_cut_url",
+      "type": "String Format",
+      "label": "Cut list URL",
+      "parameters": {
+        "format": "{url}/projects/{slug}/cut?token={token}"
+      },
+      "x": 40,
+      "y": 640
+    },
+    {
+      "id": "ef_get_project",
+      "type": "net.noodl.HTTP",
+      "label": "Read the project",
+      "x": 40,
+      "y": 760
+    },
+    {
+      "id": "ef_get_transcript",
+      "type": "net.noodl.HTTP",
+      "label": "Read the transcript",
+      "x": 40,
+      "y": 880
+    },
+    {
+      "id": "ef_get_cut",
+      "type": "net.noodl.HTTP",
+      "label": "Read the cut list",
+      "x": 40,
+      "y": 1000
+    },
+    {
+      "id": "ef_every",
+      "type": "Repeat",
+      "label": "On the timer",
+      "metadata": {
+        "comment": "Claude changes the cut list through the MCP while the creator watches the page."
+      },
+      "x": 40,
+      "y": 1120
+    },
+    {
+      "id": "ef_out",
+      "type": "Component Outputs",
+      "label": "What the engine said",
+      "ports": [
+        {
+          "name": "engine",
+          "plug": "input",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "input",
+          "type": "string"
+        },
+        {
+          "name": "project",
+          "plug": "input",
+          "type": "*"
+        },
+        {
+          "name": "transcript",
+          "plug": "input",
+          "type": "*"
+        },
+        {
+          "name": "cut",
+          "plug": "input",
+          "type": "*"
+        },
+        {
+          "name": "read",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 40,
+      "y": 1240
+    }
+  ]
+}

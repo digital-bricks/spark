@@ -1,0 +1,101 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "a1344bb6-a7a2-5e14-8bba-7eb337782ef2",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "hs_in",
+      "type": "Component Inputs",
+      "label": "Title and rows",
+      "ports": [
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "items",
+          "plug": "output",
+          "type": "array"
+        },
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 410,
+      "y": 160
+    },
+    {
+      "id": "hs_box",
+      "type": "Group",
+      "label": "Section",
+      "parameters": {
+        "as": "section",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "mounted": false
+      },
+      "children": [
+        "hs_title",
+        "hs_list"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "hs_title",
+      "type": "Text",
+      "label": "Title",
+      "parent": "hs_box",
+      "parameters": {
+        "as": "h2",
+        "text": "",
+        "fontSize": 16,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "hs_list",
+      "type": "Group",
+      "label": "The rows",
+      "parent": "hs_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "hs_rows"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "hs_rows",
+      "type": "For Each",
+      "label": "One row per item",
+      "parent": "hs_list",
+      "parameters": {
+        "template": "/Home/Row"
+      },
+      "x": 160,
+      "y": 400
+    }
+  ],
+  "visualRoots": [
+    "hs_box"
+  ]
+}

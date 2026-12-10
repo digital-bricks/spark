@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "36ecda23-2192-5453-851f-5f8718cb4fdd",
+  "name": "ProjectCard",
+  "path": "/Projects/ProjectCard",
+  "type": "visual",
+  "created": "2026-10-24T07:32:27.937Z",
+  "modified": "2026-10-24T07:36:57.738Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One project as a card on the Projects page; a click opens it."
+}

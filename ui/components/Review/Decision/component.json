@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "7d2ad676-b2ba-5277-88b3-9b804ad0f6e3",
+  "name": "Decision",
+  "path": "/Review/Decision",
+  "type": "visual",
+  "created": "2026-10-25T21:34:41.577Z",
+  "modified": "2026-12-08T21:47:35.928Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "Approve this draft: the creator's yes, and the final is made from it at once (the redesign's phase 4). Offered only for a draft made from the cut as it stands.",
+  "ports": {
+    "inputs": [
+      {
+        "name": "canApprove",
+        "type": "boolean"
+      },
+      {
+        "name": "slug",
+        "type": "string"
+      },
+      {
+        "name": "engine",
+        "type": "string"
+      },
+      {
+        "name": "token",
+        "type": "string"
+      }
+    ]
+  }
+}

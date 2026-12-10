@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "ba61460d-5bd1-5f2c-8c63-dabcfcfc8765",
+  "name": "CutList",
+  "path": "/Project/CutList",
+  "type": "visual",
+  "created": "2026-10-25T21:32:18.345Z",
+  "modified": "2026-10-25T21:32:18.345Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Project page's cut list view: the column names, then one row per piece."
+}

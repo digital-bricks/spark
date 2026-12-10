@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "f8a8db0f-fe8d-5dc9-892a-14b003292531",
+  "name": "More",
+  "path": "/Make/More",
+  "type": "visual",
+  "created": "2026-12-08T22:17:10.438Z",
+  "modified": "2026-12-08T22:17:15.677Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The rest of \"Make from this\" (the redesign's phase 5 gate: a button for everything Claude can do): the teaser played first, and the last Short's own text, its cover and deleting it."
+}

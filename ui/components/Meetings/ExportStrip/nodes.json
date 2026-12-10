@@ -1,0 +1,396 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "e51869fc-0f5b-54ae-8632-0be4913e9cc8",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "xs_box",
+      "type": "Group",
+      "label": "Export and Clean up",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-4)",
+        "borderTopStyle": "solid",
+        "borderTopWidth": "var(--border-1)",
+        "borderTopColor": "var(--border)"
+      },
+      "children": [
+        "xs_row",
+        "xs_line",
+        "xs_ask"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "xs_row",
+      "type": "Group",
+      "label": "Buttons",
+      "parent": "xs_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-2)",
+        "rowGap": "var(--space-2)"
+      },
+      "children": [
+        "xs_export",
+        "xs_clean"
+      ],
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "xs_export",
+      "type": "net.noodl.controls.button",
+      "label": "Export",
+      "parent": "xs_row",
+      "parameters": {
+        "label": "Export the meeting",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-folder-output",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 6,
+        "iconColor": "var(--primary-foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "xs_clean",
+      "type": "net.noodl.controls.button",
+      "label": "Clean up",
+      "parent": "xs_row",
+      "parameters": {
+        "label": "Clean up",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "xs_line",
+      "type": "Text",
+      "label": "Where it went",
+      "parent": "xs_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "xs_ask",
+      "type": "Group",
+      "label": "Clean up asked first",
+      "parent": "xs_box",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--flag)",
+        "borderRadius": "var(--radius-md)",
+        "mounted": false
+      },
+      "children": [
+        "xs_ask_text",
+        "xs_ask_row"
+      ],
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "xs_ask_text",
+      "type": "Text",
+      "label": "What Clean up deletes",
+      "parent": "xs_ask",
+      "parameters": {
+        "text": "Clean up deletes this meeting's WAV tracks and its voiceprints from Spark's work folder. The package in the export folder keeps the sound (as m4a), the transcript, the voices' names and the proposals.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--flag-foreground)"
+      },
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "xs_ask_row",
+      "type": "Group",
+      "label": "Yes or no",
+      "parent": "xs_ask",
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)"
+      },
+      "children": [
+        "xs_yes",
+        "xs_no"
+      ],
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "xs_yes",
+      "type": "net.noodl.controls.button",
+      "label": "Delete them",
+      "parent": "xs_ask_row",
+      "parameters": {
+        "label": "Delete them",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--destructive)",
+        "color": "var(--destructive-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 220,
+      "y": 1000
+    },
+    {
+      "id": "xs_no",
+      "type": "net.noodl.controls.button",
+      "label": "Keep them",
+      "parent": "xs_ask_row",
+      "parameters": {
+        "label": "Keep them",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14
+      },
+      "x": 220,
+      "y": 1120
+    },
+    {
+      "id": "xs_asking",
+      "type": "Switch",
+      "label": "Asking",
+      "x": 470,
+      "y": 880
+    },
+    {
+      "id": "xs_send",
+      "type": "JavaScriptFunction",
+      "label": "Export the package",
+      "parameters": {
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-slug": false,
+        "functionScript": "Outputs.said = 'Exporting…';\nconst res = await fetch(Inputs.engine + '/meetings/' + encodeURIComponent(Inputs.slug) + '/export?token=' + Inputs.token, { method: 'POST' });\nconst body = await res.json();\nOutputs.said = res.ok ? 'Exported to ' + body.folder + '.' : 'Not exported: ' + body.error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 520
+    },
+    {
+      "id": "xs_wipe",
+      "type": "JavaScriptFunction",
+      "label": "Clean up",
+      "parameters": {
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-slug": false,
+        "functionScript": "const res = await fetch(Inputs.engine + '/meetings/' + encodeURIComponent(Inputs.slug) + '/clean?token=' + Inputs.token, { method: 'POST' });\nconst body = await res.json();\nOutputs.said = res.ok ? 'Cleaned up: the WAVs and the voiceprints are deleted.' : 'Not cleaned up: ' + body.error + '.';\nif (res.ok) Outputs.changed();"
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-changed",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "changed",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 640
+    },
+    {
+      "id": "xs_in",
+      "type": "Component Inputs",
+      "label": "The meeting",
+      "ports": [
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "exportedLine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "canClean",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 470,
+      "y": 760
+    },
+    {
+      "id": "xs_out",
+      "type": "Component Outputs",
+      "label": "Changed",
+      "ports": [
+        {
+          "name": "changed",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 1000
+    }
+  ],
+  "visualRoots": [
+    "xs_box"
+  ]
+}

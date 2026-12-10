@@ -1,0 +1,2593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Spark call</title>
+<style>
+	/* The app family's warm dark, honey accent and Georgia titles. The layout follows what people
+	   know from Google Meet: the picture fills the window, the controls in a bar along the bottom, a shared screen
+	   large with the people beside it (asked for: "the shared screen in full screen but still see the videos"). */
+	:root {
+		/* spark-tokens: written by shell/scripts/tokens.mjs from ui/nodegx.project.json; change them there */
+		--bg: #18161a;
+		--surface: #1f1c21;
+		--raised: #26222a;
+		--tile: #26222a;
+		--line: #3d3740;
+		--fg: #ece6de;
+		--muted: #b0a69c;
+		--faint: #8a8078;
+		--accent: #F2B544;
+		--accent-hover: #FFD27A;
+		--accent-fg: #1A1405;
+		--red: #E5484D;
+		--red-fg: #FFFFFF;
+		--ok: #5FD39A;
+		--screen: #6EA8FE;
+		--serif: Georgia, 'Iowan Old Style', serif;
+		/* /spark-tokens */
+		--shadow: 0 8px 28px rgba(0, 0, 0, .45);
+		color-scheme: dark;
+	}
+	* { box-sizing: border-box; }
+	html, body { background: var(--bg); height: 100%; overflow: hidden; overscroll-behavior: none; }
+	body { margin: 0; color: var(--fg); font: 15px/1.5 -apple-system, system-ui, sans-serif; overflow: hidden; }
+	h1, h2 { font-family: var(--serif); }
+	p { margin: 0; color: var(--muted); }
+	[hidden] { display: none !important; }
+	button { font: inherit; color: var(--fg); cursor: pointer; }
+	button:disabled { opacity: .45; cursor: default; }
+	label { color: var(--muted); font-size: 13px; }
+	input, select { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; width: 100%; }
+	.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+	.btn { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--raised); display: inline-flex; align-items: center; gap: 8px; justify-content: center; }
+	.btn.primary { background: var(--accent); color: var(--accent-fg); border: none; font-weight: 600; }
+	.btn .i { width: 18px; height: 18px; }
+	.iconbtn { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; display: grid; place-items: center; color: var(--fg); }
+	.iconbtn:hover { background: rgba(255, 255, 255, .08); }
+
+	/* --- the call: the pictures, and the bar along the bottom */
+	/* fixed to the screen: iOS Safari scrolls a body that only says overflow: hidden, and with viewport-fit=cover the page
+	   runs under the status bar unless it keeps out of it (found on a phone, 2026-12-08: the lesson's top row was under it) */
+	#app { position: fixed; inset: 0; display: grid; grid-template-rows: 1fr auto; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+	#videos { position: relative; display: flex; gap: 10px; padding: 12px 12px 0; min-height: 0; min-width: 0; }
+	#stage { flex: 1; position: relative; min-width: 0; min-height: 0; display: grid; gap: 10px; }
+	#stage.grid { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; }
+	#stage.grid .tile { width: var(--tw, 320px); aspect-ratio: var(--ar, 16 / 9); }
+	#stage.focus { grid-template: 1fr / 1fr; }
+	#strip { flex: 0 0 232px; display: flex; flex-direction: column; gap: 10px; overflow: auto; justify-content: safe center; }
+	#strip:empty { display: none; }
+	#pager { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 18px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; }
+	#peopleBtn.knock::after { content: ''; position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+	#pager .iconbtn { width: 32px; height: 32px; font-size: 20px; color: #fff; }
+	.tile.hand::before { content: '✋'; position: absolute; top: 8px; left: 8px; z-index: 3; font-size: 22px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+	#handBtn[aria-pressed="true"] .round { background: var(--accent); color: var(--accent-fg); }
+	#hostTools:not([hidden]) { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0 12px; }
+	#lobby { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+	#lobby h3 { margin: 0 0 6px; font-size: 14px; }
+	#lobbyList { list-style: none; margin: 0 0 8px; padding: 0; }
+	#lobbyList li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
+	#peopleList li .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+	#strip .tile { flex: none; aspect-ratio: 16 / 9; }
+	#pip { position: absolute; right: 24px; bottom: 12px; width: clamp(140px, 18vw, 240px); aspect-ratio: 16 / 9; z-index: 3; }
+	#pip:empty { display: none; }
+	#pip .tile { width: 100%; height: 100%; box-shadow: var(--shadow); }
+	#parked { display: none; }
+	/* the chat: a panel beside the pictures; on a phone, over them */
+	#chat { flex: 0 0 340px; display: flex; flex-direction: column; min-height: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 0; overflow: hidden; }
+	#chat header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); }
+	#chat header h2 { font-size: 16px; margin: 0; }
+	#chatList { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 12px 16px; display: grid; gap: 12px; align-content: start; }
+	#chatList li { display: grid; gap: 2px; }
+	#chatList .who { font-size: 12px; color: var(--muted); }
+	#chatList .who b { color: var(--fg); font-weight: 600; margin-right: 6px; }
+	#chatList .text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.4; }
+	#chatList .text a { color: var(--accent); }
+	#chatList .empty { color: var(--muted); font-size: 13px; }
+	#chatForm { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); align-items: flex-end; }
+	#chatText { flex: 1; resize: none; min-height: 40px; max-height: 120px; padding: 9px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--raised); color: var(--fg); font: inherit; font-size: 14px; }
+	#chatSend { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; flex: none; }
+	#chatSend:disabled { opacity: .4; }
+	.ctl .badge { position: absolute; top: -2px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+	@media (max-aspect-ratio: 4/5), (max-width: 640px) {
+		#chat { position: absolute; inset: 8px 8px 0; z-index: 6; flex: none; }
+		body.chat-on #state { display: none; }
+		#chatSend, #chatClose { width: 44px; height: 44px; } #chatText { min-height: 44px; font-size: 16px; } /* a finger's size; 16 px: iOS zooms a smaller field */
+		#videos { flex-direction: column; padding: 8px 8px 0; }
+		#strip { flex: 0 0 96px; flex-direction: row; overflow-x: auto; overflow-y: hidden; justify-content: flex-start; }
+		#strip .tile { height: 100%; width: auto; }
+		#pip { right: 16px; width: 110px; aspect-ratio: 3 / 4; }
+		/* the lesson's own status line says it: the call's would sit on the lesson's buttons */
+		body.lesson-on #state { display: none; }
+	}
+
+	.tile { position: relative; margin: 0; border-radius: 12px; overflow: hidden; background: var(--tile); min-width: 0; min-height: 0; outline: none; }
+	.tile video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0e0d10; }
+	.tile.main video, .tile[data-kind="screen"] video { object-fit: contain; }
+	.tile.mirror video { transform: scaleX(-1); }
+	/* the lesson: the room's tabs, large on the stage while it is open, the people beside it */
+	.tile.lesson iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+	/* a lesson's web page tab: laid over the lesson page's stage, its ink over it */
+	.tile.lesson webview { position: absolute; border: 0; visibility: hidden; z-index: 2; background: #fff; }
+	.tile.lesson webview.on { visibility: visible; }
+	.tile.lesson canvas.webink { position: absolute; z-index: 3; pointer-events: none; display: none; }
+	.tile.lesson canvas.webink.on { display: block; }
+	.tile.voice video { opacity: 0; }
+	.tile .avatar { position: absolute; inset: 0; display: none; place-items: center; }
+	.tile.voice .avatar { display: grid; }
+	.avatar span { width: clamp(48px, 28%, 120px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #3a2e14; color: var(--fg); font: 600 clamp(20px, 4vw, 44px) var(--serif); transition: box-shadow .15s; }
+	.avatar span .i { width: 50%; height: 50%; }
+	.tile.speaking { box-shadow: inset 0 0 0 3px var(--accent); }
+	.tile.speaking .avatar span { box-shadow: 0 0 0 6px rgba(242, 181, 68, .35); }
+	.tile figcaption { position: absolute; left: 10px; bottom: 8px; max-width: calc(100% - 52px); font-size: 13px; font-weight: 500; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; z-index: 1; }
+	.tile .ind { position: absolute; right: 8px; top: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(24, 22, 26, .7); display: grid; place-items: center; z-index: 1; }
+	.tile .ind .i { width: 15px; height: 15px; }
+	.tile .tools { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(24, 22, 26, .78); opacity: 0; transition: opacity .15s; z-index: 2; }
+	.tile:hover .tools, .tile:focus-within .tools, .tile.touched .tools { opacity: 1; }
+	.tile .tools button { width: 40px; height: 40px; border: none; border-radius: 50%; background: transparent; display: grid; place-items: center; }
+	.tile .tools button:hover { background: rgba(255, 255, 255, .12); }
+	.tile .tools button[aria-pressed="true"] { color: var(--accent); }
+	#pip .tile .tools button, #strip .tile .tools button { width: 32px; height: 32px; }
+	.tile.pinned::after { content: ''; position: absolute; left: 8px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+	/* what is said on top of the pictures */
+	.over { position: absolute; z-index: 4; }
+	#recBanner { top: 20px; left: 24px; display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--red); color: var(--red-fg); font-size: 13px; font-weight: 600; box-shadow: var(--shadow); }
+	#recBanner { pointer-events: none; } /* it says, nothing to press: never in the way of what is under it */
+	/* with the lesson large, over the people (the strip: beside it, or under it on a phone), never on the lesson's own
+	   buttons (a group test, 2026-12-08: on a phone it sat on Draw and Ask for control) */
+	body.lesson-on #recBanner { top: auto; left: auto; right: 16px; bottom: 8px; font-size: 12px; padding: 4px 10px; }
+	#recBanner::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: blink 1.4s infinite; }
+	@keyframes blink { 50% { opacity: .3; } }
+	#state { top: 20px; right: 24px; font-size: 12px; color: var(--muted); background: rgba(24, 22, 26, .7); padding: 4px 10px; border-radius: 999px; max-width: 50%; text-align: right; transition: opacity .3s; }
+	#state:empty { display: none; }
+	body.chat-on #state { right: 380px; } /* left of the chat, never over its Close */
+	body.chat-on #pip { right: 380px; } /* you in the corner of the pictures, not over the chat's box */
+	#state.quiet { opacity: .55; }
+	#waiting { left: 50%; bottom: 24px; transform: translateX(-50%); width: min(460px, calc(100% - 32px)); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; box-shadow: var(--shadow); }
+	#waiting h2 { margin: 0; font-size: 18px; }
+	#ended { inset: 0; display: grid; place-items: center; background: var(--bg); text-align: center; padding: 24px; }
+	#ended h2 { font-size: 28px; margin: 0 0 8px; }
+	#ended .row { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+	/* the lesson's pack, shared after the call: the host's choice, and the guest's way back to it */
+	#sharePack, #yourLesson { margin: 26px auto 0; max-width: 460px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; }
+	#sharePack h3, #yourLesson h3 { margin: 0; font-size: 17px; }
+	#sharePack .opt { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+	#sharePack .opt input[type=checkbox] { width: auto; min-height: 0; }
+	#sharePack .opt select { width: auto; }
+	#sharePack .row, #yourLesson .row { justify-content: flex-start; margin-top: 4px; }
+	#shareState { font-size: 13px; }
+
+	/* the bar: the time and the title, the controls in the middle, the view on the right */
+	#controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
+	#controls .left { display: flex; gap: 10px; align-items: baseline; min-width: 0; color: var(--fg); }
+	#clock { font-variant-numeric: tabular-nums; }
+	#title { font-size: 15px; font-weight: 500; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: inherit; color: var(--muted); }
+	#title::before { content: '|'; margin-right: 10px; color: var(--line); }
+	#controls .middle { display: flex; gap: 10px; align-items: flex-start; }
+	#controls .right { display: flex; gap: 4px; justify-content: flex-end; }
+	.ctl { display: grid; justify-items: center; gap: 3px; background: none; border: none; padding: 0; min-width: 52px; }
+	.ctl .round { width: 48px; height: 48px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; transition: background .15s; }
+	.ctl:hover .round { background: var(--line); }
+	.ctl .lbl { font-size: 11px; color: var(--muted); white-space: nowrap; }
+	.ctl.off .round { background: var(--red); color: var(--red-fg); }
+	.ctl.on .round { background: var(--accent); color: var(--accent-fg); }
+	.ctl.rec.on .round { background: var(--red); color: var(--red-fg); }
+	.ctl.end .round { width: 64px; border-radius: 999px; background: var(--red); color: var(--red-fg); }
+	.ctl.end:hover .round { background: #c93d42; }
+	.pair { display: flex; align-items: flex-start; }
+	.pair .caret { width: 22px; height: 48px; margin-left: -6px; border: none; background: none; color: var(--muted); display: grid; place-items: center; padding: 0; }
+	.pair .caret .i { width: 14px; height: 14px; }
+	.pair .caret:hover { color: var(--fg); }
+	/* a tooltip that says what a button does, at once (the title attribute's waits a second) */
+	[data-tip] { position: relative; }
+	/* a pointer's hover, or the keyboard's focus: a phone's tap would leave it stuck on the button (and its ⌘ keys
+	   mean nothing there) */
+	[data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--accent-fg); font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 20; }
+	@media (hover: hover) { [data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--accent-fg); font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 20; } }
+	@media (max-width: 760px) {
+		#controls { grid-template-columns: 1fr; justify-items: center; }
+		#controls .left, #controls .right { display: none; }
+		#controls .middle { gap: 6px; }
+		.ctl { min-width: 46px; }
+		.ctl .round { width: 44px; height: 44px; }
+		.ctl.end .round { width: 56px; }
+		.pair .caret { display: none; }
+		#handBtn { display: none; } /* a phone's bar holds seven: the hand is in More */
+	}
+
+	/* full screen: the pictures take all of it, the bar comes back when the pointer moves */
+	#app.fs { grid-template-rows: 1fr; }
+	#app.fs #videos { padding: 8px; }
+	#app.fs #controls { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(24, 22, 26, .92) 40%); padding-top: 28px; z-index: 5; transition: opacity .25s; }
+	#app.fs.idle #controls, #app.fs.idle #state { opacity: 0; pointer-events: none; }
+	#app.fs.idle { cursor: none; }
+
+	/* cards over the call: the link to send, what happened to the recording, short news */
+	.pop { position: fixed; left: 16px; bottom: 92px; z-index: 8; width: min(400px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; box-shadow: var(--shadow); }
+	.pop h2 { margin: 0; font-size: 18px; padding-right: 28px; }
+	.pop .x { position: absolute; right: 8px; top: 8px; }
+	.link { display: flex; gap: 8px; }
+	.link input { flex: 1; font: 12px ui-monospace, monospace; }
+	#saved { bottom: 92px; }
+	#invite:not([hidden]) ~ #saved { bottom: 290px; }
+	#toasts { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); z-index: 9; display: grid; gap: 8px; justify-items: center; pointer-events: none; }
+	.toast { background: var(--fg); color: var(--accent-fg); padding: 8px 14px; border-radius: 10px; font-size: 14px; box-shadow: var(--shadow); animation: rise .2s ease-out; }
+	@keyframes rise { from { transform: translateY(-8px); opacity: 0; } }
+
+	/* More: a menu that opens above its button */
+	#menu { position: fixed; z-index: 10; min-width: min(260px, calc(100vw - 16px)); max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: auto; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: var(--shadow); display: grid; }
+	#menu button { display: flex; gap: 12px; align-items: center; min-height: 42px; padding: 0 12px; border: none; border-radius: 8px; background: none; text-align: left; }
+	#menu button:hover, #menu button:focus-visible { background: var(--raised); outline: none; }
+	#menu .i { width: 20px; height: 20px; color: var(--muted); }
+	#menu hr { border: none; border-top: 1px solid var(--line); margin: 6px 4px; }
+
+	/* the guest's lobby: their own picture, the notice, their name, Join */
+	#lobby { position: fixed; inset: 0; z-index: 7; background: var(--bg); overflow: auto; display: grid; place-items: center; padding: 24px 16px; }
+	#lobby .wrap { width: min(980px, 100%); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+	@media (max-width: 760px) { #lobby .wrap { grid-template-columns: 1fr; gap: 20px; } }
+	#lobby .preview { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--tile); }
+	#lobby .preview video { width: 100%; height: 100%; object-fit: cover; display: block; }
+	#lobby .preview .mirror { transform: scaleX(-1); }
+	#lobby .preview .camoff { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+	#lobby .preview .bar { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; gap: 12px; justify-content: center; }
+	#lobby .preview .bar .ctl .round { box-shadow: var(--shadow); }
+	#lobby .preview .bar .lbl { color: #fff; text-shadow: 0 1px 3px #000; }
+	#lobby .side { display: grid; gap: 14px; }
+	#lobby h1 { font-size: 30px; margin: 0; }
+	.note { padding: 10px 14px; border-radius: 10px; background: rgba(242, 181, 68, .12); color: var(--accent); }
+	.note.bad { background: rgba(229, 72, 77, .15); color: var(--red); }
+
+	/* dialogs: Spark's share picker, the layout, the settings, the details */
+	dialog { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 20px; width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); box-shadow: var(--shadow); }
+	dialog::backdrop { background: rgba(0, 0, 0, .6); }
+	dialog h2 { font-size: 20px; margin: 0 0 12px; padding-right: 36px; }
+	dialog h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 14px 0 8px; }
+	dialog .x { position: absolute; right: 12px; top: 12px; }
+	dialog .foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+	.sources { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+	.sources button { display: grid; gap: 6px; padding: 8px; text-align: left; font-size: 12px; color: var(--muted); border-radius: 10px; border: 1px solid var(--line); background: var(--raised); }
+	.sources button img, .sources button .blank { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #000; border-radius: 6px; }
+	.sources button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.sources button[aria-pressed="true"] { border-color: var(--accent); color: var(--fg); box-shadow: 0 0 0 1px var(--accent); }
+	.switch { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--fg); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+	.switch input { min-height: 0; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+	.switch small { display: block; color: var(--muted); font-size: 12px; }
+	#soundRow { margin-top: 16px; }
+	.choices { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+	.choice { display: grid; gap: 8px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--raised); text-align: left; }
+	.choice[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+	.choice b { font-weight: 600; font-size: 14px; }
+	.choice small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+	.choice svg.pic { width: 100%; height: auto; border-radius: 6px; background: var(--bg); }
+	.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 0 -20px 16px; padding: 0 20px; }
+	.tabs button { border: none; background: none; padding: 10px 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+	.tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
+	.pane { display: grid; gap: 14px; }
+	.field { display: grid; gap: 6px; }
+	.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+	@media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+	.meter { height: 6px; border-radius: 3px; background: var(--bg); overflow: hidden; }
+	.meter div { height: 100%; width: 0; background: var(--accent); transition: width .08s; }
+	.preview2 { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--tile); }
+	.preview2 video { width: 100%; height: 100%; object-fit: cover; display: block; }
+	.preview2 video.mirror { transform: scaleX(-1); }
+	.preview2 .camoff { position: absolute; inset: 0; display: grid; place-items: center; gap: 8px; align-content: center; color: var(--muted); font-size: 13px; text-align: center; padding: 12px; }
+	#log { font: 12px ui-monospace, monospace; color: var(--muted); white-space: pre-wrap; max-height: 40vh; overflow: auto; background: var(--bg); border-radius: 10px; padding: 10px; }
+	#peopleBtn { width: auto; padding: 0 10px; gap: 4px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; }
+	#peopleList { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; min-width: min(380px, 80vw); }
+	#peopleList li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .04); }
+	#peopleList .who { display: grid; min-width: 0; }
+	#peopleList .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	#peopleList small { opacity: .7; font-size: 12px; }
+	#peopleList .btn.danger { border-color: #c0392b; color: #ff8a80; }
+	dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0 0 12px; font-size: 14px; }
+	dl.facts dt { color: var(--muted); }
+	dl.facts dd { margin: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+	<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+	<symbol id="i-mic-off" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></symbol>
+	<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></symbol>
+	<symbol id="i-cam-off" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5M3 3l18 18"/></symbol>
+	<symbol id="i-present" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 14V8M9 11l3-3 3 3M8 21h8"/></symbol>
+	<symbol id="i-present-stop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M9.5 8l5 5M14.5 8l-5 5M8 21h8"/></symbol>
+	<symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></symbol>
+	<symbol id="i-rec-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/></symbol>
+	<symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></symbol>
+	<symbol id="i-leave" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 8.5c-3.3 0-6.4 1-8.9 2.8-.6.4-.7 1.2-.3 1.8l1.6 2.3c.4.5 1.1.7 1.7.4l2.3-1.1c.5-.3.8-.8.7-1.4l-.2-1.6c2-.6 4.2-.6 6.2 0l-.2 1.6c-.1.6.2 1.1.7 1.4l2.3 1.1c.6.3 1.3.1 1.7-.4l1.6-2.3c.4-.6.3-1.4-.3-1.8-2.5-1.8-5.6-2.8-8.9-2.8z"/></symbol>
+	<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+	<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 8V6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 14.5l2.5 2.5L16 11.5"/></symbol>
+	<symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M15 12h6"/></symbol>
+	<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+	<symbol id="i-full-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>
+	<symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 7 4 3H6l4-3zM12 13v8"/></symbol>
+	<symbol id="i-pip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="6" height="4" rx="1" fill="currentColor"/></symbol>
+	<symbol id="i-person-add" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></symbol>
+	<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+	<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+	<symbol id="i-blur" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/><g fill="currentColor" stroke="none"><circle cx="4" cy="5" r="1"/><circle cx="20" cy="5" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/><circle cx="6.5" cy="2.5" r=".8"/><circle cx="17.5" cy="2.5" r=".8"/></g></symbol>
+	<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V5.5a1.5 1.5 0 0 1 3 0V12M17 12V8.5a1.5 1.5 0 0 1 3 0V14c0 4.4-3.1 7.5-7.5 7.5-3 0-4.8-1.4-6.4-4L4 14.2a1.5 1.5 0 0 1 2.5-1.6L8 14.5"/></symbol>
+	<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+	<symbol id="i-caret" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5"/></symbol>
+	<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M7.5 9.5h9M7.5 12.5h6"/></symbol>
+	<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-7-6 16-3-6.5z"/><path d="M11 14.5L20 5"/></symbol>
+	<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+	<symbol id="i-self" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="10.5" r="2.5"/><path d="M8 17c.6-2 2.1-3 4-3s3.4 1 4 3"/></symbol>
+</svg>
+
+<div id="app">
+	<main id="videos">
+		<div id="stage"></div>
+		<div id="strip"></div>
+		<div id="pager" hidden><button class="iconbtn" id="pgPrev" aria-label="The page before" data-tip="The page before">‹</button><span id="pgN"></span><button class="iconbtn" id="pgNext" aria-label="The next page" data-tip="The next page">›</button></div>
+		<aside id="chat" hidden aria-labelledby="chatTitle">
+			<header><h2 id="chatTitle">Chat</h2><button class="iconbtn" id="chatClose" aria-label="Close the chat"><svg class="i"><use href="#i-close"/></svg></button></header>
+			<ol id="chatList" aria-live="polite"><li class="empty" id="chatEmpty">Messages here are seen by everyone in the call, and kept with the lesson when one is open.</li></ol>
+			<form id="chatForm"><textarea id="chatText" rows="1" maxlength="2000" placeholder="Send a message" aria-label="A message"></textarea><button id="chatSend" type="submit" aria-label="Send" disabled><svg class="i"><use href="#i-send"/></svg></button></form>
+		</aside>
+		<div id="pip"></div>
+		<div id="parked"></div>
+		<div class="over" id="recBanner" role="status" hidden>This call is being recorded by the host.</div>
+		<div class="over" id="state" role="status" aria-live="polite"></div>
+		<section class="over" id="waiting" hidden>
+			<h2 id="waitingTitle">Waiting for them to join</h2>
+			<p id="waitingText">Send them the link: it works for this call only.</p>
+			<div class="link" id="waitingLink" hidden><button class="btn" id="waitingCopy"><svg class="i"><use href="#i-copy"/></svg>Copy the link</button></div>
+		</section>
+		<section class="over" id="ended" hidden>
+			<div>
+				<h2 id="endedTitle">You left the call</h2>
+				<p id="endedText"></p>
+				<div class="row"><button class="btn" id="rejoin" hidden>Rejoin</button><button class="btn primary" id="closeWindow" hidden>Close the window</button></div>
+				<div id="sharePack" hidden>
+					<h3 id="shareTitle">Share the lesson with them</h3>
+					<p id="shareWhat">The pages as they were used, the answers, the notes, the chat and your Lesson notes for them; the call's words too, once Spark has transcribed it. Sealed with the lesson's link, which only you and they have: the relay cannot read it. Your own notes stay on this Mac.</p>
+					<p id="shareGroup" class="note" hidden></p>
+					<label class="opt"><input type="checkbox" id="shareSound"> <span id="shareSoundText">The call's sound</span></label>
+					<label class="opt">Keep it for <select id="shareDays"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></label>
+					<div class="row"><button class="btn primary" id="shareGo">Share</button><button class="btn" id="shareCopy" hidden>Copy their link</button><button class="btn" id="shareStop" hidden>Stop sharing</button></div>
+					<p id="shareState"></p>
+				</div>
+				<div id="yourLesson" hidden>
+					<h3>Your lesson</h3>
+					<p>Its page, with what you did in it, if the host shares it with you. Keep this link: it is yours.</p>
+					<div class="row"><a class="btn primary" id="yourLessonOpen" target="_blank" rel="noopener noreferrer">Open your lesson</a><button class="btn" id="yourLessonCopy">Copy the link</button></div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer id="controls" hidden>
+		<div class="left"><span id="clock"></span><h1 id="title">Spark call</h1></div>
+		<div class="middle">
+			<div class="pair">
+				<button class="ctl" id="mic"><span class="round"><svg class="i"><use href="#i-mic"/></svg></span><span class="lbl">Mute</span></button>
+				<button class="caret" id="micMenu" aria-label="Microphone and speaker settings" data-tip="Microphone and speaker"><svg class="i"><use href="#i-caret"/></svg></button>
+			</div>
+			<div class="pair">
+				<button class="ctl" id="cam"><span class="round"><svg class="i"><use href="#i-cam-off"/></svg></span><span class="lbl">Start camera</span></button>
+				<button class="caret" id="camMenu" aria-label="Camera and background settings" data-tip="Camera and background"><svg class="i"><use href="#i-caret"/></svg></button>
+			</div>
+			<button class="ctl" id="screen"><span class="round"><svg class="i"><use href="#i-present"/></svg></span><span class="lbl">Present</span></button>
+			<button class="ctl" id="lessonBtn" hidden><span class="round"><svg class="i"><use href="#i-lesson"/></svg></span><span class="lbl">Lesson</span></button>
+			<button class="ctl" id="handBtn" hidden aria-label="Raise your hand" data-tip="Raise your hand"><span class="round"><svg class="i"><use href="#i-hand"/></svg></span><span class="lbl">Hand</span></button>
+			<button class="ctl" id="chatBtn" aria-label="Chat with everyone" data-tip="Chat with everyone"><span class="round"><svg class="i"><use href="#i-chat"/></svg></span><span class="lbl">Chat</span><span class="badge" id="chatBadge" hidden></span></button>
+			<button class="ctl rec" id="record" hidden disabled><span class="round"><svg class="i"><use href="#i-rec"/></svg></span><span class="lbl">Record</span></button>
+			<button class="ctl" id="more" aria-haspopup="menu" aria-label="More options" data-tip="More options"><span class="round"><svg class="i"><use href="#i-more"/></svg></span><span class="lbl">More</span></button>
+			<button class="ctl end" id="hangup"><span class="round"><svg class="i"><use href="#i-leave"/></svg></span><span class="lbl">Leave</span></button>
+		</div>
+		<div class="right">
+			<button class="iconbtn people" id="peopleBtn" aria-label="Who is in the call" data-tip="Who is in the call"><svg class="i"><use href="#i-person"/></svg><span id="peopleCount">1</span></button>
+			<button class="iconbtn" id="inviteBtn" hidden aria-label="Invite: the link to send" data-tip="The link to send"><svg class="i"><use href="#i-person-add"/></svg></button>
+			<button class="iconbtn" id="layoutBtn" aria-label="Change the layout" data-tip="Change the layout"><svg class="i"><use href="#i-layout"/></svg></button>
+			<button class="iconbtn" id="fsBtn" aria-label="Full screen" data-tip="Full screen (F)"><svg class="i"><use href="#i-full"/></svg></button>
+			<button class="iconbtn" id="detailsBtn" aria-label="Call details" data-tip="Call details"><svg class="i"><use href="#i-info"/></svg></button>
+		</div>
+	</footer>
+</div>
+
+<!-- the guest, before joining: their picture, what the call is and that it may be recorded (C4: the notice, no click asked) -->
+<section id="lobby" hidden>
+	<div class="wrap">
+		<div class="preview">
+			<video id="preview" autoplay playsinline muted></video>
+			<div class="camoff" id="previewOff">Your camera is off</div>
+			<div class="bar">
+				<button class="ctl" id="preMic"><span class="round"><svg class="i"><use href="#i-mic"/></svg></span><span class="lbl">Mute</span></button>
+				<button class="ctl" id="preCam"><span class="round"><svg class="i"><use href="#i-cam-off"/></svg></span><span class="lbl">Start camera</span></button>
+				<button class="ctl" id="preFx"><span class="round"><svg class="i"><use href="#i-blur"/></svg></span><span class="lbl">Background</span></button>
+				<button class="ctl" id="preSettings"><span class="round"><svg class="i"><use href="#i-settings"/></svg></span><span class="lbl">Settings</span></button>
+			</div>
+		</div>
+		<div class="side">
+			<h1 id="lobbyTitle">Ready to join?</h1>
+			<p>A call straight between your browser and the host's. Nothing to install, no account.</p>
+			<p class="note"><b>The host may record this call</b> to transcribe it. If they do, this page says so for as long as the recording lasts.</p>
+			<div class="field"><label for="name">Your name (optional)</label><input id="name" autocomplete="name" maxlength="60"></div>
+			<div><button class="btn primary" id="join" style="min-height:48px;padding:0 28px">Join the call</button></div>
+		</div>
+	</div>
+</section>
+
+<section class="pop" id="invite" hidden aria-labelledby="inviteTitle">
+	<button class="iconbtn x" id="inviteClose" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+	<h2 id="inviteTitle">Your call is ready</h2>
+	<p>Send this link to the person you are meeting. It works for this call only, and stops when you end it.</p>
+	<div class="link"><input id="guestLink" readonly aria-label="The guest's link"><button class="btn" id="copy">Copy</button></div>
+</section>
+<section class="pop note" id="saved" hidden></section>
+<div id="toasts" aria-live="polite"></div>
+
+<div id="menu" role="menu" hidden>
+	<button role="menuitem" data-do="hand" hidden><svg class="i"><use href="#i-hand"/></svg><span>Raise my hand</span></button>
+	<button role="menuitem" data-do="layout"><svg class="i"><use href="#i-layout"/></svg>Change the layout</button>
+	<button role="menuitem" data-do="full"><svg class="i"><use href="#i-full"/></svg><span>Full screen</span></button>
+	<button role="menuitem" data-do="pip"><svg class="i"><use href="#i-pip"/></svg>Float their picture (picture in picture)</button>
+	<button role="menuitem" data-do="self"><svg class="i"><use href="#i-self"/></svg><span>Hide my own tile</span></button>
+	<hr>
+	<button role="menuitem" data-do="effects"><svg class="i"><use href="#i-blur"/></svg>Blur my background</button>
+	<button role="menuitem" data-do="settings"><svg class="i"><use href="#i-settings"/></svg>Settings</button>
+	<button role="menuitem" data-do="invite"><svg class="i"><use href="#i-person-add"/></svg>Copy the link to send</button>
+	<button role="menuitem" data-do="details"><svg class="i"><use href="#i-info"/></svg>Call details</button>
+</div>
+
+<dialog id="layoutDlg" aria-labelledby="layoutTitle">
+	<button class="iconbtn x" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+	<h2 id="layoutTitle">Change the layout</h2>
+	<div class="choices" role="radiogroup" aria-label="Layout" id="layouts">
+		<button class="choice" role="radio" data-layout="auto"><svg class="pic" viewBox="0 0 160 90"><rect x="8" y="8" width="104" height="74" rx="4" fill="#3d3740"/><rect x="118" y="8" width="34" height="22" rx="3" fill="#5a4a2a"/><rect x="118" y="34" width="34" height="22" rx="3" fill="#5a4a2a"/></svg><b>Auto</b><small>A shared screen large, the people beside it; otherwise them large and you small.</small></button>
+		<button class="choice" role="radio" data-layout="tiled"><svg class="pic" viewBox="0 0 160 90"><rect x="8" y="17" width="69" height="56" rx="4" fill="#5a4a2a"/><rect x="83" y="17" width="69" height="56" rx="4" fill="#5a4a2a"/></svg><b>Tiled</b><small>Everyone the same size, side by side.</small></button>
+		<button class="choice" role="radio" data-layout="spotlight"><svg class="pic" viewBox="0 0 160 90"><rect x="8" y="8" width="144" height="74" rx="4" fill="#3d3740"/><rect x="118" y="58" width="28" height="18" rx="3" fill="#5a4a2a"/></svg><b>Spotlight</b><small>One picture fills the window: the screen, or the person speaking.</small></button>
+		<button class="choice" role="radio" data-layout="sidebar"><svg class="pic" viewBox="0 0 160 90"><rect x="8" y="8" width="104" height="74" rx="4" fill="#3d3740"/><rect x="118" y="8" width="34" height="22" rx="3" fill="#5a4a2a"/><rect x="118" y="34" width="34" height="22" rx="3" fill="#5a4a2a"/><rect x="118" y="60" width="34" height="22" rx="3" fill="#5a4a2a"/></svg><b>Sidebar</b><small>One large, every other picture in a column beside it.</small></button>
+	</div>
+	<label class="switch" style="margin-top:16px"><input type="checkbox" id="showSelf"><span>Show my own tile<small>Off, they still see you; only your own window leaves you out.</small></span></label>
+	<label class="switch" style="margin-top:10px" id="page16Row" hidden><input type="checkbox" id="page16"><span>Sixteen a page in the grid<small>With more than nine people: smaller pictures, fewer pages.</small></span></label>
+	<p style="margin-top:12px;font-size:13px">Pin a tile to keep it large: point at it and choose <b>Pin</b>. Double-click a picture for full screen.</p>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settingsTitle">
+	<button class="iconbtn x" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+	<h2 id="settingsTitle">Settings</h2>
+	<div class="tabs" role="tablist">
+		<button role="tab" data-tab="audio" aria-selected="true">Audio</button>
+		<button role="tab" data-tab="video" aria-selected="false">Video</button>
+		<button role="tab" data-tab="effects" aria-selected="false">Background</button>
+	</div>
+	<div class="pane" data-pane="audio">
+		<div class="field"><label for="setMic">Microphone</label><select id="setMic"></select><div class="meter" aria-hidden="true"><div id="micLevel"></div></div></div>
+		<label class="switch"><input type="checkbox" id="setNoise"><span>Reduce background noise<small>Off for music or an instrument.</small></span></label>
+		<div class="field" id="speakerField"><label for="setSpeaker">Speaker</label><div class="link"><select id="setSpeaker"></select><button class="btn" id="testSpeaker">Test</button></div></div>
+	</div>
+	<div class="pane" data-pane="video" hidden>
+		<div class="row2">
+			<div class="pane">
+				<div class="field"><label for="setCam">Camera</label><select id="setCam"></select></div>
+				<div class="field"><label for="setQuality">What you send</label><select id="setQuality"><option value="1080">Up to 1080p, the sharpest</option><option value="720">Up to 720p</option><option value="360">Up to 360p, for a slow connection</option></select></div>
+				<label class="switch"><input type="checkbox" id="setMirror"><span>Mirror my own picture<small>Only on your side: they see you the right way round.</small></span></label>
+			</div>
+			<div class="preview2"><video data-self autoplay playsinline muted></video><div class="camoff" data-self-off>Your camera is off<button class="btn" data-cam-on>Start camera</button></div></div>
+		</div>
+	</div>
+	<div class="pane" data-pane="effects" hidden>
+		<div class="row2">
+			<div class="pane">
+				<div class="choices" role="radiogroup" aria-label="Background" id="effects" style="grid-template-columns:1fr">
+					<button class="choice" role="radio" data-fx="none"><b>No effect</b><small>Your camera as it is.</small></button>
+					<button class="choice" role="radio" data-fx="slight"><b>Slightly blur</b><small>The room softened, still a room.</small></button>
+					<button class="choice" role="radio" data-fx="blur"><b>Blur</b><small>Only you sharp.</small></button>
+				</div>
+				<p id="fxStatus" style="font-size:13px"></p>
+			</div>
+			<div class="preview2"><video data-self autoplay playsinline muted></video><div class="camoff" data-self-off>Your camera is off<button class="btn" data-cam-on>Start camera</button></div></div>
+		</div>
+	</div>
+</dialog>
+
+<dialog id="people" aria-labelledby="peopleTitle">
+	<button class="iconbtn x" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+	<h2 id="peopleTitle">In the call</h2>
+	<div class="row" id="hostTools" hidden><button class="btn" id="muteAll">Mute everyone</button><label class="switch" style="margin:0"><input type="checkbox" id="waitroom"><span>Waiting room<small>Who comes waits until you let them in.</small></span></label></div>
+	<div id="lobby" hidden><h3 id="lobbyTitle">Waiting</h3><ul id="lobbyList"></ul><button class="btn" id="admitAll">Let everyone in</button></div>
+	<ul id="peopleList"></ul>
+	<p id="peopleNote" class="note"></p>
+</dialog>
+
+<dialog id="details" aria-labelledby="detailsTitle">
+	<button class="iconbtn x" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+	<h2 id="detailsTitle">Call details</h2>
+	<dl class="facts" id="facts"></dl>
+	<h3>What the page did</h3>
+	<div id="log"></div>
+</dialog>
+
+<dialog id="picker" aria-labelledby="pickerTitle">
+	<h2 id="pickerTitle">Present: what to share</h2>
+	<p id="pickerNote" class="note" hidden></p>
+	<div id="pickerLists"></div>
+	<label class="switch" id="soundRow"><input type="checkbox" id="sound"><span>Share the Mac's sound too<small>They hear what your Mac plays: a video, music, an app. Wear headphones, or they may hear themselves come back.</small></span></label>
+	<div class="foot"><button class="btn" id="pickCancel">Cancel</button><button class="btn primary" id="pickShare" disabled>Share</button></div>
+</dialog>
+<script>
+'use strict';
+// Spark calls. One page for both sides.
+//   the guest: <relay>/call#room=<id>                     (the relay serves this page)
+//   the host:  app://call/call.html?relay=<relay>#room=<id>&key=<host key>&guest=<link>&title=<title>
+//              (Spark's own copy, opened by the shell: window.sparkCall is there, and the recording goes to Meetings)
+// Test switches in the fragment: tone=<Hz> (a tone for a microphone, where none can be opened: headless Chrome),
+// listen=1 (join without a microphone), auto=1 (a guest that joins without the click), fakecam=1 (a drawn camera),
+// fx=slight|blur (the background effect from the start).
+const $ = (id) => document.getElementById(id);
+const log = (...a) => { $('log').textContent += new Date().toISOString().slice(11, 19) + ' ' + a.join(' ') + '\n'; console.log(...a); };
+const params = new URLSearchParams(location.hash.slice(1));
+// turn=only: the call goes through the TURN relay or not at all (iceTransportPolicy 'relay'): how a drive proves TURN works
+// (calls/drive-shell.mjs --turn), and what a network that blocks every direct path would get. It never weakens a call.
+const TURN_ONLY = params.get('turn') === 'only';
+const query = new URLSearchParams(location.search);
+const roomId = params.get('room');
+const role = params.get('key') ? 'host' : 'guest';
+const relay = (query.get('relay') || location.origin).replace(/\/$/, '');
+const sid = crypto.getRandomValues(new Uint32Array(2)).join('-'); // this page: a reload is a new one
+const bridge = window.sparkCall || null; // the shell's, on the host's side only
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const mod = isMac ? '⌘' : 'Ctrl+';
+
+// --- what this side remembers between calls: devices, the effect, the view. Only on this computer, in this browser.
+const PREFS = 'spark-call-prefs';
+const prefs = Object.assign({ micId: '', camId: '', speakerId: '', quality: '720', fx: 'none', mirror: true, showSelf: true, layout: 'auto', noise: true, camOn: false }, (() => { try { return JSON.parse(localStorage.getItem(PREFS)) || {}; } catch { return {}; } })());
+if (['none', 'slight', 'blur'].includes(params.get('fx'))) prefs.fx = params.get('fx');
+const save = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch {} };
+
+// --- the state of the call: this page and up to three others, a connection to each (a mesh).
+//     Each person has two tiles: them, and what they present.
+let audio = null;      // the AudioContext, made in a click (or Spark's own window): it may play and record
+let mic = null;        // the microphone as opened (one audio track)
+let micNode = null;    // it, into `said` and the meter
+let said = null;       // what this side says, for the recording: outlives a change of microphone
+let meLevel = null;    // an analyser on it, for the meter and the speaking ring
+let cam = null;        // the camera as opened
+let fx = null;         // the background effect on it: {track, stop}
+let camOut = null;     // the camera's track as sent: the effect's, or the camera's own
+let screen = null;     // what this side presents
+let screenAs = null;   // 'web': a lesson's web page, as a video
+let pc = null;         // the first other person's connection, for the console and the drives (window.pc)
+let recording = null, ended = false, started = false, myName = '', connectedVia = null, firstConnected = 0;
+let pinned = null, maxPeople = 2, guestsSeen = 0;
+const me = new MediaStream(); // the id the microphone and the camera are sent under: the others draw one tile for both
+const tiles = {};
+/** Every other person in the call, by their id: 'host', or a guest's own id (kept by their page for its tab). Each:
+ *  {id, role, gn (the guests' order), sid (their page), name, here, pc, channel, senders, streams, state, person, screen
+ *  (their two tiles), mix (their sound, for the recording: outlives a reload of their page)}. */
+const peers = new Map();
+const myId = role === 'host' ? 'host' : guestId();
+const state = (s) => { $('state').textContent = s; $('state').classList.toggle('quiet', /^connected/.test(s)); };
+const toast = (text, ms = 3500) => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = text; $('toasts').append(t); setTimeout(() => t.remove(), ms); return t; };
+/** "Ana", "The host", or a guest without a name: "Guest", "Guest 2"… */
+const nameOf = (p) => (p && p.name) || (p && p.role === 'host' ? 'The host' : 'Guest' + (p && p.gn > 1 ? ' ' + p.gn : ''));
+const others = () => [...peers.values()];
+/** Who is with us now: in the call by the relay's word, or still connected (their socket dropped a moment). */
+const isHere = (p) => p.here || Boolean(p.channel && p.channel.readyState === 'open');
+const guestNames = () => others().filter((p) => p.role === 'guest' && isHere(p)).map((p) => p.name).filter(Boolean).join(', ');
+const allGuestNames = () => others().filter((p) => p.role === 'guest').map((p) => p.name).filter(Boolean).join(', '); // who came, gone or not
+
+/** A guest's own id: one a tab, kept in sessionStorage, so a reload is the same person (the relay replaces only their
+ *  own old socket) and another tab is another person. A tab duplicated while this one is open copies its storage, the
+ *  id with it: the heartbeat tells it apart (fresh: this page is alive), and it takes a new id. */
+function guestId() {
+	const key = 'spark-call-id:' + roomId, beat = 'spark-call-beat:' + roomId;
+	const fresh = () => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[b & 63]).join('');
+	let id = '';
+	try {
+		id = sessionStorage.getItem(key) || '';
+		if (!/^[A-Za-z0-9_-]{8,32}$/.test(id) || Date.now() - (Number(sessionStorage.getItem(beat)) || 0) < 6000) { id = fresh(); sessionStorage.setItem(key, id); }
+		const alive = () => { try { sessionStorage.setItem(beat, String(Date.now())); } catch {} };
+		alive(); setInterval(alive, 2000);
+		addEventListener('pagehide', () => { try { sessionStorage.removeItem(beat); } catch {} });
+		addEventListener('pageshow', alive);
+	} catch { id = id || fresh(); }
+	return id;
+}
+
+if (params.get('title')) { $('title').textContent = params.get('title'); $('lobbyTitle').textContent = params.get('title'); document.title = params.get('title') + ' · Spark call'; }
+
+// ============================================================================================ the lesson
+// The lesson room inside the call. The host's Lesson button asks Spark for a room on this
+// call's relay (calls.cjs, call-lesson) and shows the room's trainer page as a tile; the guest is told its learner's
+// path over the data channel and shows that page, from this same relay, as the same tile, joined with their name.
+// Its tabs, mirror, control and ink travel sealed through the relay; the people stay the call's.
+const lesson = { open: false, fig: null, frame: null, src: '', path: '', learnerPath: '' }; // learnerPath: the guest's, kept for after
+const LESSON_PATH = /^\/r\/[A-Za-z0-9_-]{22}#k=[A-Za-z0-9_-]+(&e=1)?$/;
+function lessonTile() {
+	if (lesson.fig) return lesson.fig;
+	const fig = document.createElement('figure');
+	fig.className = 'tile lesson main'; fig.dataset.kind = 'lesson'; fig.hidden = true;
+	const f = document.createElement('iframe');
+	f.title = 'The lesson'; f.allow = 'clipboard-write; autoplay; fullscreen';
+	fig.append(f);
+	$('stage').prepend(fig);
+	lesson.fig = fig; lesson.frame = f;
+	return fig;
+}
+function showLesson(src) {
+	lessonTile();
+	if (lesson.frame.getAttribute('src') !== src) lesson.frame.src = src;
+	lesson.open = true;
+	paintLesson(); arrange();
+}
+function hideLesson() { lesson.open = false; paintLesson(); arrange(); }
+function paintLesson() {
+	setCtl($('lessonBtn'), lesson.open ? { icon: 'i-lesson', label: 'Hide lesson', tip: 'Back to the people (the lesson stays open)', cls: 'on' } : { icon: 'i-lesson', label: 'Lesson', tip: lesson.src ? 'Show the lesson again' : 'Open a lesson: tabs you both see, ink, control' });
+}
+async function toggleLesson() {
+	if (lesson.open) { hideLesson(); tellLesson(); return; }
+	if (!lesson.src) {
+		if (!(window.sparkCall && window.sparkCall.lesson)) return toast('A lesson opens from Spark (a call started in Spark).');
+		$('lessonBtn').disabled = true;
+		let r;
+		try { r = await window.sparkCall.lesson({ title: $('title').textContent || '', learner: guestNames() }); } catch (e) { r = { error: e.message }; }
+		$('lessonBtn').disabled = false;
+		if (!r || r.error || !LESSON_PATH.test(r.learner || '')) return toast('The lesson could not open: ' + ((r && r.error) || 'Spark did not answer'));
+		lesson.src = r.trainer; lesson.path = r.learner;
+		log('a lesson opened');
+	}
+	showLesson(lesson.src);
+	tellLesson();
+}
+function tellLesson(only) {
+	if (role !== 'host' || !lesson.path) return;
+	const text = JSON.stringify({ type: 'lesson', open: lesson.open, path: lesson.path });
+	for (const p of only ? [only] : others()) if (p.role === 'guest' && p.channel && p.channel.readyState === 'open') p.channel.send(text);
+}
+/** The guest: the host opened, hid or showed the lesson again. Only a learner's path on this relay is ever framed. */
+function lessonFromHost(msg) {
+	if (role !== 'guest') return;
+	if (!msg.open) return lesson.open && hideLesson();
+	if (typeof msg.path !== 'string' || !LESSON_PATH.test(msg.path)) return log('a lesson path refused');
+	lesson.learnerPath = msg.path;
+	const [path, hash] = msg.path.split('#');
+	const src = `${path}?${new URLSearchParams({ embed: '1', name: myName || 'Guest' })}#${hash}`;
+	if (!lesson.open) toast(nameOf(peers.get('host')) + ' opened a lesson.', 4000);
+	showLesson(src);
+}
+
+// ============================================================================================ a lesson's web page
+// A web page as a lesson tab. A <webview> works only in a window's own page, not in the lesson's
+// (an iframe), so the trainer's page asks this one: what to load, where to lay it (over its stage), what to tell it,
+// and this passes back what the page's shim says. Spark's shell locks each webview down (calls.cjs: its preload, its
+// session, the internet only). While a pen is chosen the page lets the pointer through to the lesson's ink, under it;
+// the ink is shown over it as the picture the lesson page sends. "Show as video" sends the page, picture and sound, as
+// this side's presented screen.
+// asked when used: Electron defines <webview> after this script has run (2026-12-07: false at load, true a moment on)
+const webOk = () => role === 'host' && Boolean(bridge && bridge.webVideo) && Boolean(window.customElements && customElements.get('webview'));
+const web = { views: new Map(), on: 0, rect: null, zoom: 1, ink: false, overlay: null, video: 0 };
+function toLessonPage(m) { try { lesson.frame.contentWindow.postMessage(Object.assign({ spark: 'call' }, m), new URL(lesson.src).origin); } catch {} }
+function webView(n, url) {
+	if (web.views.has(n)) return web.views.get(n);
+	const v = document.createElement('webview');
+	v.className = 'webtab'; v.dataset.tab = String(n);
+	v.setAttribute('partition', 'persist:spark-lesson-web');
+	v.setAttribute('src', url);
+	v.addEventListener('ipc-message', (e) => { if (e.channel === 'spark' && e.args[0] && typeof e.args[0] === 'object') toLessonPage({ k: 'web', tab: n, m: e.args[0] }); });
+	const nav = () => toLessonPage({ k: 'web', tab: n, nav: { url: v.getURL(), back: v.canGoBack(), fwd: v.canGoForward() } });
+	v.addEventListener('did-navigate', nav);
+	v.addEventListener('did-navigate-in-page', (e) => { if (e.isMainFrame) nav(); });
+	// laid out at the learner's width and zoomed up to the box it is given, as the lesson's other tabs
+	v.addEventListener('dom-ready', () => zoomWeb(v));
+	v.addEventListener('did-fail-load', (e) => { if (e.isMainFrame && e.errorCode !== -3) toLessonPage({ k: 'web', tab: n, failed: 'the page did not load (' + e.errorDescription + ')' }); });
+	lesson.fig.append(v);
+	web.views.set(n, v);
+	paintWeb();
+	return v;
+}
+function paintWeb() {
+	if (!lesson.fig) return;
+	const fr = lesson.frame.getBoundingClientRect(), fg = lesson.fig.getBoundingClientRect(), r = web.rect;
+	const at = r && { left: fr.left - fg.left + r.x + 'px', top: fr.top - fg.top + r.y + 'px', width: r.w + 'px', height: r.h + 'px' };
+	for (const [n, v] of web.views) {
+		const on = n === web.on && Boolean(at);
+		v.classList.toggle('on', on);
+		if (on) { Object.assign(v.style, at); zoomWeb(v); }
+		v.style.pointerEvents = web.ink ? 'none' : ''; // a pen chosen: the pointer goes through, to the lesson's ink
+	}
+	if (!web.overlay) { web.overlay = document.createElement('canvas'); web.overlay.className = 'webink'; lesson.fig.append(web.overlay); }
+	web.overlay.classList.toggle('on', Boolean(web.on && at));
+	if (at) Object.assign(web.overlay.style, at);
+}
+function zoomWeb(v) {
+	try { if (Math.abs(v.getZoomFactor() - web.zoom) > 0.001) v.setZoomFactor(web.zoom); } catch { /* not ready yet: dom-ready does it */ }
+}
+function webInk(n, b) {
+	if (!(b instanceof ImageBitmap)) return;
+	if (n === web.on && web.overlay) {
+		const c = web.overlay;
+		if (c.width !== b.width || c.height !== b.height) { c.width = b.width; c.height = b.height; }
+		const g = c.getContext('2d');
+		g.clearRect(0, 0, c.width, c.height); g.drawImage(b, 0, 0);
+	}
+	b.close();
+}
+async function webVideo(n, on) {
+	if (!on) { if (web.video === n) stopScreen(); return; }
+	const v = web.views.get(n);
+	if (!v) return;
+	if (screen) return toast('You are presenting already: stop it, then show the web page as a video.');
+	let got;
+	try {
+		const r = await bridge.webVideo(v.getWebContentsId());
+		if (!r || !r.id) throw new Error((r && r.error) || 'no source');
+		const src = { chromeMediaSource: 'tab', chromeMediaSourceId: r.id };
+		got = await navigator.mediaDevices.getUserMedia({ audio: { mandatory: src }, video: { mandatory: { ...src, maxWidth: 1920, maxHeight: 1080, maxFrameRate: 15 } } });
+	} catch (e) {
+		return toast('The web page could not go as a video (' + (e.name || e.message) + ').');
+	}
+	web.video = n;
+	present(got, 'web');
+	toLessonPage({ k: 'web', tab: n, video: true });
+}
+function webOp(m) {
+	if (!webOk()) return;
+	const n = Number(m.tab), v = web.views.get(n);
+	switch (m.op) {
+		case 'open': if (n > 0 && typeof m.url === 'string') webView(n, m.url); break;
+		case 'place': web.on = n > 0 ? n : 0; web.rect = m.rect && m.rect.w > 0 ? m.rect : null; web.zoom = m.zoom > 0.1 && m.zoom <= 5 ? m.zoom : 1; web.ink = Boolean(m.ink); paintWeb(); break;
+		case 'down': if (v && m.m) try { v.send('spark', m.m); } catch {} break;
+		case 'go': if (v && typeof m.url === 'string') bridge.webGo(v.getWebContentsId(), m.url).then((r) => r && r.error && toLessonPage({ k: 'web', tab: n, failed: r.error })); break;
+		case 'back': if (v && v.canGoBack()) v.goBack(); break;
+		case 'forward': if (v && v.canGoForward()) v.goForward(); break;
+		case 'reload': if (v) v.reload(); break;
+		case 'ink': webInk(n, m.b); break;
+		case 'video': webVideo(n, Boolean(m.on)); break;
+	}
+}
+
+// ============================================================================================ the chat
+// Text to everyone in the call, over the call's data channel. Each side keeps its lines; the host's
+// window gives them to the lesson when one is open (its log: they are in the learner's pack) and to the recording.
+const chat = { lines: [], seen: new Set(), open: false, unread: 0, n: 0 };
+const LINK = /\bhttps?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)\]]/g;
+function chatOpen(on) {
+	chat.open = on;
+	$('chat').hidden = !on;
+	$('chatBtn').classList.toggle('on', on);
+	document.body.classList.toggle('chat-on', on);
+	$('chatBtn').setAttribute('aria-expanded', String(on));
+	if (on) { document.querySelectorAll('#toasts .said').forEach((t) => t.remove()); chat.unread = 0; paintBadge(); $('chatList').scrollTop = $('chatList').scrollHeight; setTimeout(() => $('chatText').focus(), 0); }
+	arrange();
+}
+function paintBadge() { $('chatBadge').hidden = !chat.unread; $('chatBadge').textContent = chat.unread > 9 ? '9+' : String(chat.unread); }
+/** One line, from this side or the other: kept once, shown with who and when, its links clickable (nothing else is HTML). */
+function chatLine(m, mine) {
+	if (!m || typeof m.text !== 'string' || !m.text.trim() || typeof m.id !== 'string' || chat.seen.has(m.id)) return null;
+	const line = { id: m.id.slice(0, 60), by: m.by === 'host' ? 'host' : 'guest', name: String(m.name || '').slice(0, 60) || (m.by === 'host' ? 'The host' : 'Guest'), text: m.text.slice(0, 2000), at: Number(m.at) || Date.now() };
+	chat.seen.add(line.id); chat.lines.push(line);
+	$('chatEmpty').hidden = true;
+	const li = document.createElement('li');
+	const who = document.createElement('span'); who.className = 'who';
+	const b = document.createElement('b'); b.textContent = mine ? 'You' : line.name;
+	who.append(b, new Date(line.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+	const text = document.createElement('span'); text.className = 'text';
+	let last = 0;
+	for (const u of line.text.matchAll(LINK)) {
+		text.append(line.text.slice(last, u.index));
+		const a = document.createElement('a'); a.href = u[0]; a.textContent = u[0]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+		text.append(a); last = u.index + u[0].length;
+	}
+	text.append(line.text.slice(last));
+	li.append(who, text);
+	const list = $('chatList'), atEnd = list.scrollHeight - list.scrollTop - list.clientHeight < 40;
+	list.append(li);
+	if (atEnd || mine) list.scrollTop = list.scrollHeight;
+	if (!mine && !chat.open) { chat.unread++; paintBadge(); toast(line.name + ': ' + (line.text.length > 90 ? line.text.slice(0, 90) + '…' : line.text), 5000).classList.add('said'); }
+	chatToLesson(line);
+	return line;
+}
+function chatToLesson(line) {
+	if (role !== 'host' || !lesson.frame || !lesson.src || !lesson.frame.contentWindow) return;
+	try { lesson.frame.contentWindow.postMessage({ spark: 'call', k: 'chat', line }, new URL(lesson.src).origin); } catch {}
+}
+// the lesson's page, once loaded, asks for the chat so far (trainer.js): all of it, each line once there
+window.addEventListener('message', (e) => {
+	if (!(role === 'host' && lesson.frame && e.source === lesson.frame.contentWindow && e.data && e.data.spark === 'lesson')) return;
+	if (e.data.k === 'ready') { chat.lines.forEach(chatToLesson); toLessonPage({ k: 'caps', web: webOk() }); }
+	else if (e.data.k === 'web') webOp(e.data);
+	else if (e.data.k === 'ended' && lesson.onEnded) lesson.onEnded();
+});
+// The call ends: a lesson open in it ends with it, and its pack is written, before the recording stops (so
+// the recording then names the lesson, and the engine puts the call into its pack once transcribed). 10 s at most.
+function endLesson() {
+	if (role !== 'host' || !lesson.frame || !lesson.src) return Promise.resolve();
+	return new Promise((resolve) => { lesson.onEnded = resolve; toLessonPage({ k: 'end' }); setTimeout(resolve, 10000); });
+}
+$('chatBtn').onclick = () => chatOpen(!chat.open);
+$('chatClose').onclick = () => chatOpen(false);
+$('chatText').addEventListener('input', () => {
+	const t = $('chatText');
+	$('chatSend').disabled = !t.value.trim();
+	t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px';
+});
+$('chatText').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('chatForm').requestSubmit(); } });
+$('chatForm').onsubmit = (e) => {
+	e.preventDefault();
+	const text = $('chatText').value.trim();
+	if (!text) return;
+	// to everyone, on each one's own data channel: a line sent once a person, kept once by its id where it arrives
+	const open = others().filter((p) => p.channel && p.channel.readyState === 'open');
+	if (!open.length) return toast('The chat works once ' + (role === 'host' ? 'someone is' : 'you are') + ' in the call.');
+	const m = { type: 'chat', id: sid + '-' + (++chat.n), by: role, name: myName || (role === 'host' ? 'The host' : 'Guest'), text: text.slice(0, 2000), at: Date.now() };
+	const line = JSON.stringify(m);
+	for (const p of open) p.channel.send(line);
+	chatLine(m, true);
+	$('chatText').value = ''; $('chatSend').disabled = true; $('chatText').style.height = '';
+};
+
+// ============================================================================================ tiles and the layout
+function tile(id, who, kind, peer = null) {
+	const fig = document.createElement('figure');
+	fig.className = 'tile'; fig.tabIndex = 0;
+	fig.dataset.who = who; fig.dataset.kind = kind; fig.dataset.id = id;
+	const v = document.createElement('video');
+	v.autoplay = true; v.playsInline = true; v.muted = who === 'me';
+	const av = document.createElement('div'); av.className = 'avatar'; av.innerHTML = '<span></span>';
+	const cap = document.createElement('figcaption');
+	const ind = document.createElement('span'); ind.className = 'ind'; ind.hidden = true; ind.title = 'Muted'; ind.innerHTML = '<svg class="i"><use href="#i-mic-off"/></svg>';
+	const tools = document.createElement('div'); tools.className = 'tools';
+	const pin = toolButton('i-pin', 'Pin: keep it large');
+	pin.onclick = (e) => { e.stopPropagation(); pinned = pinned === id ? null : id; arrange(); };
+	const full = toolButton('i-full', 'This picture alone, full screen');
+	full.onclick = (e) => { e.stopPropagation(); (fig.requestFullscreen || fig.webkitRequestFullscreen || (() => {})).call(fig); };
+	const float = toolButton('i-pip', 'Float it (picture in picture)');
+	float.onclick = (e) => { e.stopPropagation(); floatTile(t); };
+	float.hidden = !document.pictureInPictureEnabled;
+	full.hidden = !document.fullscreenEnabled;
+	tools.append(pin, float, full);
+	fig.append(v, av, cap, ind, tools);
+	fig.ondblclick = () => toggleFull();
+	fig.addEventListener('touchstart', () => { fig.classList.add('touched'); clearTimeout(fig.touchTimer); fig.touchTimer = setTimeout(() => fig.classList.remove('touched'), 3000); }, { passive: true });
+	$('parked').append(fig);
+	const t = { id, who, kind, peer, fig, video: v, cap, ind, pin, stream: null, present: false };
+	tiles[id] = t;
+	return t;
+}
+function toolButton(icon, label) {
+	const b = document.createElement('button');
+	b.setAttribute('aria-label', label); b.dataset.tip = label;
+	b.innerHTML = `<svg class="i"><use href="#${icon}"/></svg>`;
+	return b;
+}
+function floatTile(t) {
+	if (document.pictureInPictureElement === t.video) return document.exitPictureInPicture();
+	t.video.requestPictureInPicture().catch((e) => toast('It cannot float: ' + e.message));
+}
+
+/** What each tile shows: its name, the picture or the name alone, the muted mark. */
+function paintTile(t) {
+	let name, hasVideo, muted = false, initial = '';
+	if (t.who === 'me') {
+		name = t.kind === 'screen' ? (screenAs === 'web' ? 'The web page, as a video' : 'Your screen') : 'You';
+		hasVideo = t.kind === 'screen' ? Boolean(screen) : Boolean(camOut);
+		muted = t.kind === 'person' && Boolean(mic) && !mic.getAudioTracks()[0].enabled;
+		initial = myName ? myName[0] : '';
+		t.fig.classList.toggle('mirror', t.kind === 'person' && prefs.mirror);
+	} else {
+		const p = t.peer, st = p.state, who = nameOf(p);
+		name = t.kind === 'screen' ? (st.screenAs === 'web' ? who + "'s web page, as a video" : who + "'s screen") : who;
+		hasVideo = Boolean(t.stream) && t.stream.getVideoTracks().some((x) => x.readyState === 'live' && !x.muted) && (t.kind === 'screen' || st.cam !== false);
+		muted = t.kind === 'person' && st.mic === false;
+		initial = p.name ? p.name[0] : '';
+	}
+	if (t.cap.textContent !== name) t.cap.textContent = name;
+	t.fig.dataset.name = name;
+	t.fig.classList.toggle('voice', !hasVideo);
+	t.ind.hidden = !muted;
+	const span = t.fig.querySelector('.avatar span');
+	const want = initial ? initial.toUpperCase() : '<svg class="i"><use href="#i-person"/></svg>';
+	if (span.innerHTML !== want) span.innerHTML = want;
+	t.pin.setAttribute('aria-pressed', String(pinned === t.id));
+	t.pin.setAttribute('aria-label', pinned === t.id ? 'Unpin' : 'Pin: keep it large');
+	t.pin.dataset.tip = t.pin.getAttribute('aria-label');
+	t.fig.classList.toggle('pinned', pinned === t.id);
+}
+
+/** Puts every tile where the layout wants it: the stage (large, or a grid), the strip beside it, the small one in
+ *  the corner, or parked (out of sight, still playing its sound). Two people: the other large, you in the corner.
+ *  Three or four: a grid (2×2 on a phone), the one speaking ringed. A screen, a pinned tile or the lesson: large, with
+ *  the people beside it. */
+let spot = null, spotAt = 0; // the one speaking, large, when "One large" is chosen in a group
+function arrange() {
+	if (!started || ended) return;
+	const mine = tiles.me, myScreen = tiles.myScreen;
+	mine.present = true;
+	myScreen.present = Boolean(screen);
+	for (const p of others()) {
+		p.person.present = isHere(p);
+		p.screen.present = isHere(p) && Boolean(p.screen.stream) && p.screen.stream.getVideoTracks().some((x) => x.readyState === 'live') && (!p.state.known || Boolean(p.state.screen));
+	}
+	const theirScreens = others().map((p) => p.screen).filter((t) => t.present);
+	const people = others().map((p) => p.person).filter((t) => t.present);
+	const all = [...theirScreens, ...people, myScreen, mine].filter((t) => t.present);
+	if (pinned && !(tiles[pinned] && tiles[pinned].present)) pinned = null;
+	const alone = !people.length;
+	const showSelf = prefs.showSelf || alone;
+	let layout = prefs.layout, main = pinned ? tiles[pinned] : null;
+	if (layout === 'tiled' && main) layout = 'sidebar';
+	// auto: any screen, or a pinned tile, large with the people beside it; otherwise one other person large and you in
+	// the corner, or, with two or three others, everyone in a grid
+	if (layout === 'auto') layout = main || theirScreens.length || (myScreen.present && !alone) ? 'sidebar' : people.length > 1 ? 'tiled' : 'spotlight';
+	// one large in a group: whoever speaks, everyone else beside
+	if (layout === 'spotlight' && people.length > 1) { layout = 'sidebar'; main = main || (spot && spot.present ? spot : people[0]); }
+	// the lesson, while it is open: large on the stage, every person and screen beside it
+	// ... except on a guest's side while the host sends a web page of it as a video: that video takes the stage
+	const lessonOn = Boolean(lesson.open && lesson.fig) && !theirScreens.some((t) => t.peer.role === 'host' && t.peer.state.screenAs === 'web');
+	if (lessonOn) { layout = 'sidebar'; main = null; }
+	let grid = [], strip = [], pip = null;
+	if (layout === 'tiled') {
+		grid = all.filter((t) => t !== mine || showSelf);
+		// a page of 9 (16 if chosen; 4 on a phone): the rest wait on the next pages, their cameras not pulled (§2i)
+		const per = narrow() ? 4 : prefs.page16 ? 16 : 9;
+		pages = Math.max(1, Math.ceil(grid.length / per));
+		galleryPage = Math.min(galleryPage, pages - 1);
+		if (pages > 1) grid = grid.slice(galleryPage * per, galleryPage * per + per);
+	} else {
+		if (!lessonOn) main = main || [...theirScreens, ...people, myScreen, mine].find((t) => t.present);
+		const rest = all.filter((t) => t !== main);
+		if (layout === 'sidebar') strip = rest.filter((t) => t !== mine || showSelf);
+		else if (showSelf && main !== mine) pip = mine; // spotlight: the one large, you small in the corner
+	}
+	const stage = $('stage');
+	stage.className = layout === 'tiled' ? 'grid' : 'focus';
+	if (lesson.fig) lesson.fig.hidden = !lessonOn; // never moved: an iframe moved in the page loads again
+	document.body.classList.toggle('lesson-on', lessonOn);
+	const place = (t, where, cls) => {
+		if (t.fig.parentElement !== where) where.append(t.fig);
+		t.fig.classList.toggle('main', cls === 'main');
+	};
+	for (const t of Object.values(tiles)) {
+		if (layout === 'tiled' ? grid.includes(t) : t === main) place(t, stage, layout === 'tiled' ? '' : 'main');
+		else if (strip.includes(t)) place(t, $('strip'), '');
+		else if (t === pip) place(t, $('pip'), '');
+		else place(t, $('parked'), '');
+		paintTile(t);
+	}
+	// the order in the strip: screens first, then the others, then you (moved only when it is not so already)
+	strip.forEach((t, i) => { if ($('strip').children[i] !== t.fig) $('strip').insertBefore(t.fig, $('strip').children[i] || null); });
+	// and in the grid: the others in the order they came, you last (the lesson's tile, hidden, stays first)
+	const lead = lesson.fig && lesson.fig.parentElement === stage ? 1 : 0;
+	grid.forEach((t, i) => { if (stage.children[lead + i] !== t.fig) stage.insertBefore(t.fig, stage.children[lead + i] || null); });
+	if (layout === 'tiled') sizeGrid(grid.length);
+	if (layout !== 'tiled') pages = 1;
+	$('pager').hidden = pages <= 1;
+	$('pgN').textContent = (galleryPage + 1) + ' / ' + pages;
+	$('page16Row').hidden = maxPeople <= 9;
+	$('page16').checked = Boolean(prefs.page16);
+	for (const t of Object.values(tiles)) t.fig.classList.toggle('hand', t.kind === 'person' && (t.who === 'me' ? handUp : Boolean(t.peer && t.peer.hand)));
+	$('waiting').hidden = !alone || !$('invite').hidden; // the link's own card says it already
+	for (const b of document.querySelectorAll('#layouts [data-layout]')) b.setAttribute('aria-checked', String(b.dataset.layout === prefs.layout));
+	if (web.views.size) paintWeb();
+	$('showSelf').checked = prefs.showSelf;
+	document.querySelector('#menu [data-do="self"] span').textContent = prefs.showSelf ? 'Hide my own tile' : 'Show my own tile';
+	document.querySelector('#menu [data-do="pip"]').hidden = !document.pictureInPictureEnabled || alone;
+	paintPeople();
+	sfuSync();
+}
+/** The grid's columns: the count that makes the tiles largest in the stage as it is. 16:9, or 3:4 on a stage taller
+ *  than it is wide (a phone held upright): four people are then 2×2, not one above another. */
+function sizeGrid(n) {
+	const stage = $('stage'), W = stage.clientWidth, H = stage.clientHeight, gap = 10;
+	const upright = n > 1 && H > W * 1.15, ar = upright ? 3 / 4 : 16 / 9;
+	let best = { cols: 1, w: 0 };
+	for (let cols = 1; cols <= Math.max(1, n); cols++) {
+		const rows = Math.ceil(n / cols);
+		const w = Math.min((W - gap * (cols - 1)) / cols, ((H - gap * (rows - 1)) / rows) * ar);
+		if (w > best.w) best = { cols, w };
+	}
+	stage.style.setProperty('--cols', best.cols);
+	stage.style.setProperty('--tw', Math.max(80, Math.floor(best.w)) + 'px');
+	stage.style.setProperty('--ar', upright ? '3 / 4' : '16 / 9');
+}
+new ResizeObserver(() => { if ($('stage').classList.contains('grid')) arrange(); }).observe($('stage'));
+
+/** A person's tiles get their streams: them (sound and camera) and their screen, told apart by what their page said
+ *  over the data channel; before it has said anything, the first stream is the person. */
+function assignRemote(p) {
+	for (const [id, st] of p.streams) if (!st.getTracks().length) p.streams.delete(id);
+	const list = [...p.streams.values()];
+	let person = list.find((x) => x.id === p.state.person) || null;
+	let shared = list.find((x) => x.id === p.state.screen) || null;
+	for (const x of list) {
+		if (x === person || x === shared) continue;
+		if (!person && x.id !== p.state.screen) person = x;
+		else if (!shared) shared = x;
+	}
+	// on the SFU: what came through it, once it has (until then the direct connection's, during the switch)
+	if (p.sfuIn && p.sfuIn.person.getTracks().length) person = p.sfuIn.person;
+	if (p.sfuIn && p.sfuIn.screen.getVideoTracks().length) shared = p.sfuIn.screen;
+	setStream(p.person, person);
+	setStream(p.screen, shared);
+	arrange();
+}
+function setStream(t, stream) {
+	if (t.stream === stream) return;
+	t.stream = stream;
+	t.video.srcObject = stream;
+	sink(t.video);
+	if (t.kind === 'person') t.level = stream && stream.getAudioTracks()[0] ? levelOf(stream.getAudioTracks()[0]) : null;
+}
+
+// ============================================================================================ sound
+const heard = new Map(); // a track of someone's -> its source, into their mix and its analyser
+/** A person's sound, mixed into one stream that outlives any one connection: their microphone, any sound they share,
+ *  and their reloaded page's new tracks all arrive in it, so the recording's track of them never has to restart. */
+function mixOf(p) {
+	if (!p.mix && audio) p.mix = audio.createMediaStreamDestination();
+	return p.mix;
+}
+function hear(p, track) {
+	if (heard.has(track) || !audio) return;
+	const src = audio.createMediaStreamSource(new MediaStream([track]));
+	src.connect(mixOf(p));
+	heard.set(track, src);
+	track.addEventListener('ended', () => { heard.delete(track); src.disconnect(); });
+}
+function levelOf(track) {
+	if (!audio) return null;
+	const src = heard.get(track) || audio.createMediaStreamSource(new MediaStream([track]));
+	const a = audio.createAnalyser(); a.fftSize = 512;
+	src.connect(a);
+	return a;
+}
+const buf = new Float32Array(512);
+function rms(a) {
+	if (!a) return 0;
+	a.getFloatTimeDomainData(buf);
+	let s = 0;
+	for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+	return Math.sqrt(s / buf.length);
+}
+// the ring round whoever is speaking, and the settings' meter
+setInterval(() => {
+	if (!started || ended) return;
+	const now = performance.now();
+	for (const t of [tiles.me, ...others().map((p) => p.person)]) {
+		const a = t === tiles.me ? (mic && mic.getAudioTracks()[0].enabled ? meLevel : null) : t.peer.state.mic === false ? null : t.level;
+		const level = rms(a);
+		if (level > 0.02) { t.spoke = now; t.loud = level; }
+		t.fig.classList.toggle('speaking', now - (t.spoke || 0) < 350);
+		// "One large" in a group: the one who has spoken lately takes the stage, held 2 s so it does not flicker
+		if (t !== tiles.me && t.present && now - (t.spoke || 0) < 350 && spot !== t && now - spotAt > 2000) {
+			spot = t; spotAt = now;
+			if (prefs.layout === 'spotlight' && !pinned && others().filter(isHere).length > 1) arrange();
+		}
+	}
+	if ($('settings').open) $('micLevel').style.width = Math.min(100, rms(meLevel) * 400) + '%';
+}, 100);
+
+function micConstraints() {
+	return { deviceId: prefs.micId ? { ideal: prefs.micId } : undefined, echoCancellation: true, noiseSuppression: prefs.noise, autoGainControl: true };
+}
+async function openMic() {
+	if (params.get('listen') === '1') throw Object.assign(new Error('listen only'), { name: 'listen only' });
+	if (params.get('tone')) {
+		const osc = audio.createOscillator(), out = audio.createMediaStreamDestination();
+		osc.frequency.value = Number(params.get('tone')) || 440; osc.connect(out); osc.start();
+		return out.stream;
+	}
+	return navigator.mediaDevices.getUserMedia({ audio: micConstraints() });
+}
+function routeMic() {
+	if (micNode) micNode.disconnect();
+	micNode = audio.createMediaStreamSource(mic);
+	micNode.connect(said);
+	micNode.connect(meLevel);
+}
+/** Another microphone, or the same with noise reduction changed: the call and the recording carry on. */
+async function swapMic() {
+	if (!audio || params.get('tone') || params.get('listen') === '1') return;
+	let next;
+	try { next = await navigator.mediaDevices.getUserMedia({ audio: micConstraints() }); } catch (e) { toast('That microphone did not open: ' + e.name); return; }
+	const t = next.getAudioTracks()[0];
+	const was = mic;
+	if (was) { t.enabled = was.getAudioTracks()[0].enabled; was.getTracks().forEach((x) => x.stop()); }
+	mic = next; routeMic();
+	if (mode === 'sfu') sfuDo(sfuPublish);
+	for (const p of others()) {
+		if (!p.pc) continue;
+		if (p.senders.mic) await p.senders.mic.replaceTrack(t);
+		else p.senders.mic = p.pc.addTrack(t, me);
+	}
+	$('mic').disabled = false;
+	paintControls();
+}
+function sink(video) {
+	if (prefs.speakerId && video.setSinkId) video.setSinkId(prefs.speakerId).catch((e) => log('speaker:', e.name));
+}
+
+// ============================================================================================ the camera, and its blur
+async function openCamera() {
+	if (params.get('fakecam') === '1') { // a drawn picture for a camera, where none can be opened (headless)
+		const c = Object.assign(document.createElement('canvas'), { width: 320, height: 180 }), g = c.getContext('2d');
+		const timer = setInterval(() => { g.fillStyle = '#' + ((Date.now() / 40) & 0xfff).toString(16).padStart(3, '0'); g.fillRect(0, 0, 320, 180); }, 100);
+		const s = c.captureStream(10);
+		s.getVideoTracks()[0].addEventListener('ended', () => clearInterval(timer));
+		s.stopFake = () => clearInterval(timer);
+		return s;
+	}
+	const [w, h] = { 360: [640, 360], 720: [1280, 720], 1080: [1920, 1080] }[prefs.quality] || [1280, 720];
+	return navigator.mediaDevices.getUserMedia({ video: { deviceId: prefs.camId ? { ideal: prefs.camId } : undefined, width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: 30 }, ...(prefs.camId ? {} : { facingMode: 'user' }) } });
+}
+async function cameraOn() {
+	if (cam) return;
+	try { cam = await openCamera(); } catch (e) {
+		log('no camera:', e.name);
+		toast(e.name === 'NotAllowedError' ? 'The camera is not allowed: allow it for this page, then try again.' : 'No camera could be opened (' + e.name + ').', 5000);
+		return;
+	}
+	prefs.camOn = true; save();
+	await useCamera();
+}
+function cameraOff() {
+	if (!cam) return;
+	for (const p of others()) if (p.pc && p.senders.cam) { p.pc.removeTrack(p.senders.cam); delete p.senders.cam; }
+	if (fx) { fx.stop(); fx = null; }
+	if (cam.stopFake) cam.stopFake();
+	cam.getTracks().forEach((t) => t.stop());
+	cam = null; camOut = null;
+	prefs.camOn = false; save();
+	if (mode === 'sfu') sfuDo(sfuPublish);
+	afterCamera();
+}
+/** The camera's track as it should be sent: through the background effect when one is on. Swapped in place, so the
+ *  other side sees the change without the call renegotiating. */
+async function useCamera() {
+	const raw = cam && cam.getVideoTracks()[0];
+	const old = fx;
+	fx = null;
+	let track = raw || null;
+	$('fxStatus').textContent = '';
+	if (raw && prefs.fx !== 'none') {
+		$('fxStatus').textContent = 'Getting the blur ready…';
+		try {
+			fx = await blurred(raw, prefs.fx);
+			track = fx.track;
+			$('fxStatus').textContent = '';
+		} catch (e) {
+			log('no blur:', e.message || e);
+			$('fxStatus').textContent = 'The blur cannot run here (' + (e.message || e) + '): your camera goes as it is.';
+		}
+	}
+	if (!cam) { if (fx) fx.stop(); fx = null; return; } // turned off meanwhile
+	camOut = track;
+	if (camOut) for (const p of others()) {
+		if (!p.pc) continue;
+		if (p.senders.cam) await p.senders.cam.replaceTrack(camOut);
+		else p.senders.cam = p.pc.addTrack(camOut, me);
+	}
+	if (mode === 'sfu') sfuDo(sfuPublish);
+	applyCaps();
+	if (old) old.stop();
+	afterCamera();
+}
+function afterCamera() {
+	const own = tiles.me && tiles.me.video; // its tile mirrors it (.tile.mirror)
+	for (const v of [own, $('preview'), ...document.querySelectorAll('video[data-self]')].filter(Boolean)) {
+		const cur = v.srcObject && v.srcObject.getVideoTracks()[0];
+		if (camOut ? cur !== camOut : v.srcObject) v.srcObject = camOut ? new MediaStream([camOut]) : null;
+		v.classList.toggle('mirror', prefs.mirror && v !== own);
+	}
+	$('previewOff').hidden = Boolean(camOut);
+	for (const el of document.querySelectorAll('[data-self-off]')) el.hidden = Boolean(camOut);
+	tellState();
+	paintControls();
+	arrange();
+}
+
+// The blur: Google's selfie segmenter (MediaPipe, calls/assets/mediapipe, served by the relay and by Spark) finds the
+// person in each frame; the frame is drawn blurred, and the person sharp over it.
+let segmenter = null;
+function loadSegmenter() {
+	if (!segmenter) segmenter = (async () => {
+		const base = new URL('mediapipe/', location.href).href;
+		const { FilesetResolver, ImageSegmenter } = await import(base + 'vision_bundle.mjs');
+		const files = await FilesetResolver.forVisionTasks(base + 'wasm');
+		const make = (delegate) => ImageSegmenter.createFromOptions(files, { baseOptions: { modelAssetPath: base + 'selfie_segmenter.tflite', delegate }, runningMode: 'VIDEO', outputConfidenceMasks: true, outputCategoryMask: false });
+		try { return await make('GPU'); } catch (e) { log('the blur on the GPU failed, on the CPU:', e.message); return make('CPU'); }
+	})().catch((e) => { segmenter = null; throw e; });
+	return segmenter;
+}
+async function blurred(raw, strength) {
+	const seg = await loadSegmenter();
+	const canvas = document.createElement('canvas'), g = canvas.getContext('2d');
+	const mask = document.createElement('canvas'), mg = mask.getContext('2d');
+	const small = document.createElement('canvas'), sg = small.getContext('2d');
+	g.filter = 'blur(2px)';
+	const filters = g.filter === 'blur(2px)'; // Safari before 18 has no canvas filter: a blur by drawing small, then large
+	g.filter = 'none';
+	let maskData = null, last = 0, stopped = false, failed = false;
+	const draw = (frame, w, h) => {
+		if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+		let ts = performance.now();
+		if (ts <= last) ts = last + 1;
+		last = ts;
+		seg.segmentForVideo(frame, ts, (r) => {
+			const masks = r.confidenceMasks || [];
+			const m = masks[masks.length > 1 ? 1 : 0];
+			if (!m) return;
+			if (!maskData || maskData.width !== m.width || maskData.height !== m.height) { mask.width = m.width; mask.height = m.height; maskData = mg.createImageData(m.width, m.height); }
+			const f = m.getAsFloat32Array(), d = maskData.data;
+			for (let i = 0, j = 3; i < f.length; i++, j += 4) d[j] = f[i] * 255;
+			mg.putImageData(maskData, 0, 0);
+			window.fxMasks = (window.fxMasks || 0) + 1; // for the drive: the person was looked for
+		});
+		const px = (strength === 'slight' ? 6 : 16) * w / 1280;
+		// the person: the mask, softened at its edge, then the frame inside it
+		g.globalCompositeOperation = 'copy';
+		if (filters) g.filter = `blur(${Math.max(1, px / 5)}px)`;
+		g.drawImage(mask, 0, 0, w, h);
+		g.filter = 'none';
+		g.globalCompositeOperation = 'source-in';
+		g.drawImage(frame, 0, 0, w, h);
+		// behind it, the frame blurred (drawn a little larger, so its edges do not darken)
+		g.globalCompositeOperation = 'destination-over';
+		const pad = px * 2;
+		if (filters) {
+			g.filter = `blur(${px}px)`;
+			g.drawImage(frame, -pad, -pad, w + 2 * pad, h + 2 * pad);
+			g.filter = 'none';
+		} else {
+			const k = strength === 'slight' ? 10 : 24;
+			small.width = Math.max(8, Math.round(w / k)); small.height = Math.max(8, Math.round(h / k));
+			sg.drawImage(frame, 0, 0, small.width, small.height);
+			g.imageSmoothingQuality = 'high';
+			g.drawImage(small, -pad, -pad, w + 2 * pad, h + 2 * pad);
+		}
+		g.globalCompositeOperation = 'source-over';
+	};
+	const failOnce = (e) => { if (!failed) { failed = true; log('the blur failed on a frame:', e.message); } };
+	// Chrome and Spark: frame by frame from the track itself, which goes on while the window is behind another
+	if (window.MediaStreamTrackProcessor && window.MediaStreamTrackGenerator && window.VideoFrame) {
+		const reader = new MediaStreamTrackProcessor({ track: raw }).readable.getReader();
+		const gen = new MediaStreamTrackGenerator({ kind: 'video' });
+		const writer = gen.writable.getWriter();
+		(async () => {
+			while (!stopped) {
+				const { value: frame, done } = await reader.read().catch(() => ({ done: true }));
+				if (done) break;
+				let out = frame;
+				try {
+					draw(frame, frame.displayWidth, frame.displayHeight);
+					window.fxFrames = (window.fxFrames || 0) + 1;
+					out = new VideoFrame(canvas, { timestamp: frame.timestamp });
+					frame.close();
+				} catch (e) { failOnce(e); }
+				try { await writer.write(out); } catch { out.close(); break; }
+			}
+		})();
+		return { track: gen, stop() { stopped = true; reader.cancel().catch(() => {}); gen.stop(); } };
+	}
+	// elsewhere (Safari, Firefox): the camera in a hidden video, drawn to a canvas each frame, the canvas sent
+	const v = Object.assign(document.createElement('video'), { muted: true, playsInline: true, srcObject: new MediaStream([raw]) });
+	await v.play();
+	const out = canvas.captureStream(30);
+	const tick = () => {
+		if (stopped) return;
+		try { if (v.videoWidth) { draw(v, v.videoWidth, v.videoHeight); window.fxFrames = (window.fxFrames || 0) + 1; } } catch (e) { failOnce(e); }
+		if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(tick); else requestAnimationFrame(tick);
+	};
+	tick();
+	return { track: out.getVideoTracks()[0], stop() { stopped = true; v.srcObject = null; out.getTracks().forEach((t) => t.stop()); } };
+}
+
+// ============================================================================================ the controls
+function setCtl(btn, { icon, label, tip, cls }) {
+	btn.querySelector('use').setAttribute('href', '#' + icon);
+	btn.querySelector('.lbl').textContent = label;
+	btn.setAttribute('aria-label', tip || label);
+	btn.dataset.tip = tip || label;
+	btn.classList.remove('on', 'off');
+	if (cls) btn.classList.add(cls);
+}
+/** Each button says what it does (20 Nov: "Camera off" read as the thing to tap); red is off, honey is on. */
+function paintControls() {
+	const micOn = Boolean(mic) && mic.getAudioTracks()[0].enabled;
+	if (!mic && started) setCtl($('mic'), { icon: 'i-mic-off', label: 'No microphone', tip: 'No microphone: choose one in Settings', cls: 'off' });
+	else for (const b of [$('mic'), $('preMic')]) setCtl(b, micOn || (!started && joinWithMic) ? { icon: 'i-mic', label: 'Mute', tip: `Turn off the microphone (${mod}D)` } : { icon: 'i-mic-off', label: 'Unmute', tip: `Turn on the microphone (${mod}D)`, cls: 'off' });
+	for (const b of [$('cam'), $('preCam')]) setCtl(b, camOut ? { icon: 'i-cam', label: 'Stop camera', tip: `Turn off the camera (${mod}E)` } : { icon: 'i-cam-off', label: 'Start camera', tip: `Turn on the camera (${mod}E)`, cls: 'off' });
+	setCtl($('preFx'), { icon: 'i-blur', label: prefs.fx === 'none' ? 'Background' : 'Blurred', tip: 'Blur your background', cls: prefs.fx === 'none' ? '' : 'on' });
+	setCtl($('preSettings'), { icon: 'i-settings', label: 'Settings', tip: 'Microphone, speaker and camera' });
+	setCtl($('screen'), screen ? { icon: 'i-present-stop', label: 'Stop presenting', tip: 'Stop presenting your screen', cls: 'on' } : { icon: 'i-present', label: 'Present', tip: 'Present your screen or a window' });
+	setCtl($('record'), recording ? { icon: 'i-rec-stop', label: 'Stop recording', tip: 'Stop recording and save it to the Library', cls: 'on' } : { icon: 'i-rec', label: 'Record', tip: 'Record the call\'s sound into the Library (their page says so)' });
+	setCtl($('hangup'), role === 'host' ? { icon: 'i-leave', label: 'End call', tip: 'End the call for both of you' } : { icon: 'i-leave', label: 'Leave', tip: 'Leave the call' });
+	const fs = Boolean(document.fullscreenElement);
+	$('fsBtn').querySelector('use').setAttribute('href', fs ? '#i-full-exit' : '#i-full');
+	$('fsBtn').dataset.tip = fs ? 'Exit full screen (F)' : 'Full screen (F)';
+	$('fsBtn').setAttribute('aria-label', fs ? 'Exit full screen' : 'Full screen');
+	document.querySelector('#menu [data-do="full"] span').textContent = fs ? 'Exit full screen' : 'Full screen';
+	document.querySelector('#menu [data-do="effects"]').lastChild.textContent = prefs.fx === 'none' ? 'Blur my background' : 'Background: ' + (prefs.fx === 'slight' ? 'slightly blurred' : 'blurred');
+	for (const b of document.querySelectorAll('#effects [data-fx]')) b.setAttribute('aria-checked', String(b.dataset.fx === prefs.fx));
+	if (tiles.me) for (const t of Object.values(tiles)) paintTile(t);
+}
+let joinWithMic = true;
+function toggleMic() {
+	if (!started) { joinWithMic = !joinWithMic; return paintControls(); }
+	if (!mic) return openSettings('audio');
+	const t = mic.getAudioTracks()[0];
+	t.enabled = !t.enabled;
+	tellState(); paintControls();
+}
+async function toggleCam() { if (cam) cameraOff(); else await cameraOn(); }
+function toggleFull() {
+	if (!document.fullscreenEnabled) return;
+	if (document.fullscreenElement) document.exitFullscreen(); else $('app').requestFullscreen().catch((e) => log('full screen:', e.message));
+}
+document.addEventListener('fullscreenchange', () => { $('app').classList.toggle('fs', document.fullscreenElement === $('app')); wake(); paintControls(); arrange(); });
+$('fsBtn').hidden = !document.fullscreenEnabled;
+$('screen').hidden = !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia); // iOS Safari cannot share a screen
+document.querySelector('#menu [data-do="full"]').hidden = !document.fullscreenEnabled;
+// in full screen the bar goes after 3 s without the pointer moving, and comes back with it
+let idleTimer = 0;
+function wake() { $('app').classList.remove('idle'); clearTimeout(idleTimer); if (document.fullscreenElement) idleTimer = setTimeout(() => $('app').classList.add('idle'), 3000); }
+document.addEventListener('pointermove', wake);
+
+$('mic').onclick = toggleMic; $('preMic').onclick = toggleMic;
+$('cam').onclick = toggleCam; $('preCam').onclick = toggleCam;
+$('preFx').onclick = () => openSettings('effects');
+$('preSettings').onclick = () => openSettings('audio');
+$('micMenu').onclick = () => openSettings('audio');
+$('camMenu').onclick = () => openSettings(cam ? 'effects' : 'video');
+$('layoutBtn').onclick = () => $('layoutDlg').showModal();
+$('lessonBtn').onclick = toggleLesson;
+$('fsBtn').onclick = toggleFull;
+$('detailsBtn').onclick = openDetails;
+for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => b.closest('dialog').close();
+// a click outside a dialog closes it (the backdrop's click comes to the dialog itself: told apart by where it is)
+for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => {
+	if (e.target !== d || d.id === 'picker') return;
+	const r = d.getBoundingClientRect();
+	if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+});
+document.addEventListener('keydown', (e) => {
+	const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName);
+	if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && (e.key === 'd' || e.key === 'e')) {
+		e.preventDefault();
+		if (ended) return;
+		if (e.key === 'd') toggleMic(); else toggleCam();
+	} else if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'f' && started && !ended && !document.querySelector('dialog[open]')) toggleFull();
+	else if (e.key === 'Escape' && !$('menu').hidden) closeMenu();
+});
+
+// More: the menu above its button
+$('more').onclick = (e) => {
+	e.stopPropagation();
+	if (!$('menu').hidden) return closeMenu();
+	const m = $('menu');
+	m.querySelector('[data-do="invite"]').hidden = role !== 'host';
+	// on a phone the hand is here, not on the bar
+	const hand = m.querySelector('[data-do="hand"]');
+	hand.hidden = $('handBtn').hidden || getComputedStyle($('handBtn')).display !== 'none';
+	hand.querySelector('span').textContent = handUp ? 'Lower my hand' : 'Raise my hand';
+	m.hidden = false;
+	const r = $('more').getBoundingClientRect();
+	m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left + r.width / 2 - m.offsetWidth / 2)) + 'px';
+	m.style.top = Math.max(8, r.top - m.offsetHeight - 8) + 'px';
+	m.querySelector('button:not([hidden])').focus();
+};
+function closeMenu() { $('menu').hidden = true; }
+document.addEventListener('click', (e) => { if (!$('menu').contains(e.target)) closeMenu(); });
+$('menu').onclick = (e) => {
+	const b = e.target.closest('[data-do]');
+	if (!b) return;
+	closeMenu();
+	({
+		layout: () => $('layoutDlg').showModal(),
+		full: toggleFull,
+		pip: () => { const p = others().find(isHere); if (p) floatTile(spot && spot.present ? spot : p.person); },
+		self: () => { prefs.showSelf = !prefs.showSelf; save(); arrange(); },
+		effects: () => openSettings('effects'),
+		settings: () => openSettings('audio'),
+		invite: copyLink,
+		details: openDetails,
+		hand: toggleHand
+	})[b.dataset.do]();
+};
+for (const b of document.querySelectorAll('#layouts [data-layout]')) b.onclick = () => { prefs.layout = b.dataset.layout; pinned = null; save(); arrange(); };
+$('showSelf').onchange = () => { prefs.showSelf = $('showSelf').checked; save(); arrange(); };
+
+// --- Settings: the devices, what is sent, the background
+async function openSettings(tab) {
+	showTab(tab);
+	$('setNoise').checked = prefs.noise;
+	$('setMirror').checked = prefs.mirror;
+	$('setQuality').value = prefs.quality;
+	$('speakerField').hidden = !('setSinkId' in HTMLMediaElement.prototype);
+	await listDevices();
+	afterCamera();
+	paintControls();
+	if (!$('settings').open) $('settings').showModal();
+}
+function showTab(tab) {
+	for (const b of document.querySelectorAll('#settings [role="tab"]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+	for (const p of document.querySelectorAll('#settings [data-pane]')) p.hidden = p.dataset.pane !== tab;
+}
+for (const b of document.querySelectorAll('#settings [role="tab"]')) b.onclick = () => showTab(b.dataset.tab);
+async function listDevices() {
+	let devices = [];
+	try { devices = await navigator.mediaDevices.enumerateDevices(); } catch {}
+	const fill = (sel, kind, current, active, fallback) => {
+		const list = devices.filter((d) => d.kind === kind && d.deviceId !== 'communications');
+		sel.textContent = '';
+		if (!list.length) sel.append(new Option(fallback, ''));
+		list.forEach((d, i) => sel.append(new Option(d.label || `${fallback} ${i + 1}`, d.deviceId)));
+		sel.value = active || current || (list.find((d) => d.deviceId === 'default') || list[0] || {}).deviceId || '';
+		sel.disabled = !list.length;
+	};
+	const live = (s) => s && s.getTracks()[0] && s.getTracks()[0].getSettings().deviceId;
+	fill($('setMic'), 'audioinput', prefs.micId, params.get('tone') ? '' : live(mic), 'Microphone');
+	fill($('setCam'), 'videoinput', prefs.camId, params.get('fakecam') ? '' : live(cam), 'Camera');
+	fill($('setSpeaker'), 'audiooutput', prefs.speakerId, '', 'Speaker');
+}
+navigator.mediaDevices && navigator.mediaDevices.addEventListener && navigator.mediaDevices.addEventListener('devicechange', () => { if ($('settings').open) listDevices(); });
+$('setMic').onchange = () => { prefs.micId = $('setMic').value; save(); swapMic(); };
+$('setNoise').onchange = () => { prefs.noise = $('setNoise').checked; save(); swapMic(); };
+$('setSpeaker').onchange = () => { prefs.speakerId = $('setSpeaker').value; save(); for (const t of Object.values(tiles)) if (t.who === 'them') sink(t.video); };
+$('testSpeaker').onclick = async () => {
+	const ctx = audio || new AudioContext();
+	const dest = ctx.createMediaStreamDestination(), gain = ctx.createGain();
+	gain.connect(dest);
+	const el = new Audio(); el.srcObject = dest.stream;
+	if (prefs.speakerId && el.setSinkId) await el.setSinkId(prefs.speakerId).catch(() => {});
+	await el.play().catch(() => {});
+	[523.25, 659.25, 783.99].forEach((f, i) => {
+		const o = ctx.createOscillator(); o.frequency.value = f; o.connect(gain);
+		const t = ctx.currentTime + i * 0.18;
+		gain.gain.setValueAtTime(0.25, t); o.start(t); o.stop(t + 0.16);
+	});
+	setTimeout(() => { el.pause(); el.srcObject = null; }, 1000);
+};
+/** Another camera, or another size: opened first, then swapped in, so the other side's picture never goes. */
+async function reopenCamera() {
+	if (!cam) return;
+	let next;
+	try { next = await openCamera(); } catch (e) { toast('That camera did not open: ' + e.name); return; }
+	const old = cam;
+	cam = next;
+	await useCamera();
+	if (old.stopFake) old.stopFake();
+	old.getTracks().forEach((t) => t.stop());
+}
+$('setCam').onchange = () => { prefs.camId = $('setCam').value; save(); reopenCamera(); };
+$('setQuality').onchange = () => { prefs.quality = $('setQuality').value; save(); reopenCamera(); };
+$('setMirror').onchange = () => { prefs.mirror = $('setMirror').checked; save(); afterCamera(); };
+for (const b of document.querySelectorAll('[data-cam-on]')) b.onclick = () => cameraOn();
+for (const b of document.querySelectorAll('#effects [data-fx]')) b.onclick = async () => {
+	if (prefs.fx === b.dataset.fx) return;
+	prefs.fx = b.dataset.fx; save();
+	paintControls();
+	if (cam) await useCamera();
+	else if (prefs.fx !== 'none') { $('fxStatus').textContent = 'It starts with your camera.'; loadSegmenter().catch(() => {}); }
+};
+
+function openDetails() {
+	const facts = [
+		['Call', params.get('title') || 'Spark call'],
+		['You are', role === 'host' ? 'the host' : 'the guest' + (myName ? ', ' + myName : '')],
+		['With', others().filter(isHere).map(nameOf).join(', ') || 'nobody yet'],
+		['Connection', others().filter(isHere).map((p) => (others().filter(isHere).length > 1 ? nameOf(p) + ': ' : '') + (p.via === 'relay' ? 'through the TURN relay' : p.via === 'direct' ? 'straight between you' : p.pc ? p.pc.connectionState : 'not started')).join('; ') || 'not started'],
+		['Recording', recording ? 'on' : 'off'],
+		['Background', prefs.fx === 'none' ? 'as it is' : fx ? (prefs.fx === 'slight' ? 'slightly blurred' : 'blurred') : 'blur asked, not running']
+	];
+	$('facts').textContent = '';
+	for (const [k, v] of facts) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; $('facts').append(dt, dd); }
+	$('details').showModal();
+}
+function copyLink() {
+	const link = $('guestLink').value;
+	navigator.clipboard.writeText(link).then(() => toast('The link is copied: send it to them.'), () => { $('invite').hidden = false; $('guestLink').select(); });
+}
+
+// ============================================================================================ starting
+// the blur's files load while the page opens, when it is on: the camera waits for them rather than show the room
+if (roomId && prefs.fx !== 'none') loadSegmenter().then(() => log('the blur is ready'), (e) => log('no blur:', e.message || e));
+if (!roomId) {
+	showEnded('This link has no call in it', 'Ask the person who sent it for the whole link.');
+} else if (role === 'host' || params.get('auto') === '1') {
+	start();
+} else {
+	$('lobby').hidden = false;
+	$('name').value = params.get('name') || '';
+	paintControls();
+	$('join').onclick = () => { $('lobby').hidden = true; start(); };
+	$('name').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('join').click(); });
+}
+
+async function start() {
+	started = true;
+	myName = role === 'guest' ? ($('name').value || params.get('name') || '').trim().slice(0, 60) : '';
+	$('controls').hidden = false;
+	tile('myScreen', 'me', 'screen'); tile('me', 'me', 'person'); // and two a person, as they come (peerOf)
+	if (role === 'host') {
+		$('guestLink').value = params.get('guest') || relay + '/call#room=' + roomId;
+		$('copy').onclick = () => navigator.clipboard.writeText($('guestLink').value).then(() => ($('copy').textContent = 'Copied'));
+		$('inviteClose').onclick = () => { $('invite').hidden = true; arrange(); };
+		$('inviteBtn').onclick = () => { $('invite').hidden = !$('invite').hidden; if (!$('invite').hidden) $('guestLink').select(); arrange(); };
+		$('inviteBtn').hidden = false;
+		$('invite').hidden = false;
+		if (bridge) $('invite').querySelector('p').textContent = 'The link is copied already. Send it to the person you are meeting: it works for this call only, and stops when you end it.';
+		$('waitingLink').hidden = false;
+		$('waitingCopy').onclick = copyLink;
+		$('record').hidden = false;
+		$('lessonBtn').hidden = false; paintLesson();
+		// a planned lesson (Meet's New session sheet, or Claude): the window opens on it, nobody has to find the button
+		if (params.get('lesson') === '1') toggleLesson();
+	} else {
+		$('waitingTitle').textContent = 'Waiting for the host';
+		$('waitingText').textContent = 'The call starts as soon as they are here.';
+	}
+
+	// --- what this side sends: the microphone (asked on joining), the camera and the screen (on demand)
+	audio = new AudioContext();
+	said = audio.createMediaStreamDestination();
+	meLevel = audio.createAnalyser(); meLevel.fftSize = 512;
+	try {
+		mic = await openMic();
+		routeMic();
+		if (!joinWithMic) mic.getAudioTracks()[0].enabled = false;
+	} catch (e) {
+		log('no microphone:', e.name, '(joining to listen)');
+		mic = null;
+	}
+	if (role === 'host' && prefs.camOn && !cam) cameraOn(); // the camera as it was at the last call
+	paintControls();
+	arrange();
+	afterCamera();
+
+	let iceServers = [{ urls: 'stun:stun.cloudflare.com:3478' }];
+	try {
+		const res = await fetch(relay + '/rooms/' + roomId + '/ice');
+		if (res.status === 404) { state('This call has ended, or the link is not right.'); return finish(false, 'This call has ended', 'Or the link is not right: ask the person who sent it.'); }
+		iceServers = (await res.json()).iceServers || iceServers;
+		log('ice servers:', iceServers.map((s) => [].concat(s.urls).join(' ')).join(' | '));
+	} catch (e) { log('no ICE servers from the relay, STUN only:', e.message); }
+	window.iceServers = iceServers;
+	open();
+	state(role === 'host' ? 'waiting for them to open the link…' : 'joining…');
+	if (TURN_ONLY && !iceServers.some((x) => [].concat(x.urls).some((u) => /^turns?:/.test(u)))) {
+		log('turn=only, and the relay gives no TURN server');
+		state('Only through the TURN relay was asked, and this relay has no TURN: the call cannot connect.');
+	}
+	setInterval(tick, 1000); tick();
+}
+function tick() {
+	if (ended) return;
+	if (firstConnected) {
+		const s = Math.floor((Date.now() - firstConnected) / 1000);
+		$('clock').textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + String(Math.floor(s / 60) % 60).padStart(s >= 3600 ? 2 : 1, '0') + ':' + String(s % 60).padStart(2, '0');
+	} else $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+// ============================================================================================ the signalling
+// A WebSocket to the relay, opened again when it drops. The relay knows each page as a person (the host, or a guest's
+// own id) and stamps who sent each message (`id`, `role`); a message names the person it is for (`dest`) and that
+// person's page (`to`), so a page that came back (a reload) never acts on what was meant for the old one. An older
+// relay (before groups) has no `dest` and stamps nothing: it carries a message to the other side, and a page with no
+// `id` on it is the other side (the host, or the one guest).
+let ws = null, outbox = [], backoff = 500;
+function open() {
+	if (ended) return;
+	const q = new URLSearchParams({ role });
+	if (role === 'host') { q.set('key', params.get('key')); q.set('v', '3'); } else { q.set('id', myId); if (myName) q.set('name', myName); }
+	ws = new WebSocket(relay.replace(/^http/, 'ws') + '/rooms/' + roomId + '/ws?' + q);
+	ws.onopen = () => {
+		backoff = 500;
+		ws.send(JSON.stringify({ type: 'hello', from: sid, name: myName, v: 2 })); // to everyone in the call
+		for (const m of outbox.splice(0)) ws.send(m);
+		if (sfu.session) tellPub(); // the relay keeps what a page publishes with its socket: told again after a drop
+		if (handUp) wsSend({ type: 'hand', up: true });
+	};
+	ws.onmessage = (e) => { if (e.data !== 'pong') onSignal(JSON.parse(e.data)); };
+	ws.onclose = (e) => {
+		if (ended) return;
+		if (e.code === 4000) { state('This call is open in another window.'); return finish(false, 'This call is open in another window'); }
+		if (e.code === 4001) return full();
+		if (e.code === 4002) return removedMe();
+		if (e.code === 4004) { state('joining…'); return setTimeout(open, 50); } // let in from the waiting room
+		if (e.code === 4005) return notLetIn();
+		if (e.code === 1008 || e.code === 1000) return;
+		log('relay closed', e.code, '- again in', backoff, 'ms');
+		setTimeout(open, backoff);
+		backoff = Math.min(backoff * 2, 10_000);
+	};
+}
+setInterval(() => ws && ws.readyState === 1 && ws.send('ping'), 25_000);
+const wsSend = (msg) => {
+	const text = JSON.stringify({ ...msg, from: sid });
+	if (ws && ws.readyState === 1) ws.send(text); else outbox.push(text);
+};
+/** To one person: their id for the relay, their page's sid for them. */
+const signal = (p, msg) => wsSend({ ...msg, to: p.sid, dest: p.id });
+
+/** A person, made when first heard of; kept when they leave (their tiles hidden), so a return finds their sound's
+ *  track in the recording and their place in the guests' order. */
+function peerOf(id, r) {
+	let p = peers.get(id);
+	if (p) return p;
+	const prole = r === 'host' || r === 'guest' ? r : id === 'host' ? 'host' : 'guest';
+	p = { id, role: prole, gn: prole === 'guest' ? ++guestsSeen : 0, sid: null, name: '', here: false, pc: null, channel: null, senders: {}, streams: new Map(), state: { known: false }, via: null, mix: null, makingOffer: false, ignoreOffer: false };
+	p.screen = tile('s:' + id, 'them', 'screen', p);
+	p.person = tile('p:' + id, 'them', 'person', p);
+	peers.set(id, p);
+	mixOf(p);
+	if (mode === 'sfu') relayChannel(p);
+	return p;
+}
+/** Who makes the first offer of a pair: the host, else the smaller id. The other is polite: its tracks ride in its
+ *  answer (spike 1: when both sides offered at the start, 1 run in 6 never connected); later changes go either way. */
+const offerer = (p) => role === 'host' || (p.role !== 'host' && myId < p.id);
+const polite = (p) => !offerer(p);
+
+// --- one connection a person. Perfect negotiation (W3C's pattern). Made again when their page is a new one (a
+// reload): the old connection cannot take a new page's keys.
+function connectPeer(p) {
+	if (p.pc) { try { p.pc.close(); } catch {} }
+	p.streams.clear();
+	setStream(p.person, null); setStream(p.screen, null);
+	p.state = { known: false };
+	const c = new RTCPeerConnection({ iceServers: window.iceServers, ...(TURN_ONLY ? { iceTransportPolicy: 'relay' } : {}) });
+	p.pc = c; p.makingOffer = false; p.ignoreOffer = false; p.senders = {}; p.via = null;
+	if (mic) p.senders.mic = c.addTrack(mic.getAudioTracks()[0], me);
+	else if (offerer(p)) c.addTransceiver('audio', { direction: 'recvonly' });
+	if (camOut) p.senders.cam = c.addTrack(camOut, me);
+	if (screen) addScreen(p);
+	// one data channel a pair, made the same on both sides: the recording notice, the names, what each stream is, chat
+	const ch = c.createDataChannel('spark', { negotiated: true, id: 0 });
+	p.channel = ch;
+	ch.onmessage = (e) => { if (p.channel === ch || (p.pc === c && p.channel && p.channel.relay)) fromPeer(p, e.data); }; // the switch: in flight
+	ch.onopen = () => { if (p.channel !== ch) return; log('data channel open:', nameOf(p)); if (recording) tellRecording(true, p); tellState(p); tellLesson(p); arrange(); };
+	ch.onclose = () => { if (p.channel === ch) { sayState(); arrange(); } };
+	c.onnegotiationneeded = () => { if (p.pc === c) negotiate(p); };
+	c.onicecandidate = ({ candidate }) => { if (p.pc === c && candidate) signal(p, { candidate }); };
+	c.onconnectionstatechange = () => connState(p, c);
+	c.ontrack = ({ track, streams }) => {
+		if (p.pc !== c) return;
+		const stream = streams[0] || new MediaStream([track]);
+		log('track in:', nameOf(p), track.kind, stream.id.slice(0, 8));
+		if (!p.streams.has(stream.id)) {
+			p.streams.set(stream.id, stream);
+			stream.addEventListener('addtrack', () => assignRemote(p));
+			stream.addEventListener('removetrack', () => assignRemote(p));
+		}
+		for (const ev of ['mute', 'unmute', 'ended']) track.addEventListener(ev, () => assignRemote(p));
+		if (track.kind === 'audio') hear(p, track);
+		if (p.person.stream === stream && track.kind === 'audio') p.person.level = levelOf(track);
+		assignRemote(p);
+	};
+	firstPc();
+}
+async function negotiate(p) {
+	const c = p.pc;
+	if (!c || !p.sid) return; // their page not known yet: nothing to address an offer to
+	if (!offerer(p) && !c.remoteDescription) return;
+	if (c.signalingState !== 'stable' || p.makingOffer) return;
+	try {
+		p.makingOffer = true;
+		await c.setLocalDescription();
+		signal(p, { description: c.localDescription });
+	} catch (e) { log('offer failed', e); } finally { p.makingOffer = false; }
+}
+/** window.pc: the first other person's connection (the one-guest drives read it); window.call: all of them. */
+function firstPc() {
+	const p = others().find((x) => x.pc && isHere(x)) || others().find((x) => x.pc);
+	pc = p ? p.pc : null;
+	window.pc = pc;
+	connectedVia = p ? p.via : null;
+	window.connectedVia = connectedVia;
+}
+window.call = { peers, myId, get max() { return maxPeople; } };
+async function connState(p, c) {
+	if (p.pc !== c) return;
+	const s = c.connectionState;
+	if (s === 'connected') {
+		p.via = await route(c);
+		if (!firstConnected) firstConnected = Date.now();
+		$('record').disabled = false;
+		if (role === 'host') $('invite').hidden = true;
+		applyCaps();
+	} else if (s === 'failed' && mode === 'sfu') dropMesh(p);
+	else if (s === 'failed' && isHere(p) && offerer(p)) c.restartIce();
+	firstPc(); sayState(); arrange();
+}
+/** The line at the top: one other person, as before groups; several, how many are connected and who is not. */
+function sayState() {
+	if (ended) return;
+	const with_ = others().filter(isHere);
+	if (!with_.length) {
+		const left = others().some((p) => p.pc);
+		return state(role === 'host' ? (left ? 'they left: waiting for them to come back…' : 'waiting for them to open the link…') : left ? 'the host left: waiting…' : 'joining…');
+	}
+	if (mode === 'sfu') {
+		const s = sfu.pc ? sfu.pc.connectionState : 'new';
+		return state(s === 'connected' ? 'connected · ' + (with_.length + 1) + ' people' : s === 'failed' ? 'the connection failed: trying again…' : s === 'disconnected' ? 'the connection dropped: waiting for it to come back…' : 'connecting…');
+	}
+	const st = (p) => (p.pc ? p.pc.connectionState : 'new');
+	if (with_.length === 1) {
+		const p = with_[0], s = st(p);
+		return state(s === 'connected' ? 'connected' + (p.via ? (p.via === 'relay' ? ', through the TURN relay' : ', directly') : '')
+			: s === 'failed' ? 'the connection failed: trying again…' : s === 'disconnected' ? 'the connection dropped: waiting for it to come back…' : 'connection: ' + s);
+	}
+	const up = with_.filter((p) => st(p) === 'connected'), down = with_.filter((p) => st(p) !== 'connected');
+	state(down.length ? 'connecting to ' + down.map(nameOf).join(', ') + '…' : 'connected · ' + (up.length + 1) + ' people');
+}
+/** Each send keeps to what the others' links can take: the more people, the smaller each one's picture (every
+ *  sender sends a copy to each). A phone on 4G with three others sends three 360p copies and takes three. */
+const CAPS = { 2: { h: 540, bitrate: 900_000, screen: 1_500_000 }, 3: { h: 360, bitrate: 500_000, screen: 1_000_000 } };
+async function applyCaps() {
+	if (mode === 'sfu') { window.callCaps = null; return; } // each sends once, in three layers (sfuPublish)
+	const n = others().filter((p) => p.pc && isHere(p)).length;
+	const cap = CAPS[Math.min(3, n)] || null; // one other person: as before groups, the quality chosen in Settings
+	for (const p of others()) {
+		if (!p.pc) continue;
+		const h = camOut ? camOut.getSettings().height || 720 : 720;
+		await capSender(p.senders.cam, cap ? { maxBitrate: cap.bitrate, scaleResolutionDownBy: Math.max(1, h / cap.h) } : { maxBitrate: undefined, scaleResolutionDownBy: 1 });
+		await capSender(p.senders.screen, cap ? { maxBitrate: cap.screen } : { maxBitrate: undefined });
+	}
+	window.callCaps = cap; // for the drive
+}
+async function capSender(sender, want) {
+	if (!sender || !sender.track) return;
+	try {
+		const prm = sender.getParameters();
+		if (!prm.encodings || !prm.encodings.length) return; // not negotiated yet: done when it connects
+		const e = prm.encodings[0];
+		if (e.maxBitrate === want.maxBitrate && (want.scaleResolutionDownBy == null || e.scaleResolutionDownBy === want.scaleResolutionDownBy)) return;
+		if (want.maxBitrate) e.maxBitrate = want.maxBitrate; else delete e.maxBitrate;
+		if (want.scaleResolutionDownBy != null) e.scaleResolutionDownBy = want.scaleResolutionDownBy;
+		await sender.setParameters(prm);
+	} catch (err) { log('cap failed:', err.message); }
+}
+
+/** What a person's page says on the data channel. */
+function fromPeer(p, data) {
+	let msg;
+	try { msg = JSON.parse(data); } catch { return; }
+	if (msg.type === 'recording') {
+		if (p.role !== 'host') return;
+		$('recBanner').hidden = !msg.on;
+		if (msg.on) { log('the host started recording'); toast('The host started recording this call.', 5000); }
+	} else if (msg.type === 'lesson') {
+		if (p.role === 'host') lessonFromHost(msg);
+	} else if (msg.type === 'chat') {
+		chatLine(msg, false);
+	} else if (msg.type === 'state') {
+		const was = p.state;
+		p.state = { known: true, mic: msg.mic, cam: msg.cam, screen: msg.screen || null, screenAs: msg.screenAs === 'web' ? 'web' : null, person: msg.person || null };
+		if (msg.name && msg.name !== p.name) p.name = String(msg.name).slice(0, 60);
+		if (msg.screen && msg.screen !== was.screen) toast(nameOf(p) + ' is presenting.');
+		assignRemote(p);
+	}
+}
+/** What this page's streams are, for the others' layouts: which is the person, which the screen, muted or not. */
+function tellState(only) {
+	const text = JSON.stringify({ type: 'state', mic: Boolean(mic) && mic.getAudioTracks()[0].enabled, cam: Boolean(camOut), screen: screen ? screen.id : null, screenAs: screen ? screenAs : null, person: me.id, name: myName });
+	for (const p of only ? [only] : others()) if (p.channel && p.channel.readyState === 'open') p.channel.send(text);
+}
+
+/** "relay" when a connection goes through TURN, "direct" when not: measured for C2. */
+async function route(c) {
+	try {
+		const stats = await c.getStats();
+		let pair = null;
+		stats.forEach((r) => { if (r.type === 'transport' && r.selectedCandidatePairId) pair = stats.get(r.selectedCandidatePairId); });
+		if (!pair) stats.forEach((r) => { if (r.type === 'candidate-pair' && (r.selected || r.nominated) && r.state === 'succeeded') pair = pair || r; });
+		const local = pair && stats.get(pair.localCandidateId), far = pair && stats.get(pair.remoteCandidateId);
+		if (!local) return null;
+		log('route:', local.candidateType, '->', far ? far.candidateType : '?', local.protocol || '');
+		return local.candidateType === 'relay' || (far && far.candidateType === 'relay') ? 'relay' : 'direct';
+	} catch { return null; }
+}
+
+async function onSignal(msg) {
+	if (msg.type === 'end') { state(role === 'host' ? 'call ended' : 'The host ended the call.'); return finish(false, role === 'host' ? 'The call has ended' : 'The host ended the call'); }
+	if (msg.type === 'full') return full(msg.max);
+	if (msg.type === 'removed') return removedMe();
+	if (msg.type === 'peers') { // who is here: each says hello. A relay that knows the SFU adds its keys' news, the mode, this socket's member key
+		maxPeople = Number(msg.max) || 2;
+		sfuThere = msg.sfu === true;
+		if (typeof msg.member === 'string') member = msg.member;
+		if (role === 'host') { waitroomOn = msg.waitroom === true; }
+		for (const x of Array.isArray(msg.list) ? msg.list : []) {
+			if (!x || typeof x.id !== 'string') continue;
+			const q = peerOf(x.id, x.role);
+			if (x.pub) q.pub = x.pub;
+			q.hand = Boolean(x.hand);
+		}
+		$('handBtn').hidden = maxPeople <= 2;
+		if (msg.mode === 'sfu') enterSfu();
+		paintPeople(); return;
+	}
+	if (msg.type === 'mode') { if (msg.mode === 'sfu') enterSfu(); return; }
+	if (msg.type === 'lobby') { lobby = Array.isArray(msg.list) ? msg.list : []; return paintLobby(); }
+	if (msg.type === 'lobby-wait') return waitingRoom();
+	// an older relay stamps no one: the message is from the other side
+	const fromId = typeof msg.id === 'string' && msg.id ? msg.id : role === 'host' ? 'guest' : 'host';
+	if (msg.type === 'peer') {
+		if (msg.present) return;
+		const p = peers.get(fromId);
+		if (p) { p.pub = null; p.hand = false; sfuSync(); }
+		if (p && p.here) {
+			p.here = false;
+			toast(nameOf(p) + (msg.removed ? ' was removed from the call.' : ' left the call.'));
+		}
+		sayState(); arrange();
+		return;
+	}
+	if (msg.to && msg.to !== sid) return; // meant for a page of ours that is gone
+	const p = peerOf(fromId, msg.role);
+	if (msg.type === 'dc') { if (typeof msg.d === 'string') fromPeer(p, msg.d); return; } // the data channel's, on the relay (SFU)
+	if (msg.type === 'pub') { p.pub = { session: msg.session, tracks: msg.tracks || {} }; sfuSync(); return; }
+	if (msg.type === 'hand') return handFrom(p, msg);
+	if (msg.type === 'mute-all' || msg.type === 'mute') { if (p.role === 'host') mutedByHost(msg.type === 'mute-all'); return; }
+	try {
+		if (msg.type === 'hello' || msg.type === 'hello-back') {
+			if (msg.name) p.name = String(msg.name).slice(0, 60);
+			const fresh = p.sid !== msg.from;
+			if (mode === 'sfu') { if (p.pc && fresh) dropMesh(p); relayChannel(p); } // no direct connection: the SFU
+			else if (p.sid && fresh) { log(nameOf(p), 'came back as a new page: connecting again'); connectPeer(p); }
+			else if (!p.pc) connectPeer(p);
+			p.sid = msg.from;
+			if (!p.here) {
+				p.here = true;
+				if (fresh || !p.seen) toast(p.role === 'host' ? 'The host is here.' : nameOf(p) + ' joined.');
+				p.seen = true;
+				if (recording) recordPeer(p);
+			}
+			// a page that knows groups answers every hello, so the two of a pair know each other's page; the host always
+			// did (an older guest page waits for it)
+			if (msg.type === 'hello' && (msg.v >= 2 || role === 'host')) signal(p, { type: 'hello-back', name: myName, v: 2 });
+			if (mode === 'sfu') { // what the data channel's opening said, on the relay
+				if (recording) tellRecording(true, p);
+				tellState(p); tellLesson(p);
+				sayState(); arrange();
+				return;
+			}
+			// the first offer of the pair, when this side makes it. The same page again (its socket dropped) needs
+			// nothing, unless the connection broke meanwhile.
+			if (offerer(p)) {
+				if (fresh || !p.pc.remoteDescription) { if (p.pc.signalingState === 'stable' && !p.makingOffer) negotiate(p); }
+				else if (['failed', 'disconnected'].includes(p.pc.connectionState)) p.pc.restartIce();
+			}
+			applyCaps(); sayState(); arrange();
+			return;
+		}
+		if (!p.sid) p.sid = msg.from;
+		else if (msg.from !== p.sid) return;
+		if (!p.pc && mode === 'sfu') return; // a direct connection's late signal, after the switch
+		if (!p.pc) connectPeer(p);
+		if (msg.description) {
+			if (!p.here) { p.here = true; if (recording) recordPeer(p); arrange(); } // their hello may come after it
+			const c = p.pc;
+			const collision = msg.description.type === 'offer' && (p.makingOffer || c.signalingState !== 'stable');
+			p.ignoreOffer = !polite(p) && collision;
+			if (p.ignoreOffer) return;
+			await c.setRemoteDescription(msg.description);
+			if (msg.description.type === 'offer') {
+				await c.setLocalDescription();
+				signal(p, { description: c.localDescription });
+			}
+		} else if (msg.candidate) {
+			try { await p.pc.addIceCandidate(msg.candidate); } catch (err) { if (!p.ignoreOffer) throw err; }
+		}
+	} catch (err) { log('signal failed', err); }
+}
+
+/** The relay refused this page: the call has its four people. Nothing was taken from anyone. */
+async function full(max) {
+	const n = Number(max) || 4;
+	if (n >= 20) await finish(false, 'This call is full (' + n + ')', 'For bigger sessions, use a webinar. Try again when someone leaves, or ask the host.');
+	else await finish(false, 'This call is full (' + n + ' people)', 'A call takes ' + n + ' people at most, the host with them. Try again when someone leaves, or ask the host.');
+	$('rejoin').textContent = 'Try again';
+	$('rejoin').hidden = false;
+}
+async function removedMe() {
+	await finish(false, 'The host removed you from this call', '');
+	$('rejoin').hidden = true;
+}
+
+// ============================================================================================ the SFU
+// From the fourth person on (the relay says {type: "mode", mode: "sfu"}, and keeps it), each page sends once, to
+// Cloudflare's SFU, through one connection, and takes from it what it shows: every person's sound, the camera of the
+// tiles on screen only, at the size shown (simulcast: f the whole, h a half, q a quarter), a screen while it is shown.
+// The SFU's API goes through the relay with this socket's member key: the App Secret never reaches a page. The switch:
+// publish, pull, and once someone's sound comes through the SFU, close the direct connection with them. The messages
+// of the pair's data channel (names, streams, the recording notice, the lesson, chat) ride the relay from then on.
+let mode = 'mesh', member = null, sfuThere = false;
+const narrow = () => matchMedia('(max-aspect-ratio: 4/5), (max-width: 640px)').matches;
+const sfu = { pc: null, session: null, busy: Promise.resolve(), pub: {}, names: {}, n: 0, pulls: new Map(), byMid: new Map(), syncing: false, again: false, timer: 0, retry: 0, bytes: 0 };
+window.call.sfu = sfu;
+window.sfuMember = () => member; // for the drive: a member's own key (a page has its own anyway)
+Object.defineProperty(window.call, 'mode', { get: () => mode });
+/** The SFU's API, through the relay: only a member of this call can use it. */
+async function sfuApi(op, body) {
+	const method = op === 'sessions/new' || op.endsWith('/tracks/new') ? 'POST' : 'PUT';
+	const res = await fetch(relay + '/rooms/' + roomId + '/sfu/' + op, { method, headers: { Authorization: 'Bearer ' + member, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+	const out = await res.json().catch(() => ({}));
+	if (!res.ok || out.errorCode) throw new Error(op + ': ' + (out.error || out.errorDescription || out.errorCode || res.status));
+	return out;
+}
+/** One thing at a time on the SFU's connection: an offer and its answer are never crossed. */
+const sfuDo = (fn) => (sfu.busy = sfu.busy.then(fn).catch((e) => log('sfu:', e.message)));
+/** A pair's data channel, on the relay: the same calls (send, readyState) as the real one. */
+function relayChannel(p) {
+	if (p.channel && p.channel.relay) return;
+	if (p.channel) { try { p.channel.onmessage = null; } catch {} } // the direct one may still be open: its messages go on arriving
+	p.channel = { relay: true, get readyState() { return p.here ? 'open' : 'closed'; }, send: (text) => wsSend({ type: 'dc', dest: p.id, to: p.sid || undefined, d: text }), close() {} };
+}
+async function enterSfu() {
+	if (mode === 'sfu') return;
+	mode = 'sfu';
+	log('the call moves onto the SFU');
+	document.body.classList.add('sfu');
+	for (const p of others()) relayChannel(p);
+	sfuDo(sfuStart);
+	recordVideo();
+}
+async function sfuStart() {
+	if (sfu.pc || ended) return;
+	const c = new RTCPeerConnection({ iceServers: window.iceServers, bundlePolicy: 'max-bundle', ...(TURN_ONLY ? { iceTransportPolicy: 'relay' } : {}) });
+	sfu.pc = c;
+	c.ontrack = (e) => sfuTrack(e);
+	if (role === 'host' && bridge && bridge.usage) sfu.usageTimer = setInterval(usageTick, 60000);
+	c.onconnectionstatechange = () => {
+		log('sfu connection:', c.connectionState);
+		if (c.connectionState === 'connected') { if (!firstConnected) firstConnected = Date.now(); $('record').disabled = false; if (role === 'host') $('invite').hidden = true; route(c).then((v) => { sfu.via = v; }); }
+		else if (c.connectionState === 'failed') c.restartIce(); // its next offer (a pull, a publish) carries the restart
+		sayState(); arrange();
+	};
+	const { sessionId } = await sfuApi('sessions/new');
+	sfu.session = sessionId;
+	log('sfu session', sessionId.slice(0, 8));
+	await sfuPublish();
+	await sfuSyncNow();
+}
+/** What the call took from Cloudflare this last minute, roughly: what this page received from the
+ *  SFU times the people in the call, each receiving about as much. For Settings → Calls; Spark's window only. */
+async function usageTick() {
+	if (!sfu.pc || !bridge || !bridge.usage) return;
+	let got = 0;
+	try { (await sfu.pc.getStats()).forEach((r) => { if (r.type === 'transport') got += r.bytesReceived || 0; }); } catch { return; }
+	const delta = got - sfu.bytes;
+	sfu.bytes = got;
+	if (delta > 0) bridge.usage(delta * (others().filter(isHere).length + 1));
+}
+/** The simulcast layers of the camera: the whole (720p at most; 480p on a phone), a half, a quarter. */
+function layers(track) {
+	const h = (track && track.getSettings().height) || 720, top = narrow() ? 480 : 720, s = Math.max(1, h / top);
+	return [
+		{ rid: 'f', scaleResolutionDownBy: s, maxBitrate: narrow() ? 600_000 : 1_200_000 },
+		{ rid: 'h', scaleResolutionDownBy: s * 2, maxBitrate: 350_000 },
+		{ rid: 'q', scaleResolutionDownBy: s * 4, maxBitrate: 120_000 }
+	];
+}
+/** What this page sends to the SFU, as it is now: the microphone, the camera, a screen (and its sound). A track that
+ *  stops (the camera turned off, the screen no longer shared) is closed on the SFU; one that comes back is published
+ *  under a new name, and the others pull it again. */
+async function sfuPublish() {
+	if (!sfu.pc || !sfu.session) return;
+	const c = sfu.pc, want = {};
+	if (mic) want.mic = mic.getAudioTracks()[0];
+	if (camOut) want.cam = camOut;
+	if (screen) { want.screen = screen.getVideoTracks()[0]; const a = screen.getAudioTracks()[0]; if (a) want.screenAudio = a; }
+	const gone = Object.keys(sfu.pub).filter((w) => !want[w]);
+	if (gone.length) {
+		const mids = gone.map((w) => ({ mid: sfu.pub[w].mid }));
+		for (const w of gone) { try { sfu.pub[w].stop(); } catch {} delete sfu.pub[w]; delete sfu.names[w]; }
+		await c.setLocalDescription(await c.createOffer());
+		const r = await sfuApi('sessions/' + sfu.session + '/tracks/close', { tracks: mids, sessionDescription: { type: 'offer', sdp: c.localDescription.sdp }, force: false });
+		if (r.sessionDescription) await c.setRemoteDescription(r.sessionDescription);
+	}
+	const added = [];
+	for (const [what, track] of Object.entries(want)) {
+		const tr = sfu.pub[what];
+		if (tr) { if (tr.sender.track !== track) await tr.sender.replaceTrack(track); continue; }
+		const init = { direction: 'sendonly', streams: [what.startsWith('screen') ? screen : me] };
+		if (what === 'cam') init.sendEncodings = layers(track);
+		if (what === 'screen') init.sendEncodings = [{ maxBitrate: 1_500_000 }];
+		sfu.pub[what] = c.addTransceiver(track, init);
+		sfu.names[what] = what + '-' + (++sfu.n);
+		added.push(what);
+	}
+	if (added.length) {
+		await c.setLocalDescription(await c.createOffer());
+		const r = await sfuApi('sessions/' + sfu.session + '/tracks/new', { sessionDescription: { type: 'offer', sdp: c.localDescription.sdp }, tracks: added.map((w) => ({ location: 'local', mid: sfu.pub[w].mid, trackName: sfu.names[w] })) });
+		await c.setRemoteDescription(r.sessionDescription);
+		log('sfu: published', added.join(', '));
+	}
+	if (added.length || gone.length || !sfu.told) tellPub();
+}
+function tellPub() {
+	if (!sfu.session) return;
+	sfu.told = true;
+	wsSend({ type: 'pub', session: sfu.session, tracks: { ...sfu.names } });
+}
+/** The layer a person's camera is pulled at, from where their tile is: large on the stage f, in the grid h (q when the
+ *  grid is crowded, and on a phone), in the strip or the corner q, and only while it is on screen; off it, none. */
+function ridOf(t) {
+	const where = t.fig.parentElement;
+	if (!t.present || !where || where.id === 'parked' || t.fig.hidden) return null;
+	const r = t.fig.getBoundingClientRect(), box = where.getBoundingClientRect();
+	if (r.width < 2 || r.right <= box.left || r.left >= box.right || r.bottom <= box.top || r.top >= box.bottom) return null; // scrolled out of the strip
+	if (where.id === 'stage') return t.fig.classList.contains('main') ? (narrow() ? 'h' : 'f') : narrow() || r.width < 360 ? 'q' : 'h';
+	return 'q';
+}
+/** What this page should pull now: everyone's sound, the cameras on screen at their size, a screen while it is shared. */
+function sfuWanted() {
+	const want = new Map();
+	for (const p of others()) {
+		if (!isHere(p) || !p.pub || !p.pub.session) continue;
+		const t = p.pub.tracks || {}, add = (what, rid) => t[what] && want.set(p.id + ':' + what, { p, what, name: t[what], session: p.pub.session, rid: rid || null });
+		add('mic');
+		if (p.state.cam !== false) { const rid = ridOf(p.person); if (rid) add('cam', rid); }
+		if (p.state.screen) { add('screen'); add('screenAudio'); }
+	}
+	return want;
+}
+/** Pull what is wanted, change the layers that changed, close what is no longer shown. Run after each layout. */
+function sfuSync() {
+	if (mode !== 'sfu' || !sfu.session) return;
+	clearTimeout(sfu.timer);
+	sfu.timer = setTimeout(() => sfuDo(sfuSyncNow), 120);
+}
+async function sfuSyncNow() {
+	const c = sfu.pc;
+	if (!c || !sfu.session || ended) return;
+	const want = sfuWanted();
+	const close = [...sfu.pulls].filter(([k, x]) => { const w = want.get(k); return !w || w.name !== x.name || w.session !== x.session; });
+	if (close.length) {
+		for (const [k, x] of close) {
+			sfu.pulls.delete(k); sfu.byMid.delete(x.mid);
+			const tr = c.getTransceivers().find((t) => t.mid === x.mid);
+			try { tr && tr.stop(); } catch {}
+			unplug(x);
+		}
+		await c.setLocalDescription(await c.createOffer());
+		const r = await sfuApi('sessions/' + sfu.session + '/tracks/close', { tracks: close.map(([, x]) => ({ mid: x.mid })), sessionDescription: { type: 'offer', sdp: c.localDescription.sdp }, force: false });
+		if (r.sessionDescription) await c.setRemoteDescription(r.sessionDescription);
+	}
+	const upd = [...want].filter(([k, w]) => sfu.pulls.has(k) && w.rid && sfu.pulls.get(k).rid !== w.rid);
+	if (upd.length) {
+		await sfuApi('sessions/' + sfu.session + '/tracks/update', { tracks: upd.map(([k, w]) => ({ location: 'remote', sessionId: w.session, trackName: w.name, mid: sfu.pulls.get(k).mid, simulcast: { preferredRid: w.rid } })) });
+		for (const [k, w] of upd) sfu.pulls.get(k).rid = w.rid;
+	}
+	const add = [...want].filter(([k]) => !sfu.pulls.has(k));
+	if (add.length) {
+		const r = await sfuApi('sessions/' + sfu.session + '/tracks/new', { tracks: add.map(([, w]) => ({ location: 'remote', sessionId: w.session, trackName: w.name, ...(w.rid ? { simulcast: { preferredRid: w.rid, priorityOrdering: 'asciibetical', ridNotAvailable: 'asciibetical' } } : {}) })) });
+		let missing = 0;
+		for (const t of r.tracks || []) {
+			const hit = add.find(([, w]) => w.session === t.sessionId && w.name === t.trackName);
+			if (!hit || t.error || t.mid == null) { missing++; continue; }
+			const [k, w] = hit;
+			sfu.pulls.set(k, { ...w, mid: String(t.mid) });
+			sfu.byMid.set(String(t.mid), k);
+		}
+		if (r.requiresImmediateRenegotiation && r.sessionDescription) {
+			await c.setRemoteDescription(r.sessionDescription);
+			await c.setLocalDescription(await c.createAnswer());
+			await sfuApi('sessions/' + sfu.session + '/renegotiate', { sessionDescription: { type: 'answer', sdp: c.localDescription.sdp } });
+		}
+		// a track not there yet (its page is still publishing): asked again shortly
+		if (missing) { clearTimeout(sfu.retry); sfu.retry = setTimeout(sfuSync, 1500); }
+	}
+	window.sfuPulls = [...sfu.pulls].map(([k, x]) => ({ key: k, who: x.p.name || x.p.id, id: x.p.id, what: x.what, rid: x.rid })); // for the drives
+}
+/** A track from the SFU: into the person's own streams (them; their screen), as a direct connection's would be. */
+function sfuTrack(e) {
+	const k = sfu.byMid.get(e.transceiver.mid), x = k && sfu.pulls.get(k);
+	if (!x) return;
+	x.track = e.track;
+	const p = x.p;
+	p.sfuIn = p.sfuIn || { person: new MediaStream(), screen: new MediaStream() };
+	const st = x.what.startsWith('screen') ? p.sfuIn.screen : p.sfuIn.person;
+	for (const old of st.getTracks()) if (old.kind === e.track.kind && old !== e.track) st.removeTrack(old);
+	st.addTrack(e.track);
+	for (const ev of ['mute', 'unmute', 'ended']) e.track.addEventListener(ev, () => assignRemote(p));
+	if (x.what === 'mic') {
+		hear(p, e.track);
+		p.person.level = levelOf(e.track);
+		// their sound comes through the SFU: the direct connection with them is closed (a freeze of a moment at most)
+		const drop = () => { if (mode === 'sfu' && x.track === e.track && !e.track.muted) dropMesh(p); };
+		if (!e.track.muted) setTimeout(drop, 300); else e.track.addEventListener('unmute', () => setTimeout(drop, 300), { once: true });
+	}
+	replug(p);
+}
+function unplug(x) {
+	const p = x.p;
+	if (!p.sfuIn || !x.track) return;
+	for (const st of [p.sfuIn.person, p.sfuIn.screen]) if (st.getTracks().includes(x.track)) st.removeTrack(x.track);
+	replug(p);
+}
+/** A tile whose stream gained or lost a track is given it again: a <video> keeps the tracks it started with. */
+function replug(p) {
+	assignRemote(p);
+	for (const t of [p.person, p.screen]) if (t.stream && p.sfuIn && (t.stream === p.sfuIn.person || t.stream === p.sfuIn.screen)) {
+		const ids = t.stream.getTracks().map((x) => x.id).join();
+		if (t.plugged !== ids) { t.plugged = ids; t.video.srcObject = t.stream; sink(t.video); }
+	}
+}
+/** The direct connection with someone, closed: their sound and pictures come through the SFU now. */
+function dropMesh(p) {
+	if (!p.pc) return;
+	log('direct connection with', nameOf(p), 'closed: the SFU carries them');
+	const c = p.pc;
+	p.pc = null; p.senders = {};
+	try { c.close(); } catch {}
+	p.streams.clear();
+	relayChannel(p);
+	assignRemote(p); firstPc(); sayState();
+}
+
+// ============================================================================================ hands, mute, the waiting room
+// Anyone raises a hand (the host lowers anyone's); the host mutes everyone, or one person (each can unmute); with the
+// waiting room on, who comes waits until the host lets them in. The relay checks who may do what.
+let handUp = false, waitroomOn = false, lobby = [], galleryPage = 0, pages = 1;
+function toggleHand() {
+	handUp = !handUp;
+	wsSend({ type: 'hand', up: handUp });
+	paintHand(); arrange();
+}
+function paintHand() {
+	const b = $('handBtn');
+	b.setAttribute('aria-pressed', String(handUp));
+	b.querySelector('.lbl').textContent = handUp ? 'Lower' : 'Hand';
+	const tip = handUp ? 'Lower your hand' : 'Raise your hand';
+	b.dataset.tip = tip; b.setAttribute('aria-label', tip);
+}
+$('handBtn').onclick = toggleHand;
+function handFrom(p, msg) {
+	const up = Boolean(msg.up), whose = typeof msg.who === 'string' ? msg.who : p.id;
+	if (whose === myId) { // the host lowered mine
+		if (!up && handUp) { handUp = false; paintHand(); toast('The host lowered your hand.'); }
+	} else {
+		const q = peers.get(whose);
+		if (!q) return;
+		if (up && !q.hand) toast(nameOf(q) + ' raised their hand.');
+		q.hand = up;
+	}
+	arrange();
+}
+function lowerHand(q) { q.hand = false; wsSend({ type: 'hand', who: q.id, up: false }); arrange(); }
+/** The host muted everyone, or this person: the microphone off here, and on again when they choose. */
+function mutedByHost(all) {
+	if (mic && mic.getAudioTracks()[0].enabled) toggleMic();
+	toast(all ? 'The host muted everyone. Unmute when you want to speak.' : 'The host muted you. Unmute when you want to speak.', 5000);
+}
+$('muteAll').onclick = () => { wsSend({ type: 'mute-all' }); for (const q of others()) q.state.mic = false; toast('Everyone is muted. Each can unmute.'); paintPeople(); };
+$('waitroom').onchange = () => { waitroomOn = $('waitroom').checked; wsSend({ type: 'waitroom', on: waitroomOn }); paintPeople(); };
+$('admitAll').onclick = () => wsSend({ type: 'admit', all: true });
+/** The host's list of who waits: each with Let in and Not now. */
+function paintLobby() {
+	const was = paintLobby.n || 0;
+	paintLobby.n = lobby.length;
+	if (lobby.length > was && role === 'host') toast((lobby[lobby.length - 1].name || 'Someone') + ' is waiting to be let in.', 6000);
+	$('peopleBtn').classList.toggle('knock', lobby.length > 0);
+	$('lobby').hidden = !lobby.length;
+	$('lobbyTitle').textContent = 'Waiting (' + lobby.length + ')';
+	$('admitAll').hidden = lobby.length < 2;
+	const ul = $('lobbyList');
+	ul.textContent = '';
+	for (const x of lobby) {
+		const li = document.createElement('li');
+		const b = document.createElement('b'); b.textContent = x.name || 'A guest';
+		const yes = document.createElement('button'); yes.className = 'btn primary'; yes.textContent = 'Let in'; yes.dataset.admit = x.id;
+		yes.onclick = () => wsSend({ type: 'admit', dest: x.id });
+		const no = document.createElement('button'); no.className = 'btn'; no.textContent = 'Not now'; no.dataset.deny = x.id;
+		no.onclick = () => wsSend({ type: 'deny', dest: x.id });
+		const row = document.createElement('span'); row.append(yes, no);
+		li.append(b, row);
+		ul.append(li);
+	}
+}
+/** This guest waits: the host lets them in (their page connects again) or not. */
+function waitingRoom() {
+	state('waiting to be let in…');
+	$('waitingTitle').textContent = 'The host will let you in';
+	$('waitingText').textContent = 'You are in the waiting room. This page joins the call as soon as they do.';
+	$('waiting').hidden = false;
+}
+async function notLetIn() {
+	await finish(false, 'The host did not let you in', 'Not now: you can ask again.');
+	$('rejoin').textContent = 'Ask again';
+	$('rejoin').hidden = false;
+}
+$('pgPrev').onclick = () => { galleryPage = Math.max(0, galleryPage - 1); arrange(); };
+$('pgNext').onclick = () => { galleryPage = Math.min(pages - 1, galleryPage + 1); arrange(); };
+$('page16').onchange = () => { prefs.page16 = $('page16').checked; save(); galleryPage = 0; arrange(); };
+$('strip').addEventListener('scroll', () => sfuSync(), { passive: true });
+
+// ============================================================================================ the people
+// Who is in the call: each person, their connection, their microphone. The host can remove a guest (the relay closes
+// their page and keeps that tab out for the rest of the call).
+let removing = null; // { id, at }: the guest the host pressed Remove for, asked once more
+function paintPeople() {
+	const list = others().filter(isHere);
+	const n = list.length + 1;
+	$('peopleCount').textContent = String(n);
+	{ const tip = n + ' in the call' + (maxPeople > 2 ? ' (' + maxPeople + ' at most)' : ''); $('peopleBtn').dataset.tip = tip; $('peopleBtn').setAttribute('aria-label', tip); }
+	if (!$('people').open) return;
+	const ul = $('peopleList');
+	const rows = [{ me: true }, ...list.filter((r) => r.hand), ...list.filter((r) => !r.hand)]; // raised hands first
+	$('hostTools').hidden = role !== 'host' || maxPeople <= 2;
+	$('waitroom').checked = waitroomOn;
+	ul.textContent = '';
+	for (const r of rows) {
+		const li = document.createElement('li');
+		const who = document.createElement('span'); who.className = 'who';
+		const b = document.createElement('b');
+		b.textContent = (r.me ? handUp : r.hand) ? '✋ ' : '';
+		b.textContent += r.me ? (myName || (role === 'host' ? 'You, the host' : 'You')) + (r.me && myName ? ' (you)' : '') : nameOf(r) + (r.role === 'host' ? ' (host)' : '');
+		const how = document.createElement('small');
+		if (r.me) how.textContent = mic && mic.getAudioTracks()[0].enabled ? 'microphone on' : 'muted';
+		else if (mode === 'sfu' && !r.pc) {
+			const x = sfu.pulls.get(r.id + ':mic'), ok = x && x.track && x.track.readyState === 'live' && sfu.pc && sfu.pc.connectionState === 'connected';
+			how.textContent = (ok ? 'connected through the SFU' + (sfu.via === 'relay' ? ' (and the TURN relay)' : '') : r.pub ? 'connecting…' : 'joining…') + (r.state.mic === false ? ' · muted' : '');
+		} else {
+			const s = r.pc ? r.pc.connectionState : 'new';
+			how.textContent = (s === 'connected' ? (r.via === 'relay' ? 'connected through the TURN relay' : 'connected directly') : s === 'failed' ? 'the connection failed' : 'connecting…') + (r.state.mic === false ? ' · muted' : '');
+		}
+		who.append(b, how);
+		li.append(who);
+		const acts = document.createElement('span'); acts.className = 'acts';
+		li.append(acts);
+		if (!r.me && role === 'host' && r.hand) {
+			const lo = document.createElement('button'); lo.className = 'btn'; lo.textContent = 'Lower hand'; lo.dataset.lower = r.id;
+			lo.onclick = () => lowerHand(r);
+			acts.append(lo);
+		}
+		if (!r.me && role === 'host' && maxPeople > 2 && r.state.mic !== false) {
+			const mu = document.createElement('button'); mu.className = 'btn'; mu.textContent = 'Mute'; mu.dataset.mute = r.id;
+			mu.onclick = () => { wsSend({ type: 'mute', dest: r.id }); r.state.mic = false; paintPeople(); };
+			acts.append(mu);
+		}
+		if (!r.me && role === 'host' && r.role === 'guest') {
+			const x = document.createElement('button');
+			x.className = 'btn'; x.textContent = 'Remove'; x.dataset.remove = r.id;
+			// asked once more, and the asking kept across the list's repaint each second (2026-12-08: it was the button's
+			// own, so a host slower than a second to confirm was asked again, for ever)
+			const sure = removing && removing.id === r.id && Date.now() - removing.at < 10000;
+			if (sure) { x.textContent = 'Remove ' + nameOf(r) + ' from the call'; x.classList.add('danger'); x.dataset.sure = '1'; }
+			x.onclick = () => {
+				if (!sure) { removing = { id: r.id, at: Date.now() }; return paintPeople(); }
+				removing = null;
+				wsSend({ type: 'remove', dest: r.id });
+				r.here = false;
+				if (r.pc) { try { r.pc.close(); } catch {} r.pc = null; r.channel = null; }
+				toast(nameOf(r) + ' was removed from the call.');
+				firstPc(); sayState(); arrange();
+			};
+			acts.append(x);
+		}
+		ul.append(li);
+	}
+	$('peopleNote').textContent = role === 'host' ? (n >= maxPeople ? 'The call is full: a ' + (maxPeople + 1) + 'th person is told so.' : maxPeople > 2 ? 'The same link lets in up to ' + (maxPeople - n) + ' more.' : 'This relay takes one guest a call.')
+		+ (maxPeople === 4 && !sfuThere ? ' Four at most: this relay has no SFU keys, so everyone connects to everyone.' : maxPeople === 4 && sfuThere ? ' Four at most: this Spark or this call is from before calls of 20.' : '') : '';
+}
+$('peopleBtn').onclick = () => { $('people').showModal(); paintPeople(); };
+setInterval(() => { if ($('people').open) paintPeople(); }, 1000);
+
+// ============================================================================================ presenting
+/** Spark's picker: {sound} once a screen or window is chosen (the shell holds which), null if cancelled. */
+async function pickScreen() {
+	const d = $('picker'), lists = $('pickerLists'), note = $('pickerNote');
+	let picked = null;
+	lists.textContent = ''; note.hidden = true; $('pickShare').disabled = true;
+	const got = await bridge.sources();
+	if (got.error) {
+		note.hidden = false;
+		note.innerHTML = 'Spark may not see your screen yet. In <b>System Settings, Privacy &amp; Security, Screen &amp; System Audio Recording</b>, turn Spark on, then quit Spark and open it again. ';
+		const open = document.createElement('button'); open.className = 'btn'; open.textContent = 'Open the settings'; open.onclick = () => bridge.privacy();
+		note.append(open);
+	}
+	$('soundRow').hidden = !got.sound;
+	for (const [heading, items] of [['Screens', (got.sources || []).filter((x) => x.screen)], ['Windows', (got.sources || []).filter((x) => !x.screen)]]) {
+		if (!items.length) continue;
+		const h = document.createElement('h3'); h.textContent = heading;
+		const grid = document.createElement('div'); grid.className = 'sources';
+		for (const item of items) {
+			const b = document.createElement('button');
+			b.setAttribute('aria-pressed', 'false');
+			const pic = item.thumb ? Object.assign(document.createElement('img'), { src: item.thumb, alt: '' }) : Object.assign(document.createElement('div'), { className: 'blank' });
+			const name = document.createElement('span'); name.textContent = item.name; b.title = item.name;
+			b.append(pic, name);
+			b.onclick = () => { lists.querySelectorAll('[aria-pressed]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); picked = item; $('pickShare').disabled = false; };
+			b.ondblclick = () => { b.onclick(); $('pickShare').click(); };
+			grid.append(b);
+		}
+		lists.append(h, grid);
+	}
+	// one screen and nothing else to pick from: chosen already
+	const first = lists.querySelector('.sources button');
+	if (first && (got.sources || []).filter((x) => x.screen).length === 1) first.click();
+	d.showModal();
+	const ok = await new Promise((done) => {
+		$('pickCancel').onclick = () => done(false);
+		$('pickShare').onclick = () => done(true);
+		d.oncancel = () => done(false);
+	});
+	d.close();
+	if (!ok || !picked) return null;
+	const sound = !$('soundRow').hidden && $('sound').checked;
+	await bridge.choose({ id: picked.id, name: picked.name, sound });
+	log('sharing:', picked.name, sound ? 'with the sound' : '');
+	return { sound };
+}
+$('screen').onclick = async () => {
+	if (screen) return stopScreen();
+	// In Spark, its own picker first (the system's cannot be asked for the computer's sound); in a browser, the
+	// browser's: audio: true lets Chrome share a tab's sound (the whole system's, on Windows) with the screen.
+	let sound = true;
+	if (bridge && bridge.sources) {
+		const pick = await pickScreen();
+		if (!pick) return;
+		sound = pick.sound;
+	}
+	let got;
+	try {
+		// the computer's sound as it is: no echo cancelling or levelling, made for a voice, on music or a video
+		const a = sound ? (bridge ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : true) : false;
+		got = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: a });
+	} catch (e) {
+		log('no screen:', e.name);
+		if (e.name !== 'NotAllowedError' && e.name !== 'AbortError') toast('The screen could not be shared (' + e.name + ').');
+		return;
+	}
+	if (sound && bridge && !got.getAudioTracks().some((t) => t.readyState === 'live')) log("the Mac's sound did not come: allow Spark in System Settings, Privacy & Security, Screen & System Audio Recording");
+	present(got, null);
+};
+/** What this side presents from now on: a screen or a window, or ('web') a lesson's web page as a video. */
+function present(got, as) {
+	screen = got; screenAs = as;
+	const v = screen.getVideoTracks()[0];
+	v.contentHint = 'detail'; // text stays sharp: the encoder keeps the resolution and drops frames instead
+	v.onended = stopScreen;
+	tellState(); // before the tracks: the others know this stream is a screen when it arrives
+	for (const p of others()) if (p.pc) addScreen(p);
+	if (mode === 'sfu') sfuDo(sfuPublish);
+	applyCaps();
+	tiles.myScreen.video.srcObject = new MediaStream(screen.getVideoTracks());
+	toast(as === 'web' ? 'The web page goes to everyone as a video, with its sound.' : 'You are presenting. Everyone sees it large, with you beside it.');
+	paintControls(); arrange();
+}
+function addScreen(p) {
+	p.senders.screen = p.pc.addTrack(screen.getVideoTracks()[0], screen);
+	const a = screen.getAudioTracks()[0];
+	if (a) p.senders.screenAudio = p.pc.addTrack(a, screen);
+}
+function stopScreen() {
+	if (!screen) return;
+	for (const p of others()) {
+		if (p.pc) { if (p.senders.screen) p.pc.removeTrack(p.senders.screen); if (p.senders.screenAudio) p.pc.removeTrack(p.senders.screenAudio); }
+		delete p.senders.screen; delete p.senders.screenAudio;
+	}
+	screen.getTracks().forEach((t) => t.stop()); screen = null; screenAs = null;
+	if (mode === 'sfu') sfuDo(sfuPublish);
+	if (web.video) { toLessonPage({ k: 'web', tab: web.video, video: false }); web.video = 0; }
+	tiles.myScreen.video.srcObject = null;
+	if (pinned === 'myScreen') pinned = null;
+	tellState(); paintControls(); arrange();
+}
+
+// ============================================================================================ leaving
+$('hangup').onclick = async () => {
+	if (role === 'host') wsSend({ type: 'end' });
+	await finish(true, role === 'host' ? 'You ended the call' : 'You left the call');
+	state(role === 'host' ? 'call ended' : 'You left the call.');
+};
+window.addEventListener('beforeunload', () => { if (role === 'host' && !ended && started) wsSend({ type: 'end' }); });
+$('rejoin').onclick = () => location.reload();
+$('closeWindow').onclick = () => window.close();
+
+async function finish(byMe, title, text) {
+	if (ended) return;
+	ended = true;
+	await endLesson();
+	if (recording) await stopRecording();
+	for (const p of others()) try { p.pc && p.pc.close(); } catch {}
+	clearInterval(sfu.usageTimer);
+	await usageTick().catch(() => {});
+	try { sfu.pc && sfu.pc.close(); } catch {}
+	try { ws && ws.close(1000); } catch {}
+	if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+	if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
+	if (fx) fx.stop();
+	[mic, cam, screen].forEach((s) => s && s.getTracks().forEach((t) => t.stop()));
+	$('controls').hidden = true; $('invite').hidden = true; $('recBanner').hidden = true; $('waiting').hidden = true;
+	for (const t of Object.values(tiles)) { t.video.srcObject = null; t.fig.remove(); }
+	showEnded(title, text || (role === 'guest' && byMe ? 'You can join again while the host is still in the call.' : ''));
+	$('rejoin').hidden = !(role === 'guest' && byMe);
+	$('closeWindow').hidden = !bridge;
+	if (bridge) bridge.ended();
+	if (role === 'host' && lesson.src && bridge && bridge.share) sharePanel();
+	if (role === 'guest' && lesson.learnerPath) yourLesson();
+}
+
+// ============================================================================================ the lesson's pack, after
+// The host shares the lesson's pack with the guest, sealed: off until they press Share. The guest's
+// lesson link (the one the call showed them) opens it afterwards, wherever they are.
+const mb = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
+let shareLink = '';
+function shareShow(st) {
+	const s = st.shared;
+	shareLink = st.link || shareLink;
+	$('shareGo').textContent = s ? 'Share again' : 'Share';
+	$('shareStop').hidden = !s; $('shareCopy').hidden = !s;
+	$('shareState').textContent = s
+		? `Shared until ${new Date(s.expires).toLocaleDateString()} (${mb(s.bytes)}${s.sound ? ', with the sound' : ''}). Their lesson link opens it: copy it to send it again.`
+		: (st.revoked ? 'Not shared any more: deleted from the relay.' : 'Not shared.');
+}
+async function sharePanel() {
+	let st = null;
+	for (let i = 0; i < 40; i++) { // the pack is written as the call ends: a few seconds at most
+		st = await bridge.share('status');
+		if (st.error || st.pack) break;
+		await new Promise((r) => setTimeout(r, 1500));
+	}
+	if (!st || st.error || !st.pack || !st.can_share) return log('the pack cannot be shared here: ' + JSON.stringify(st && (st.error || { pack: st.pack, can: st.can_share })));
+	// a group: one pack, one link, the same for all of them. Said plainly before anything goes.
+	const group = guestsSeen > 1;
+	$('shareTitle').textContent = group ? 'Share the lesson with the group' : `Share the lesson with ${st.learner || guestNames() || 'them'}`;
+	$('shareGroup').hidden = !group;
+	if (group) $('shareGroup').textContent = 'It goes to everyone with the link, including the whole group' + (allGuestNames() ? ' (' + allGuestNames() + ')' : '') + ': each of them sees every answer, every name, the chat, and the Lesson notes for each of them. The call\'s sound, if you add it, has everyone\'s voice.';
+	$('shareSound').disabled = !st.sound_bytes || st.sound_bytes > st.sound_max;
+	$('shareSoundText').textContent = !st.sound_bytes ? "The call's sound (none recorded with the lesson)" : `The call's sound (${mb(st.sound_bytes)})` + (st.sound_bytes > st.sound_max ? ': too large to share' : '');
+	shareShow(st);
+	$('sharePack').hidden = false;
+}
+$('shareGo').onclick = async () => {
+	$('shareGo').disabled = true; $('shareStop').disabled = true;
+	$('shareState').textContent = 'Sealing and sharing…';
+	const r = await bridge.share('share', { days: Number($('shareDays').value), sound: $('shareSound').checked });
+	$('shareGo').disabled = false; $('shareStop').disabled = false;
+	if (r.error) { $('shareState').textContent = 'Not shared: ' + r.error; return; }
+	shareShow({ shared: r, link: r.link });
+};
+$('shareStop').onclick = async () => {
+	$('shareStop').disabled = true;
+	const r = await bridge.share('unshare');
+	$('shareStop').disabled = false;
+	if (r.error) { $('shareState').textContent = 'Not stopped: ' + r.error; return; }
+	shareShow({ shared: null, revoked: true });
+};
+$('shareCopy').onclick = () => navigator.clipboard.writeText(shareLink).then(() => toast('Their lesson link is copied.'), () => {});
+function yourLesson() {
+	const url = location.origin + lesson.learnerPath;
+	$('yourLessonOpen').href = url;
+	$('yourLessonCopy').onclick = () => navigator.clipboard.writeText(url).then(() => toast('Your lesson link is copied.'), () => {});
+	$('yourLesson').hidden = false;
+}
+function showEnded(title, text) {
+	ended = true;
+	$('endedTitle').textContent = title;
+	$('endedText').textContent = text || '';
+	$('ended').hidden = false;
+	$('lobby').hidden = true;
+	$('controls').hidden = true;
+}
+
+// ============================================================================================ recording
+// The host only; C3: the sound alone. A track a person, so Meetings can tell who said what by the track: "mic" is
+// this side; "system" the first guest (as a one-guest call has always had it), "guest2", "guest3"… the others in the
+// order they came, each with their name. Each person's track is their mix (mixOf): a reload of their page goes on in
+// it. A guest who comes in while it records gets a track from then (its offset says when). A chunk every 5 s goes
+// straight to the shell, which writes it to disk: a crash loses seconds, as with spark-rec.
+$('record').onclick = () => (recording ? stopRecording() : startRecording());
+function tellRecording(on, only) {
+	const text = JSON.stringify({ type: 'recording', on });
+	for (const p of only ? [only] : others()) if (p.channel && p.channel.readyState === 'open') p.channel.send(text);
+}
+const trackOf = (p) => (p.gn <= 1 ? 'system' : 'guest' + Math.min(19, p.gn));
+async function startRecording() {
+	if (recording) return;
+	await audio.resume();
+	const t0 = performance.now();
+	const began = new Date().toISOString();
+	const take = bridge ? await bridge.begin({ started: began }) : null;
+	const tracks = {};
+	let pending = Promise.resolve();
+	const record = (name, stream, who, video = false) => {
+		if (tracks[name]) return;
+		const chunks = [];
+		const r = new MediaRecorder(stream, video ? { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: name === 'screen' ? 900_000 : 500_000 } : { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 64000 });
+		const t = { r, chunks, bytes: 0, offset: (performance.now() - t0) / 1000, who, video };
+		r.ondataavailable = (e) => {
+			if (!e.data.size) return;
+			t.bytes += e.data.size;
+			if (take) pending = pending.then(async () => bridge.chunk(take, name, await e.data.arrayBuffer()));
+			else chunks.push(e.data);
+		};
+		r.start(5000);
+		tracks[name] = t;
+	};
+	// this side through its own mix, so another microphone chosen mid-call goes on in the same track
+	recording = { started: began, tracks, take, done: () => pending, record };
+	if (mic) record('mic', said.stream, null);
+	const guests = others().filter((p) => p.role === 'guest' && isHere(p));
+	for (const p of guests) recordPeer(p);
+	recordVideo();
+	tellRecording(true);
+	$('recBanner').textContent = 'Recording · their page says so';
+	$('recBanner').hidden = false;
+	$('saved').hidden = true;
+	paintControls();
+}
+/** On a call through the SFU (§2i), two videos beside the sound: the one speaking (the stage's large tile, else the
+ *  last to speak; 640×360, 10 a second), and a shared screen from the moment one is (1280×720, 5 a second). Drawn
+ *  from what this page shows: a camera not pulled (off screen) is drawn as the person's name. */
+function recordVideo() {
+	if (!recording || mode !== 'sfu' || recording.stopVideo) return;
+	const draw = (w, h, fps, pick, name) => {
+		const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = c.getContext('2d');
+		const paint = () => {
+			const t = pick();
+			g.fillStyle = '#16130f'; g.fillRect(0, 0, w, h);
+			const v = t && t.video;
+			if (v && v.videoWidth && !t.fig.classList.contains('voice')) {
+				const s = Math.min(w / v.videoWidth, h / v.videoHeight), dw = v.videoWidth * s, dh = v.videoHeight * s;
+				g.drawImage(v, (w - dw) / 2, (h - dh) / 2, dw, dh);
+			} else if (t) { g.fillStyle = '#e8dcc6'; g.font = `${Math.round(h / 10)}px sans-serif`; g.textAlign = 'center'; g.fillText(t.fig.dataset.name || '', w / 2, h / 2); }
+			if (t && name === 'speaker') { g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, h - 28, w, 28); g.fillStyle = '#fff'; g.font = '16px sans-serif'; g.textAlign = 'left'; g.fillText(t.fig.dataset.name || '', 10, h - 9); }
+		};
+		const timer = setInterval(paint, 1000 / fps); paint();
+		recording.record(name, c.captureStream(fps), null, true);
+		return () => clearInterval(timer);
+	};
+	const speaking = () => { const main = document.querySelector('#stage .tile.main'); const t = Object.values(tiles).find((x) => x.fig === main && x.kind === 'person'); return t || (spot && spot.present ? spot : null) || others().map((p) => p.person).find((x) => x.present) || null; };
+	const shown = () => [tiles.myScreen, ...others().map((p) => p.screen)].find((t) => t && t.present) || null;
+	const stops = [draw(640, 360, 10, speaking, 'speaker')];
+	const watch = setInterval(() => { if (recording && !recording.tracks.screen && shown()) stops.push(draw(1280, 720, 5, shown, 'screen')); }, 1000);
+	recording.stopVideo = () => { clearInterval(watch); stops.forEach((f) => f()); };
+}
+function recordPeer(p) {
+	if (!recording || role !== 'host' || p.role !== 'guest') return;
+	recording.record(trackOf(p), mixOf(p).stream, p);
+}
+async function stopRecording() {
+	const rec = recording; recording = null;
+	tellRecording(false);
+	$('recBanner').hidden = true;
+	paintControls();
+	const named = Object.values(rec.tracks).map((t) => t.who && t.who.name).filter(Boolean);
+	const out = { format: 'spark-call-rec/1', started: rec.started, tracks: {}, route: connectedVia, guest: named.join(', ') || guestNames() || null, notice: 'shown' };
+	// the chat said while it recorded: kept with the meeting
+	const from = Date.parse(rec.started) || 0;
+	out.chat = chat.lines.filter((l) => l.at >= from).map(({ by, name, text, at }) => ({ by, name, text, at }));
+	if (rec.stopVideo) rec.stopVideo();
+	for (const [name, t] of Object.entries(rec.tracks)) {
+		await new Promise((ok) => { t.r.onstop = ok; t.r.stop(); });
+		const entry = { file: name + '.webm', offset: Math.round(t.offset * 1000) / 1000, bytes: t.bytes, ...(t.who ? { name: t.who.name || nameOf(t.who) } : {}) };
+		if (t.video) (out.videos = out.videos || {})[name] = entry; else out.tracks[name] = entry;
+	}
+	log('recorded:', JSON.stringify(out.tracks));
+	if (rec.take) {
+		await rec.done();
+		$('saved').hidden = false;
+		$('saved').classList.remove('bad');
+		$('saved').textContent = 'Saving the recording to the Library…';
+		const res = await bridge.finish(rec.take, out);
+		const ok = res && res.slug;
+		$('saved').textContent = ok ? 'The recording is in the Library, as "' + res.title + '". Spark is transcribing it.' : 'The recording could not be saved: ' + ((res && res.error) || 'no answer from Spark');
+		$('saved').classList.toggle('bad', !ok);
+		if (ok && !ended) setTimeout(() => { if (!recording) $('saved').hidden = true; }, 12000);
+	} else {
+		// in a plain browser (a test): the files are downloaded
+		for (const [name, t] of Object.entries(rec.tracks)) download(new Blob(t.chunks, { type: t.video ? 'video/webm' : 'audio/webm' }), name + '.webm');
+		download(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }), 'rec.json');
+	}
+}
+function download(blob, name) {
+	const a = document.createElement('a');
+	a.href = URL.createObjectURL(blob); a.download = name; a.click();
+	setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+}
+</script>
+</body>
+</html>

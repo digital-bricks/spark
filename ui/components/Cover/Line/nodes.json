@@ -1,0 +1,172 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "6c6d3487-585b-5616-80ef-d9214d108264",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "cl_box",
+      "type": "Group",
+      "label": "The line's box",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "cl_runs"
+      ],
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 1232,
+          "unit": "px"
+        },
+        "height": {
+          "value": 101,
+          "unit": "px"
+        },
+        "flexDirection": "row",
+        "flexWrap": "nowrap",
+        "justifyContent": "center",
+        "alignItems": "flex-start"
+      },
+      "metadata": {
+        "comment": "As wide as the cover's layout says and as tall as the line at the size asked for: a line made smaller keeps to the top of it (the top line) or the bottom (the big one), where the templates anchored them."
+      }
+    },
+    {
+      "id": "cl_runs",
+      "type": "For Each",
+      "label": "Its runs",
+      "x": 100,
+      "y": 160,
+      "parent": "cl_box",
+      "parameters": {
+        "template": "/Cover/Run"
+      }
+    },
+    {
+      "id": "cl_in-2",
+      "type": "Component Inputs",
+      "label": "The line",
+      "x": 360,
+      "y": 40,
+      "ports": [
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "width",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "look",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "part",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cl_fit",
+      "type": "JavaScriptFunction",
+      "label": "Fit the line",
+      "x": 360,
+      "y": 160,
+      "parameters": {
+        "functionScript": "// The line in runs (*a word* is lit), at the size asked for or smaller when it is wider than its box:\n// the templates' loop (2 px at a time, not under 24) worked out from one measurement, since the width grows with the size.\nconst text = Inputs.text || '';\nconst look = Inputs.look === 'full' ? 'full' : 'card';\nconst bottom = Inputs.part === 'bottom';\nconst size = Inputs.size || (bottom ? 96 : 64);\nconst width = Inputs.width || 1232;\nOutputs.width = width;\nOutputs.height = Math.round(size * (look === 'full' ? 1.02 : 1.05));\nOutputs.justify = look === 'full' ? 'flex-start' : 'center';\nOutputs.align = bottom ? 'flex-end' : 'flex-start';\nOutputs.shown = text.trim().length > 0;\nif (!Outputs.shown) {\n  Outputs.runs = [];\n  return;\n}\nlet fitted = size;\ntry {\n  await document.fonts.load(size + 'px Anton');\n  this.canvas = this.canvas || document.createElement('canvas');\n  const pen = this.canvas.getContext('2d');\n  pen.font = size + 'px Anton';\n  const natural = pen.measureText(text.split('*').join('').toUpperCase()).width;\n  if (natural > width) fitted = Math.max(24, size - 2 * Math.ceil((size - (size * width) / natural) / 2));\n} catch (e) {\n  // No canvas or no font: drawn at the size asked for.\n}\nconst cls = 'hc-line hc-' + look + '-line' + (bottom ? ' hc-bottom' : look === 'full' ? ' hc-full-top' : '');\nOutputs.runs = text\n  .split('*')\n  .map((t, i) => ({ id: 'r' + i, text: t, cls: cls + (i % 2 ? ' hc-lit' : ''), size: fitted }))\n  .filter((r) => r.text);"
+      },
+      "ports": [
+        {
+          "name": "in-text",
+          "displayName": "text",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-look",
+          "displayName": "look",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-part",
+          "displayName": "part",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-size",
+          "displayName": "size",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-width",
+          "displayName": "width",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-width",
+          "displayName": "width",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-height",
+          "displayName": "height",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-justify",
+          "displayName": "justify",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-align",
+          "displayName": "align",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-shown",
+          "displayName": "shown",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-runs",
+          "displayName": "runs",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "cl_box"
+  ]
+}

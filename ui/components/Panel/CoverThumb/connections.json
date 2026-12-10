@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "15c75b64-477f-59e4-8a50-81f7bdfd3987",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "ct_in-2",
+      "fromProperty": "cover",
+      "toId": "ct_cover",
+      "toProperty": "cover"
+    },
+    {
+      "fromId": "ct_in-2",
+      "fromProperty": "name",
+      "toId": "ct_name",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "ct_in-2",
+      "fromProperty": "ring",
+      "toId": "ct_frame",
+      "toProperty": "borderColor"
+    },
+    {
+      "fromId": "ct_root-2",
+      "fromProperty": "onClick",
+      "toId": "ct_out-2",
+      "toProperty": "pick"
+    }
+  ]
+}

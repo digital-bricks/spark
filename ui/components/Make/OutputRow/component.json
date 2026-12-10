@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "909dfd36-5279-513e-82d9-dc5627a9966c",
+  "name": "OutputRow",
+  "path": "/Make/OutputRow",
+  "type": "visual",
+  "created": "2026-12-08T21:48:03.607Z",
+  "modified": "2026-12-08T21:48:03.607Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One thing made from a project (the final, its covers, a Short, captions, the YouTube text, the end screen): what it is, where it stands, and its one button."
+}

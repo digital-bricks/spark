@@ -1,0 +1,85 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "e16810a2-059d-5f61-8a24-fdf7d244a7ce",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pp_in",
+      "fromProperty": "shown",
+      "toId": "pp_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pp_in",
+      "fromProperty": "items",
+      "toId": "pp_rows",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pp_in",
+      "fromProperty": "counts",
+      "toId": "pp_counts",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pp_in",
+      "fromProperty": "canPropose",
+      "toId": "pp_make",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "pp_in",
+      "fromProperty": "proposeLabel",
+      "toId": "pp_make",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "pp_in",
+      "fromProperty": "proposeNote",
+      "toId": "pp_make_note",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pp_in",
+      "fromProperty": "engine",
+      "toId": "pp_go",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "pp_in",
+      "fromProperty": "token",
+      "toId": "pp_go",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "pp_in",
+      "fromProperty": "slug",
+      "toId": "pp_go",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "pp_make",
+      "fromProperty": "onClick",
+      "toId": "pp_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_go",
+      "fromProperty": "out-problem",
+      "toId": "pp_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pp_go",
+      "fromProperty": "out-started",
+      "toId": "pp_out",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "pp_rows",
+      "fromProperty": "itemOutputSignal-changed",
+      "toId": "pp_out",
+      "toProperty": "changed"
+    }
+  ]
+}

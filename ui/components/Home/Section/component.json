@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "a1344bb6-a7a2-5e14-8bba-7eb337782ef2",
+  "name": "Section",
+  "path": "/Home/Section",
+  "type": "visual",
+  "created": "2026-12-08T21:17:43.062Z",
+  "modified": "2026-12-08T21:17:43.062Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One titled list on Home (Live and next, Processing, Waiting for you): a row per item, shown only when it has any."
+}

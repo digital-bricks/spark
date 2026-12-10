@@ -1,0 +1,121 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "9aa84782-b7b0-5d34-8754-06cba073cdcc",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ph_lane",
+      "type": "Group",
+      "label": "Lane",
+      "children": [
+        "ph_before",
+        "ph_line",
+        "ph_after"
+      ],
+      "parameters": {
+        "position": "absolute",
+        "flexDirection": "row",
+        "alignItems": "stretch"
+      },
+      "metadata": {
+        "comment": "Absolute with no size: it fills the track. A spacer before the line, not a margin: this runtime takes a margin off the width (001), which is why round 1's playhead never showed."
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ph_before",
+      "type": "Group",
+      "label": "Before",
+      "parent": "ph_lane",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 0,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "ph_line",
+      "type": "Group",
+      "label": "Line",
+      "parent": "ph_lane",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 2,
+          "unit": "px"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--foreground)",
+        "boxShadowEnabled": true,
+        "boxShadowBlurRadius": {
+          "value": 3,
+          "unit": "px"
+        },
+        "boxShadowColor": "var(--background)"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "ph_in",
+      "type": "Component Inputs",
+      "label": "Where",
+      "ports": [
+        {
+          "name": "at",
+          "plug": "output",
+          "type": "number"
+        }
+      ],
+      "x": 350,
+      "y": 160
+    },
+    {
+      "id": "ph_after",
+      "type": "Group",
+      "label": "After",
+      "parent": "ph_lane",
+      "parameters": {
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "ph_rest",
+      "type": "Expression",
+      "label": "The rest of the track",
+      "parameters": {
+        "expression": "100 - at"
+      },
+      "metadata": {
+        "comment": "Before and after are read as shares of the row (flex-grow), so they must add up to 100 for the line to sit at `at` percent: as Review/Bar."
+      },
+      "x": 350,
+      "y": 400
+    }
+  ],
+  "visualRoots": [
+    "ph_lane"
+  ]
+}

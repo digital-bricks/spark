@@ -1,0 +1,157 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "83533502-3688-54ad-84ca-88c6624f6eae",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "hm_engine_url",
+      "fromProperty": "value",
+      "toId": "hm_read",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "hm_engine_token",
+      "fromProperty": "value",
+      "toId": "hm_read",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "hm_studios",
+      "fromProperty": "value",
+      "toId": "hm_look",
+      "toProperty": "in-studios"
+    },
+    {
+      "fromId": "hm_look",
+      "fromProperty": "out-showMake",
+      "toId": "hm_import",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hm_look",
+      "fromProperty": "out-showMeet",
+      "toId": "hm_call",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hm_look",
+      "fromProperty": "out-showMeet",
+      "toId": "hm_lesson",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hm_screen",
+      "fromProperty": "didMount",
+      "toId": "hm_every",
+      "toProperty": "start"
+    },
+    {
+      "fromId": "hm_screen",
+      "fromProperty": "didMount",
+      "toId": "hm_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "hm_screen",
+      "fromProperty": "willUnmount",
+      "toId": "hm_every",
+      "toProperty": "stop"
+    },
+    {
+      "fromId": "hm_every",
+      "fromProperty": "tick",
+      "toId": "hm_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "hm_read",
+      "fromProperty": "out-down",
+      "toId": "hm_offline",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hm_read",
+      "fromProperty": "out-firstRun",
+      "toId": "hm_to_welcome",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "hm_read",
+      "fromProperty": "out-isEmpty",
+      "toId": "hm_empty",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hm_import",
+      "fromProperty": "onClick",
+      "toId": "hm_to_make",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "hm_call",
+      "fromProperty": "onClick",
+      "toId": "hm_to_meet_call",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "hm_lesson",
+      "fromProperty": "onClick",
+      "toId": "hm_to_meet_lesson",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "hm_record",
+      "fromProperty": "onClick",
+      "toId": "hm_to_library",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "hm_look",
+      "fromProperty": "out-showMeet",
+      "toId": "hm_webinar",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "hm_webinar",
+      "fromProperty": "onClick",
+      "toId": "hm_to_meet_webinar",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "hm_read",
+      "fromProperty": "out-next",
+      "toId": "hm_next",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "hm_read",
+      "fromProperty": "out-hasNext",
+      "toId": "hm_next",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "hm_read",
+      "fromProperty": "out-processing",
+      "toId": "hm_proc",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "hm_read",
+      "fromProperty": "out-hasProcessing",
+      "toId": "hm_proc",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "hm_read",
+      "fromProperty": "out-waiting",
+      "toId": "hm_wait",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "hm_read",
+      "fromProperty": "out-hasWaiting",
+      "toId": "hm_wait",
+      "toProperty": "shown"
+    }
+  ]
+}

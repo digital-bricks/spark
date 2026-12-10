@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "a6683ffb-4797-5658-8cdc-7d638a561dd2",
+  "name": "StepRail",
+  "path": "/Make/StepRail",
+  "type": "visual",
+  "created": "2026-12-08T21:47:25.597Z",
+  "modified": "2026-12-08T21:47:25.597Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "A Make project's step rail (the redesign's phase 4): Imported, Cut, Review, Extras, Publish, the one it is on lit, and what to do next in a line."
+}

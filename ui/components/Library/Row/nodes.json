@@ -1,0 +1,611 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "5258c3a6-a346-5fdd-86ab-0e3cd8606e4f",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "li_in",
+      "type": "Component Inputs",
+      "label": "The item",
+      "x": 520,
+      "y": 40,
+      "ports": [
+        {
+          "name": "kind",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "noteId",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hasText",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "route",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "chip",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hasChip",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "chipBg",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "chipFg",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "icon",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "noteTitle",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "noteText",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "li_root",
+      "type": "Group",
+      "label": "Row",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "li_line",
+        "li_edit"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-lg)"
+      }
+    },
+    {
+      "id": "li_line",
+      "type": "Group",
+      "label": "Icon, words and chip: opens it",
+      "x": 100,
+      "y": 160,
+      "parent": "li_root",
+      "children": [
+        "li_icon",
+        "li_words",
+        "li_chip_box"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "columnGap": "var(--space-3)",
+        "styleCss": "cursor: pointer"
+      }
+    },
+    {
+      "id": "li_icon",
+      "type": "net.noodl.visual.icon",
+      "label": "What kind",
+      "x": 160,
+      "y": 280,
+      "parent": "li_line",
+      "parameters": {
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-file-audio",
+          "codeAsClass": true
+        },
+        "iconSize": 18,
+        "iconColor": "var(--muted-foreground)",
+        "marginTop": "var(--space-0-5)"
+      }
+    },
+    {
+      "id": "li_words",
+      "type": "Group",
+      "label": "Title, where from, the line",
+      "x": 160,
+      "y": 400,
+      "parent": "li_line",
+      "children": [
+        "li_title",
+        "li_detail",
+        "li_text"
+      ],
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-0-5)",
+        "styleCss": "min-width: 0; flex: 1 1 0"
+      }
+    },
+    {
+      "id": "li_title",
+      "type": "Text",
+      "label": "Title",
+      "x": 220,
+      "y": 520,
+      "parent": "li_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)",
+        "styleCss": "overflow-wrap: anywhere"
+      }
+    },
+    {
+      "id": "li_detail",
+      "type": "Text",
+      "label": "Where from, when, how long",
+      "x": 220,
+      "y": 640,
+      "parent": "li_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "li_text",
+      "type": "Text",
+      "label": "The line found, or the start of the note",
+      "x": 220,
+      "y": 760,
+      "parent": "li_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--foreground)",
+        "styleCss": "overflow-wrap: anywhere",
+        "mounted": false
+      }
+    },
+    {
+      "id": "li_chip_box",
+      "type": "Group",
+      "label": "Where it stands",
+      "x": 160,
+      "y": 880,
+      "parent": "li_line",
+      "children": [
+        "li_chip"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "paddingTop": "var(--space-0-5)",
+        "paddingBottom": "var(--space-0-5)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)",
+        "borderRadius": "var(--radius-full)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "li_chip",
+      "type": "Text",
+      "label": "Its words",
+      "x": 220,
+      "y": 940,
+      "parent": "li_chip_box",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "fontWeight": "var(--font-medium)",
+        "sizeMode": "contentSize"
+      }
+    },
+    {
+      "id": "li_edit",
+      "type": "Group",
+      "label": "The note, to change",
+      "x": 100,
+      "y": 1000,
+      "parent": "li_root",
+      "children": [
+        "li_e_title",
+        "li_e_text",
+        "li_e_bar",
+        "li_said"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-2)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "li_e_title",
+      "type": "net.noodl.controls.textinput",
+      "label": "Its title",
+      "x": 160,
+      "y": 1120,
+      "parent": "li_edit",
+      "parameters": {
+        "placeholder": "Title (or its first line is used)",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "fontSize": 14,
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-2-5)",
+        "paddingRight": "var(--space-2-5)",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)"
+      }
+    },
+    {
+      "id": "li_e_text",
+      "type": "net.noodl.controls.textinput",
+      "label": "Its text",
+      "x": 160,
+      "y": 1240,
+      "parent": "li_edit",
+      "parameters": {
+        "type": "textArea",
+        "placeholder": "The note",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "height": {
+          "value": 140,
+          "unit": "px"
+        },
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-2-5)",
+        "paddingRight": "var(--space-2-5)",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)"
+      }
+    },
+    {
+      "id": "li_e_bar",
+      "type": "Group",
+      "label": "Save, Delete",
+      "x": 160,
+      "y": 1360,
+      "parent": "li_edit",
+      "children": [
+        "li_save",
+        "li_delete"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "columnGap": "var(--space-2)"
+      }
+    },
+    {
+      "id": "li_save",
+      "type": "net.noodl.controls.button",
+      "label": "Save",
+      "x": 220,
+      "y": 1480,
+      "parent": "li_e_bar",
+      "parameters": {
+        "label": "Save the note",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      }
+    },
+    {
+      "id": "li_delete",
+      "type": "net.noodl.controls.button",
+      "label": "Delete",
+      "x": 220,
+      "y": 1600,
+      "parent": "li_e_bar",
+      "parameters": {
+        "label": "Delete",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--destructive)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      }
+    },
+    {
+      "id": "li_said",
+      "type": "Text",
+      "label": "What saving said",
+      "x": 160,
+      "y": 1720,
+      "parent": "li_edit",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "li_look",
+      "type": "JavaScriptFunction",
+      "label": "Its icon",
+      "x": 520,
+      "y": 280,
+      "parameters": {
+        "functionScript": "Outputs.icon = { class: 'lucide', code: 'icon-' + (Inputs.icon || 'file-audio'), codeAsClass: true };"
+      },
+      "ports": [
+        {
+          "name": "in-icon",
+          "displayName": "icon",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-icon",
+          "displayName": "icon",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "li_open",
+      "type": "JavaScriptFunction",
+      "label": "Open it",
+      "x": 520,
+      "y": 400,
+      "parameters": {
+        "functionScript": "// A recording opens its page; a note opens (or closes) here, unless it is a line found in one.\nif (Inputs.kind === 'note') { if (Inputs.noteId) Outputs.editing = !Outputs.editing; return; }\nconst m = String(Inputs.route || '').match(/^\\/(meeting|project)\\/(.+)$/);\nif (!m) return;\nOutputs.slug = m[2];\nif (m[1] === 'meeting') Outputs.meeting(); else Outputs.project();",
+        "runOnChange-in-kind": false,
+        "runOnChange-in-route": false,
+        "runOnChange-in-noteId": false
+      },
+      "ports": [
+        {
+          "name": "in-kind",
+          "displayName": "kind",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-route",
+          "displayName": "route",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-meeting",
+          "displayName": "meeting",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-project",
+          "displayName": "project",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-editing",
+          "displayName": "editing",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-slug",
+          "displayName": "slug",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "li_to_meeting",
+      "type": "PageStackNavigateToPath",
+      "label": "To the recording's page",
+      "x": 520,
+      "y": 640,
+      "parameters": {
+        "path": "/meeting/{slug}"
+      }
+    },
+    {
+      "id": "li_to_project",
+      "type": "PageStackNavigateToPath",
+      "label": "To the project's page",
+      "x": 520,
+      "y": 760,
+      "parameters": {
+        "path": "/project/{slug}"
+      }
+    },
+    {
+      "id": "li_save_do",
+      "type": "JavaScriptFunction",
+      "label": "Save the note",
+      "x": 520,
+      "y": 1120,
+      "parameters": {
+        "functionScript": "const title = Inputs.title == null ? Inputs.noteTitle : Inputs.title;\nconst text = Inputs.text == null ? Inputs.noteText : Inputs.text;\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/notes/' + Inputs.id + '?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: title || '', text: text || '' }) });\n  const b = await r.json();\n  Outputs.said = r.ok ? 'Saved.' : 'Not saved: ' + b.error;\n  if (r.ok) Noodl.Variables.libraryStamp = Date.now();\n} catch (e) { Outputs.said = 'Spark\\'s engine does not answer.'; }",
+        "runOnChange-in-title": false,
+        "runOnChange-in-text": false,
+        "runOnChange-in-noteTitle": false,
+        "runOnChange-in-noteText": false,
+        "runOnChange-in-id": false
+      },
+      "ports": [
+        {
+          "name": "in-title",
+          "displayName": "title",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-noteTitle",
+          "displayName": "noteTitle",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-text",
+          "displayName": "text",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-noteText",
+          "displayName": "noteText",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-id",
+          "displayName": "id",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "li_delete_do",
+      "type": "JavaScriptFunction",
+      "label": "Delete the note, once sure",
+      "x": 520,
+      "y": 1360,
+      "parameters": {
+        "functionScript": "if (!window.confirm('Delete this note? It cannot be brought back.')) return;\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/notes/' + Inputs.id + '/delete?token=' + Noodl.Variables.engineToken, { method: 'POST' });\n  if (r.ok) Noodl.Variables.libraryStamp = Date.now();\n  else Outputs.said = 'Not deleted: ' + (await r.json()).error;\n} catch (e) { Outputs.said = 'Spark\\'s engine does not answer.'; }",
+        "runOnChange-in-id": false
+      },
+      "ports": [
+        {
+          "name": "in-id",
+          "displayName": "id",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "li_root"
+  ]
+}

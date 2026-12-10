@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "e655fd3d-d890-5925-8b9f-d2092d75ec18",
+  "name": "Project",
+  "path": "/Pages/Project",
+  "type": "page",
+  "created": "2026-10-24T07:40:42.613Z",
+  "modified": "2026-12-08T21:49:55.470Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One Make project (the redesign's phase 4), live from the engine every 2 s: the step rail (Imported, Cut, Review, Extras, Publish), its numbers, the transcript through the cut, the cut list, Make from this (a button per output), its files, the dub, its jobs and flags."
+}

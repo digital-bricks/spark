@@ -1,0 +1,70 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "3d37f2c9-0c12-568f-8514-7edb82c91491",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "brand",
+      "type": "Group",
+      "label": "Brand",
+      "children": [
+        "word"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-3)"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "word",
+      "type": "Text",
+      "label": "Spark",
+      "parent": "brand",
+      "parameters": {
+        "text": "Spark",
+        "fontSize": 26,
+        "fontWeight": "var(--font-bold)",
+        "letterSpacing": "var(--tracking-normal)",
+        "color": "var(--foreground)",
+        "sizeMode": "contentSize",
+        "fontFamily": "var(--font-serif)"
+      },
+      "x": 100,
+      "y": 520,
+      "metadata": {
+        "comment": "The word mark: the name in Georgia, no mark beside it. markSize and playSize are kept as inputs so the pages that set them still validate; they draw nothing now."
+      }
+    },
+    {
+      "id": "brand_in",
+      "type": "Component Inputs",
+      "label": "Sizes",
+      "ports": [
+        {
+          "name": "markSize",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "playSize",
+          "plug": "output",
+          "type": "number"
+        },
+        {
+          "name": "textSize",
+          "plug": "output",
+          "type": "number"
+        }
+      ],
+      "x": 410,
+      "y": 280
+    }
+  ],
+  "visualRoots": [
+    "brand"
+  ]
+}

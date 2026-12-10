@@ -1,0 +1,79 @@
+{
+  "title": "For ou since ?",
+  "tag": "Anglais — present perfect",
+  "brand": "Digital Bricks",
+  "lang": "en-GB",
+  "intro": {
+    "title": "For ou since ?",
+    "text": [
+      "Vous allez choisir, compléter, remettre en ordre et dire quelques phrases sur ce que vous faites depuis un moment.",
+      "Il n’y a ni chrono ni note : on vous dit toujours pourquoi une réponse est bonne ou pas."
+    ],
+    "can": "À la fin, vous saurez dire depuis combien de temps (for) et depuis quand (since)."
+  },
+  "steps": [
+    {
+      "type": "choice",
+      "instruction": "Laquelle est correcte ?",
+      "prompt": "Vous travaillez chez Harbourside depuis trois ans.",
+      "options": [
+        { "text": "I have worked at Harbourside for three years.", "why": "" },
+        { "text": "I have worked at Harbourside since three years.", "why": "« since » se met devant un point de départ (2023, Monday), pas devant une durée." },
+        { "text": "I work at Harbourside since three years.", "why": "Le présent simple ne dit pas « depuis » en anglais : il faut le present perfect." }
+      ],
+      "answer": 0,
+      "explain": "Une durée (three years, two weeks) prend « for »."
+    },
+    {
+      "type": "cloze",
+      "instruction": "Écrivez « for » ou « since » dans chaque trou.",
+      "text": "We have used the new software {{0}} March, and I have led the project {{1}} six months.",
+      "blanks": [{ "answer": "since" }, { "answer": "for" }],
+      "explain": "March est un point de départ (since) ; six months est une durée (for)."
+    },
+    {
+      "type": "order",
+      "instruction": "Touchez les morceaux dans l’ordre.",
+      "prompt": "Depuis quand ?",
+      "chunks": ["How long", "have you", "lived", "in Lyon?"],
+      "distractors": ["since"],
+      "explain": "« How long + present perfect » demande une durée ; la réponse prend « for » ou « since »."
+    },
+    {
+      "type": "sort",
+      "instruction": "Glissez chaque expression dans la bonne case (ou touchez l’expression, puis la case).",
+      "cats": [{ "label": "for…" }, { "label": "since…" }],
+      "items": [
+        { "text": "two weeks", "cat": 0 },
+        { "text": "a long time", "cat": 0 },
+        { "text": "last Monday", "cat": 1 },
+        { "text": "2019", "cat": 1 }
+      ],
+      "explain": "Une durée prend for, un point de départ prend since."
+    },
+    {
+      "type": "type",
+      "instruction": "Écrivez la phrase en anglais.",
+      "prompt": "Je connais Oliver depuis 2020.",
+      "answer": ["I have known Oliver since 2020.", "I've known Oliver since 2020."],
+      "explain": "« know » ne se met pas à la forme -ing : I have known… since 2020.",
+      "hint": "I have known…"
+    },
+    {
+      "type": "speak",
+      "instruction": "Écoutez le modèle, dites la phrase à voix haute, puis jugez-vous.",
+      "phrases": [
+        { "text": "I've been with the company **for** three years.", "fr": "Une durée." },
+        { "text": "We've worked together **since** January.", "fr": "Un point de départ." }
+      ]
+    }
+  ],
+  "summary": {
+    "title": "Vos phrases à garder",
+    "items": [
+      { "en": "I have worked here for three years.", "fr": "Une durée : for" },
+      { "en": "We have used it since March.", "fr": "Un point de départ : since" },
+      { "en": "How long have you lived in Lyon?", "fr": "Demander depuis combien de temps" }
+    ]
+  }
+}

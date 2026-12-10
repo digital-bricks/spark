@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "46e3f91e-ac32-5c20-82da-2ebac48f4e53",
+  "name": "ActivityRow",
+  "path": "/Project/ActivityRow",
+  "type": "visual",
+  "created": "2026-10-24T07:38:58.211Z",
+  "modified": "2026-12-08T22:17:35.380Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One job on this project."
+}

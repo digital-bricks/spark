@@ -1,0 +1,139 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "fd9e392f-e3bc-5117-8e65-5d1628f525ad",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "nm_in",
+      "fromProperty": "languages",
+      "toId": "nm_lang",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "nm_in",
+      "fromProperty": "language",
+      "toId": "nm_lang",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "nm_in",
+      "fromProperty": "ready",
+      "toId": "nm_can",
+      "toProperty": "ready"
+    },
+    {
+      "fromId": "nm_in",
+      "fromProperty": "ready",
+      "toId": "nm_why",
+      "toProperty": "ready"
+    },
+    {
+      "fromId": "nm_told",
+      "fromProperty": "checked",
+      "toId": "nm_can",
+      "toProperty": "told"
+    },
+    {
+      "fromId": "nm_told",
+      "fromProperty": "checked",
+      "toId": "nm_why",
+      "toProperty": "told"
+    },
+    {
+      "fromId": "nm_can",
+      "fromProperty": "isTrue",
+      "toId": "nm_start",
+      "toProperty": "enabled"
+    },
+    {
+      "fromId": "nm_why",
+      "fromProperty": "result",
+      "toId": "nm_note",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "nm_in",
+      "fromProperty": "engine",
+      "toId": "nm_go",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "nm_in",
+      "fromProperty": "token",
+      "toId": "nm_go",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "nm_name",
+      "fromProperty": "onTextChanged",
+      "toId": "nm_go",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "nm_about",
+      "fromProperty": "onTextChanged",
+      "toId": "nm_go",
+      "toProperty": "in-about"
+    },
+    {
+      "fromId": "nm_lang",
+      "fromProperty": "value",
+      "toId": "nm_go",
+      "toProperty": "in-language"
+    },
+    {
+      "fromId": "nm_mode",
+      "fromProperty": "value",
+      "toId": "nm_go",
+      "toProperty": "in-mode"
+    },
+    {
+      "fromId": "nm_told",
+      "fromProperty": "checked",
+      "toId": "nm_go",
+      "toProperty": "in-told"
+    },
+    {
+      "fromId": "nm_start",
+      "fromProperty": "onClick",
+      "toId": "nm_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "nm_go",
+      "fromProperty": "out-problem",
+      "toId": "nm_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "nm_go",
+      "fromProperty": "out-started",
+      "toId": "nm_out",
+      "toProperty": "started"
+    },
+    {
+      "fromId": "nm_go",
+      "fromProperty": "out-slug",
+      "toId": "nm_out",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "nm_in",
+      "fromProperty": "ready",
+      "toId": "nm_dim",
+      "toProperty": "ready"
+    },
+    {
+      "fromId": "nm_told",
+      "fromProperty": "checked",
+      "toId": "nm_dim",
+      "toProperty": "told"
+    },
+    {
+      "fromId": "nm_dim",
+      "fromProperty": "result",
+      "toId": "nm_start",
+      "toProperty": "opacity"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "36ed6337-5ee5-56a6-865a-95fee1c41a0f",
+  "name": "Covers",
+  "path": "/Panel/Covers",
+  "type": "visual",
+  "created": "2026-10-26T12:54:46.268Z",
+  "modified": "2026-12-10T19:39:05.633Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The cover composer, in the chat or the window: the project's 1 to 3 covers as Cover/Cover draws them, the one being composed big with its parts to drag, and its words, look, moments and sizes to change; Draw them saves cover.json and has the engine draw them, then tells Claude what changed."
+}

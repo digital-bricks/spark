@@ -1,0 +1,292 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "8ba7b47a-1eb3-5943-8e46-401fff2e34df",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ln_row",
+      "type": "Group",
+      "label": "Row",
+      "children": [
+        "ln_time",
+        "ln_body"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "columnGap": "var(--space-2-5)",
+        "paddingTop": "var(--space-1-5)",
+        "paddingBottom": "var(--space-1-5)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2)",
+        "borderRadius": "var(--radius-md)",
+        "styleCss": "cursor: pointer; box-sizing: border-box",
+        "scrollIntoViewAlign": "center",
+        "dataAttributes": "data-testid"
+      },
+      "metadata": {
+        "comment": "The whole row is the click target: a line, a cut stretch and a chapter all take you there."
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "ln_time",
+      "type": "Text",
+      "label": "Time",
+      "parent": "ln_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 12,
+        "color": "var(--faint-foreground)",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 40,
+          "unit": "px"
+        },
+        "marginTop": "var(--space-0-5)",
+        "styleCss": "flex-shrink: 0"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "ln_body",
+      "type": "Group",
+      "label": "Body",
+      "parent": "ln_row",
+      "children": [
+        "ln_chapter",
+        "ln_said",
+        "ln_struck",
+        "ln_chip"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "alignItems": "flex-start",
+        "rowGap": "var(--space-1)",
+        "borderLeftStyle": "solid",
+        "borderLeftWidth": "var(--border-2)",
+        "paddingLeft": "var(--space-2-5)",
+        "styleCss": "min-width: 0; flex: 1 1 0"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "ln_chapter",
+      "type": "Text",
+      "label": "Chapter",
+      "parent": "ln_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "fontWeight": "var(--font-semibold)",
+        "letterSpacing": "var(--tracking-wide)",
+        "color": "var(--foreground)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "ln_said",
+      "type": "Text",
+      "label": "Words kept",
+      "parent": "ln_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-normal)",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "ln_struck",
+      "type": "Text",
+      "label": "Words cut",
+      "parent": "ln_body",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-normal)",
+        "color": "var(--faint-foreground)",
+        "styleCss": "text-decoration: line-through",
+        "mounted": false
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "ln_chip",
+      "type": "Group",
+      "label": "Why it was cut",
+      "parent": "ln_body",
+      "children": [
+        "ln_chip_icon",
+        "ln_chip_text"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-1-5)",
+        "paddingTop": "var(--space-0-5)",
+        "paddingBottom": "var(--space-0-5)",
+        "paddingLeft": "var(--space-2)",
+        "paddingRight": "var(--space-2-5)",
+        "borderRadius": "var(--radius-md)",
+        "backgroundColor": "var(--surface-raised)",
+        "mounted": false,
+        "styleCss": "max-width: 100%; box-sizing: border-box"
+      },
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "ln_chip_icon",
+      "type": "net.noodl.visual.icon",
+      "label": "Scissors",
+      "parent": "ln_chip",
+      "parameters": {
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-scissors",
+          "codeAsClass": true
+        },
+        "iconSize": 12,
+        "styleCss": "flex-shrink: 0"
+      },
+      "x": 220,
+      "y": 880
+    },
+    {
+      "id": "ln_chip_text",
+      "type": "Text",
+      "label": "Reason",
+      "parent": "ln_chip",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "sizeMode": "contentHeight",
+        "styleCss": "min-width: 0"
+      },
+      "x": 220,
+      "y": 1000
+    },
+    {
+      "id": "ln_in",
+      "type": "Component Inputs",
+      "label": "The row",
+      "ports": [
+        {
+          "name": "rowId",
+          "plug": "output",
+          "type": "*"
+        },
+        {
+          "name": "time",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "isChapter",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "isSaid",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "isStruck",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "hasReason",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "reason",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "reasonColor",
+          "plug": "output",
+          "type": "color"
+        },
+        {
+          "name": "barColor",
+          "plug": "output",
+          "type": "color"
+        }
+      ],
+      "x": 470,
+      "y": 400
+    },
+    {
+      "id": "ln_now",
+      "type": "Expression",
+      "label": "Is this where the player is",
+      "parameters": {
+        "expression": "Noodl.Variables.reviewNow === rowId"
+      },
+      "metadata": {
+        "comment": "reviewNow is set by the review page as the video plays: one row lit, and brought into view when it becomes the one."
+      },
+      "x": 470,
+      "y": 40
+    },
+    {
+      "id": "ln_bg",
+      "type": "Boolean To String",
+      "label": "Lit",
+      "parameters": {
+        "trueString": "var(--surface-raised)",
+        "falseString": "transparent"
+      },
+      "x": 470,
+      "y": 160
+    },
+    {
+      "id": "ln_out",
+      "type": "Component Outputs",
+      "label": "Picked",
+      "ports": [
+        {
+          "name": "pick",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 280
+    }
+  ],
+  "visualRoots": [
+    "ln_row"
+  ]
+}

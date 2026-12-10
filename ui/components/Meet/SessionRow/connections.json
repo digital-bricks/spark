@@ -1,0 +1,145 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "28279451-13b9-56f9-8c7c-e25680320db2",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sr_in",
+      "fromProperty": "title",
+      "toId": "sr_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "detail",
+      "toId": "sr_detail",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "canStart",
+      "toId": "sr_start",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "hasLink",
+      "toId": "sr_copy",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "canShare",
+      "toId": "sr_share",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "shareLabel",
+      "toId": "sr_share",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "said",
+      "toId": "sr_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "said",
+      "toId": "sr_has_said",
+      "toProperty": "said"
+    },
+    {
+      "fromId": "sr_has_said",
+      "fromProperty": "result",
+      "toId": "sr_said",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "id",
+      "toId": "sr_go",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "kind",
+      "toId": "sr_go",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "id",
+      "toId": "sr_copy_fn",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "link",
+      "toId": "sr_copy_fn",
+      "toProperty": "in-link"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "id",
+      "toId": "sr_share_fn",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "sr_start",
+      "fromProperty": "onClick",
+      "toId": "sr_go",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sr_copy",
+      "fromProperty": "onClick",
+      "toId": "sr_copy_fn",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sr_share",
+      "fromProperty": "onClick",
+      "toId": "sr_share_fn",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sr_go",
+      "fromProperty": "out-said",
+      "toId": "sr_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_copy_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_share_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_go",
+      "fromProperty": "out-said",
+      "toId": "sr_has_said",
+      "toProperty": "said"
+    },
+    {
+      "fromId": "sr_copy_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_has_said",
+      "toProperty": "said"
+    },
+    {
+      "fromId": "sr_share_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_has_said",
+      "toProperty": "said"
+    }
+  ]
+}

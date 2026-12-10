@@ -1,0 +1,364 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "01547fc0-ef1b-559c-80a0-dbdeac42c3ba",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "wl_page",
+      "type": "Page",
+      "label": "Welcome",
+      "children": [
+        "wl_screen"
+      ],
+      "parameters": {
+        "title": "Welcome",
+        "urlPath": "welcome"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "wl_screen",
+      "type": "Group",
+      "label": "Screen",
+      "parent": "wl_page",
+      "children": [
+        "wl_main"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "column",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "backgroundColor": "var(--background)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "wl_main",
+      "type": "Group",
+      "label": "The question",
+      "parent": "wl_screen",
+      "children": [
+        "wl_brand",
+        "wl_title",
+        "wl_sub",
+        "wl_cards",
+        "wl_foot"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "maxWidth": {
+          "value": 880,
+          "unit": "px"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-5)",
+        "paddingTop": "var(--space-8)",
+        "paddingBottom": "var(--space-8)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "styleCss": "box-sizing: border-box"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "wl_brand",
+      "type": "/Shared/Brand",
+      "label": "Brand",
+      "parent": "wl_main",
+      "x": 220,
+      "y": 400
+    },
+    {
+      "id": "wl_title",
+      "type": "Text",
+      "label": "Question",
+      "parent": "wl_main",
+      "parameters": {
+        "text": "What will you use Spark for?",
+        "fontFamily": "var(--font-serif)",
+        "fontSize": 32,
+        "color": "var(--foreground)"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "wl_sub",
+      "type": "Text",
+      "label": "Any mix",
+      "parent": "wl_main",
+      "parameters": {
+        "text": "Pick any mix. Spark shows only what you use, and you can change it any time in Settings, under Studios.",
+        "fontSize": 15,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "wl_cards",
+      "type": "Group",
+      "label": "Three cards",
+      "parent": "wl_main",
+      "children": [
+        "wl_make",
+        "wl_meet",
+        "wl_rec"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-4)",
+        "alignItems": "stretch"
+      },
+      "x": 220,
+      "y": 760
+    },
+    {
+      "id": "wl_make",
+      "type": "/Welcome/Card",
+      "label": "Make videos",
+      "parent": "wl_cards",
+      "parameters": {
+        "title": "Make videos",
+        "detail": "Turn screen recordings into finished videos, Shorts, covers and dubs."
+      },
+      "x": 280,
+      "y": 880
+    },
+    {
+      "id": "wl_meet",
+      "type": "/Welcome/Card",
+      "label": "Run calls",
+      "parent": "wl_cards",
+      "parameters": {
+        "title": "Run calls, lessons and webinars",
+        "detail": "Calls of up to 20, lessons with activities and a pack for the learner, webinars for up to 1,000."
+      },
+      "x": 280,
+      "y": 1000
+    },
+    {
+      "id": "wl_rec",
+      "type": "/Welcome/Card",
+      "label": "Record meetings",
+      "parent": "wl_cards",
+      "parameters": {
+        "title": "Record and transcribe my meetings",
+        "detail": "Every recording kept with its transcript, its voices and a summary, in the Library. Always there."
+      },
+      "x": 280,
+      "y": 1120
+    },
+    {
+      "id": "wl_foot",
+      "type": "Group",
+      "label": "Start",
+      "parent": "wl_main",
+      "children": [
+        "wl_go",
+        "wl_hint"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)"
+      },
+      "x": 220,
+      "y": 1240
+    },
+    {
+      "id": "wl_go",
+      "type": "net.noodl.controls.button",
+      "label": "Start",
+      "parent": "wl_foot",
+      "parameters": {
+        "label": "Start",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 15
+      },
+      "x": 280,
+      "y": 1360
+    },
+    {
+      "id": "wl_hint",
+      "type": "Text",
+      "label": "What Start will do",
+      "parent": "wl_foot",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 280,
+      "y": 1480
+    },
+    {
+      "id": "wl_make_on",
+      "type": "Switch",
+      "label": "Make chosen",
+      "x": 530,
+      "y": 880
+    },
+    {
+      "id": "wl_meet_on",
+      "type": "Switch",
+      "label": "Meet chosen",
+      "x": 530,
+      "y": 1000
+    },
+    {
+      "id": "wl_rec_on",
+      "type": "Switch",
+      "label": "Recordings chosen",
+      "x": 530,
+      "y": 1120
+    },
+    {
+      "id": "wl_look",
+      "type": "JavaScriptFunction",
+      "label": "What Start will do",
+      "parameters": {
+        "functionScript": "// The third card alone means both studios off: the Library is always there.\nconst any = Inputs.make || Inputs.meet || Inputs.rec;\nOutputs.hint = !any ? 'Pick at least one.'\n  : !Inputs.make && !Inputs.meet ? 'Spark opens on your recordings and their transcripts.'\n  : 'You can switch the others on later.';"
+      },
+      "x": 530,
+      "y": 1480,
+      "ports": [
+        {
+          "name": "in-make",
+          "displayName": "make",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-meet",
+          "displayName": "meet",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-rec",
+          "displayName": "rec",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-hint",
+          "displayName": "hint",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "wl_save",
+      "type": "JavaScriptFunction",
+      "label": "Save the studios",
+      "parameters": {
+        "runOnChange-in-make": false,
+        "runOnChange-in-meet": false,
+        "runOnChange-in-rec": false,
+        "functionScript": "if (!Inputs.make && !Inputs.meet && !Inputs.rec) { Outputs.hint = 'Pick at least one.'; return; }\nconst studios = [Inputs.make && 'make', Inputs.meet && 'meet'].filter(Boolean);\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/settings?token=' + Noodl.Variables.engineToken, {\n    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ studios })\n  });\n  if (!r.ok) throw new Error('the engine said ' + r.status);\n} catch (e) { Outputs.hint = 'Not saved: Spark\\'s engine does not answer. Try again in a moment.'; return; }\nNoodl.Variables.studios = studios;\ntry { localStorage.setItem('spark.studios', JSON.stringify(studios)); } catch (e) { /* no storage */ }\nOutputs.go();"
+      },
+      "metadata": {
+        "comment": "Run by Start alone. Saved in the engine's settings (studios), so Claude's tools can follow the same choice; the window keeps a copy so the sidebar draws at once."
+      },
+      "x": 530,
+      "y": 1600,
+      "ports": [
+        {
+          "name": "in-make",
+          "displayName": "make",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-meet",
+          "displayName": "meet",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-rec",
+          "displayName": "rec",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-hint",
+          "displayName": "hint",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "wl_to_home",
+      "type": "PageStackNavigateToPath",
+      "label": "To Home",
+      "parameters": {
+        "path": "/home"
+      },
+      "x": 530,
+      "y": 1720
+    }
+  ],
+  "visualRoots": [
+    "wl_page"
+  ]
+}

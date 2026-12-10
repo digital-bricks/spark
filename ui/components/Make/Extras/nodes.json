@@ -1,0 +1,732 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "2885dcea-fb83-58a1-892b-63ed87259da8",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "mx_in",
+      "type": "Component Inputs",
+      "label": "The project",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "project",
+          "plug": "output",
+          "type": "object"
+        }
+      ],
+      "x": 410,
+      "y": 40
+    },
+    {
+      "id": "mx_out",
+      "type": "Component Outputs",
+      "label": "Something was asked of the engine",
+      "ports": [
+        {
+          "name": "made",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 410,
+      "y": 1960
+    },
+    {
+      "id": "mx_root",
+      "type": "Group",
+      "label": "Make from this",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-4)",
+        "paddingBottom": "var(--space-6)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)",
+        "mounted": false
+      },
+      "children": [
+        "mx_intro",
+        "mx_said",
+        "mx_final",
+        "mx_covers",
+        "mx_covers_ed",
+        "mx_short",
+        "mx_short_form",
+        "mx_captions",
+        "mx_text",
+        "mx_text_ed",
+        "mx_end",
+        "mx_more"
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "mx_intro",
+      "type": "Text",
+      "label": "What this is",
+      "parent": "mx_root",
+      "parameters": {
+        "text": "Everything that goes with the video, made here with the defaults Claude would use. A row says when what it made no longer matches the cut.",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "marginBottom": "var(--space-2)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "mx_said",
+      "type": "Text",
+      "label": "What the engine said",
+      "parent": "mx_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--foreground)",
+        "styleCss": "overflow-wrap: anywhere",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "mx_final",
+      "type": "/Make/OutputRow",
+      "label": "The final",
+      "parent": "mx_root",
+      "parameters": {
+        "title": "The final video",
+        "icon": "film"
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "mx_covers",
+      "type": "/Make/OutputRow",
+      "label": "Covers",
+      "parent": "mx_root",
+      "parameters": {
+        "title": "Covers",
+        "icon": "image",
+        "action": "Compose the covers"
+      },
+      "x": 100,
+      "y": 520
+    },
+    {
+      "id": "mx_covers_ed",
+      "type": "/Panel/Covers",
+      "label": "The cover composer, in place",
+      "parent": "mx_root",
+      "x": 100,
+      "y": 640
+    },
+    {
+      "id": "mx_short",
+      "type": "/Make/OutputRow",
+      "label": "Shorts",
+      "parent": "mx_root",
+      "parameters": {
+        "title": "Shorts",
+        "icon": "smartphone",
+        "action": "Make a Short"
+      },
+      "x": 100,
+      "y": 760
+    },
+    {
+      "id": "mx_short_form",
+      "type": "Group",
+      "label": "Which stretch of the final",
+      "parent": "mx_root",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "flex-end",
+        "columnGap": "var(--space-3)",
+        "rowGap": "var(--space-2)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface-raised)",
+        "borderRadius": "var(--radius-lg)",
+        "mounted": false
+      },
+      "children": [
+        "mx_from",
+        "mx_to",
+        "mx_short_go",
+        "mx_short_hint"
+      ],
+      "x": 100,
+      "y": 880
+    },
+    {
+      "id": "mx_from",
+      "type": "net.noodl.controls.textinput",
+      "label": "From",
+      "parent": "mx_short_form",
+      "parameters": {
+        "useLabel": true,
+        "label": "From (in the final)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "0:00",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 150,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "mx_to",
+      "type": "net.noodl.controls.textinput",
+      "label": "To",
+      "parent": "mx_short_form",
+      "parameters": {
+        "useLabel": true,
+        "label": "To (60 s at most)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "0:30",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 150,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 1120
+    },
+    {
+      "id": "mx_short_go",
+      "type": "net.noodl.controls.button",
+      "label": "Make it",
+      "parent": "mx_short_form",
+      "parameters": {
+        "label": "Make this Short",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 1240
+    },
+    {
+      "id": "mx_short_hint",
+      "type": "Text",
+      "label": "Where to find a stretch",
+      "parent": "mx_short_form",
+      "parameters": {
+        "text": "Times are in the final: the review's clock, or the transcript's. Pick one idea with a start that hooks; the words are burned in.",
+        "fontSize": 12,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)",
+        "styleCss": "flex: 1 1 220px"
+      },
+      "x": 160,
+      "y": 1360
+    },
+    {
+      "id": "mx_captions",
+      "type": "/Make/OutputRow",
+      "label": "Captions",
+      "parent": "mx_root",
+      "parameters": {
+        "title": "Captions",
+        "icon": "captions"
+      },
+      "x": 100,
+      "y": 1480
+    },
+    {
+      "id": "mx_text",
+      "type": "/Make/OutputRow",
+      "label": "YouTube text",
+      "parent": "mx_root",
+      "parameters": {
+        "title": "YouTube text",
+        "icon": "align-left",
+        "action": "Write it"
+      },
+      "x": 100,
+      "y": 1600
+    },
+    {
+      "id": "mx_text_ed",
+      "type": "/Panel/Description",
+      "label": "The title, description, tags and chapters, in place",
+      "parent": "mx_root",
+      "x": 100,
+      "y": 1720
+    },
+    {
+      "id": "mx_end",
+      "type": "/Make/OutputRow",
+      "label": "End screen",
+      "parent": "mx_root",
+      "parameters": {
+        "title": "End screen",
+        "icon": "layout-template"
+      },
+      "x": 100,
+      "y": 1840
+    },
+    {
+      "id": "mx_covers_on",
+      "type": "Switch",
+      "label": "Composing the covers",
+      "x": 410,
+      "y": 640
+    },
+    {
+      "id": "mx_short_on",
+      "type": "Switch",
+      "label": "Picking a Short",
+      "x": 410,
+      "y": 880
+    },
+    {
+      "id": "mx_text_on",
+      "type": "Switch",
+      "label": "Writing the YouTube text",
+      "x": 410,
+      "y": 1720
+    },
+    {
+      "id": "mx_view",
+      "type": "JavaScriptFunction",
+      "label": "Where each one stands",
+      "parameters": {
+        "functionScript": "const p = Inputs.project;\nif (!p || !p.stages) return;\nconst f = p.files || [];\nconst jobs = p.jobs || [];\nconst live = (test) => jobs.find((j) => (j.state === 'running' || j.state === 'queued') && test(j));\nconst pct = (j) => j && j.progress != null ? ' · ' + Math.round(j.progress * 100) + '%' : '';\nconst hasCut = Boolean(p.stages.edit);\nconst finalJob = live((j) => j.kind === 'render' && !j.args.draft);\nOutputs.finalState = finalJob ? 'Being made' + pct(finalJob) : p.stages.final ? 'Made: ' + p.slug + '.mp4 (Files has it to play)'\n  : hasCut ? 'Not yet: approve the draft in Review, or make it now from the cut as it stands' : 'Not yet: the first cut is still being written';\nOutputs.finalAction = p.stages.final ? 'Make it again' : 'Make the final';\nOutputs.canFinal = hasCut && !finalJob;\nconst covers = f.filter((x) => /^cover-\\d+\\.(png|jpg)$/.test(x)).length;\nconst coverJob = live((j) => j.kind === 'cover');\nOutputs.coversState = coverJob ? 'Being drawn' : covers ? covers + ' drawn, for YouTube\\'s Test & Compare' : 'None yet: 1 to 3, from a moment of the screen, your face and a few big words';\n// a Short is short-<layout>-<from>-<to>.mp4 (extras.py); a render stopped part way leaves a .part.mp4\nconst shorts = f.filter((x) => /^short-.+\\.mp4$/.test(x) && !x.endsWith('.part.mp4')).length;\nconst shortJob = live((j) => j.kind === 'short');\nOutputs.shortState = shortJob ? 'Being made' + pct(shortJob) : shorts ? shorts + ' made (Files has them to play)' : 'None yet: 1080×1920, up to 60 s of the final, the words burned in';\nOutputs.canShort = Boolean(p.stages.final) && !shortJob;\nOutputs.shortAction = p.stages.final ? 'Make a Short' : 'Make a Short (after the final)';\nconst srt = f.some((x) => x.endsWith('.srt'));\nOutputs.captionsState = srt ? 'Made: SRT and VTT, timed to the cut' : 'None yet: from the transcript, timed to the cut';\nOutputs.captionsAction = srt ? 'Make them again' : 'Make the captions';\nOutputs.canCaptions = hasCut;\nconst ends = f.includes('end-screen.mp4');\nconst endJob = live((j) => j.kind === 'end-screen');\nOutputs.endState = endJob ? 'Being made' : ends ? 'Added: the final plays it over its last seconds' + (p.stages.final ? ' (make the final again if it was made before)' : '') : 'None: YouTube\\'s end-screen slots left clear over the last 5–20 s';\nOutputs.endAction = ends ? 'Take it out' : 'Add an end screen';\nOutputs.canEnd = hasCut && !endJob;\nOutputs.ends = ends;\nlet meta = null;\ntry {\n  const r = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(p.slug) + '/metadata?token=' + Inputs.token);\n  if (r.ok) meta = await r.json();\n} catch (err) { /* the engine said nothing: the row says nothing new */ }\nOutputs.textState = !meta ? 'None yet: the title, the description, the tags and the chapters, checked against YouTube\\'s rules'\n  : meta.stale ? 'Out of date: the cut changed since. Write it again' : 'Saved: ' + (meta.title || 'the title') + (meta.chapters && meta.chapters.length ? ' · ' + meta.chapters.length + ' chapters' : '');\nOutputs.textStale = Boolean(meta && meta.stale);"
+      },
+      "metadata": {
+        "comment": "From the project as the engine gives it every 2 s, and its metadata (whether the text and chapters are of the cut as it stands)."
+      },
+      "x": 410,
+      "y": 400,
+      "ports": [
+        {
+          "name": "in-project",
+          "displayName": "project",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-finalState",
+          "displayName": "finalState",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-finalAction",
+          "displayName": "finalAction",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canFinal",
+          "displayName": "canFinal",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-coversState",
+          "displayName": "coversState",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-shortState",
+          "displayName": "shortState",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canShort",
+          "displayName": "canShort",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-shortAction",
+          "displayName": "shortAction",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-captionsState",
+          "displayName": "captionsState",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-captionsAction",
+          "displayName": "captionsAction",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canCaptions",
+          "displayName": "canCaptions",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-endState",
+          "displayName": "endState",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-endAction",
+          "displayName": "endAction",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canEnd",
+          "displayName": "canEnd",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-ends",
+          "displayName": "ends",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-textState",
+          "displayName": "textState",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-textStale",
+          "displayName": "textStale",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mx_act",
+      "type": "JavaScriptFunction",
+      "label": "Ask the engine",
+      "parameters": {
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-project": false,
+        "runOnChange-in-from": false,
+        "runOnChange-in-to": false,
+        "runOnChange-in-ends": false,
+        "runOnChange-in-what": false,
+        "functionScript": "const what = Inputs.what;\nconst base = Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug);\nconst post = async (url, body) => {\n  const r = await fetch(url + '?token=' + Inputs.token, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });\n  return { ok: r.ok, body: await r.json() };\n};\nconst secs = (t, dflt) => { const s = String(t || '').trim(); if (!s) return dflt; const m = s.match(/^(?:(\\d+):)?(\\d+(?:\\.\\d+)?)$/); return m ? (Number(m[1] || 0) * 60 + Number(m[2])) : NaN; };\nlet res;\ntry {\n  if (what === 'final') res = await post(Inputs.engine + '/jobs', { kind: 'render', args: { slug: Inputs.slug } });\n  else if (what === 'captions') res = await post(base + '/captions', {});\n  else if (what === 'end') res = await post(base + '/end-screen', Inputs.ends ? { remove: true } : {});\n  else if (what === 'short') {\n    const start = secs(Inputs.from, 0), end = secs(Inputs.to, 30);\n    if (!(end > start)) { Outputs.said = 'A Short: give From and To as minutes:seconds (0:12, 0:47), To after From.'; Outputs.saidShown = true; return; }\n    const rec = (Inputs.project && Inputs.project.summary && Inputs.project.summary.recording) || {};\n    res = await post(base + '/short', { start, end, layout: rec.camera ? 'stack' : 'screen' });\n  }\n} catch (e) { Outputs.said = 'Spark\\'s engine does not answer.'; Outputs.saidShown = true; return; }\nif (!res) return;\nconst done = { final: 'The final is being made: its row says how far.', captions: 'The captions are made (SRT and VTT), timed to the cut.',\n  end: Inputs.ends ? 'The end screen is out of the cut list.' : 'The end screen is in the cut list and being made; the final plays it once made (again).',\n  short: 'The Short is being made: its row says how far, and Files plays it when it is done.' }[what];\nOutputs.said = res.ok ? done : 'Not done: ' + res.body.error;\nOutputs.saidShown = true;\nOutputs.made();"
+      },
+      "metadata": {
+        "comment": "One click, one ask: the same calls Claude's tools make (render_final, export_captions, make_short, make_end_screen)."
+      },
+      "x": 410,
+      "y": 280,
+      "ports": [
+        {
+          "name": "in-what",
+          "displayName": "what",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "displayName": "slug",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-ends",
+          "displayName": "ends",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-from",
+          "displayName": "from",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-to",
+          "displayName": "to",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-project",
+          "displayName": "project",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-made",
+          "displayName": "made",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "displayName": "said",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-saidShown",
+          "displayName": "saidShown",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mx_ask_final",
+      "type": "JavaScriptFunction",
+      "label": "The final, then ask",
+      "parameters": {
+        "functionScript": "Outputs.what = 'final';\nOutputs.go();"
+      },
+      "x": 410,
+      "y": 520,
+      "ports": [
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-what",
+          "displayName": "what",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mx_ask_captions",
+      "type": "JavaScriptFunction",
+      "label": "The captions, then ask",
+      "parameters": {
+        "functionScript": "Outputs.what = 'captions';\nOutputs.go();"
+      },
+      "x": 410,
+      "y": 1480,
+      "ports": [
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-what",
+          "displayName": "what",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mx_ask_end",
+      "type": "JavaScriptFunction",
+      "label": "The end screen, then ask",
+      "parameters": {
+        "functionScript": "Outputs.what = 'end';\nOutputs.go();"
+      },
+      "x": 410,
+      "y": 1840,
+      "ports": [
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-what",
+          "displayName": "what",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mx_ask_short",
+      "type": "JavaScriptFunction",
+      "label": "The Short, then ask",
+      "parameters": {
+        "functionScript": "Outputs.what = 'short';\nOutputs.go();"
+      },
+      "x": 410,
+      "y": 1240,
+      "ports": [
+        {
+          "name": "out-go",
+          "displayName": "go",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-what",
+          "displayName": "what",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "mx_more",
+      "type": "/Make/More",
+      "label": "Teaser, and the last Short's text, cover and deleting it",
+      "parent": "mx_root",
+      "x": 100,
+      "y": 1960
+    }
+  ],
+  "visualRoots": [
+    "mx_root"
+  ]
+}

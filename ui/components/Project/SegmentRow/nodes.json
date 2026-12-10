@@ -1,0 +1,227 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "2ac368a9-4ca4-5b5d-84dc-df694b3a7c1c",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sg_row",
+      "type": "Group",
+      "label": "Segment",
+      "children": [
+        "sg_time",
+        "sg_words"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "stretch",
+        "columnGap": "var(--space-3)",
+        "paddingTop": "var(--space-2-5)",
+        "paddingBottom": "var(--space-2-5)",
+        "borderTopStyle": "solid",
+        "borderTopWidth": "var(--border-1)",
+        "borderTopColor": "var(--border-subtle)",
+        "styleCss": "cursor: pointer"
+      },
+      "x": 40,
+      "y": 40,
+      "metadata": {
+        "comment": "A click opens the review at this line (once there is a cut list to review)."
+      }
+    },
+    {
+      "id": "sg_time",
+      "type": "Text",
+      "label": "Time",
+      "parent": "sg_row",
+      "parameters": {
+        "text": "",
+        "fontFamily": "var(--font-mono)",
+        "fontSize": 12,
+        "color": "var(--faint-foreground)",
+        "sizeMode": "explicit",
+        "width": {
+          "value": 56,
+          "unit": "px"
+        },
+        "marginTop": "var(--space-0-5)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "sg_words",
+      "type": "Group",
+      "label": "Words",
+      "parent": "sg_row",
+      "children": [
+        "sg_code",
+        "sg_cut",
+        "sg_spoken",
+        "sg_why"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "alignItems": "flex-start",
+        "rowGap": "var(--space-1)",
+        "borderLeftStyle": "solid",
+        "borderLeftWidth": "var(--border-4)",
+        "paddingLeft": "var(--space-3)"
+      },
+      "x": 100,
+      "y": 400
+    },
+    {
+      "id": "sg_code",
+      "type": "Group",
+      "label": "Code word",
+      "parent": "sg_words",
+      "children": [
+        "sg_code_text"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "paddingTop": "var(--space-0-5)",
+        "paddingBottom": "var(--space-0-5)",
+        "paddingLeft": "var(--space-2-5)",
+        "paddingRight": "var(--space-2-5)",
+        "borderStyle": "solid",
+        "borderWidth": 1.5,
+        "borderColor": "var(--codeword)",
+        "borderRadius": "var(--radius-md)"
+      },
+      "x": 160,
+      "y": 520
+    },
+    {
+      "id": "sg_code_text",
+      "type": "Text",
+      "label": "Code word said",
+      "parent": "sg_code",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "color": "var(--codeword-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "sg_cut",
+      "type": "Text",
+      "label": "Cut words",
+      "parent": "sg_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-normal)",
+        "color": "var(--faint-foreground)",
+        "styleCss": "text-decoration: line-through"
+      },
+      "x": 160,
+      "y": 760
+    },
+    {
+      "id": "sg_spoken",
+      "type": "Text",
+      "label": "Spoken words",
+      "parent": "sg_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-normal)"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "sg_why",
+      "type": "Text",
+      "label": "Why",
+      "parent": "sg_words",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 160,
+      "y": 1000
+    },
+    {
+      "id": "sg_in",
+      "type": "Component Inputs",
+      "label": "The segment",
+      "ports": [
+        {
+          "name": "t",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "barColor",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "isCode",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "isCut",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "isSpoken",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "why",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hasWhy",
+          "plug": "output",
+          "type": "boolean"
+        }
+      ],
+      "x": 470,
+      "y": 160
+    },
+    {
+      "id": "sg_out",
+      "type": "Component Outputs",
+      "label": "Picked",
+      "ports": [
+        {
+          "name": "pick",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 40
+    }
+  ],
+  "visualRoots": [
+    "sg_row"
+  ]
+}

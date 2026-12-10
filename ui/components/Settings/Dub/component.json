@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "f5d08035-a89f-5e49-80ba-1ed94bd71e09",
+  "name": "Dub",
+  "path": "/Settings/Dub",
+  "type": "visual",
+  "created": "2026-10-26T10:43:35.486Z",
+  "modified": "2026-10-26T10:43:35.486Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Settings page's dub section: the language a dub goes into and the voice that speaks it. Says which was picked; the page saves it."
+}

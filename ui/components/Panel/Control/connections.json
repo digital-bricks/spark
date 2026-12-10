@@ -1,0 +1,187 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "f297f497-5d49-5922-8f42-7c2bde242326",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pk_in",
+      "fromProperty": "label",
+      "toId": "pk_label",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "kind",
+      "toId": "pk_which",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "unit",
+      "toId": "pk_which",
+      "toProperty": "in-unit"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "value",
+      "toId": "pk_which",
+      "toProperty": "in-value"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "hint",
+      "toId": "pk_which",
+      "toProperty": "in-hint"
+    },
+    {
+      "fromId": "pk_slider",
+      "fromProperty": "value",
+      "toId": "pk_which",
+      "toProperty": "in-live"
+    },
+    {
+      "fromId": "pk_which",
+      "fromProperty": "out-isText",
+      "toId": "pk_text",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pk_which",
+      "fromProperty": "out-isSlider",
+      "toId": "pk_slider",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pk_which",
+      "fromProperty": "out-isChoice",
+      "toId": "pk_choice",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pk_which",
+      "fromProperty": "out-isToggle",
+      "toId": "pk_toggle",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pk_which",
+      "fromProperty": "out-readout",
+      "toId": "pk_readout",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "text",
+      "toId": "pk_text",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "min",
+      "toId": "pk_slider",
+      "toProperty": "min"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "max",
+      "toId": "pk_slider",
+      "toProperty": "max"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "step",
+      "toId": "pk_slider",
+      "toProperty": "step"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "options",
+      "toId": "pk_choice",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "value",
+      "toId": "pk_choice",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "checked",
+      "toId": "pk_toggle",
+      "toProperty": "checked"
+    },
+    {
+      "fromId": "pk_in",
+      "fromProperty": "kind",
+      "toId": "pk_set",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "pk_text",
+      "fromProperty": "onTextChanged",
+      "toId": "pk_set",
+      "toProperty": "in-typed"
+    },
+    {
+      "fromId": "pk_choice",
+      "fromProperty": "value",
+      "toId": "pk_set",
+      "toProperty": "in-chosen"
+    },
+    {
+      "fromId": "pk_toggle",
+      "fromProperty": "checked",
+      "toId": "pk_set",
+      "toProperty": "in-on"
+    },
+    {
+      "fromId": "pk_slider",
+      "fromProperty": "value",
+      "toId": "pk_set",
+      "toProperty": "in-moved"
+    },
+    {
+      "fromId": "pk_text",
+      "fromProperty": "textChanged",
+      "toId": "pk_set",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pk_slider",
+      "fromProperty": "onChange",
+      "toId": "pk_set",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pk_choice",
+      "fromProperty": "onChange",
+      "toId": "pk_set",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pk_toggle",
+      "fromProperty": "onChange",
+      "toId": "pk_set",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pk_set",
+      "fromProperty": "out-value",
+      "toId": "pk_out",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "pk_set",
+      "fromProperty": "out-changed",
+      "toId": "pk_out",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "pk_which",
+      "fromProperty": "out-number",
+      "toId": "pk_slider",
+      "toProperty": "value"
+    }
+  ]
+}

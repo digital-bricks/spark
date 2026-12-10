@@ -1,0 +1,193 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "5258c3a6-a346-5fdd-86ab-0e3cd8606e4f",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "li_in",
+      "fromProperty": "title",
+      "toId": "li_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "detail",
+      "toId": "li_detail",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "text",
+      "toId": "li_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "hasText",
+      "toId": "li_text",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "chip",
+      "toId": "li_chip",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "hasChip",
+      "toId": "li_chip_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "chipBg",
+      "toId": "li_chip_box",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "chipFg",
+      "toId": "li_chip",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "icon",
+      "toId": "li_look",
+      "toProperty": "in-icon"
+    },
+    {
+      "fromId": "li_look",
+      "fromProperty": "out-icon",
+      "toId": "li_icon",
+      "toProperty": "iconIconSource"
+    },
+    {
+      "fromId": "li_line",
+      "fromProperty": "onClick",
+      "toId": "li_open",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "kind",
+      "toId": "li_open",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "route",
+      "toId": "li_open",
+      "toProperty": "in-route"
+    },
+    {
+      "fromId": "li_open",
+      "fromProperty": "out-slug",
+      "toId": "li_to_meeting",
+      "toProperty": "p-slug"
+    },
+    {
+      "fromId": "li_open",
+      "fromProperty": "out-slug",
+      "toId": "li_to_project",
+      "toProperty": "p-slug"
+    },
+    {
+      "fromId": "li_open",
+      "fromProperty": "out-meeting",
+      "toId": "li_to_meeting",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "li_open",
+      "fromProperty": "out-project",
+      "toId": "li_to_project",
+      "toProperty": "navigate"
+    },
+    {
+      "fromId": "li_open",
+      "fromProperty": "out-editing",
+      "toId": "li_edit",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "noteTitle",
+      "toId": "li_e_title",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "noteText",
+      "toId": "li_e_text",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "noteTitle",
+      "toId": "li_save_do",
+      "toProperty": "in-noteTitle"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "noteText",
+      "toId": "li_save_do",
+      "toProperty": "in-noteText"
+    },
+    {
+      "fromId": "li_e_title",
+      "fromProperty": "onTextChanged",
+      "toId": "li_save_do",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "li_e_text",
+      "fromProperty": "onTextChanged",
+      "toId": "li_save_do",
+      "toProperty": "in-text"
+    },
+    {
+      "fromId": "li_save",
+      "fromProperty": "onClick",
+      "toId": "li_save_do",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "li_save_do",
+      "fromProperty": "out-said",
+      "toId": "li_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "li_delete",
+      "fromProperty": "onClick",
+      "toId": "li_delete_do",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "li_delete_do",
+      "fromProperty": "out-said",
+      "toId": "li_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "noteId",
+      "toId": "li_save_do",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "noteId",
+      "toId": "li_delete_do",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "li_in",
+      "fromProperty": "noteId",
+      "toId": "li_open",
+      "toProperty": "in-noteId"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "4e1956a5-d104-500f-87af-3608d199d989",
+  "name": "Step",
+  "path": "/Make/Step",
+  "type": "visual",
+  "created": "2026-12-08T21:47:09.260Z",
+  "modified": "2026-12-08T21:47:09.260Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One step of a Make project's step rail: its number (a tick once done) and its name, lit when it is the step the project is on."
+}

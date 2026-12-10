@@ -1,0 +1,1013 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "b5e2e756-3fb3-5774-85c6-e11b8ecaf283",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "st_page",
+      "type": "Page",
+      "label": "Settings",
+      "children": [
+        "st_frame"
+      ],
+      "parameters": {
+        "title": "Settings",
+        "urlPath": "settings"
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "st_screen",
+      "type": "Group",
+      "label": "Screen",
+      "parent": "st_frame",
+      "children": [
+        "st_main"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "column",
+        "alignItems": "center",
+        "backgroundColor": "var(--background)",
+        "styleCss": "min-width: 0; flex: 1 1 0"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "st_main",
+      "type": "Group",
+      "label": "Main",
+      "parent": "st_screen",
+      "children": [
+        "st_title",
+        "st_said",
+        "st_offline",
+        "st_account",
+        "st_studios_box",
+        "st_transcription",
+        "st_meetings",
+        "st_meet_box",
+        "st_make_box"
+      ],
+      "parameters": {
+        "as": "main",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "maxWidth": {
+          "value": 800,
+          "unit": "px"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-5)",
+        "paddingTop": "var(--space-8)",
+        "paddingBottom": "var(--space-12)",
+        "paddingLeft": "var(--space-6)",
+        "paddingRight": "var(--space-6)"
+      },
+      "x": 160,
+      "y": 880
+    },
+    {
+      "id": "st_title",
+      "type": "Text",
+      "label": "Settings",
+      "parent": "st_main",
+      "parameters": {
+        "as": "h1",
+        "text": "Settings",
+        "fontSize": 28,
+        "fontWeight": "var(--font-bold)",
+        "letterSpacing": "var(--tracking-tight)",
+        "sizeMode": "contentSize",
+        "fontFamily": "var(--font-serif)"
+      },
+      "x": 220,
+      "y": 1000
+    },
+    {
+      "id": "st_said",
+      "type": "Group",
+      "label": "What the last save said",
+      "parent": "st_main",
+      "children": [
+        "st_said_text"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "borderRadius": "var(--radius-md)",
+        "mounted": false
+      },
+      "x": 220,
+      "y": 1120
+    },
+    {
+      "id": "st_said_text",
+      "type": "Text",
+      "label": "Said",
+      "parent": "st_said",
+      "parameters": {
+        "text": "",
+        "fontSize": 14,
+        "lineHeight": "var(--leading-relaxed)"
+      },
+      "x": 280,
+      "y": 1240
+    },
+    {
+      "id": "st_offline",
+      "type": "Text",
+      "label": "Engine not answering",
+      "parent": "st_main",
+      "parameters": {
+        "text": "Spark's engine isn't answering, so the settings can't be read or saved. Quit Spark and open it again.",
+        "fontSize": 14,
+        "color": "var(--flag-foreground)",
+        "mounted": false
+      },
+      "x": 220,
+      "y": 1360
+    },
+    {
+      "id": "st_transcription",
+      "type": "/Settings/Section",
+      "label": "Transcription",
+      "parent": "st_main",
+      "children": [
+        "st_who",
+        "st_model_label",
+        "st_model"
+      ],
+      "parameters": {
+        "title": "Transcription",
+        "note": "Who writes the transcript of a recording you import from now on. A project keeps the transcript it has: its Transcribed tile says who wrote it."
+      },
+      "x": 220,
+      "y": 1480
+    },
+    {
+      "id": "st_who",
+      "type": "Radio Button Group",
+      "label": "Who transcribes",
+      "parent": "st_transcription",
+      "children": [
+        "st_auto",
+        "st_gemini",
+        "st_whisper"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column"
+      },
+      "x": 280,
+      "y": 1600
+    },
+    {
+      "id": "st_auto",
+      "type": "/Settings/Option",
+      "label": "Automatic",
+      "parent": "st_who",
+      "parameters": {
+        "value": "auto",
+        "label": "Automatic",
+        "detail": "Gemini, through Spark, when this Mac is online; Whisper on this Mac when Gemini can't be reached."
+      },
+      "x": 340,
+      "y": 1720
+    },
+    {
+      "id": "st_gemini",
+      "type": "/Settings/Option",
+      "label": "Gemini only",
+      "parent": "st_who",
+      "parameters": {
+        "value": "gemini",
+        "label": "Gemini only",
+        "detail": "When Gemini can't be reached, the import stops and says so instead of carrying on with Whisper."
+      },
+      "x": 340,
+      "y": 1840
+    },
+    {
+      "id": "st_whisper",
+      "type": "/Settings/Option",
+      "label": "This Mac only",
+      "parent": "st_who",
+      "parameters": {
+        "value": "whisper",
+        "label": "This Mac only (Whisper)",
+        "detail": "Nothing leaves this Mac and no minutes are counted. Whisper sometimes keeps a take Gemini would have dropped."
+      },
+      "x": 340,
+      "y": 1960
+    },
+    {
+      "id": "st_model_label",
+      "type": "Text",
+      "label": "Whisper's model",
+      "parent": "st_transcription",
+      "parameters": {
+        "text": "Whisper's model",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "marginTop": "var(--space-2)"
+      },
+      "x": 280,
+      "y": 2080
+    },
+    {
+      "id": "st_model",
+      "type": "Radio Button Group",
+      "label": "Whisper's model",
+      "parent": "st_transcription",
+      "children": [
+        "st_small",
+        "st_base"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column"
+      },
+      "x": 280,
+      "y": 2200
+    },
+    {
+      "id": "st_small",
+      "type": "/Settings/Option",
+      "label": "Small",
+      "parent": "st_model",
+      "parameters": {
+        "value": "small",
+        "label": "Small",
+        "detail": ""
+      },
+      "x": 340,
+      "y": 2320
+    },
+    {
+      "id": "st_base",
+      "type": "/Settings/Option",
+      "label": "Base",
+      "parent": "st_model",
+      "parameters": {
+        "value": "base",
+        "label": "Base",
+        "detail": ""
+      },
+      "x": 340,
+      "y": 2440
+    },
+    {
+      "id": "st_cut",
+      "type": "/Settings/Section",
+      "label": "The first cut",
+      "parent": "st_make_box",
+      "children": [
+        "st_pauses",
+        "st_pause_hint"
+      ],
+      "parameters": {
+        "title": "The first cut",
+        "note": "How a recording you import from now on is cut before Claude sees it. Claude can still make any pause longer or shorter."
+      },
+      "x": 220,
+      "y": 2560
+    },
+    {
+      "id": "st_pauses",
+      "type": "Group",
+      "label": "The two pauses",
+      "parent": "st_cut",
+      "children": [
+        "st_max",
+        "st_keep"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-3)"
+      },
+      "x": 280,
+      "y": 2680
+    },
+    {
+      "id": "st_max",
+      "type": "net.noodl.controls.textinput",
+      "label": "Longest pause",
+      "parent": "st_pauses",
+      "parameters": {
+        "useLabel": true,
+        "label": "A pause longer than (seconds)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "inputMode": "decimal",
+        "enterKeyHint": "done",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 220,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 15,
+        "fontFamily": "var(--font-mono)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 340,
+      "y": 2800
+    },
+    {
+      "id": "st_keep",
+      "type": "net.noodl.controls.textinput",
+      "label": "Shortened to",
+      "parent": "st_pauses",
+      "parameters": {
+        "useLabel": true,
+        "label": "is shortened to (seconds)",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "inputMode": "decimal",
+        "enterKeyHint": "done",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 220,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 15,
+        "fontFamily": "var(--font-mono)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 340,
+      "y": 2920
+    },
+    {
+      "id": "st_pause_hint",
+      "type": "Text",
+      "label": "How the pauses are saved",
+      "parent": "st_cut",
+      "parameters": {
+        "text": "Spark starts at 0.7 and 0.3. Up to 5 seconds; saved when you leave the box or press Return.",
+        "fontSize": 12,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 280,
+      "y": 3040
+    },
+    {
+      "id": "st_export",
+      "type": "/Settings/Section",
+      "label": "Export",
+      "parent": "st_make_box",
+      "children": [
+        "st_folder_row",
+        "st_folder_hint"
+      ],
+      "parameters": {
+        "title": "Export",
+        "note": "Where Export to folder puts a project: a folder of its own, named after it, inside this one."
+      },
+      "x": 220,
+      "y": 3160
+    },
+    {
+      "id": "st_folder_row",
+      "type": "Group",
+      "label": "The folder",
+      "parent": "st_export",
+      "children": [
+        "st_folder",
+        "st_choose"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "columnGap": "var(--space-2-5)"
+      },
+      "x": 280,
+      "y": 3280
+    },
+    {
+      "id": "st_folder",
+      "type": "net.noodl.controls.textinput",
+      "label": "Export folder",
+      "parent": "st_folder_row",
+      "parameters": {
+        "placeholder": "",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "fontFamily": "var(--font-mono)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      },
+      "x": 340,
+      "y": 3400
+    },
+    {
+      "id": "st_choose",
+      "type": "net.noodl.controls.button",
+      "label": "Choose a folder",
+      "parent": "st_folder_row",
+      "parameters": {
+        "label": "Choose…",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "In the app only: the shell's folder picker (window.spark.chooseFolder). In a browser the path is typed."
+      },
+      "x": 340,
+      "y": 3520
+    },
+    {
+      "id": "st_folder_hint",
+      "type": "Text",
+      "label": "Where exports go now",
+      "parent": "st_export",
+      "parameters": {
+        "text": "",
+        "fontSize": 12,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)"
+      },
+      "x": 280,
+      "y": 3640
+    },
+    {
+      "id": "st_engine_url",
+      "type": "Variable2",
+      "label": "Engine address",
+      "parameters": {
+        "name": "engineUrl"
+      },
+      "x": 590,
+      "y": 3520
+    },
+    {
+      "id": "st_engine_token",
+      "type": "Variable2",
+      "label": "Engine token",
+      "parameters": {
+        "name": "engineToken"
+      },
+      "x": 590,
+      "y": 3640
+    },
+    {
+      "id": "st_read_url",
+      "type": "String Format",
+      "label": "Settings URL",
+      "parameters": {
+        "format": "{url}/settings?token={token}"
+      },
+      "x": 590,
+      "y": 3760
+    },
+    {
+      "id": "st_read",
+      "type": "net.noodl.HTTP",
+      "label": "Read the settings",
+      "metadata": {
+        "comment": "On opening and after each save; nothing here changes while the page is open but the creator's own saves."
+      },
+      "x": 590,
+      "y": 160
+    },
+    {
+      "id": "st_down",
+      "type": "Switch",
+      "label": "Engine down",
+      "x": 590,
+      "y": 1360
+    },
+    {
+      "id": "st_view",
+      "type": "JavaScriptFunction",
+      "label": "Settings into the page",
+      "parameters": {
+        "functionScript": "// The engine's settings (GET /settings), as the page shows them.\nconst r = Inputs.read;\nif (!r || !r.settings) return;\nconst s = r.settings;\nconst m = r.whisper_models;\nconst got = (name) => (m[name].downloaded ? ' Downloaded.' : ' Downloaded once, the first time Whisper is used.');\nOutputs.current = s;\nOutputs.transcriber = s.transcriber;\nOutputs.model = s.whisper_model;\nOutputs.maxText = String(s.max_pause);\nOutputs.keepText = String(s.keep_pause);\nOutputs.folderText = s.export_folder || '';\nOutputs.folderPlaceholder = r.export_default;\nOutputs.smallLabel = 'Small · ' + m.small.mb + ' MB';\nOutputs.smallDetail = 'Fewer words wrong.' + got('small');\nOutputs.baseLabel = 'Base · ' + m.base.mb + ' MB';\nOutputs.baseDetail = 'Quicker, with more words wrong.' + got('base');\nOutputs.exportLine = 'Exports go to ' + r.export_root + '/<project>.' + (s.export_folder ? ' Empty the box for the default folder, in your Movies folder.' : '');\nOutputs.canChoose = Boolean(window.spark && window.spark.chooseFolder);\nOutputs.dubLang = s.dub_lang;\nOutputs.dubVoice = s.dub_voice;\nOutputs.voices = (r.dub_voices || []).map((v) => ({ Label: v, Value: v }));"
+      },
+      "x": 590,
+      "y": 1600,
+      "ports": [
+        {
+          "name": "in-read",
+          "displayName": "read",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-current",
+          "displayName": "current",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-transcriber",
+          "displayName": "transcriber",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-model",
+          "displayName": "model",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-maxText",
+          "displayName": "maxText",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-keepText",
+          "displayName": "keepText",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-folderText",
+          "displayName": "folderText",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-folderPlaceholder",
+          "displayName": "folderPlaceholder",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-smallLabel",
+          "displayName": "smallLabel",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-smallDetail",
+          "displayName": "smallDetail",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-baseLabel",
+          "displayName": "baseLabel",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-baseDetail",
+          "displayName": "baseDetail",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-exportLine",
+          "displayName": "exportLine",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canChoose",
+          "displayName": "canChoose",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "st_save",
+      "type": "JavaScriptFunction",
+      "label": "Save what changed",
+      "parameters": {
+        "functionScript": "// Only what differs from the engine's settings is sent: the page reading them again, or a field left as it was, sends nothing.\nconst now = Inputs.current;\nif (!now) return;\nconst changes = {};\nif (Inputs.transcriber && Inputs.transcriber !== now.transcriber) changes.transcriber = Inputs.transcriber;\nif (Inputs.model && Inputs.model !== now.whisper_model) changes.whisper_model = Inputs.model;\nif (Inputs.dubLang && Inputs.dubLang !== now.dub_lang) changes.dub_lang = Inputs.dubLang;\nif (Inputs.dubVoice && Inputs.dubVoice !== now.dub_voice) changes.dub_voice = Inputs.dubVoice;\nconst words = { max_pause: 'the longest pause', keep_pause: 'what a pause is shortened to', export_folder: 'the export folder', dub_lang: 'the dub\\'s language', dub_voice: 'the dub\\'s voice' };\nconst seconds = (text, name) => {\n  if (text == null) return;\n  const v = Number(String(text).trim().replace(',', '.'));\n  if (String(text).trim() === '' || !isFinite(v)) throw new Error(words[name] + ' must be a number of seconds');\n  if (v !== now[name]) changes[name] = v;\n};\nlet said;\ntry {\n  seconds(Inputs.maxText, 'max_pause');\n  seconds(Inputs.keepText, 'keep_pause');\n  if (Inputs.folderText != null && Inputs.folderText.trim() !== (now.export_folder || '')) changes.export_folder = Inputs.folderText.trim() || null;\n  if (!Object.keys(changes).length) return;\n  let res;\n  try {\n    res = await fetch(Inputs.engine + '/settings?token=' + Inputs.token, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify(changes)\n    });\n  } catch (e) {\n    throw new Error('the engine did not answer');\n  }\n  const body = await res.json();\n  // The engine names a setting as the API does (keep_pause); the page says it as the creator reads it.\n  if (!res.ok) throw new Error(body.error.replace(/max_pause|keep_pause|export_folder|dub_lang|dub_voice/g, (n) => words[n]));\n  const s = body.settings;\n  const who = {\n    auto: 'Gemini, or Whisper ' + s.whisper_model + ' on this Mac when Gemini can\\'t be reached',\n    gemini: 'Gemini only',\n    whisper: 'Whisper ' + s.whisper_model + ', on this Mac only'\n  };\n  const parts = [];\n  if ('transcriber' in changes || 'whisper_model' in changes) parts.push('recordings you import from now on are transcribed by ' + who[s.transcriber]);\n  if ('max_pause' in changes || 'keep_pause' in changes) parts.push('in recordings you import from now on, a pause over ' + s.max_pause + ' s is shortened to ' + s.keep_pause + ' s');\n  if ('export_folder' in changes) parts.push('a project exports to ' + body.export_root + '/<project>');\n  if ('dub_lang' in changes || 'dub_voice' in changes) parts.push('a dub started from now on goes into ' + body.dub_languages[s.dub_lang] + ', spoken by ' + s.dub_voice);\n  said = { ok: true, text: 'Saved: ' + parts.join('; ') + '.' };\n  Outputs.saved();\n} catch (e) {\n  said = { ok: false, text: 'Not saved: ' + e.message + '.' };\n}\nOutputs.shown = true;\nOutputs.text = said.text;\nOutputs.ground = said.ok ? 'var(--chip-done)' : 'var(--flag)';\nOutputs.ink = said.ok ? 'var(--chip-done-foreground)' : 'var(--flag-foreground)';",
+        "runOnChange-in-current": false,
+        "runOnChange-in-transcriber": false,
+        "runOnChange-in-model": false,
+        "runOnChange-in-maxText": false,
+        "runOnChange-in-keepText": false,
+        "runOnChange-in-folderText": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-dubLang": false,
+        "runOnChange-in-dubVoice": false
+      },
+      "metadata": {
+        "comment": "Run by a choice picked, a field left or Return pressed, or a folder chosen; never by the settings arriving, which would save what was just read."
+      },
+      "x": 590,
+      "y": 1120,
+      "ports": [
+        {
+          "name": "in-current",
+          "displayName": "current",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-transcriber",
+          "displayName": "transcriber",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-model",
+          "displayName": "model",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-maxText",
+          "displayName": "maxText",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-keepText",
+          "displayName": "keepText",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-folderText",
+          "displayName": "folderText",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "displayName": "engine",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "displayName": "token",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-saved",
+          "displayName": "saved",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-shown",
+          "displayName": "shown",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-text",
+          "displayName": "text",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-ground",
+          "displayName": "ground",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-ink",
+          "displayName": "ink",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "st_chooser",
+      "type": "JavaScriptFunction",
+      "label": "Open the folder picker",
+      "parameters": {
+        "functionScript": "const picked = await window.spark.chooseFolder(Inputs.start || '');\nif (!picked) return; // cancelled\nOutputs.folder = picked;\nOutputs.chosen();",
+        "runOnChange-in-start": false
+      },
+      "metadata": {
+        "comment": "Only Choose… runs it. The engine checks the folder when it is saved, as it checks one typed in."
+      },
+      "x": 590,
+      "y": 3400,
+      "ports": [
+        {
+          "name": "in-start",
+          "displayName": "start",
+          "plug": "input",
+          "type": "*",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-chosen",
+          "displayName": "chosen",
+          "plug": "output",
+          "type": "signal",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-folder",
+          "displayName": "folder",
+          "plug": "output",
+          "type": "*",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "st_dub",
+      "type": "/Settings/Dub",
+      "label": "Dub",
+      "parent": "st_make_box",
+      "x": 220,
+      "y": 3280
+    },
+    {
+      "id": "st_meetings",
+      "type": "/Settings/Meetings",
+      "label": "Meetings",
+      "parent": "st_main",
+      "x": 220,
+      "y": 3760
+    },
+    {
+      "id": "st_calls",
+      "type": "/Settings/Calls",
+      "label": "Calls",
+      "x": 220,
+      "y": 3880,
+      "parent": "st_meet_box"
+    },
+    {
+      "id": "st_frame",
+      "type": "Group",
+      "label": "Sidebar and the page",
+      "parent": "st_page",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "minHeight": {
+          "value": 100,
+          "unit": "vh"
+        },
+        "flexDirection": "row",
+        "alignItems": "stretch",
+        "backgroundColor": "var(--background)"
+      },
+      "children": [
+        "st_side",
+        "st_screen"
+      ],
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "st_side",
+      "type": "/Shared/Sidebar",
+      "label": "Sidebar",
+      "parent": "st_frame",
+      "parameters": {
+        "place": "settings"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "st_account",
+      "type": "/Settings/Account",
+      "label": "Account",
+      "parent": "st_main",
+      "x": 280,
+      "y": 1480
+    },
+    {
+      "id": "st_studios_box",
+      "type": "/Settings/Studios",
+      "label": "Studios",
+      "parent": "st_main",
+      "x": 280,
+      "y": 1720
+    },
+    {
+      "id": "st_meet_box",
+      "type": "Group",
+      "label": "Meet's settings (only when Meet is on)",
+      "parent": "st_main",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-5)",
+        "mounted": false
+      },
+      "children": [
+        "st_meet_head",
+        "st_calls"
+      ],
+      "x": 280,
+      "y": 2560
+    },
+    {
+      "id": "st_meet_head",
+      "type": "Text",
+      "label": "Meet",
+      "parent": "st_meet_box",
+      "parameters": {
+        "as": "h2",
+        "text": "Meet",
+        "fontSize": 20,
+        "fontWeight": "var(--font-bold)",
+        "fontFamily": "var(--font-serif)",
+        "marginTop": "var(--space-4)"
+      },
+      "x": 340,
+      "y": 2680
+    },
+    {
+      "id": "st_make_box",
+      "type": "Group",
+      "label": "Make's settings (only when Make is on)",
+      "parent": "st_main",
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-5)",
+        "mounted": false
+      },
+      "children": [
+        "st_make_head",
+        "st_cut",
+        "st_export",
+        "st_dub"
+      ],
+      "x": 280,
+      "y": 4000
+    },
+    {
+      "id": "st_make_head",
+      "type": "Text",
+      "label": "Make",
+      "parent": "st_make_box",
+      "parameters": {
+        "as": "h2",
+        "text": "Make",
+        "fontSize": 20,
+        "fontWeight": "var(--font-bold)",
+        "fontFamily": "var(--font-serif)",
+        "marginTop": "var(--space-4)"
+      },
+      "x": 340,
+      "y": 4120
+    },
+    {
+      "id": "st_studios",
+      "type": "Variable2",
+      "label": "The studios that are on",
+      "parameters": {
+        "name": "studios"
+      },
+      "metadata": {
+        "comment": "shared on purpose: one choice for the whole window, set by Settings, under Studios, and by first run."
+      },
+      "x": 590,
+      "y": 2680
+    },
+    {
+      "id": "st_studio_look",
+      "type": "JavaScriptFunction",
+      "label": "Which studios' settings show",
+      "parameters": {
+        "functionScript": "const s = Inputs.studios;\nOutputs.showMeet = !Array.isArray(s) || s.includes('meet');\nOutputs.showMake = !Array.isArray(s) || s.includes('make');"
+      },
+      "metadata": {
+        "comment": "A studio that is off has no section here. Not chosen yet (null): both show."
+      },
+      "x": 590,
+      "y": 2560
+    }
+  ],
+  "visualRoots": [
+    "st_page"
+  ]
+}

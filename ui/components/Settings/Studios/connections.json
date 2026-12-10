@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "4d063827-82ba-5adc-88c8-17de9e0f1ed1",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sd_studios",
+      "fromProperty": "value",
+      "toId": "sd_view",
+      "toProperty": "in-studios"
+    },
+    {
+      "fromId": "sd_view",
+      "fromProperty": "out-make",
+      "toId": "sd_make",
+      "toProperty": "checked"
+    },
+    {
+      "fromId": "sd_view",
+      "fromProperty": "out-meet",
+      "toId": "sd_meet",
+      "toProperty": "checked"
+    },
+    {
+      "fromId": "sd_make",
+      "fromProperty": "checked",
+      "toId": "sd_save",
+      "toProperty": "in-make"
+    },
+    {
+      "fromId": "sd_meet",
+      "fromProperty": "checked",
+      "toId": "sd_save",
+      "toProperty": "in-meet"
+    },
+    {
+      "fromId": "sd_make",
+      "fromProperty": "onChange",
+      "toId": "sd_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sd_meet",
+      "fromProperty": "onChange",
+      "toId": "sd_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sd_save",
+      "fromProperty": "out-said",
+      "toId": "sd_said",
+      "toProperty": "text"
+    }
+  ]
+}

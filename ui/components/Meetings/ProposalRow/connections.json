@@ -1,0 +1,217 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "e826fac2-1295-5a7d-88a7-d261dd9341e1",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "kindLabel",
+      "toId": "pr_kind",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "state",
+      "toId": "pr_chip_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "stateColor",
+      "toId": "pr_chip-2",
+      "toProperty": "backgroundColor"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "stateText",
+      "toId": "pr_chip_text",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "firmness",
+      "toId": "pr_firm",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "text",
+      "toId": "pr_text",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "sensitive",
+      "toId": "pr_sensitive",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "moments",
+      "toId": "pr_play",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "clips",
+      "toId": "pr_player",
+      "toProperty": "clips"
+    },
+    {
+      "fromId": "pr_play",
+      "fromProperty": "onClick",
+      "toId": "pr_player",
+      "toProperty": "play"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "isProposed",
+      "toId": "pr_validate",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "isProposed",
+      "toId": "pr_reject",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "isDecided",
+      "toId": "pr_reopen",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pr_text",
+      "fromProperty": "onTextChanged",
+      "toId": "pr_edit",
+      "toProperty": "in-typed"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "text",
+      "toId": "pr_edit",
+      "toProperty": "in-text"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "item",
+      "toId": "pr_edit",
+      "toProperty": "in-item"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "url",
+      "toId": "pr_edit",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "pr_text",
+      "fromProperty": "onBlur",
+      "toId": "pr_edit",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "item",
+      "toId": "pr_yes",
+      "toProperty": "in-item"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "url",
+      "toId": "pr_yes",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "pr_validate",
+      "fromProperty": "onClick",
+      "toId": "pr_yes",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "item",
+      "toId": "pr_no",
+      "toProperty": "in-item"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "url",
+      "toId": "pr_no",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "pr_reject",
+      "fromProperty": "onClick",
+      "toId": "pr_no",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "item",
+      "toId": "pr_again",
+      "toProperty": "in-item"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "url",
+      "toId": "pr_again",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "pr_reopen",
+      "fromProperty": "onClick",
+      "toId": "pr_again",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pr_edit",
+      "fromProperty": "out-problem",
+      "toId": "pr_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_yes",
+      "fromProperty": "out-problem",
+      "toId": "pr_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_no",
+      "fromProperty": "out-problem",
+      "toId": "pr_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_again",
+      "fromProperty": "out-problem",
+      "toId": "pr_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "pr_edit",
+      "fromProperty": "out-changed",
+      "toId": "pr_out",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "pr_yes",
+      "fromProperty": "out-changed",
+      "toId": "pr_out",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "pr_no",
+      "fromProperty": "out-changed",
+      "toId": "pr_out",
+      "toProperty": "changed"
+    },
+    {
+      "fromId": "pr_again",
+      "fromProperty": "out-changed",
+      "toId": "pr_out",
+      "toProperty": "changed"
+    }
+  ]
+}
