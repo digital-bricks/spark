@@ -31,6 +31,8 @@ if (shots) mkdirSync(shots, { recursive: true });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const fails = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) fails.push(what); };
+/** Opens a panel from the bar (the webinar's room, as the call's): a click only if it is not open, since a second click closes it. */
+const pane = async (p, name) => { if ((await p.getAttribute(`[data-tab="${name}"]`, 'aria-expanded')) !== 'true') await p.click(`[data-tab="${name}"]`); };
 async function until(fn, ms = 20000) { const end = Date.now() + ms; while (Date.now() < end) { if (await fn().catch(() => false)) return true; await wait(300); } return false; }
 const shot = async (p, name) => { if (!shots) return; await wait(400); await p.screenshot({ path: path.join(shots, name + '.png') }).catch(() => {}); };
 
@@ -109,8 +111,8 @@ try {
 
 	// --- 5. what Claude reads, live: the chat, a question, a poll's results
 	await ana.fill('#chatText', 'Hello from Ana'); await ana.press('#chatText', 'Enter');
-	await ana.click('[data-tab="qa"]'); await ana.fill('#qaText', 'Is it since 2019 or for 2019?'); await ana.press('#qaText', 'Enter');
-	await host.click('[data-tab="polls"]');
+	await pane(ana, 'qa'); await ana.fill('#qaText', 'Is it since 2019 or for 2019?'); await ana.press('#qaText', 'Enter');
+	await pane(host, 'polls');
 	await host.fill('#pollQ', 'Since or for: "I have lived here ___ six years"');
 	await host.fill('#pollOpts', 'since\nfor');
 	await host.click('#pollForm button[type="submit"]');

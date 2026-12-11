@@ -140,6 +140,174 @@
       "fromProperty": "out-said",
       "toId": "sr_has_said",
       "toProperty": "said"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "startLabel",
+      "toId": "sr_start",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "lesson",
+      "toId": "sr_go",
+      "toProperty": "in-lesson"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "kind",
+      "toId": "sr_share_fn",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "lesson",
+      "toId": "sr_share_fn",
+      "toProperty": "in-lesson"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "learner",
+      "toId": "sr_share_fn",
+      "toProperty": "in-learner"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "link",
+      "toId": "sr_share_fn",
+      "toProperty": "in-link"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "shareLink",
+      "toId": "sr_share_fn",
+      "toProperty": "in-shareLink"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "hasPack",
+      "toId": "sr_pack",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "hasPack",
+      "toId": "sr_notes",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "canStop",
+      "toId": "sr_stop",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "id",
+      "toId": "sr_pack_fn",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "lesson",
+      "toId": "sr_pack_fn",
+      "toProperty": "in-lesson"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "id",
+      "toId": "sr_notes_fn",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "kind",
+      "toId": "sr_notes_fn",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "title",
+      "toId": "sr_notes_fn",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "lesson",
+      "toId": "sr_notes_fn",
+      "toProperty": "in-lesson"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "learner",
+      "toId": "sr_notes_fn",
+      "toProperty": "in-learner"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "id",
+      "toId": "sr_stop_fn",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "lesson",
+      "toId": "sr_stop_fn",
+      "toProperty": "in-lesson"
+    },
+    {
+      "fromId": "sr_pack",
+      "fromProperty": "onClick",
+      "toId": "sr_pack_fn",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sr_notes",
+      "fromProperty": "onClick",
+      "toId": "sr_notes_fn",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sr_stop",
+      "fromProperty": "onClick",
+      "toId": "sr_stop_fn",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sr_pack_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_notes_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_stop_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_pack_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_has_said",
+      "toProperty": "said"
+    },
+    {
+      "fromId": "sr_notes_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_has_said",
+      "toProperty": "said"
+    },
+    {
+      "fromId": "sr_stop_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_has_said",
+      "toProperty": "said"
     }
   ]
 }

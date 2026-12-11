@@ -1,5 +1,5 @@
 // The Meet studio's gate (the redesign's phase 3): a webinar planned, run and its replay shared from Spark's window,
-// without asking Claude. Meet's New session sheet plans it (Webinar, Later), its row in the sessions list starts it,
+// without asking Claude; then a lesson given in someone else's call, its pack shared and taken back from its row. Meet's New session sheet plans it (Webinar, Later), its row in the sessions list starts it,
 // the host's window runs it with an attendee, and once it has ended the Past list shares its replay; the link opens it.
 //
 //   node calls/sfu-standin.mjs --port 47942
@@ -119,6 +119,60 @@ try {
 	check(await until(() => main.getByText(/replay shared until/).first().isVisible(), 8000) && await main.getByRole('button', { name: 'Copy the replay link' }).first().isVisible(), 'the row says it is shared, and offers its link again');
 	check(await main.getByText(/^The replay is shared/).first().isVisible(), '... and still shows what came of sharing, through the list re-reading');
 	await shot(viewer, 'meet-replay');
+
+	// --- 4. a lesson given in someone else's call (the lesson room, made as Claude's create_room makes it): under
+	// Upcoming with Open my page; ended, its pack under Past: Share with the learner, Open the pack, Notes with Claude,
+	// then Copy their link and Stop sharing (the redesign's last tools without a button). The window's own opens are
+	// caught here: a drive never opens the Mac's browser or Claude Desktop.
+	const post = async (route, body) => { const r = await fetch(`http://127.0.0.1:${eng.port}${route}`, { method: 'POST', headers: { Authorization: 'Bearer ' + eng.token, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }); return { status: r.status, body: await r.json() }; };
+	const LESSON = 'Since or for, with Sam';
+	const made = await post('/rooms', { title: LESSON, learner: 'Sam' });
+	check(made.status === 201 && made.body.slug, 'a lesson room on Spark Calls\' relay: ' + JSON.stringify({ status: made.status, slug: made.body.slug, error: made.body.error }));
+	const slug = made.body.slug;
+	await main.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return null; }; });
+	await main.getByText('Upcoming', { exact: true }).first().click();
+	const roomRow = main.locator('div').filter({ has: main.getByText(LESSON, { exact: true }) }).filter({ has: main.getByRole('button', { name: 'Open my page' }) }).last();
+	check(await until(() => roomRow.isVisible(), 10000), 'under Upcoming: ' + ((await roomRow.textContent().catch(() => '')) || '').slice(0, 120));
+	check(/Lesson in another call with Sam/.test(await roomRow.textContent()), '... named for what it is: a lesson in another call, with Sam');
+	await roomRow.getByRole('button', { name: 'Open my page' }).click();
+	check(await until(() => main.evaluate((s) => window.__opened.some((u) => u.includes('/rooms/' + s + '/trainer?token=')), slug)), 'Open my page opens the trainer\'s page (in the browser)');
+	// the lesson, started and ended on the relay as the trainer's page does it (room/test/pack-relay.mjs): the relay
+	// shares a pack only once it knows the lesson ended
+	{
+		const t = await api(`/rooms/${slug}/trainer.json`);
+		const K = {}; new Function('window', readFileSync(path.resolve(import.meta.dirname, '../room/web/pack.js'), 'utf8'))(K);
+		const learnerAuth = await K.SparkPack.learnerAuth(t.secret, t.room);
+		const ws = new WebSocket(`${t.relay_ws}/ws/${t.room}`);
+		await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error('the relay did not take the trainer\'s socket')); });
+		const welcome = new Promise((ok) => { ws.onmessage = (e) => { if (String(e.data).includes('welcome')) ok(); }; });
+		ws.send(JSON.stringify({ t: 'hello', role: 'trainer', room: t.room, auth: t.trainer_key, learnerAuth, name: 'Trainer' }));
+		await welcome;
+		ws.send(JSON.stringify({ t: 'close' }));
+		await wait(500);
+		try { ws.close(); } catch { /* closed by the relay */ }
+	}
+	const ended = await post(`/rooms/${slug}/end`, { meeting: null, audio: false });
+	check(ended.status === 200, 'the lesson ends, its pack written (' + ended.status + (ended.body.error ? ': ' + ended.body.error : '') + ')');
+	await main.getByText('Past', { exact: true }).first().click();
+	const lessonRow = () => main.locator('div').filter({ has: main.getByText(LESSON, { exact: true }) }).filter({ has: main.getByRole('button', { name: 'Open the pack' }) }).last();
+	check(await until(() => lessonRow().getByRole('button', { name: 'Share with Sam' }).isVisible(), 10000), 'under Past, its pack ready: Share with Sam, Open the pack, Notes with Claude: ' + ((await lessonRow().textContent().catch(() => '')) || '').slice(0, 160));
+	check(await lessonRow().getByRole('button', { name: 'Notes with Claude' }).isVisible() && !(await lessonRow().getByRole('button', { name: 'Stop sharing' }).isVisible()), '... Notes with Claude there, Stop sharing not yet');
+	await lessonRow().getByRole('button', { name: 'Open the pack' }).click();
+	check(await until(() => main.evaluate((s) => window.__opened.some((u) => new RegExp('/rooms/' + s + '/p/[^/]+/replay\\.html$').test(u)), slug)), 'Open the pack opens its replay on this Mac');
+	const opened = await main.evaluate(() => window.__opened.at(-1));
+	const replay = await fetch(opened);
+	check(replay.ok && /<html/i.test(await replay.text()), '... and the engine serves it (' + replay.status + ')');
+	await lessonRow().getByRole('button', { name: 'Share with Sam' }).click();
+	const lessonSaid = await main.getByText(/^(Shared with Sam|Not shared)/).first().textContent({ timeout: 60000 }).catch(() => '');
+	check(/^Shared with Sam until .*\/r\/[\w-]+#k=/.test(lessonSaid), 'Share with Sam: ' + lessonSaid);
+	const share = await api(`/rooms/${slug}/share`);
+	check(Boolean(share.shared), 'the engine says it is shared, until ' + (share.shared && new Date(share.shared.expires).toISOString().slice(0, 10)));
+	check(await until(() => lessonRow().getByRole('button', { name: 'Copy their link' }).isVisible(), 8000) && await lessonRow().getByRole('button', { name: 'Stop sharing' }).isVisible() && /shared with Sam until/.test(await lessonRow().textContent()), 'the row: shared with Sam until…, Copy their link, Stop sharing');
+	await shot(main, 'meet-lesson-shared');
+	await lessonRow().getByRole('button', { name: 'Stop sharing' }).click();
+	const stopSaid = await main.getByText(/^(No longer shared|Still shared)/).first().textContent({ timeout: 30000 }).catch(() => '');
+	check(/^No longer shared/.test(stopSaid) && !(await api(`/rooms/${slug}/share`)).shared, 'Stop sharing: ' + stopSaid);
+	check(await until(() => lessonRow().getByRole('button', { name: 'Share with Sam' }).isVisible(), 8000), '... and the row offers Share with Sam again');
 } catch (err) {
 	check(false, err.message);
 } finally {

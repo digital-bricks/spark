@@ -47,6 +47,8 @@ let browser = null;
 const crashed = async (e) => { check(false, 'the drive ran to its end: ' + String((e && e.stack) || e).split('\n').slice(0, 3).join(' / ')); await browser?.close().catch(() => {}); console.log(fails.length + ' failed'); process.exit(1); };
 process.on('uncaughtException', crashed);
 process.on('unhandledRejection', crashed);
+/** Opens a panel from the bar (the webinar's room, as the call's): a click only if it is not open, since a second click closes it. */
+const pane = async (p, name) => { if ((await p.getAttribute(`[data-tab="${name}"]`, 'aria-expanded')) !== 'true') await p.click(`[data-tab="${name}"]`); };
 async function until(fn, ms = 20000) { const end = Date.now() + ms; while (Date.now() < end) { if (await fn().catch(() => false)) return true; await wait(300); } return false; }
 if (shots) mkdirSync(shots, { recursive: true });
 const shot = async (p, name) => { if (!shots) return; await p.bringToFront().catch(() => {}); await wait(400); await p.screenshot({ path: path.join(shots, name + '.png') }).catch(() => {}); };
@@ -54,7 +56,7 @@ const shot = async (p, name) => { if (!shots) return; await p.bringToFront().cat
 for (let i = 0; i < 120 && !(await fetch(relay + '/health').then((r) => r.ok, () => false)); i++) await wait(500);
 const health = await fetch(relay + '/health').then((r) => r.json());
 check(health.webinar === true && health.sfu === true, '/health: webinars, and the SFU: ' + JSON.stringify(health));
-const made = await fetch(relay + '/webinars', { method: 'POST', headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'Since or for: a webinar', email: true, by: 'Alex', starts: new Date(Date.now() + 600e3).toISOString() }) }).then((r) => r.json());
+const made = await fetch(relay + '/webinars', { method: 'POST', headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'Since or for: talking about time in English, a webinar', email: true, by: 'Alex', starts: new Date(Date.now() + 600e3).toISOString() }) }).then((r) => r.json());
 check(made.id && made.link && made.panelLink && made.audience === 1000 && made.stage === 3, 'a webinar made by Spark\'s key: its join link, the panel\'s, 1,000 at most, 3 on the stage');
 check((await fetch(relay + '/webinars', { method: 'POST', body: '{}' })).status === 401, '... and by no one else (401)');
 const api = (p) => relay + '/webinars/' + made.id + p;
@@ -163,6 +165,32 @@ check(await until(() => atts[1].evaluate(() => [...document.querySelectorAll('#c
 	const t = await atts[3].evaluate(() => { const h = document.getElementById('title'); return { text: h.textContent, cut: h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 1, lines: Math.round(h.clientHeight / parseFloat(getComputedStyle(h).lineHeight)) }; });
 	check(!t.cut && t.lines <= 2, 'on a phone the title is whole, on at most two lines: "' + t.text + '" (' + t.lines + (t.cut ? ', cut' : '') + ')');
 }
+// --- 4b. the room (the webinar folded into the call's room): the call's bar, the panels opened from it
+{
+	const room = (p) => p.evaluate(() => {
+		const r = (el) => el && !el.hidden && el.getBoundingClientRect();
+		const side = r(document.getElementById('side')), stage = r(document.getElementById('stage'));
+		const words = [...document.querySelectorAll('#controls .middle .ctl')].filter((b) => b.offsetParent).map((b) => b.querySelector('.lbl').textContent);
+		return { words, open: document.querySelector('[data-tab][aria-expanded="true"]')?.dataset.tab || null, beside: !!(side && stage && side.left >= stage.right - 1), over: !!(side && stage && side.left <= stage.left + 1 && side.width >= stage.width - 1), tabs: !!document.querySelector('.tabs'), bar: !!document.querySelector('#controls .left #title') };
+	});
+	const h = await room(host);
+	check(h.bar && !h.tabs && ['Mute', 'Stop camera', 'Present', 'Chat', 'Q&A', 'Polls', 'People', 'End webinar'].every((w) => h.words.includes(w)), 'the host\'s bar is the call\'s: the title on its left, ' + h.words.join(' · '));
+	check(h.open === 'chat' && h.beside, 'on a desktop the chat is open from the start, beside the stage');
+	await host.click('[data-tab="chat"]');
+	const closed = await room(host);
+	await host.click('[data-tab="qa"]');
+	const qa = await room(host);
+	check(closed.open === null && qa.open === 'qa' && qa.beside && await host.isVisible('#qaForm'), 'Chat again closes it, Q&A opens its own panel in its place');
+	await pane(host, 'chat');
+	const ph = await room(atts[3]);
+	check(ph.bar && ['Hand', 'Chat', 'Q&A', 'Polls'].every((w) => ph.words.includes(w)) && ph.open === null, 'an attendee\'s phone: the stage first, the bar ' + ph.words.join(' · '));
+	await pane(atts[3], 'chat');
+	const phOpen = await room(atts[3]);
+	check(phOpen.open === 'chat' && phOpen.over, '... the chat opens over the stage, as the call\'s does on a phone');
+	await shot(atts[3], 'webinar-attendee-phone-chat');
+	await atts[3].click('#sideClose');
+	check((await room(atts[3])).open === null, '... and its close button gives the stage back');
+}
 await shot(atts[1], 'webinar-attendee-stage');
 await shot(atts[3], 'webinar-attendee-phone');
 await shot(host, 'webinar-host-stage');
@@ -212,6 +240,7 @@ await shot(host, 'webinar-host-stage');
 	const mid = await host.evaluate(() => wb.chat.find((l) => /spam/.test(l.text)).mid);
 	await host.evaluate((mid) => { const li = document.querySelector(`#chatList li[data-mid="${mid}"]`); li.querySelector('.mod button').click(); }, mid);
 	check(await until(() => ana.evaluate(() => !wb.chat.some((l) => /spam/.test(l.text)) && ![...document.querySelectorAll('#chatList li')].some((x) => /spam/.test(x.textContent)))), 'the host deletes it: gone from every attendee\'s page');
+	await wait(800); // the relay's 700 ms between an attendee's lines
 	bad.send({ type: 'chat', text: 'and again' });
 	await until(() => host.evaluate(() => wb.chat.some((l) => l.text === 'and again')));
 	await host.evaluate(() => { const l = wb.chat.find((x) => x.text === 'and again'); const li = document.querySelector(`#chatList li[data-mid="${l.mid}"]`); li.querySelectorAll('.mod button')[1].click(); });
@@ -222,7 +251,7 @@ await shot(host, 'webinar-host-stage');
 	check(bad.refused && bad.refused.type === 'timeout' && !(await host.evaluate(() => wb.chat.some((l) => l.text === 'can I still?'))), '... and a line they send now goes nowhere');
 	check(await host.isVisible('text=Guest 8 until') || (await host.evaluate(() => wb.out.size === 1)), 'the host\'s People list shows who is kept out, with Let back');
 	// slow mode
-	await host.evaluate(() => { document.querySelector('[data-tab="people"]').click(); const s = document.getElementById('setSlow'); s.value = '10'; s.dispatchEvent(new Event('change')); });
+	await host.evaluate(() => { if (document.querySelector('[data-tab="people"]').getAttribute('aria-expanded') !== 'true') document.querySelector('[data-tab="people"]').click(); const s = document.getElementById('setSlow'); s.value = '10'; s.dispatchEvent(new Event('change')); });
 	check(await until(() => ana.evaluate(() => wb.settings.slow === 10 && /Slow mode: one message every 10 s/.test(document.getElementById('chatNote').textContent))), 'slow mode, 10 s: every attendee\'s page says so');
 	const sl = crowd[9]; sl.refused = null;
 	sl.send({ type: 'chat', text: 'first in slow mode' }); await wait(200); sl.send({ type: 'chat', text: 'second in slow mode' });
@@ -234,14 +263,14 @@ await shot(host, 'webinar-host-stage');
 	crowd[11].send({ type: 'chat', text: 'the slides: https://example.test/slides' });
 	check(await until(() => ana.evaluate(() => [...document.querySelectorAll('#chatList li a')].some((a) => a.href === 'https://example.test/slides' && a.target === '_blank'))), 'the host allows links: they open for attendees (in a new tab, no referrer)');
 	await host.uncheck('#setLinks');
-	await host.click('[data-tab="people"]');
+	await pane(host, 'people');
 	check(await until(() => host.evaluate((n) => document.getElementById('regs').textContent.startsWith(n + ' people registered'), AUDIENCE + atts.length)), 'the host\'s People: who registered, as of when it is opened: "' + (await host.textContent('#regs')) + '"');
 	await shot(host, 'webinar-host-people');
 }
 
 // --- 8. Q&A: asked, voted (once each), answered
 {
-	await ana.click('[data-tab="qa"]');
+	await pane(ana, 'qa');
 	await ana.fill('#qaText', 'When do we use since rather than for?');
 	await ana.press('#qaText', 'Enter');
 	check(await until(() => host.evaluate(() => [...wb.qa.values()].some((x) => /since rather than for/.test(x.text)))), 'Ana asks a question: on the host\'s Q&A');
@@ -253,7 +282,7 @@ await shot(host, 'webinar-host-stage');
 	for (const c of crowd.slice(-5)) { await until(() => host.evaluate(() => [...wb.qa.values()].some((x) => /length of time/.test(x.text)))); const q2 = await host.evaluate(() => [...wb.qa.values()].find((x) => /length of time/.test(x.text)).qid); c.send({ type: 'vote', qid: q2 }); }
 	check(await until(() => host.evaluate(([qid, n]) => wb.qa.get(qid).votes === n, [qid, VOTES])), VOTES + ' votes, each counted once (ten voted twice)');
 	check(await until(() => ana.evaluate(() => /since rather than for/.test(document.querySelector('#qaList li').textContent))), 'the most voted is first on every page');
-	await host.click('[data-tab="qa"]');
+	await pane(host, 'qa');
 	await host.evaluate((qid) => document.querySelector(`#qaList li[data-qid="${qid}"] .tools button`).click(), qid);
 	check(await until(() => ana.evaluate((qid) => wb.qa.get(qid).answered && document.querySelector(`#qaList li[data-qid="${qid}"]`).classList.contains('answered'), qid)), 'the host marks it answered: shown so on Ana\'s page (and last in the list)');
 	await shot(ana, 'webinar-qa');
@@ -261,7 +290,7 @@ await shot(host, 'webinar-host-stage');
 
 // --- 9. a poll: everyone answers on their own screen, the results combined live, sent at most once a second
 {
-	await host.click('[data-tab="polls"]');
+	await pane(host, 'polls');
 	await host.fill('#pollQ', 'Which sounds right: "I have lived here ___ 2019"?');
 	await host.fill('#pollOpts', 'since\nfor\nfrom');
 	await host.click('#pollForm button[type="submit"]');
@@ -272,7 +301,7 @@ await shot(host, 'webinar-host-stage');
 	const t = Date.now();
 	await Promise.all(crowd.map((c, i) => wait(i * 15).then(() => c.send({ type: 'answer', pid, choice: i % 10 < 6 ? 0 : i % 10 < 9 ? 1 : 2 }))));
 	await ana.click('#pollList .opt >> nth=0');
-	await atts[1].click('[data-tab="polls"]'); await atts[1].click('#pollList .opt >> nth=1');
+	await pane(atts[1], 'polls'); await atts[1].click('#pollList .opt >> nth=1');
 	const want = [Math.ceil(AUDIENCE * 0.6) + 1, Math.round(AUDIENCE * 0.3) + 1];
 	const counted = await until(() => host.evaluate(([a, b]) => { const p = [...wb.polls.values()][0]; return p.counts[0] === a && p.counts[1] === b; }, want), 20000);
 	const secs = (Date.now() - t) / 1000;
@@ -311,7 +340,7 @@ await shot(host, 'webinar-host-stage');
 	const sp = atts[2];
 	await sp.click('#handBtn');
 	check(await until(() => host.evaluate(() => wb.hands.some((h) => h.name === 'Viewer2'))), 'Viewer2 raises a hand: the host sees it (People)');
-	await host.click('[data-tab="people"]');
+	await pane(host, 'people');
 	await host.click('#handList button');
 	check(await until(() => sp.isVisible('#invite')), 'the host invites Viewer2 to speak: asked "Speak / Not now"');
 	await shot(sp, 'webinar-invited');

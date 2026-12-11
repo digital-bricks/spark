@@ -5,7 +5,7 @@
   "path": "/Meet/Sessions",
   "type": "visual",
   "created": "2026-12-08T21:15:57.587Z",
-  "modified": "2026-12-08T21:19:41.960Z",
+  "modified": "2026-12-11T14:07:52.119Z",
   "modifiedBy": "noodl-mcp",
-  "description": "Meet's list of sessions: Upcoming (live first, then by when) and Past, calls, lessons and webinars together, read from the engine every 3 s and whenever the New session sheet makes one."
+  "description": "Meet's list of sessions: Upcoming (live first, then by when) and Past, calls, lessons, webinars and lessons given in someone else's call together, read from the engine every 3 s and whenever the New session sheet makes one."
 }

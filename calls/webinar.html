@@ -6,8 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <title>Spark webinar</title>
 <style>
-	/* The call page's warm dark, honey accent and Georgia titles (calls/call.html). A webinar: the stage
-	   large, the chat, the Q&A and the polls beside it (below it on a phone). */
+	/* The call's room (calls/call.html): its warm dark, honey accent and Georgia titles, and its frame:
+	   the stage, a panel beside it opened from the bar (over it on a phone), the bar along the bottom with the time
+	   and the title on the left and the view on the right. A webinar differs from a call only in its panels (Chat,
+	   Q&A, Polls, People) and who may speak (the webinar folded into the room). */
 	:root {
 		/* spark-tokens: written by shell/scripts/tokens.mjs from ui/nodegx.project.json; change them there */
 		--bg: #18161a;
@@ -49,11 +51,12 @@
 	.chip { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--raised); color: var(--muted); white-space: nowrap; }
 	.chip.live { background: var(--red); color: var(--red-fg); }
 	.chip.rec::before { content: '● '; color: var(--red); }
-	header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 56px; }
-	header h1 { font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 0 1 auto; }
-	header .grow { flex: 1; }
-	.wrap { flex: 1; display: flex; min-height: 0; }
-	main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 12px; gap: 10px; }
+	.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+	.iconbtn { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; display: grid; place-items: center; color: var(--fg); }
+	.iconbtn:hover { background: rgba(255, 255, 255, .08); }
+	/* fixed to the screen, as the call: iOS Safari scrolls a body that only says overflow: hidden */
+	#app { position: fixed; inset: 0; display: grid; grid-template-rows: 1fr auto; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+	#videos { position: relative; display: flex; gap: 10px; padding: 12px 12px 0; min-height: 0; min-width: 0; }
 	#stage { flex: 1; display: flex; gap: 10px; min-height: 0; }
 	#big { flex: 1; position: relative; border-radius: 14px; background: var(--tile); overflow: hidden; min-width: 0; }
 	#big video, #big iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain; }
@@ -72,10 +75,27 @@
 	.tile.voice video { opacity: 0; }
 	.tile.speaking { box-shadow: inset 0 0 0 3px var(--accent); }
 	#empty { flex: 1; display: grid; place-items: center; text-align: center; color: var(--muted); }
-	footer { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px 12px; border-top: 1px solid var(--line); }
-	/* the bar's round buttons, as the call's (calls/call.html): what it does under it, red when off, honey when on */
-	footer .stagebar, footer .attbar, #speakBar { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
-	.ctl { display: grid; justify-items: center; gap: 3px; background: none; border: none; padding: 0; min-width: 56px; color: var(--fg); }
+	/* the bar, as the call's: the time and the title, the controls in the middle, the view on the right */
+	#controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
+	#controls .left { display: flex; gap: 10px; align-items: center; min-width: 0; color: var(--fg); }
+	#clock { font-variant-numeric: tabular-nums; }
+	#title { font-size: 15px; font-weight: 500; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: inherit; color: var(--muted); }
+	#title::before { content: '|'; margin-right: 10px; color: var(--line); }
+	#controls .middle, .stagebar, .attbar, #speakBar { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
+	#controls .middle[hidden], .stagebar[hidden], .attbar[hidden], #speakBar[hidden] { display: none; }
+	#controls .right { display: flex; gap: 4px; justify-content: flex-end; align-items: center; }
+	#count { width: auto; padding: 0 10px; border-radius: 20px; gap: 6px; display: inline-flex; font-size: 14px; font-variant-numeric: tabular-nums; }
+	#count:disabled { opacity: 1; cursor: default; }
+	#count:disabled:hover { background: none; }
+	#startBtn { align-self: center; }
+	/* the bar's round buttons, as the call's: what it does under it, red when off, honey when on */
+	.ctl { position: relative; display: grid; justify-items: center; gap: 3px; background: none; border: none; padding: 0; min-width: 52px; color: var(--fg); }
+	.ctl .badge { position: absolute; top: -2px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+	.ctl[aria-expanded="true"] .round, .ctl[aria-expanded="true"]:hover .round { background: var(--accent); color: var(--accent-fg); } /* open: honey, hovered or not */
+	/* a tooltip that says what a button does, at once, as the call's (a pointer's hover or the keyboard's focus) */
+	[data-tip] { position: relative; }
+	[data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--accent-fg); font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 20; }
+	@media (hover: hover) { [data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--accent-fg); font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 20; } }
 	.ctl .round { width: 48px; height: 48px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; transition: background .15s; }
 	.ctl:hover .round { background: var(--line); }
 	.ctl .lbl { font-size: 11px; color: var(--muted); white-space: nowrap; }
@@ -85,11 +105,10 @@
 	#screenBtn[aria-pressed="true"] .round, #presentBtn[aria-pressed="true"] .round, #handBtn[aria-pressed="true"] .round { background: var(--accent); color: var(--accent-fg); }
 	.ctl.end .round { width: 64px; border-radius: 999px; background: var(--red); color: var(--red-fg); }
 	.ctl.end:hover .round { background: #c93d42; }
-	aside { width: 360px; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
-	.tabs { display: flex; border-bottom: 1px solid var(--line); }
-	.tabs button { flex: 1; background: none; border: none; padding: 10px 4px; color: var(--muted); border-bottom: 2px solid transparent; }
-	.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
-	.tabs .dot { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--accent-fg); font-size: 11px; margin-left: 4px; }
+	/* the panel, as the call's chat: beside the stage, opened from the bar; on a phone, over the stage */
+	#side { flex: 0 0 360px; display: flex; flex-direction: column; min-height: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+	#side > header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); }
+	#side > header h2 { font-size: 16px; margin: 0; }
 	.pane { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 	.scroll { flex: 1; overflow: auto; padding: 10px 12px; }
 	.compose { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); align-items: flex-end; }
@@ -130,81 +149,43 @@
 	.dialog { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); z-index: 25; }
 	.check { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: 13px; }
 	.check input { width: auto; min-height: 0; margin-top: 3px; }
-	#toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; z-index: 30; box-shadow: var(--shadow); }
+	#toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; z-index: 30; box-shadow: var(--shadow); }
 	#log { display: none; }
 	.people h4 { margin: 12px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
 	.people li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
-	@media (max-width: 760px) {
-		.wrap { flex-direction: column; }
-		aside { width: auto; border-left: none; border-top: 1px solid var(--line); flex: 1 1 50%; }
-		main { flex: 0 0 auto; height: 42vh; padding: 8px; }
+	@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+		#videos { padding: 8px 8px 0; }
+		#side { position: absolute; inset: 8px 8px 0; z-index: 6; flex: none; }
 		#stage.side { flex-direction: column; }
 		#stage.side #cams { width: auto; grid-auto-flow: column; grid-auto-columns: 110px; grid-auto-rows: 80px; height: 80px; }
-		/* a phone: the title on up to two lines, the chips smaller, so the title is never cut to a word */
-		header { gap: 6px; padding: 8px 10px; }
-		header h1 { font-size: 15px; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
-		header .grow { display: none; }
-		.chip { font-size: 12px; padding: 2px 8px; }
-		footer { padding: 6px; }
+		.compose textarea, #chatText { font-size: 16px; } /* iOS zooms a smaller field */
 	}
+	@media (max-width: 760px) {
+		/* a phone: the bar's controls alone, and above them the state and the title, on up to two lines, so the
+		   title is never cut to a word (the call hides its left side there; a webinar's title is what tells an
+		   attendee where they are) */
+		#controls { grid-template-columns: 1fr; justify-items: center; gap: 8px; padding: 8px 8px calc(10px + env(safe-area-inset-bottom)); }
+		#controls .right, #clock { display: none; }
+		#controls .left { width: 100%; justify-content: center; gap: 6px; }
+		#title { font-size: 15px; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; overflow-wrap: anywhere; color: var(--fg); }
+		#title::before { content: none; }
+		.chip { font-size: 12px; padding: 2px 8px; }
+		#controls .middle, .stagebar, .attbar { gap: 6px; flex-wrap: wrap; }
+		#presentBtn { display: none; } /* a page is presented from a computer; a phone's bar holds the rest */
+		.ctl { min-width: 46px; }
+		.ctl .round { width: 44px; height: 44px; }
+		.ctl.end .round { width: 56px; }
+	}
+	/* full screen, as the call: the stage takes all of it, the bar comes back when the pointer moves */
+	#app.fs { grid-template-rows: 1fr; }
+	#app.fs #videos { padding: 8px; }
+	#app.fs #controls { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(24, 22, 26, .92) 40%); padding-top: 28px; z-index: 5; transition: opacity .25s; }
+	#app.fs.idle #controls { opacity: 0; pointer-events: none; }
+	#app.fs.idle { cursor: none; }
 </style>
 </head>
 <body>
-<header>
-	<h1 id="title">Webinar</h1>
-	<span id="stateChip" class="chip">…</span>
-	<span id="recChip" class="chip rec" hidden>Recorded</span>
-	<span class="grow"></span>
-	<span id="count" class="chip" hidden></span>
-</header>
-<div class="wrap">
-	<main>
-		<div id="stage" class="grid">
-			<div id="big"><span class="chip label" id="bigLabel"></span></div>
-			<div id="cams"></div>
-			<div id="empty"><p id="emptyText">The stage is empty for now.</p></div>
-		</div>
-	</main>
-	<aside>
-		<div class="tabs" role="tablist">
-			<button role="tab" data-tab="chat" aria-selected="true">Chat <span class="dot" id="chatDot" hidden></span></button>
-			<button role="tab" data-tab="qa" aria-selected="false">Q&amp;A <span class="dot" id="qaDot" hidden></span></button>
-			<button role="tab" data-tab="polls" aria-selected="false">Polls <span class="dot" id="pollDot" hidden></span></button>
-			<button role="tab" data-tab="people" aria-selected="false" class="stageonly" hidden>People <span class="dot" id="handDot" hidden></span></button>
-		</div>
-		<section class="pane" id="pane-chat">
-			<div class="scroll" id="chatScroll"><ul id="chatList" aria-live="polite"></ul></div>
-			<p class="note" id="chatNote" hidden></p>
-			<form class="compose" id="chatForm"><textarea id="chatText" rows="1" maxlength="500" placeholder="Write to everyone" aria-label="A message to everyone"></textarea><button class="btn primary" id="chatSend" type="submit">Send</button></form>
-		</section>
-		<section class="pane" id="pane-qa" hidden>
-			<div class="scroll"><ul id="qaList"></ul><p id="qaEmpty">No questions yet.</p></div>
-			<form class="compose" id="qaForm"><textarea id="qaText" rows="1" maxlength="300" placeholder="Ask a question" aria-label="Your question"></textarea><button class="btn primary" type="submit">Ask</button></form>
-		</section>
-		<section class="pane" id="pane-polls" hidden>
-			<div class="scroll"><ul id="pollList"></ul><p id="pollEmpty">No poll yet.</p></div>
-			<form class="form stageonly hostonly" id="pollForm" hidden>
-				<label>A poll <input id="pollQ" maxlength="200" placeholder="The question"></label>
-				<textarea id="pollOpts" rows="3" placeholder="The answers, one a line (2 to 8)" aria-label="The answers"></textarea>
-				<div class="row"><button class="btn primary small" type="submit">Open the poll</button><button class="btn small" type="button" id="pollActivity">An activity…</button><input type="file" id="pollFile" accept=".html,.htm,text/html" hidden></div>
-			</form>
-		</section>
-		<section class="pane people" id="pane-people" hidden>
-			<div class="scroll">
-				<p id="peopleCount"></p>
-				<div id="speakerBox" hidden><h4>Speaking</h4><div class="row"><span id="speakerName"></span><span class="grow"></span><button class="btn small hostonly" id="takeBack" type="button">Take back</button></div></div>
-				<h4>Hands up</h4><ul id="handList"></ul><p id="noHands">No hand up.</p>
-				<h4>The chat</h4>
-				<label class="check"><input type="checkbox" id="setChat" checked> Attendees may write in the chat</label>
-				<label class="check"><input type="checkbox" id="setLinks"> Links in the chat open for attendees</label>
-				<label>Slow mode <select id="setSlow"><option value="0">Off</option><option value="5">One message every 5 s</option><option value="10">every 10 s</option><option value="30">every 30 s</option><option value="60">every minute</option></select></label>
-				<h4>Kept out of the chat</h4><ul id="outList"></ul>
-				<div class="hostonly"><h4>Registered</h4><p id="regs">…</p><button class="btn small" id="regsBtn" type="button">Who registered</button></div>
-			</div>
-		</section>
-	</aside>
-</div>
-<!-- The call's icons (calls/call.html), so the webinar's bar is the call's: one room, many sizes (the redesign's phase 1) -->
+<!-- The call's icons (calls/call.html), so the webinar's bar is the call's: one room, many sizes; Q&A, Polls and People are the webinar's own -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 	<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 	<symbol id="i-mic-off" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></symbol>
@@ -215,24 +196,86 @@
 	<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 8V6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 14.5l2.5 2.5L16 11.5"/></symbol>
 	<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V5.5a1.5 1.5 0 0 1 3 0V12M17 12V8.5a1.5 1.5 0 0 1 3 0V14c0 4.4-3.1 7.5-7.5 7.5-3 0-4.8-1.4-6.4-4L4 14.2a1.5 1.5 0 0 1 2.5-1.6L8 14.5"/></symbol>
 	<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+	<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M7.5 9.5h9M7.5 12.5h6"/></symbol>
+	<symbol id="i-qa" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M10 9a2 2 0 1 1 2.8 1.8c-.5.2-.8.7-.8 1.2M12 14.3v.2"/></symbol>
+	<symbol id="i-poll" viewBox="0 0 24 24"><path d="M4 20h16M7 20V12M12 20V5M17 20v-9"/></symbol>
+	<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 13.8c2.1.8 3.5 2.9 3.5 5.2"/></symbol>
+	<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+	<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+	<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+	<symbol id="i-full-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>
 	<symbol id="i-leave" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 8.5c-3.3 0-6.4 1-8.9 2.8-.6.4-.7 1.2-.3 1.8l1.6 2.3c.4.5 1.1.7 1.7.4l2.3-1.1c.5-.3.8-.8.7-1.4l-.2-1.6c2-.6 4.2-.6 6.2 0l-.2 1.6c-.1.6.2 1.1.7 1.4l2.3 1.1c.6.3 1.3.1 1.7-.4l1.6-2.3c.4-.6.3-1.4-.3-1.8-2.5-1.8-5.6-2.8-8.9-2.8z"/></symbol>
 </svg>
-<footer id="bar">
-	<span class="stagebar" hidden>
-		<button class="ctl" id="micBtn" type="button" aria-pressed="false"><span class="round"><svg class="i on"><use href="#i-mic"/></svg><svg class="i off"><use href="#i-mic-off"/></svg></span><span class="lbl">Microphone</span></button>
-		<button class="ctl" id="camBtn" type="button" aria-pressed="false"><span class="round"><svg class="i on"><use href="#i-cam"/></svg><svg class="i off"><use href="#i-cam-off"/></svg></span><span class="lbl">Camera</span></button>
-		<button class="ctl" id="screenBtn" type="button" aria-pressed="false"><span class="round"><svg class="i off"><use href="#i-present"/></svg><svg class="i on"><use href="#i-present-stop"/></svg></span><span class="lbl">Share a screen</span></button>
-		<button class="ctl" id="presentBtn" type="button" aria-pressed="false"><span class="round"><svg class="i"><use href="#i-lesson"/></svg></span><span class="lbl">Present a page</span></button>
-		<input type="file" id="presentFile" accept=".html,.htm,text/html" hidden>
-		<button class="btn primary hostonly" id="startBtn" type="button">Start the webinar</button>
-		<button class="ctl end hostonly" id="endBtn" type="button" hidden><span class="round"><svg class="i"><use href="#i-leave"/></svg></span><span class="lbl">End the webinar</span></button>
-	</span>
-	<span class="attbar" hidden>
-		<button class="ctl" id="handBtn" type="button" aria-pressed="false"><span class="round"><svg class="i"><use href="#i-hand"/></svg></span><span class="lbl">Raise my hand</span></button>
-		<span id="speakBar" hidden><button class="ctl" id="speakMute" type="button" aria-pressed="false"><span class="round"><svg class="i on"><use href="#i-mic-off"/></svg><svg class="i off"><use href="#i-mic"/></svg></span><span class="lbl">Mute</span></button> <button class="ctl end" id="speakStop" type="button"><span class="round"><svg class="i"><use href="#i-leave"/></svg></span><span class="lbl">Stop speaking</span></button></span>
-		<button class="ctl" id="hearBtn" type="button" hidden><span class="round"><svg class="i"><use href="#i-sound"/></svg></span><span class="lbl">Turn the sound on</span></button>
-	</span>
-</footer>
+<div id="app">
+	<main id="videos">
+		<div id="stage" class="grid">
+			<div id="big"><span class="chip label" id="bigLabel"></span></div>
+			<div id="cams"></div>
+			<div id="empty"><p id="emptyText">The stage is empty for now.</p></div>
+		</div>
+		<aside id="side" hidden aria-labelledby="sideTitle">
+			<header><h2 id="sideTitle">Chat</h2><button class="iconbtn" id="sideClose" type="button" aria-label="Close the panel" data-tip="Close"><svg class="i"><use href="#i-close"/></svg></button></header>
+			<section class="pane" id="pane-chat">
+				<div class="scroll" id="chatScroll"><ul id="chatList" aria-live="polite"></ul></div>
+				<p class="note" id="chatNote" hidden></p>
+				<form class="compose" id="chatForm"><textarea id="chatText" rows="1" maxlength="500" placeholder="Write to everyone" aria-label="A message to everyone"></textarea><button class="btn primary" id="chatSend" type="submit">Send</button></form>
+			</section>
+			<section class="pane" id="pane-qa" hidden>
+				<div class="scroll"><ul id="qaList"></ul><p id="qaEmpty">No questions yet.</p></div>
+				<form class="compose" id="qaForm"><textarea id="qaText" rows="1" maxlength="300" placeholder="Ask a question" aria-label="Your question"></textarea><button class="btn primary" type="submit">Ask</button></form>
+			</section>
+			<section class="pane" id="pane-polls" hidden>
+				<div class="scroll"><ul id="pollList"></ul><p id="pollEmpty">No poll yet.</p></div>
+				<form class="form stageonly hostonly" id="pollForm" hidden>
+					<label>A poll <input id="pollQ" maxlength="200" placeholder="The question"></label>
+					<textarea id="pollOpts" rows="3" placeholder="The answers, one a line (2 to 8)" aria-label="The answers"></textarea>
+					<div class="row"><button class="btn primary small" type="submit">Open the poll</button><button class="btn small" type="button" id="pollActivity">An activity…</button><input type="file" id="pollFile" accept=".html,.htm,text/html" hidden></div>
+				</form>
+			</section>
+			<section class="pane people" id="pane-people" hidden>
+				<div class="scroll">
+					<p id="peopleCount"></p>
+					<div id="speakerBox" hidden><h4>Speaking</h4><div class="row"><span id="speakerName"></span><span class="grow"></span><button class="btn small hostonly" id="takeBack" type="button">Take back</button></div></div>
+					<h4>Hands up</h4><ul id="handList"></ul><p id="noHands">No hand up.</p>
+					<h4>The chat</h4>
+					<label class="check"><input type="checkbox" id="setChat" checked> Attendees may write in the chat</label>
+					<label class="check"><input type="checkbox" id="setLinks"> Links in the chat open for attendees</label>
+					<label>Slow mode <select id="setSlow"><option value="0">Off</option><option value="5">One message every 5 s</option><option value="10">every 10 s</option><option value="30">every 30 s</option><option value="60">every minute</option></select></label>
+					<h4>Kept out of the chat</h4><ul id="outList"></ul>
+					<div class="hostonly"><h4>Registered</h4><p id="regs">…</p><button class="btn small" id="regsBtn" type="button">Who registered</button></div>
+				</div>
+			</section>
+		</aside>
+	</main>
+
+	<footer id="controls">
+		<div class="left"><span id="stateChip" class="chip">…</span><span id="recChip" class="chip rec" hidden>Recorded</span><h1 id="title">Webinar</h1></div>
+		<div class="middle">
+			<span class="stagebar" hidden>
+				<button class="ctl" id="micBtn" type="button" aria-pressed="false"><span class="round"><svg class="i on"><use href="#i-mic"/></svg><svg class="i off"><use href="#i-mic-off"/></svg></span><span class="lbl">Unmute</span></button>
+				<button class="ctl" id="camBtn" type="button" aria-pressed="false"><span class="round"><svg class="i on"><use href="#i-cam"/></svg><svg class="i off"><use href="#i-cam-off"/></svg></span><span class="lbl">Start camera</span></button>
+				<button class="ctl" id="screenBtn" type="button" aria-pressed="false" data-tip="Share a screen with everyone"><span class="round"><svg class="i off"><use href="#i-present"/></svg><svg class="i on"><use href="#i-present-stop"/></svg></span><span class="lbl">Present</span></button>
+				<button class="ctl" id="presentBtn" type="button" aria-pressed="false" data-tip="Present a web page: attendees see it, read-only"><span class="round"><svg class="i"><use href="#i-lesson"/></svg></span><span class="lbl">A page</span></button>
+				<input type="file" id="presentFile" accept=".html,.htm,text/html" hidden>
+			</span>
+			<span class="attbar" hidden>
+				<button class="ctl" id="handBtn" type="button" aria-pressed="false" aria-label="Raise your hand" data-tip="Raise your hand: the host may invite you to speak"><span class="round"><svg class="i"><use href="#i-hand"/></svg></span><span class="lbl">Hand</span></button>
+				<span id="speakBar" hidden><button class="ctl" id="speakMute" type="button" aria-pressed="false"><span class="round"><svg class="i on"><use href="#i-mic-off"/></svg><svg class="i off"><use href="#i-mic"/></svg></span><span class="lbl">Mute</span></button> <button class="ctl end" id="speakStop" type="button"><span class="round"><svg class="i"><use href="#i-leave"/></svg></span><span class="lbl">Stop speaking</span></button></span>
+				<button class="ctl" id="hearBtn" type="button" hidden><span class="round"><svg class="i"><use href="#i-sound"/></svg></span><span class="lbl">Sound on</span></button>
+			</span>
+			<button class="ctl" data-tab="chat" type="button" aria-expanded="false" aria-label="Chat with everyone" data-tip="Chat with everyone"><span class="round"><svg class="i"><use href="#i-chat"/></svg></span><span class="lbl">Chat</span><span class="badge" id="chatDot" hidden></span></button>
+			<button class="ctl" data-tab="qa" type="button" aria-expanded="false" aria-label="Questions and answers" data-tip="Questions, with votes"><span class="round"><svg class="i"><use href="#i-qa"/></svg></span><span class="lbl">Q&amp;A</span><span class="badge" id="qaDot" hidden></span></button>
+			<button class="ctl" data-tab="polls" type="button" aria-expanded="false" aria-label="Polls" data-tip="Polls"><span class="round"><svg class="i"><use href="#i-poll"/></svg></span><span class="lbl">Polls</span><span class="badge" id="pollDot" hidden></span></button>
+			<button class="ctl stageonly" data-tab="people" type="button" aria-expanded="false" aria-label="Hands up, speakers and the chat's rules" data-tip="Hands up, speakers and the chat's rules" hidden><span class="round"><svg class="i"><use href="#i-people"/></svg></span><span class="lbl">People</span><span class="badge" id="handDot" hidden></span></button>
+			<button class="btn primary hostonly" id="startBtn" type="button">Start the webinar</button>
+			<button class="ctl end hostonly" id="endBtn" type="button" hidden><span class="round"><svg class="i"><use href="#i-leave"/></svg></span><span class="lbl">End webinar</span></button>
+		</div>
+		<div class="right">
+			<button class="iconbtn" id="count" type="button" aria-label="Watching" data-tip="Watching" disabled><svg class="i"><use href="#i-person"/></svg><span id="countN">0</span></button>
+			<button class="iconbtn" id="fsBtn" type="button" aria-label="Full screen" data-tip="Full screen (F)"><svg class="i"><use href="#i-full"/></svg></button>
+		</div>
+	</footer>
+</div>
 
 <div class="overlay" id="gate" hidden>
 	<form class="card" id="gateForm">
@@ -277,6 +320,8 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const lbl = (id, text) => { $(id).querySelector('.lbl').textContent = text; }; // a round button's words, under its icon
+/** The bar's microphone and camera, as the call's: what a press would do, under the icon (red while off). */
+function pressed(id, on) { $(id).setAttribute('aria-pressed', String(on)); lbl(id, id === 'micBtn' ? (on ? 'Mute' : 'Unmute') : id === 'camBtn' ? (on ? 'Stop camera' : 'Start camera') : id === 'screenBtn' ? (on ? 'Stop sharing' : 'Present') : $(id).querySelector('.lbl').textContent); }
 const log = (...a) => { $('log').textContent += new Date().toISOString().slice(11, 19) + ' ' + a.join(' ') + '\n'; };
 const params = new URLSearchParams(location.hash.slice(1));
 const query = new URLSearchParams(location.search);
@@ -331,7 +376,7 @@ async function begin() {
 	gate(w, false);
 }
 function showWebinar(w) {
-	$('title').textContent = w.title; document.title = w.title;
+	$('title').textContent = w.title; $('title').title = w.title; document.title = w.title;
 	for (const id of ['gateTitle', 'lobbyTitle']) $(id).textContent = w.title;
 	const at = w.starts ? 'Starts ' + when(w.starts) + (w.by ? ', with ' + w.by : '') : w.by ? 'With ' + w.by : '';
 	$('gateWhen').textContent = at; $('lobbyWhen').textContent = at;
@@ -431,7 +476,7 @@ function on(m) {
 		case 'timed-out': if (m.until) W.out.set(m.who, { name: m.name, until: m.until }); else W.out.delete(m.who); renderPeople(); return;
 		case 'timeout': W.until = m.until; renderSettings(); if (m.until > Date.now()) toast('The host has kept you out of the chat until ' + new Date(m.until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.'); return;
 		case 'slow': toast(m.q ? 'One question every few seconds, please.' : 'Slow mode: wait ' + m.wait + ' s before your next message.'); return;
-		case 'poll': { const p = { ...m.poll, html: m.html }; W.polls.set(p.pid, p); record('poll', { poll: m.poll }); renderPolls(); if (!onStage) { tab('polls'); } else dot('pollDot', true); return; }
+		case 'poll': { const p = { ...m.poll, html: m.html }; W.polls.set(p.pid, p); record('poll', { poll: m.poll }); renderPolls(); if (!onStage) { tab('polls'); } else if (W.tab !== 'polls') dot('pollDot', true); return; }
 		case 'poll-close': { const p = W.polls.get(m.pid); if (p) { p.open = false; record('poll-close', { pid: m.pid }); renderPolls(); } return; }
 		case 'results': { const p = W.polls.get(m.poll.pid); W.polls.set(m.poll.pid, { ...p, ...m.poll, mine: p && p.mine, html: p && p.html }); record('results', { poll: m.poll }); renderPolls(); return; }
 		case 'snap': W.snap = m.snap; if (m.snap) snapLog(m.snap); else record('snap', { off: true }); showSnap(); return;
@@ -452,7 +497,7 @@ function snapLog(s) { // what the replay shows of a presented page: when it chan
 	snapLast = Date.now(); snapHtml = s.html;
 	record('snap', { html: s.html, sy: s.sy, title: s.title });
 }
-function setCount(n) { W.n = n; $('count').hidden = false; $('count').textContent = n === 1 ? '1 watching' : n + ' watching'; $('peopleCount').textContent = $('count').textContent; }
+function setCount(n) { W.n = n; const say = n === 1 ? '1 watching' : n + ' watching'; $('countN').textContent = String(n); $('count').setAttribute('aria-label', say); $('count').dataset.tip = say; $('peopleCount').textContent = say; }
 function showState() {
 	const s = W.webinar.state;
 	$('stateChip').textContent = s === 'live' ? 'Live' : s === 'ended' ? 'Ended' : W.webinar.starts ? 'Starts ' + new Date(W.webinar.starts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not started';
@@ -466,15 +511,47 @@ function showState() {
 $('lobbyChat').onclick = () => { $('lobby').hidden = true; tab('chat'); };
 
 // ============================================================================================ the side: chat, Q&A, polls, people
+/** Opens one panel beside the stage (over it on a phone), as the call opens its chat: its bar button honey while open. */
 function tab(name) {
-	for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
+	for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-expanded', String(b.dataset.tab === name));
 	for (const p of document.querySelectorAll('.pane')) p.hidden = p.id !== 'pane-' + name;
+	$('side').hidden = false;
+	$('sideTitle').textContent = { chat: 'Chat', qa: 'Questions', polls: 'Polls', people: 'People' }[name];
 	W.tab = name;
 	dot({ chat: 'chatDot', qa: 'qaDot', polls: 'pollDot', people: 'handDot' }[name], false);
 	if (name === 'people' && role === 'host' && !ended) regs(); // who registered as of now, not as of the last 30 s
 }
+function closeSide() {
+	$('side').hidden = true; W.tab = null;
+	for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-expanded', 'false');
+}
 function dot(id, on) { const d = $(id); if (!d) return; if (!on) { d.hidden = true; d.textContent = ''; return; } d.hidden = false; d.textContent = String((Number(d.textContent) || 0) + 1); }
-for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => tab(b.dataset.tab);
+for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => (W.tab === b.dataset.tab ? closeSide() : tab(b.dataset.tab));
+$('sideClose').onclick = closeSide;
+$('count').disabled = !onStage; // the stage opens People from it; an attendee only reads it
+$('count').onclick = () => tab('people');
+if (!narrow()) tab('chat'); // a webinar's chat is open from the start beside the stage; on a phone the stage comes first
+// full screen, as the call: the stage takes the screen, the bar goes after 3 s without the pointer moving
+function toggleFull() {
+	if (!document.fullscreenEnabled) return;
+	if (document.fullscreenElement) document.exitFullscreen(); else $('app').requestFullscreen().catch((e) => log('full screen:', e.message));
+}
+let idleTimer = 0;
+function wake() { $('app').classList.remove('idle'); clearTimeout(idleTimer); if (document.fullscreenElement) idleTimer = setTimeout(() => $('app').classList.add('idle'), 3000); }
+document.addEventListener('pointermove', wake);
+document.addEventListener('fullscreenchange', () => {
+	const on = document.fullscreenElement === $('app');
+	$('app').classList.toggle('fs', on); wake();
+	$('fsBtn').querySelector('use').setAttribute('href', on ? '#i-full-exit' : '#i-full');
+	$('fsBtn').setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); $('fsBtn').dataset.tip = on ? 'Leave full screen (F)' : 'Full screen (F)';
+});
+$('fsBtn').hidden = !document.fullscreenEnabled;
+$('fsBtn').onclick = toggleFull;
+document.addEventListener('keydown', (e) => {
+	const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '');
+	if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'f' && !ended) toggleFull();
+});
+$('screenBtn').hidden = !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia); // iOS Safari cannot share a screen
 function linksOn() { return onStage || W.settings.links; }
 /** A chat line's text: its links clickable for the stage, and for attendees only when the host allows it. */
 function textNode(t, links) {
@@ -711,18 +788,18 @@ async function openMic() {
 async function startMedia() {
 	if (mic || startMedia.done) return;
 	startMedia.done = true;
-	try { mic = await openMic(); $('micBtn').setAttribute('aria-pressed', 'true'); } catch (e) { toast('The microphone did not open: ' + e.name); }
-	try { cam = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 24 } } }); $('camBtn').setAttribute('aria-pressed', 'true'); } catch (e) { log('camera:', e.name); }
+	try { mic = await openMic(); pressed('micBtn', true); } catch (e) { toast('The microphone did not open: ' + e.name); }
+	try { cam = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 24 } } }); pressed('camBtn', true); } catch (e) { log('camera:', e.name); }
 	arrange(); sfuDo(sfuPublish);
 }
-$('micBtn').onclick = () => { const t = mic && mic.getAudioTracks()[0]; if (!t) return; t.enabled = !t.enabled; $('micBtn').setAttribute('aria-pressed', String(t.enabled)); tellPub(); };
+$('micBtn').onclick = () => { const t = mic && mic.getAudioTracks()[0]; if (!t) return; t.enabled = !t.enabled; pressed('micBtn', t.enabled); tellPub(); };
 $('camBtn').onclick = async () => {
-	if (cam) { for (const t of cam.getTracks()) t.stop(); cam = null; $('camBtn').setAttribute('aria-pressed', 'false'); }
-	else { try { cam = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } } }); $('camBtn').setAttribute('aria-pressed', 'true'); } catch (e) { toast('The camera did not open: ' + e.name); } }
+	if (cam) { for (const t of cam.getTracks()) t.stop(); cam = null; pressed('camBtn', false); }
+	else { try { cam = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } } }); pressed('camBtn', true); } catch (e) { toast('The camera did not open: ' + e.name); } }
 	arrange(); sfuDo(sfuPublish);
 };
 $('screenBtn').onclick = async () => {
-	if (screen) { for (const t of screen.getTracks()) t.stop(); screen = null; $('screenBtn').setAttribute('aria-pressed', 'false'); arrange(); return sfuDo(sfuPublish); }
+	if (screen) { for (const t of screen.getTracks()) t.stop(); screen = null; pressed('screenBtn', false); arrange(); return sfuDo(sfuPublish); }
 	try {
 		if (bridge && bridge.sources) {
 			const got = await bridge.sources();
@@ -733,7 +810,7 @@ $('screenBtn').onclick = async () => {
 		if (present) stopPresenting();
 		screen = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false });
 		screen.getVideoTracks()[0].onended = () => { if (screen) $('screenBtn').click(); };
-		$('screenBtn').setAttribute('aria-pressed', 'true');
+		pressed('screenBtn', true);
 		arrange(); sfuDo(sfuPublish);
 	} catch (e) { toast('No screen shared: ' + (e.message || e.name)); }
 };
@@ -774,7 +851,7 @@ window.wbPresent = presentPage; // for the drives: a page without a file picker
 function stopPresenting() {
 	if (!present) return;
 	present.frame.remove(); present = null;
-	$('presentBtn').setAttribute('aria-pressed', 'false'); lbl('presentBtn', 'Present a page');
+	$('presentBtn').setAttribute('aria-pressed', 'false'); lbl('presentBtn', 'A page');
 	send({ type: 'snap-off' });
 	arrange();
 }

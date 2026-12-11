@@ -44,6 +44,11 @@
           "type": "boolean"
         },
         {
+          "name": "startLabel",
+          "plug": "output",
+          "type": "string"
+        },
+        {
           "name": "canShare",
           "plug": "output",
           "type": "boolean"
@@ -57,6 +62,31 @@
           "name": "said",
           "plug": "output",
           "type": "string"
+        },
+        {
+          "name": "lesson",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "learner",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "shareLink",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "hasPack",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "canStop",
+          "plug": "output",
+          "type": "boolean"
         }
       ],
       "x": 470,
@@ -112,7 +142,10 @@
         "sr_words",
         "sr_start",
         "sr_copy",
-        "sr_share"
+        "sr_share",
+        "sr_pack",
+        "sr_notes",
+        "sr_stop"
       ],
       "x": 100,
       "y": 160
@@ -274,7 +307,8 @@
       "parameters": {
         "runOnChange-in-id": false,
         "runOnChange-in-kind": false,
-        "functionScript": "const base = Inputs.kind === 'webinar' ? '/webinars/' : '/calls/';\nconst say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nsay('Opening it…');\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + base + Inputs.id + '/start?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });\n  const b = await r.json();\n  say(r.ok ? 'It opens in its own window.' : 'Not started: ' + b.error + '.');\n} catch (e) { say('Not started: Spark\\'s engine does not answer.'); }"
+        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nif (Inputs.kind === 'room') {\n  // a lesson in someone else's call: the trainer's page opens in the browser, as the lesson room's own Open does\n  window.open(Noodl.Variables.engineUrl + '/rooms/' + encodeURIComponent(Inputs.lesson) + '/trainer?token=' + encodeURIComponent(Noodl.Variables.engineToken), '_blank');\n  say('Your page opens in the browser.');\n  return;\n}\nconst base = Inputs.kind === 'webinar' ? '/webinars/' : '/calls/';\nsay('Opening it…');\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + base + Inputs.id + '/start?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });\n  const b = await r.json();\n  say(r.ok ? 'It opens in its own window.' : 'Not started: ' + b.error + '.');\n} catch (e) { say('Not started: Spark\\'s engine does not answer.'); }",
+        "runOnChange-in-lesson": false
       },
       "metadata": {
         "comment": "The engine asks the shell to open its window (a lesson's call or the webinar's host page) within 2 s."
@@ -284,23 +318,30 @@
       "ports": [
         {
           "name": "in-kind",
-          "displayName": "kind",
           "plug": "input",
           "type": "*",
+          "displayName": "kind",
           "group": "Inputs"
         },
         {
           "name": "in-id",
-          "displayName": "id",
           "plug": "input",
           "type": "*",
+          "displayName": "id",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lesson",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lesson",
           "group": "Inputs"
         },
         {
           "name": "out-said",
-          "displayName": "said",
           "plug": "output",
           "type": "*",
+          "displayName": "said",
           "group": "Outputs"
         }
       ]
@@ -346,7 +387,11 @@
       "label": "Share the replay",
       "parameters": {
         "runOnChange-in-id": false,
-        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nsay('Sealing the replay and putting it on Spark Calls…');\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/webinars/' + Inputs.id + '/share?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ days: 30 }) });\n  const b = await r.json();\n  if (!r.ok) { say('Not shared: ' + b.error + '.'); return; }\n  const until = new Date(b.expires).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });\n  let copied = false;\n  try { await navigator.clipboard.writeText(b.link); copied = true; } catch (e) { /* the window was not focused */ }\n  say('The replay is shared until ' + until + ' (the chat, the questions, the polls and the pages; never who registered), and ' + (copied ? 'its link is copied: ' : 'its link: ') + b.link);\n} catch (e) { say('Not shared: Spark\\'s engine does not answer.'); }"
+        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nconst copy = async (link) => { try { await navigator.clipboard.writeText(link); return true; } catch (e) { return false; } };\nconst until = (t) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });\nconst webinar = Inputs.kind === 'webinar';\nconst who = Inputs.learner || 'the learner';\nif (!webinar && Inputs.shareLink) {\n  // shared already: the learner's own lesson link opens it, so the button only copies it\n  say((await copy(Inputs.shareLink) ? 'Their link is copied: ' : 'Their link: ') + Inputs.shareLink);\n  return;\n}\nsay(webinar ? 'Sealing the replay and putting it on Spark Calls…' : 'Sealing the lesson for ' + who + ' and putting it on Spark Calls…');\ntry {\n  const path = webinar ? '/webinars/' + Inputs.id : '/rooms/' + encodeURIComponent(Inputs.lesson);\n  const r = await fetch(Noodl.Variables.engineUrl + path + '/share?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ days: 30 }) });\n  const b = await r.json();\n  if (!r.ok) { say('Not shared: ' + b.error + '.'); return; }\n  if (webinar) { say('The replay is shared until ' + until(b.expires) + ' (the chat, the questions, the polls and the pages; never who registered), and ' + (await copy(b.link) ? 'its link is copied: ' : 'its link: ') + b.link); return; }\n  const link = b.link || Inputs.link;\n  say('Shared with ' + who + ' until ' + until(b.expires) + ': the pages as they were used, the answers, the notes, the chat and your notes for them (never your own). Their lesson link opens it' + (link ? ', and it is ' + (await copy(link) ? 'copied: ' : 'here: ') + link : '.'));\n} catch (e) { say('Not shared: Spark\\'s engine does not answer.'); }",
+        "runOnChange-in-kind": false,
+        "runOnChange-in-lesson": false,
+        "runOnChange-in-learner": false,
+        "runOnChange-in-shareLink": false
       },
       "metadata": {
         "comment": "Sealed on the relay for 30 days (POST /webinars/<id>/share); sharing again keeps the same link. The relay never reads it, and the registrations never go."
@@ -356,16 +401,270 @@
       "ports": [
         {
           "name": "in-id",
-          "displayName": "id",
           "plug": "input",
           "type": "*",
+          "displayName": "id",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-kind",
+          "plug": "input",
+          "type": "*",
+          "displayName": "kind",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lesson",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lesson",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-learner",
+          "plug": "input",
+          "type": "*",
+          "displayName": "learner",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-link",
+          "plug": "input",
+          "type": "*",
+          "displayName": "link",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-shareLink",
+          "plug": "input",
+          "type": "*",
+          "displayName": "shareLink",
           "group": "Inputs"
         },
         {
           "name": "out-said",
-          "displayName": "said",
           "plug": "output",
           "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "sr_pack",
+      "type": "net.noodl.controls.button",
+      "label": "Open the pack",
+      "x": 160,
+      "y": 1480,
+      "parent": "sr_line",
+      "parameters": {
+        "label": "Open the pack",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "The lesson's pack as its replay, in the browser: every page as it was used, the answers, the notes, the chat, the transcript once made."
+      }
+    },
+    {
+      "id": "sr_notes",
+      "type": "net.noodl.controls.button",
+      "label": "Notes with Claude",
+      "x": 160,
+      "y": 1600,
+      "parent": "sr_line",
+      "parameters": {
+        "label": "Notes with Claude",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "Claude reads the pack and writes the trainer's notes and the learner's, then saves them in Spark (the model is Claude Desktop's, never Spark's)."
+      }
+    },
+    {
+      "id": "sr_stop",
+      "type": "net.noodl.controls.button",
+      "label": "Stop sharing",
+      "x": 160,
+      "y": 1720,
+      "parent": "sr_line",
+      "parameters": {
+        "label": "Stop sharing",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      }
+    },
+    {
+      "id": "sr_pack_fn",
+      "type": "JavaScriptFunction",
+      "label": "Open the pack",
+      "x": 470,
+      "y": 1480,
+      "parameters": {
+        "runOnChange-in-id": false,
+        "runOnChange-in-lesson": false,
+        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/rooms/' + encodeURIComponent(Inputs.lesson) + '/pack?token=' + Noodl.Variables.engineToken);\n  const b = await r.json();\n  if (!r.ok || !b.view) { say('No pack yet: ' + (b.error || 'it is written when the lesson ends') + '.'); return; }\n  window.open(b.view, '_blank');\n  say('The pack opens in the browser, as its replay. It is kept in ' + b.folder + '.');\n} catch (e) { say('Not opened: Spark\\'s engine does not answer.'); }"
+      },
+      "ports": [
+        {
+          "name": "in-id",
+          "plug": "input",
+          "type": "*",
+          "displayName": "id",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lesson",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lesson",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "GET /rooms/<lesson>/pack: its view is the replay on this Mac (127.0.0.1 only)."
+      }
+    },
+    {
+      "id": "sr_notes_fn",
+      "type": "JavaScriptFunction",
+      "label": "Notes with Claude",
+      "x": 470,
+      "y": 1600,
+      "parameters": {
+        "runOnChange-in-id": false,
+        "runOnChange-in-title": false,
+        "runOnChange-in-learner": false,
+        "runOnChange-in-kind": false,
+        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nconst who = Inputs.learner || 'the learner';\nconst what = Inputs.kind === 'room' ? 'the lesson room' : 'the lesson call';\nconst text = 'In Spark, about ' + what + ' “' + Inputs.title + '” (' + (Inputs.kind === 'room' ? 'room ' + Inputs.lesson : 'call ' + Inputs.id) + '): read its lesson pack, then write two things from it, never from memory: for me, the mistakes by pattern, what improved and what to do next lesson; for ' + who + ', a short, kind summary with their homework. Show me both, then save them in Spark.';\nif (window.spark && window.spark.askClaude) {\n  const r = await window.spark.askClaude(text);\n  say(r.opened ? 'Asked in Claude Desktop (it is copied too: paste it if the chat opens empty). What Claude saves goes into the pack, for ' + who + ', and beside it, for you.' : 'Copied. Open Claude Desktop and paste it into a new chat.');\n} else {\n  try { await navigator.clipboard.writeText(text); say('Copied. Paste it into Claude.'); } catch (e) { say('Ask Claude: ' + text); }\n}"
+      },
+      "ports": [
+        {
+          "name": "in-id",
+          "plug": "input",
+          "type": "*",
+          "displayName": "id",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-kind",
+          "plug": "input",
+          "type": "*",
+          "displayName": "kind",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-title",
+          "plug": "input",
+          "type": "*",
+          "displayName": "title",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lesson",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lesson",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-learner",
+          "plug": "input",
+          "type": "*",
+          "displayName": "learner",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "As the Claude drawer hands a question to Claude Desktop (window.spark.askClaude, else the clipboard). No tool names: Claude knows which of its tools read a pack and save notes."
+      }
+    },
+    {
+      "id": "sr_stop_fn",
+      "type": "JavaScriptFunction",
+      "label": "Stop sharing",
+      "x": 470,
+      "y": 1720,
+      "parameters": {
+        "runOnChange-in-id": false,
+        "runOnChange-in-lesson": false,
+        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/rooms/' + encodeURIComponent(Inputs.lesson) + '/unshare?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });\n  const b = await r.json();\n  say(r.ok ? 'No longer shared: deleted from Spark Calls. Their link opens nothing now.' : 'Still shared: ' + b.error + '.');\n} catch (e) { say('Still shared: Spark\\'s engine does not answer.'); }"
+      },
+      "ports": [
+        {
+          "name": "in-id",
+          "plug": "input",
+          "type": "*",
+          "displayName": "id",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lesson",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lesson",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
           "group": "Outputs"
         }
       ]

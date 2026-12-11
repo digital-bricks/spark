@@ -196,7 +196,7 @@ M = [
     ("webinar: the lobby does not say it is recorded", "calls/webinar.html", "return (w.record ? 'This webinar is recorded: the stage and the chat, on the host\\'s computer. ", "return (false ? '", WEB),
     ("webinar: links clickable for attendees", "calls/webinar.html", "function linksOn() { return onStage || W.settings.links; }", "function linksOn() { return true; }", WEB),
     ("webinar: the letter painted over the live camera", "calls/webinar.html", "	.tile .avatar { position: absolute; inset: 0; display: none;", "	.tile .avatar { position: absolute; inset: 0; display: grid;", WEB),
-    ("webinar: a phone cuts the title to a word", "calls/webinar.html", "header h1 { font-size: 15px; line-height: 1.25; white-space: normal;", "header h1 { font-size: 15px; line-height: 1.25; white-space: nowrap;", WEB),
+    ("webinar: a phone cuts the title to a word", "calls/webinar.html", "#title { font-size: 15px; line-height: 1.25; white-space: normal;", "#title { font-size: 15px; line-height: 1.25; white-space: nowrap;", WEB),
     ("webinar: a timed-out attendee still writes", "calls/webinar.mjs", "if (a.until && a.until > now) return ws.send(", "if (false) return ws.send(", WEB),
     ("webinar: slow mode not kept", "calls/webinar.mjs", "if (m.settings.slow && now - (a.last || 0) < m.settings.slow * 1000) return", "if (false) return", WEB),
     ("webinar: a vote counted each time it is given", "calls/webinar.mjs", "} else if (i < 0) x.voters.push(me.id);", "} else x.voters.push(me.id);", WEB),
