@@ -58,7 +58,8 @@ KINDS = {"tab", "tabs", "control", "peer", "ink", "sound", "state", "note", "res
          "mic", "open", "end", "chat", "yt", "view", "nav", "video", "look",
          "inkwho", "own"}  # a class: who may draw; Everyone does it on or off for a tab
 NOTE_FIELDS = ("notes", "homework", "links", "learner")
-KEEP_DAYS = 30  # a room's own folder (its raw log) after its pack is written; the pack itself is the learner's
+KEEP_DAYS = 30  # a room's own folder (its raw log) after its pack is written, unless the settings say otherwise
+                # (room_keep_days); the pack itself is the learner's
 _lock = threading.Lock()
 
 
@@ -261,8 +262,13 @@ def listing(work: Path) -> list[dict]:
     return sorted(found, key=lambda r: r["created"], reverse=True)
 
 
-def sweep(work: Path, days: int = KEEP_DAYS) -> list[str]:
-    """A room's own folder goes `days` after its pack was written: the pack is what is kept."""
+def sweep(work: Path, days: int | None = None) -> list[str]:
+    """A room's own folder goes `days` after its pack was written (the creator's room_keep_days, 30 unless they
+    chose otherwise): the pack is what is kept."""
+    if days is None:
+        from . import settings  # settings reads dub, which reads publish
+        days = settings.saved(work).get("room_keep_days")
+        days = days if days in settings.ROOM_KEEP_DAYS else KEEP_DAYS  # a file written by hand is not trusted
     gone = []
     for p in root(work).glob("*/pack.json") if root(work).exists() else []:
         made = load(p) or {}

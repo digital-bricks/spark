@@ -2491,6 +2491,7 @@ async function startRecording() {
 	const t0 = performance.now();
 	const began = new Date().toISOString();
 	const take = bridge ? await bridge.begin({ started: began }) : null;
+	if (take && take.error) { toast(take.error, 8000); return; } // the Mac's own recorder is running (shell/calls.cjs)
 	const tracks = {};
 	let pending = Promise.resolve();
 	const record = (name, stream, who, video = false) => {

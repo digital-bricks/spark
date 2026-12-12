@@ -87,6 +87,11 @@
           "name": "canStop",
           "plug": "output",
           "type": "boolean"
+        },
+        {
+          "name": "canDelete",
+          "plug": "output",
+          "type": "boolean"
         }
       ],
       "x": 470,
@@ -145,7 +150,8 @@
         "sr_share",
         "sr_pack",
         "sr_notes",
-        "sr_stop"
+        "sr_stop",
+        "sr_delete"
       ],
       "x": 100,
       "y": 160
@@ -391,7 +397,8 @@
         "runOnChange-in-kind": false,
         "runOnChange-in-lesson": false,
         "runOnChange-in-learner": false,
-        "runOnChange-in-shareLink": false
+        "runOnChange-in-shareLink": false,
+        "runOnChange-in-link": false
       },
       "metadata": {
         "comment": "Sealed on the relay for 30 days (POST /webinars/<id>/share); sharing again keeps the same link. The relay never reads it, and the registrations never go."
@@ -584,7 +591,8 @@
         "runOnChange-in-title": false,
         "runOnChange-in-learner": false,
         "runOnChange-in-kind": false,
-        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nconst who = Inputs.learner || 'the learner';\nconst what = Inputs.kind === 'room' ? 'the lesson room' : 'the lesson call';\nconst text = 'In Spark, about ' + what + ' “' + Inputs.title + '” (' + (Inputs.kind === 'room' ? 'room ' + Inputs.lesson : 'call ' + Inputs.id) + '): read its lesson pack, then write two things from it, never from memory: for me, the mistakes by pattern, what improved and what to do next lesson; for ' + who + ', a short, kind summary with their homework. Show me both, then save them in Spark.';\nif (window.spark && window.spark.askClaude) {\n  const r = await window.spark.askClaude(text);\n  say(r.opened ? 'Asked in Claude Desktop (it is copied too: paste it if the chat opens empty). What Claude saves goes into the pack, for ' + who + ', and beside it, for you.' : 'Copied. Open Claude Desktop and paste it into a new chat.');\n} else {\n  try { await navigator.clipboard.writeText(text); say('Copied. Paste it into Claude.'); } catch (e) { say('Ask Claude: ' + text); }\n}"
+        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nconst who = Inputs.learner || 'the learner';\nconst what = Inputs.kind === 'room' ? 'the lesson room' : 'the lesson call';\nconst text = 'In Spark, about ' + what + ' “' + Inputs.title + '” (' + (Inputs.kind === 'room' ? 'room ' + Inputs.lesson : 'call ' + Inputs.id) + '): read its lesson pack, then write two things from it, never from memory: for me, the mistakes by pattern, what improved and what to do next lesson; for ' + who + ', a short, kind summary with their homework. Show me both, then save them in Spark.';\nif (window.spark && window.spark.askClaude) {\n  const r = await window.spark.askClaude(text);\n  say(r.opened ? 'Asked in Claude Desktop (it is copied too: paste it if the chat opens empty). What Claude saves goes into the pack, for ' + who + ', and beside it, for you.' : 'Copied. Open Claude Desktop and paste it into a new chat.');\n} else {\n  try { await navigator.clipboard.writeText(text); say('Copied. Paste it into Claude.'); } catch (e) { say('Ask Claude: ' + text); }\n}",
+        "runOnChange-in-lesson": false
       },
       "ports": [
         {
@@ -668,6 +676,99 @@
           "group": "Outputs"
         }
       ]
+    },
+    {
+      "id": "sr_delete",
+      "type": "net.noodl.controls.button",
+      "label": "Delete",
+      "parent": "sr_line",
+      "parameters": {
+        "label": "Delete",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 40,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "transparent",
+        "color": "var(--muted-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)",
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "Asks once in its own words, then deletes on the second press: the session off the list and its lesson room; the pack is kept."
+      },
+      "x": 160,
+      "y": 1840
+    },
+    {
+      "id": "sr_delete_fn",
+      "type": "JavaScriptFunction",
+      "label": "Delete, once sure",
+      "parameters": {
+        "runOnChange-in-id": false,
+        "runOnChange-in-kind": false,
+        "runOnChange-in-lesson": false,
+        "runOnChange-in-hasPack": false,
+        "functionScript": "const say = (t) => { (window.__sparkSaid = window.__sparkSaid || {})[Inputs.id] = t; Outputs.said = t; };\nconst sure = window.__sparkDeleting || (window.__sparkDeleting = {});\nif (!sure[Inputs.id] || Date.now() - sure[Inputs.id] > 8000) {\n  sure[Inputs.id] = Date.now();\n  Outputs.label = 'Delete it';\n  say('Delete this session from Spark? Its lesson room goes (and stops being shared)' + (Inputs.hasPack ? '; its pack stays where it was written, as the record.' : '.') + ' A recording stays in the Library. Press Delete it to go ahead.');\n  return;\n}\ndelete sure[Inputs.id];\nOutputs.label = 'Delete';\nconst path = Inputs.kind === 'room' ? '/rooms/' + encodeURIComponent(Inputs.lesson) + '/delete' : '/calls/' + encodeURIComponent(Inputs.id) + '/delete';\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + path + '?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });\n  const b = await r.json();\n  say(r.ok ? 'Deleted.' : 'Not deleted: ' + b.error + '.');\n  if (r.ok) Outputs.deleted();\n} catch (e) { say('Not deleted: Spark\\'s engine does not answer.'); }"
+      },
+      "ports": [
+        {
+          "name": "in-id",
+          "plug": "input",
+          "type": "*",
+          "displayName": "id",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-kind",
+          "plug": "input",
+          "type": "*",
+          "displayName": "kind",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lesson",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lesson",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-hasPack",
+          "plug": "input",
+          "type": "*",
+          "displayName": "hasPack",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-label",
+          "plug": "output",
+          "type": "*",
+          "displayName": "label",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-deleted",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "deleted",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1840
     }
   ],
   "visualRoots": [

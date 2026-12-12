@@ -42,17 +42,22 @@
       "description": "ISO 8601 with its zone"
     },
     "duration": {
-      "type": "number",
+      "type": [
+        "number",
+        "null"
+      ],
       "minimum": 0,
-      "description": "seconds"
+      "description": "seconds; null for notes"
     },
     "mode": {
       "type": "string",
       "enum": [
         "call",
         "room",
-        "import"
-      ]
+        "import",
+        "notes"
+      ],
+      "description": "notes (added 2026-12-11, still format 1): written or dictated after a call that was not recorded: no tracks, no duration, its lines have no times"
     },
     "consent": {
       "type": [
@@ -115,7 +120,7 @@
     },
     "tracks": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 0,
       "items": {
         "type": "object",
         "required": [
@@ -166,18 +171,35 @@
             "description": "a group call: whose voice the track is (the guest's name, as their page gave it)"
           }
         }
-      }
+      },
+      "description": "at least one, except for notes: none"
     },
     "videos": {
       "type": "array",
       "description": "a call through the SFU: the one speaking, and a shared screen, as recorded (WebM)",
       "items": {
         "type": "object",
-        "required": ["id", "file", "offset"],
+        "required": [
+          "id",
+          "file",
+          "offset"
+        ],
         "properties": {
-          "id": { "type": "string", "enum": ["speaker", "screen"] },
-          "file": { "type": "string", "description": "relative to the package" },
-          "offset": { "type": "number", "description": "seconds after the meeting's start at which the video's first frame was recorded" }
+          "id": {
+            "type": "string",
+            "enum": [
+              "speaker",
+              "screen"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "description": "relative to the package"
+          },
+          "offset": {
+            "type": "number",
+            "description": "seconds after the meeting's start at which the video's first frame was recorded"
+          }
         }
       }
     },

@@ -308,6 +308,60 @@
       "fromProperty": "out-said",
       "toId": "sr_has_said",
       "toProperty": "said"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "canDelete",
+      "toId": "sr_delete",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sr_delete",
+      "fromProperty": "onClick",
+      "toId": "sr_delete_fn",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "id",
+      "toId": "sr_delete_fn",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "kind",
+      "toId": "sr_delete_fn",
+      "toProperty": "in-kind"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "lesson",
+      "toId": "sr_delete_fn",
+      "toProperty": "in-lesson"
+    },
+    {
+      "fromId": "sr_in",
+      "fromProperty": "hasPack",
+      "toId": "sr_delete_fn",
+      "toProperty": "in-hasPack"
+    },
+    {
+      "fromId": "sr_delete_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sr_delete_fn",
+      "fromProperty": "out-said",
+      "toId": "sr_has_said",
+      "toProperty": "said"
+    },
+    {
+      "fromId": "sr_delete_fn",
+      "fromProperty": "out-label",
+      "toId": "sr_delete",
+      "toProperty": "label"
     }
   ]
 }

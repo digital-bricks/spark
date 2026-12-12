@@ -15,6 +15,7 @@ Schemas in `docs/schemas/` say the same, and Spark's tests check every package i
   speakers.json       spark-speakers/1
   proposals.json      spark-proposals/1
   summary.md          for people
+  notes.md            notes (mode "notes"): the text as written or dictated; then there is no audio/
   README.md           a pointer to this page
 ```
 
@@ -27,7 +28,8 @@ Schemas in `docs/schemas/` say the same, and Spark's tests check every package i
    `S1`, `S2`…, items `P1`, `P2`…. Exporting the same meeting again overwrites the same folder with the same ids, so a
    reader can tell what it has already seen.
 3. **Times are seconds from the meeting's start** (floats), the same clock for every track: a track's `offset` is
-   when its first sample was recorded on that clock. An item's cites also carry `at` as `m:ss` for people.
+   when its first sample was recorded on that clock. An item's cites also carry `at` as `m:ss` for people. Notes
+   (`mode: "notes"`) have no clock: their times are `null`, and their lines keep the note's order.
 4. **Only `validated` items were checked by a person.** A `proposed` item is a model's reading, unchecked; a
    `rejected` one was read and refused. **A reader treats only validated items as true**, and never presents a proposed
    one as decided.
@@ -55,7 +57,7 @@ Schemas in `docs/schemas/` say the same, and Spark's tests check every package i
 | `language` | `fr`, `en`, or `auto` |
 | `started` | ISO 8601 with its zone; for an imported file, the file's own date less its length |
 | `duration` | seconds |
-| `mode` | `call` (two tracks: mic and system, recorded from the Mac or by a Spark call), `room` (the mic alone: a meeting in a room, a phone on speakerphone), `import` |
+| `mode` | `call` (two tracks: mic and system, recorded from the Mac or by a Spark call), `room` (the mic alone: a meeting in a room, a phone on speakerphone), `import`, or `notes` (added 2026-12-11, still format 1): written or dictated after a call that was not recorded. Notes have no sound: `tracks` is `[]`, `duration` and `consent` are `null`, every line's `start`, `end` and `track` are `null`, its one speaker is the writer (`W1`, `seconds` null), a cite's `at` is `null`, and `made_by.notes` says `typed`, `dictated` or `typed and dictated` (the sound of a dictation is never kept) |
 | `consent` | `{told_everyone, at}`: the user's "I have told everyone it is recorded" before Start; `null` for an import. A reminder recorded, not a proof. A Spark call (added 2026-11-20, still format 1) adds `notice`: the guest's call page said before they joined that the call may be recorded, and showed it while it was; `told_everyone` is then that notice, not a tick |
 | `tracks` | `[{id, file, offset}]`: `id` is `mic`, `system` or `import`; `file` relative to the package |
 | `excerpt` | optional, added 2026-11-20 (still format 1): `{start, end, of}` when only a part of an imported file was kept, in seconds of that file. The rest never entered the app; every time in the package counts from `start`, and `started` is already moved on by it |

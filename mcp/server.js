@@ -41,7 +41,7 @@ const MEET_TOOLS = new Set(['create_room', 'add_room_tab', 'list_rooms', 'get_ro
 	'start_call', 'add_call_tab', 'get_call_live', 'get_call_pack', 'save_lesson_notes', 'share_call_pack', 'create_webinar', 'list_webinars',
 	'start_webinar', 'get_webinar_live', 'get_webinar_pack', 'share_webinar_pack']);
 const EVERY_STUDIO = new Set(['get_job', 'cancel_job', 'list_meetings', 'get_meeting', 'get_meeting_transcript', 'get_meeting_summary',
-	'import_meeting', 'update_meeting']);
+	'import_meeting', 'update_meeting', 'write_notes']);
 const studioOf = (name) => (MEET_TOOLS.has(name) ? 'meet' : EVERY_STUDIO.has(name) ? null : 'make');
 
 /** The studios the creator has on, from work/_settings.json (the engine's), or null: not chosen yet, or no file, so all. */
@@ -69,9 +69,10 @@ The work, in order:
 7. Extras, when the creator asks: make_teaser (a cold open of a few seconds from later in the video; it is saved in the cut list and the final plays it first, so make it before render_final), make_short (a 1080×1920 Short from up to 60 s of the final video, words burned in; remove_short deletes one the creator turns down, and the one a new Short replaces), make_end_screen (YouTube's end-screen slots left clear over the video's last 5–20 s; saved in the cut list like the teaser, so the final plays it: make it before render_final too). Each returns a job: get_job until done, then show it (view short with the file from its outputs; a teaser or end screen: view video). A Short is published on its own, so give each one the creator keeps its own text and cover: describe_short (a title that stands without the video, a few lines of description ending in 3 to 5 hashtags, tags) and make_short_cover (a few big words, a frame of the screen that shows what it is about), then get_covers with its file to look at the cover yourself.
 8. Covers, when the creator asks: make_cover (2 or 3 variants for YouTube's Test & Compare: a frame of the screen that shows what the video is about, found with contact_sheet first; the creator's face from the camera; a few big words), get_job, then get_covers to look at them yourself; change and make them again until they work at a small size; then show (view covers). In that composer the creator drags the words, the screen and the face, resizes them, rewords them and picks other moments; when they draw them there, you are told what they made, and make_cover again would replace it, so ask first.
 9. A dub, when the creator asks for the video in another language (English and French, both ways): it is made from the final, so after render_final. dub writes the script (what the viewer hears, line by line, translated to fit each line's time), then STOPS: get_job until it is done, then get_dub and read the lines with the creator, the ones over their budget first (the voice would have to speed up), and anything on screen (a button, a menu, code) said as the screen shows it. Correct them with update_dub. Only then speak_dub, which voices the lines (it spends the creator's dub minutes, four times a recorded minute), and puts the voice on the final: <project>.<lang>.mp4, the sound alone as .m4a for YouTube's audio tracks, and captions of what the voice says. A line corrected after voicing is voiced again by the next speak_dub, alone.
-10. When the creator has the final they want: export, which copies what they upload (the final, captions, description, title, tags, the Shorts with their text and covers, a dub) into a folder and says which; tell them where.
+10. The slides in another language, when the creator asks (a video that shows slides, title cards or diagrams; never an app's own menus and buttons, which stay as they are): translate_screen_text, after render_final, finds every block of text on the final's slides, measures its font, colour and size from the pixels, times it to the frame and translates it, then STOPS: get_job until done, then get_screen_text and read the blocks with the creator: those that must shrink to fit (to_shorten) first, then the rest; say which blocks stay as they are and why (why_not). Correct them with update_screen_text (a translation that keeps the slide's line breaks and fits max_chars, or translate false). Then render_screen_text with stills: one picture a block's appearance; look at a few with get_screen_still and show the creator what you see. Only then render_screen_text without stills: <project>.<lang>.screen.mp4, with the dub's voice when there is a dub of this final. It is made on this computer and spends no minutes.
+11. When the creator has the final they want: export, which copies what they upload (the final, captions, description, title, tags, the Shorts with their text and covers, a dub, the slides in another language) into a folder and says which; tell them where.
 
-Meetings (calls and meetings recorded or imported in Spark's Library, transcribed on this computer): list_meetings, get_meeting, get_meeting_transcript, get_meeting_summary; import_meeting transcribes an audio file the creator names, on this computer (it spends no minutes), all of it or only the part they name (start, end); update_meeting sets its project, so what it says is filed under that project only. A meeting's items are proposals until the creator validates them in Spark: never present a proposed item as decided or done, and say which you are quoting. Lines about someone's health or a disability reach you masked; leave them masked, and never guess what they said. Recording is not a tool: the creator starts it in Spark, after telling everyone.
+Meetings (calls and meetings recorded or imported in Spark's Library, transcribed on this computer): list_meetings, get_meeting, get_meeting_transcript, get_meeting_summary; import_meeting transcribes an audio file the creator names, on this computer (it spends no minutes), all of it or only the part they name (start, end); update_meeting sets its project, so what it says is filed under that project only; write_notes files notes of a call that was not recorded (the creator's words, shown to them first) as a meeting with no sound. A meeting's items are proposals until the creator validates them in Spark: never present a proposed item as decided or done, and say which you are quoting. Lines about someone's health or a disability reach you masked; leave them masked, and never guess what they said. Recording is not a tool: the creator starts it in Spark, after telling everyone.
 
 Lessons in Spark calls (the creator is a trainer; Spark's own video call, with a lesson inside it: tabs both see, ink, the learner's hands on a page when given control, a pack for the learner after). Your part:
 - A call can hold up to 20 people (the creator and 19 learners) when the relay has Cloudflare's SFU, 4 without it: one link for the whole group. Before the call: create_call (a title, the learner's first name, or the group's names) makes the call and its lesson, and returns the learner's link for the creator to send (never send it yourself). Make the activities the creator asks for (the activities skill makes them as HTML), then add_call_tab each one (html, or path to a file: a page, a picture, a sound, a film, a PDF; youtube; web for a site). They wait in the lesson until the call. The creator starts the call in Spark, or asks you: start_call.
@@ -529,9 +530,58 @@ Drafts and the final are rendered again from the new list.`,
 		return text(job(await call('POST', (await dubbed(a)) + '/speak', body)));
 	});
 
+	/** The screen text's route: the language asked for, or the dub's in the settings. */
+	const screened = async (a) => `${project(a.slug)}/screen/${a.lang ?? (await call('GET', '/settings')).settings.dub_lang}`;
+	const screenLang = z.enum(['fr', 'en']).optional().describe("the language (default: the dub's language in Spark's settings, French unless the creator chose)");
+
+	tool('translate_screen_text', {
+		title: 'Translate the slides',
+		description: "The text on the final video's slides in another language: every block of text found on the final (slides, title cards, diagrams; an app's own menus and buttons, code, names and URLs are left as they are), its font, colour, size and place measured from the pixels, the frames it is on screen, and a translation that fits the room on the slide; then it stops for review. Needs a final of the cut as it stands. Returns a job: get_job until done, then get_screen_text. again: start over (needed when the final was rendered again since); the creator's corrections are kept.",
+		inputSchema: { slug, lang: screenLang, again: z.boolean().optional() }
+	}, async (a) => text(job(await call('POST', `${project(a.slug)}/screen`, { ...a, slug: undefined }))));
+
+	tool('get_screen_text', {
+		title: 'Read the slides\' text',
+		description: "The blocks of text on the final's slides: each block's id, what it says (text, lines separated by \\n), its translation, translate (false: left as it is, and why_not says why), spans (when it is on screen, seconds of the final), weight, scale (the share of the original size its translation is drawn at: under 0.72 it is too long, shorten it), max_chars (each line's room at full size) and still (a picture of it translated, once render_screen_text with stills has run). Also: to_shorten, stage (reading, review, rendered), stale (why it is not of the final as it stands), the stills and the files made.",
+		inputSchema: { slug, lang: screenLang },
+		annotations: { readOnlyHint: true }
+	}, async (a) => text(await call('GET', await screened(a))));
+
+	tool('update_screen_text', {
+		title: 'Correct the slides\' text',
+		description: "Change blocks, all or none: translation (the block's text in the other language, the slide's line breaks kept as \\n, each line within max_chars), translate (false: leave the block as it is; true: translate one that was left), weight (light, regular or bold: when the measure got it wrong). Kept on the block's text, so the same text elsewhere in the video and a new reading follow. Returns the blocks as get_screen_text does.",
+		inputSchema: {
+			slug,
+			lang: screenLang,
+			blocks: z.array(z.object({
+				id: z.number().int().min(0),
+				translation: z.string().optional(),
+				translate: z.boolean().optional(),
+				weight: z.enum(['light', 'regular', 'bold']).optional()
+			})).min(1)
+		}
+	}, async (a) => text(await call('POST', await screened(a), { blocks: a.blocks })));
+
+	tool('render_screen_text', {
+		title: 'Draw the slides in the other language',
+		description: "Each translated block hidden (its area rebuilt from what surrounds it) and its translation drawn in the same font, colour, size and place, for the frames it is on screen. stills: true makes one picture a block's appearance instead (quick: look at them with get_screen_still before the video). Without stills: <project>.<lang>.screen.mp4, with the dub's voice when there is a dub of this final, else the final's sound. until: only the video before it. Returns a job; a block whose surroundings move while it shows (text over the presenter) is left as it is, and the job's log says so.",
+		inputSchema: { slug, lang: screenLang, stills: z.boolean().optional(), until: seconds.optional() }
+	}, async (a) => {
+		const body = {};
+		for (const k of ['stills', 'until']) if (a[k] !== undefined) body[k] = a[k];
+		return text(job(await call('POST', (await screened(a)) + '/render', body)));
+	});
+
+	tool('get_screen_still', {
+		title: 'Look at a translated slide',
+		description: "One still made by render_screen_text with stills: the final at that moment with its slides translated. still: its name, from get_screen_text (a block's still, or one of stills).",
+		inputSchema: { slug, lang: screenLang, still: z.string().regex(/^\d{4}\.\d{2}\.jpg$/) },
+		annotations: { readOnlyHint: true }
+	}, async (a) => image(await call('GET', `${await screened(a)}/stills/${a.still}`)));
+
 	tool('export', {
 		title: 'Export the finished files',
-		description: "Copy what the creator uploads to YouTube into a folder of theirs: the final video, its captions (SRT and VTT, written again from the cut as it stands), description.txt (the chapters written in), title.txt and tags.txt to paste, the Shorts, the covers and a dub of this final (its video, its sound alone, its captions). Default folder: a folder per project in the export folder of Spark's settings (Spark in their Movies folder until the creator chooses another). Refused while the final or the chapters are not of the cut as it stands: render_final or write_metadata again first. Returns the folder, the files, and notes on what is missing. Exporting again replaces the files; it never deletes anything in the folder.",
+		description: "Copy what the creator uploads to YouTube into a folder of theirs: the final video, its captions (SRT and VTT, written again from the cut as it stands), description.txt (the chapters written in), title.txt and tags.txt to paste, the Shorts, the covers, a dub of this final (its video, its sound alone, its captions) and its slides in another language. Default folder: a folder per project in the export folder of Spark's settings (Spark in their Movies folder until the creator chooses another). Refused while the final or the chapters are not of the cut as it stands: render_final or write_metadata again first. Returns the folder, the files, and notes on what is missing. Exporting again replaces the files; it never deletes anything in the folder.",
 		inputSchema: {
 			slug,
 			folder: z.string().optional().describe("a full path, if the creator names one (it is made if missing)")
@@ -618,9 +668,24 @@ Drafts and the final are rendered again from the new list.`,
 		return text({ meeting: made.slug, title: made.title, duration: made.duration, excerpt: made.excerpt ?? null, project: made.project ?? null, job: job(made.job) });
 	});
 
+	tool('write_notes', {
+		title: 'File notes of a meeting that was not recorded',
+		description: "When the creator tells you what was said in a call or a meeting that was not recorded, file it in Spark's Library as notes: a meeting with no sound whose lines are the text (each paragraph and each item of a list a line). Write the text in the creator's own words, as they gave it, without adding anything they did not say; show it to them before you file it. Spark's local model then proposes the facts, decisions and actions from it, which the creator reviews in Spark, as for a recorded call, and the package carries the text (notes.md).",
+		inputSchema: {
+			title: z.string().describe("the meeting's name, e.g. \"Call with Sam\""),
+			text: z.string().describe('the notes: paragraphs separated by a blank line, lists with "- "'),
+			language: z.enum(['fr', 'en']).optional().describe("the notes' language (default: Spark's setting)"),
+			description: z.string().optional(),
+			project: z.string().optional().describe("the project it belongs to, by its name (the todo list's, when Spark is signed in to it)")
+		}
+	}, async (a) => {
+		const made = await call('POST', '/meetings/notes', a);
+		return text({ meeting: made.slug, title: made.title, project: made.project ?? null, stage: made.stage, lines: (made.speakers ?? [])[0]?.lines ?? null });
+	});
+
 	tool('update_meeting', {
 		title: 'Rename a meeting or set its project',
-		description: "Change a meeting's title, its description or the project it belongs to (null takes it off). The project goes into the meeting package, so an app reading it files what was said under that project and nowhere else.",
+		description: "Change a meeting's title, its description or the project it belongs to (null takes it off). The project goes into the meeting package, so an app reading it files what was said under that project and nowhere else. When Spark is signed in to the creator's todo list, a project's name takes that project's id; a name the list does not have is kept as it is, and the answer gives the list's names (projects): ask the creator which one they meant rather than inventing one.",
 		inputSchema: {
 			meeting: meetingName,
 			title: z.string().optional(),
@@ -629,7 +694,7 @@ Drafts and the final are rendered again from the new list.`,
 		}
 	}, async ({ meeting, ...changes }) => {
 		const m = await call('POST', `/meetings/${encodeURIComponent(meeting)}/about`, changes);
-		return text({ meeting: m.slug, title: m.title, description: m.description, project: m.project ?? null });
+		return text({ meeting: m.slug, title: m.title, description: m.description, project: m.project ?? null, ...(m.projects ? { projects: m.projects } : {}) });
 	});
 
 	// the lesson room
@@ -716,16 +781,18 @@ Drafts and the final are rendered again from the new list.`,
 
 	tool('create_call', {
 		title: 'Plan a Spark call, with its lesson',
-		description: "Plans a Spark call (Spark's own video call, in Spark's window and the learner's browser) and makes its lesson at once, so you can put activities in it now for later. Returns the learner's link: give it to the creator to send (never send it yourself); it works for a week. A group (up to 3 learners) shares that one link: each opens it in their own browser. Then add_call_tab for each activity, page, PDF, video or site. The creator starts the call in Spark, or asks you (start_call).",
+		description: "Plans a Spark call (Spark's own video call, in Spark's window and the learner's browser) and, unless lesson is false, makes its lesson at once, so you can put activities in it now for later. Returns the learner's link: give it to the creator to send (never send it yourself); it works for a week. A group (up to 3 learners) shares that one link: each opens it in their own browser. Then add_call_tab for each activity, page, PDF, video or site. The creator starts the call in Spark, or asks you (start_call).",
 		inputSchema: {
 			title: z.string().describe("the call's name, as the learner sees it (\"Since or for, with Sam\")"),
-			learner: z.string().optional().describe("the learner's first name (nothing else about them); for a group, their first names, \"Sam, Ana, Leo\"")
+			learner: z.string().optional().describe("the learner's first name (nothing else about them); for a group, their first names, \"Sam, Ana, Leo\""),
+			lesson: z.boolean().optional().describe('false for a plain call with no lesson (a client, a colleague); default true'),
+			starts: z.string().optional().describe('when it starts, in the Mac\'s own time (2026-12-10T18:00), at most a week ahead: the link lives a week')
 		}
 	}, async (a) => {
-		const made = await call('POST', '/calls', { title: a.title, ...(a.learner ? { learner: a.learner } : {}) });
+		const made = await call('POST', '/calls', { title: a.title, ...(a.learner ? { learner: a.learner } : {}), ...(a.lesson === false ? { lesson: false } : {}), ...(a.starts ? { starts: a.starts } : {}) });
 		const p = await waitLink(made.id);
-		return text({ call: p.id, title: p.title, learner: p.learner, learner_link: p.link, link_expires: p.expires, lesson: p.lesson, ...(p.error ? { error: p.error } : {}),
-			next: p.link ? 'Give the creator the learner_link to send. Put activities in the lesson with add_call_tab.' : "Spark did not make the call's link yet (is Spark open, with Settings, Calls set up?): get_call later; tabs can be added already." });
+		return text({ call: p.id, title: p.title, learner: p.learner, learner_link: p.link, link_expires: p.expires, lesson: p.lesson, starts: p.starts, ...(p.error ? { error: p.error } : {}),
+			next: p.link ? 'Give the creator the learner_link to send.' + (p.lesson ? ' Put activities in the lesson with add_call_tab.' : '') : "Spark did not make the call's link yet (is Spark open, with Settings, Calls set up?): get_call later; tabs can be added already." });
 	});
 
 	tool('list_calls', {

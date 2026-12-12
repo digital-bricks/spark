@@ -261,7 +261,7 @@
       "parent": "lb_note_box",
       "parameters": {
         "type": "textArea",
-        "placeholder": "What to keep: an idea, what was said, what to do next",
+        "placeholder": "What to keep: an idea, what was said, what to do next. For a call that was not recorded: write or dictate what was said, then Save as meeting notes",
         "sizeMode": "explicit",
         "width": {
           "value": 100,
@@ -282,7 +282,8 @@
         "borderStyle": "solid",
         "borderWidth": "var(--border-1)",
         "borderColor": "var(--border)",
-        "borderRadius": "var(--radius-md)"
+        "borderRadius": "var(--radius-md)",
+        "runOnChange-startValue": true
       }
     },
     {
@@ -293,13 +294,17 @@
       "y": 1360,
       "parent": "lb_note_box",
       "children": [
+        "lb_n_dictate",
         "lb_n_save",
+        "lb_n_meeting",
         "lb_n_cancel"
       ],
       "parameters": {
         "sizeMode": "contentSize",
         "flexDirection": "row",
-        "columnGap": "var(--space-2)"
+        "columnGap": "var(--space-2)",
+        "flexWrap": "wrap",
+        "rowGap": "var(--space-2)"
       }
     },
     {
@@ -521,7 +526,7 @@
       "x": 560,
       "y": 1000,
       "parameters": {
-        "functionScript": "window.__sparkNoteOpen = !window.__sparkNoteOpen;\nOutputs.open = window.__sparkNoteOpen;\nOutputs.said = '';"
+        "functionScript": "window.__sparkNoteOpen = !window.__sparkNoteOpen;\nwindow.__sparkDictated = []; // what was dictated belongs to the note being written\nOutputs.open = window.__sparkNoteOpen;\nOutputs.said = '';"
       },
       "ports": [
         {
@@ -588,6 +593,197 @@
           "group": "Outputs"
         }
       ]
+    },
+    {
+      "id": "lb_n_dictate",
+      "type": "net.noodl.controls.button",
+      "label": "Dictate, or stop and add the words",
+      "parent": "lb_n_bar",
+      "parameters": {
+        "label": "Dictate",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-mic",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 6,
+        "iconColor": "var(--foreground)",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      },
+      "x": 220,
+      "y": 1720
+    },
+    {
+      "id": "lb_n_meeting",
+      "type": "net.noodl.controls.button",
+      "label": "Save as meeting notes",
+      "parent": "lb_n_bar",
+      "parameters": {
+        "label": "Save as meeting notes",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 36,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-medium)"
+      },
+      "metadata": {
+        "comment": "A meeting with no sound (mode notes): Spark's local model proposes its facts, decisions and actions, reviewed and exported as for a recorded call."
+      },
+      "x": 220,
+      "y": 1840
+    },
+    {
+      "id": "lb_dictate",
+      "type": "JavaScriptFunction",
+      "label": "Dictate: the microphone into words",
+      "parameters": {
+        "runOnChange-in-text": false,
+        "functionScript": "const d = window.__sparkDictation || (window.__sparkDictation = {});\nif (!d.rec) {\n  let stream;\n  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }\n  catch (e) { Outputs.said = 'The microphone is not available to Spark: allow it in System Settings, Privacy, Microphone.'; return; }\n  d.chunks = [];\n  d.rec = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' });\n  d.rec.ondataavailable = (e) => { if (e.data && e.data.size) d.chunks.push(e.data); };\n  d.rec.start(1000);\n  Outputs.label = 'Stop and add the words';\n  Outputs.said = 'Listening… say what was said, then Stop.';\n  return;\n}\nconst rec = d.rec;\nd.rec = null;\nconst stopped = new Promise((r) => (rec.onstop = r));\nrec.stop();\nawait stopped;\nrec.stream.getTracks().forEach((t) => t.stop());\nOutputs.label = 'Dictate';\nconst blob = new Blob(d.chunks, { type: 'audio/webm' });\nd.chunks = [];\nOutputs.said = 'Writing it down on this Mac…';\ntry {\n  const title = encodeURIComponent(String(Inputs.title || '').slice(0, 120));\n  const r = await fetch(Noodl.Variables.engineUrl + '/dictate?title=' + title + '&token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'audio/webm' }, body: blob });\n  const b = await r.json();\n  if (!r.ok) { Outputs.said = 'Not written down: ' + b.error + '.'; return; }\n  if (!b.text) { Outputs.said = 'Nothing was heard in those ' + Math.round(b.seconds) + ' s.'; return; }\n  const before = String(Inputs.text || '').trimEnd();\n  // what was dictated, to tell on saving whether the note is all dictated or partly typed\n  window.__sparkDictated = (window.__sparkDictated || []).concat([b.text]);\n  Outputs.text = before ? before + '\\n\\n' + b.text : b.text;\n  Outputs.said = 'Added: ' + Math.round(b.seconds) + ' s dictated. Read it over, then save.';\n} catch (e) { Outputs.said = 'Spark\\'s engine does not answer.'; }",
+        "runOnChange-in-title": false
+      },
+      "ports": [
+        {
+          "name": "in-text",
+          "plug": "input",
+          "type": "*",
+          "displayName": "text",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-title",
+          "plug": "input",
+          "type": "*",
+          "displayName": "title",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-label",
+          "plug": "output",
+          "type": "*",
+          "displayName": "label",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-text",
+          "plug": "output",
+          "type": "*",
+          "displayName": "text",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "The sound goes to the engine (POST /dictate), which turns it into text with whisper on this Mac and deletes it at once. The words are added to the note, to read and correct before saving."
+      },
+      "x": 470,
+      "y": 1480
+    },
+    {
+      "id": "lb_n_meet_do",
+      "type": "JavaScriptFunction",
+      "label": "Save as meeting notes",
+      "parameters": {
+        "runOnChange-in-title": false,
+        "runOnChange-in-text": false,
+        "functionScript": "const text = String(Inputs.text || '').trim();\nif (!text) { Outputs.said = 'Write or dictate what was said first.'; return; }\nconst title = String(Inputs.title || '').trim() || text.split('\\n')[0].slice(0, 80);\n// all of it dictated, or partly (some typed, or the dictation corrected), or none\nconst said = window.__sparkDictated || [];\nconst dictated = !said.length ? false : said.join('\\n\\n').trim() === text ? true : 'partly';\ntry {\n  const r = await fetch(Noodl.Variables.engineUrl + '/meetings/notes?token=' + Noodl.Variables.engineToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title, text, dictated }) });\n  const b = await r.json();\n  if (!r.ok) { Outputs.said = 'Not saved: ' + b.error; return; }\n  window.__sparkDictated = [];\n  window.__sparkNoteOpen = false;\n  Outputs.open = false;\n  Outputs.said = '';\n  Outputs.slug = b.slug;\n  Outputs.saved();\n  Noodl.Variables.libraryStamp = Date.now();\n  Outputs.go();\n} catch (e) { Outputs.said = 'Spark\\'s engine does not answer.'; }"
+      },
+      "ports": [
+        {
+          "name": "in-title",
+          "plug": "input",
+          "type": "*",
+          "displayName": "title",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-text",
+          "plug": "input",
+          "type": "*",
+          "displayName": "text",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-open",
+          "plug": "output",
+          "type": "*",
+          "displayName": "open",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-slug",
+          "plug": "output",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-saved",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "saved",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-go",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "go",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1720
+    },
+    {
+      "id": "lb_to_notes",
+      "type": "PageStackNavigateToPath",
+      "label": "To the notes' page",
+      "parameters": {
+        "path": "/meeting/{slug}"
+      },
+      "x": 470,
+      "y": 1840
     }
   ],
   "visualRoots": [

@@ -11,6 +11,10 @@
  *   calls.configure({relay, key})  the relay's address and host key, the key kept by the Keychain (an empty key
  *                       keeps the saved one): {relay, key} or {error}
  *   calls.start({title, project?})  a new call in its own window, the guest's link copied: {guest} or {error}
+ *   projects.status()   the todo list's sign-in: {signedIn, username, endpoint, keychain}
+ *   projects.signIn({username, password})  signs in (the session kept by the Keychain): the status, or it with {error}
+ *   projects.signOut()  the status
+ *   projects.list()     {projects: [{id, name, kind}], signedIn} or with {error}: the todo list's projects, in its order
  *   askClaude(text)     the Claude drawer: the request opened in Claude Desktop (claude://), and copied: {opened, copied}
  */
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
@@ -26,6 +30,12 @@ contextBridge.exposeInMainWorld('spark', {
   },
   chooseFolder: (start) => ipcRenderer.invoke('choose-folder', typeof start === 'string' ? start : ''),
   askClaude: (text) => ipcRenderer.invoke('ask-claude', typeof text === 'string' ? text : ''),
+  projects: {
+    status: () => ipcRenderer.invoke('projects-status'),
+    signIn: (given) => ipcRenderer.invoke('projects-sign-in', given),
+    signOut: () => ipcRenderer.invoke('projects-sign-out'),
+    list: () => ipcRenderer.invoke('projects-list')
+  },
   calls: {
     status: () => ipcRenderer.invoke('calls-status'),
     configure: (given) => ipcRenderer.invoke('calls-configure', given),

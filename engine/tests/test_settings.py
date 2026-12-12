@@ -89,6 +89,18 @@ class Settings(unittest.TestCase):
         self.assertNotIn("studios", args)
         self.assertFalse(any("studios" in a for a in argv))
 
+    def test_how_long_a_lesson_log_is_kept(self):
+        found = read(self.work)
+        self.assertEqual((found["settings"]["room_keep_days"], found["room_keep_days"]), (30, [7, 30, 90, 365]))
+        self.assertEqual(update(self.work, {"room_keep_days": 90})["settings"]["room_keep_days"], 90)
+        for wrong in (14, "30", 30.0, True, 0):
+            with self.subTest(wrong=wrong), self.assertRaises(Invalid):
+                update(self.work, {"room_keep_days": wrong})
+        self.assertEqual(update(self.work, {"room_keep_days": None})["settings"]["room_keep_days"], 30)
+        # a job never takes it: the sweep reads it, no command has such an option
+        update(self.work, {"room_keep_days": 7})
+        self.assertNotIn("room_keep_days", command("ingest", {"video": str(self.video)}, self.work)[2])
+
     def test_a_file_not_ours_is_no_settings(self):
         for text in ("not json", "[1, 2]", '{"transcriber": "whisper", "dropped": true}'):
             (self.work / settings.FILE).write_text(text)

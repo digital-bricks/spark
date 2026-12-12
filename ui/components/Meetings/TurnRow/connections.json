@@ -140,6 +140,12 @@
       "fromProperty": "out-changed",
       "toId": "tr_out-2",
       "toProperty": "changed"
+    },
+    {
+      "fromId": "tr_in-2",
+      "fromProperty": "audible",
+      "toId": "tr_play",
+      "toProperty": "mounted"
     }
   ]
 }

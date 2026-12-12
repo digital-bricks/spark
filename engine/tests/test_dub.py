@@ -154,9 +154,20 @@ class Readable(unittest.TestCase):
             with self.subTest(said=said):
                 self.assertEqual(readable(said, "fr"), read)
 
-    def test_english_joins_letters_only(self):
-        self.assertEqual(readable("the A P I and the G D P R, thirty percent", "en"),
-                         "the API and the GDPR, thirty percent")
+    def test_english(self):
+        cases = {
+            "the A P I and the G D P R, thirty percent": "the API and the GDPR, 30%",
+            "in nineteen fifty-four, ninety-nine learners": "in 1954, 99 learners",
+            "a hundred times, four out of twenty, nineteen out of twenty, two three": "a hundred times, four out of twenty, 19 out of 20, two three",
+            "from ten to twenty per cent": "from 10 to 20%",
+            "twelve thousand five hundred people in two thousand and twenty-six": "12,500 people in 2026",
+            "one hundred and five, seven, twenty, forty-two and nine": "105, seven, twenty, 42 and nine",
+            "bread and twenty-one eggs, a thousand words": "bread and 21 eggs, a thousand words",
+            "the nineteen eighties, in twenty twelve, eleven twelve": "the 1980s, in 2012, eleven twelve",
+        }
+        for said, read in cases.items():
+            with self.subTest(said=said):
+                self.assertEqual(readable(said, "en"), read)
 
 
 class Stale(unittest.TestCase):

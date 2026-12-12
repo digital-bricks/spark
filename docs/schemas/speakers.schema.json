@@ -30,7 +30,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^S[0-9]+$"
+            "pattern": "^[SW][0-9]+$"
           },
           "name": {
             "type": "string",
@@ -45,16 +45,24 @@
             ]
           },
           "track": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "enum": [
               "mic",
               "system",
-              "import"
+              "import",
+              null
             ]
           },
           "seconds": {
-            "type": "number",
-            "minimum": 0
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "of talking; null for notes (the writer)"
           }
         }
       }

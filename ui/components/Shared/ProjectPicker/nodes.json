@@ -1,0 +1,307 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "9f139f46-5686-51bc-8366-9b1f270c106c",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "pp_root",
+      "type": "Group",
+      "label": "The picker",
+      "children": [
+        "pp_list-2",
+        "pp_text"
+      ],
+      "parameters": {
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 320,
+          "unit": "px"
+        },
+        "maxWidth": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "pp_list-2",
+      "type": "net.noodl.controls.options",
+      "label": "The todo list's projects",
+      "parent": "pp_root",
+      "parameters": {
+        "mounted": false,
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-folder",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 8,
+        "iconColor": "var(--muted-foreground)"
+      },
+      "metadata": {
+        "comment": "Shown only once the todo list has answered with projects: before that, and when Spark is not signed in, the field below takes a typed name."
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "pp_text",
+      "type": "net.noodl.controls.textinput",
+      "label": "A project typed",
+      "parent": "pp_root",
+      "parameters": {
+        "placeholder": "Which project is this for?",
+        "startValue": "",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "fontSize": 14,
+        "enterKeyHint": "done",
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-2)",
+        "paddingBottom": "var(--space-2)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "useIcon": true,
+        "iconSourceType": "icon",
+        "iconIconSource": {
+          "class": "lucide",
+          "code": "icon-folder",
+          "codeAsClass": true
+        },
+        "iconPlacement": "left",
+        "iconSize": 16,
+        "iconSpacing": 8,
+        "iconColor": "var(--muted-foreground)"
+      },
+      "x": 100,
+      "y": 280
+    },
+    {
+      "id": "pp_in-3",
+      "type": "Component Inputs",
+      "label": "The project as it is",
+      "ports": [
+        {
+          "name": "value",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "placeholder",
+          "plug": "output",
+          "type": "string"
+        }
+      ],
+      "x": 350,
+      "y": 280
+    },
+    {
+      "id": "pp_out-3",
+      "type": "Component Outputs",
+      "label": "The project picked",
+      "ports": [
+        {
+          "name": "name",
+          "plug": "input",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "plug": "input",
+          "type": "string"
+        },
+        {
+          "name": "picked",
+          "plug": "input",
+          "type": "signal"
+        }
+      ],
+      "x": 350,
+      "y": 640
+    },
+    {
+      "id": "pp_view",
+      "type": "JavaScriptFunction",
+      "label": "The todo list's projects into the dropdown",
+      "parameters": {
+        "functionScript": "// The todo list's projects, read by the shell (window.spark.projects); none outside the app or before a sign-in.\nconst p = window.spark && window.spark.projects;\nconst now = String(Inputs.value == null ? '' : Inputs.value).trim();\nOutputs.typed = now;\nlet list = [];\nif (p) {\n  try { list = (await p.list()).projects || []; } catch (e) { list = []; }\n}\nOutputs.useList = list.length > 0;\nOutputs.useText = list.length === 0;\nif (!list.length) return;\nconst items = [{ Label: 'No project', Value: '' }].concat(list.map((x) => ({ Label: x.kind === 'dormant' ? x.name + ' (quiet)' : x.name, Value: x.id })));\nconst same = list.find((x) => x.name.trim().toLowerCase() === now.toLowerCase());\n// a project set before the sign-in, or one the list no longer has: kept, and said so\nif (now && !same) items.push({ Label: now + ' (not in your todo list)', Value: 'name:' + now });\nOutputs.items = items;\nOutputs.projects = list;\nOutputs.chosen = same ? same.id : now ? 'name:' + now : '';"
+      },
+      "ports": [
+        {
+          "name": "in-value",
+          "plug": "input",
+          "type": "*",
+          "displayName": "value",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-typed",
+          "plug": "output",
+          "type": "*",
+          "displayName": "typed",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-useList",
+          "plug": "output",
+          "type": "*",
+          "displayName": "useList",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-useText",
+          "plug": "output",
+          "type": "*",
+          "displayName": "useText",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-items",
+          "plug": "output",
+          "type": "*",
+          "displayName": "items",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-projects",
+          "plug": "output",
+          "type": "*",
+          "displayName": "projects",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-chosen",
+          "plug": "output",
+          "type": "*",
+          "displayName": "chosen",
+          "group": "Outputs"
+        }
+      ],
+      "x": 350,
+      "y": 400
+    },
+    {
+      "id": "pp_pick",
+      "type": "JavaScriptFunction",
+      "label": "A project chosen in the dropdown",
+      "parameters": {
+        "runOnChange-in-choice": false,
+        "runOnChange-in-projects": false,
+        "functionScript": "const v = String(Inputs.choice || '');\nif (v.startsWith('name:')) { Outputs.name = v.slice(5); Outputs.id = ''; }\nelse {\n  const x = (Inputs.projects || []).find((p) => p.id === v);\n  Outputs.name = x ? x.name : '';\n  Outputs.id = x ? x.id : '';\n}\nOutputs.picked();"
+      },
+      "ports": [
+        {
+          "name": "in-choice",
+          "plug": "input",
+          "type": "*",
+          "displayName": "choice",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-projects",
+          "plug": "input",
+          "type": "*",
+          "displayName": "projects",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-name",
+          "plug": "output",
+          "type": "*",
+          "displayName": "name",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-id",
+          "plug": "output",
+          "type": "*",
+          "displayName": "id",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-picked",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "picked",
+          "group": "Outputs"
+        }
+      ],
+      "x": 350,
+      "y": 160
+    },
+    {
+      "id": "pp_typed",
+      "type": "JavaScriptFunction",
+      "label": "A project typed (Enter or leaving the field)",
+      "parameters": {
+        "runOnChange-in-text": false,
+        "functionScript": "Outputs.name = String(Inputs.text == null ? '' : Inputs.text).trim();\nOutputs.id = '';\nOutputs.picked();"
+      },
+      "ports": [
+        {
+          "name": "in-text",
+          "plug": "input",
+          "type": "*",
+          "displayName": "text",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-name",
+          "plug": "output",
+          "type": "*",
+          "displayName": "name",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-id",
+          "plug": "output",
+          "type": "*",
+          "displayName": "id",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-picked",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "picked",
+          "group": "Outputs"
+        }
+      ],
+      "x": 350,
+      "y": 520
+    }
+  ],
+  "visualRoots": [
+    "pp_root"
+  ]
+}

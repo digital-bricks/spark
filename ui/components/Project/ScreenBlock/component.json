@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "fe5c72d9-a0a8-58a3-87c8-a8ad73afb0e5",
+  "name": "ScreenBlock",
+  "path": "/Project/ScreenBlock",
+  "type": "visual",
+  "created": "2026-12-12T20:13:01.804Z",
+  "modified": "2026-12-12T20:13:01.804Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "One block of text on the final's slides: when it shows, what it says, its translation in a box that saves when it is left, whether it fits; or why it is left as it is; Leave it / Translate it; its still once made."
+}

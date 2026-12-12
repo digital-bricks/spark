@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "57b6acbc-cc1d-5399-8fcb-ff96ecc201b4",
+  "name": "Lessons",
+  "path": "/Settings/Lessons",
+  "type": "visual",
+  "created": "2026-12-12T20:46:13.219Z",
+  "modified": "2026-12-12T20:46:13.219Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Settings page's Lessons section: how long a lesson room's own folder (its keys, its raw log) stays on this Mac after its pack is written. Saves itself when the choice changes."
+}

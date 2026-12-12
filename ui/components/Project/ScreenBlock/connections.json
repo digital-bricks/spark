@@ -1,0 +1,163 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "fe5c72d9-a0a8-58a3-87c8-a8ad73afb0e5",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "t",
+      "toId": "sb_time",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "text",
+      "toId": "sb_text",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "translation",
+      "toId": "sb_tr",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "translate",
+      "toId": "sb_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "fit",
+      "toId": "sb_fit",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "fitInk",
+      "toId": "sb_fit",
+      "toProperty": "color"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "why",
+      "toId": "sb_why",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "canFlip",
+      "toId": "sb_foot",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "flipLabel",
+      "toId": "sb_flip_btn",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "still",
+      "toId": "sb_still",
+      "toProperty": "src"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "hasStill",
+      "toId": "sb_still",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "translation",
+      "toId": "sb_save",
+      "toProperty": "in-translation"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "url",
+      "toId": "sb_save",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "blockId",
+      "toId": "sb_save",
+      "toProperty": "in-blockId"
+    },
+    {
+      "fromId": "sb_tr",
+      "fromProperty": "onTextChanged",
+      "toId": "sb_save",
+      "toProperty": "in-typed"
+    },
+    {
+      "fromId": "sb_tr",
+      "fromProperty": "onBlur",
+      "toId": "sb_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "translate",
+      "toId": "sb_flip",
+      "toProperty": "in-translate"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "url",
+      "toId": "sb_flip",
+      "toProperty": "in-url"
+    },
+    {
+      "fromId": "sb_in-2",
+      "fromProperty": "blockId",
+      "toId": "sb_flip",
+      "toProperty": "in-blockId"
+    },
+    {
+      "fromId": "sb_flip_btn",
+      "fromProperty": "onClick",
+      "toId": "sb_flip",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sb_save",
+      "fromProperty": "out-saved",
+      "toId": "sb_out",
+      "toProperty": "saved"
+    },
+    {
+      "fromId": "sb_flip",
+      "fromProperty": "out-saved",
+      "toId": "sb_out",
+      "toProperty": "saved"
+    },
+    {
+      "fromId": "sb_save",
+      "fromProperty": "out-problem",
+      "toId": "sb_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sb_save",
+      "fromProperty": "out-hasProblem",
+      "toId": "sb_problem",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sb_flip",
+      "fromProperty": "out-problem",
+      "toId": "sb_problem",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sb_flip",
+      "fromProperty": "out-hasProblem",
+      "toId": "sb_problem",
+      "toProperty": "mounted"
+    }
+  ]
+}

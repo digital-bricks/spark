@@ -1,0 +1,220 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "57b6acbc-cc1d-5399-8fcb-ff96ecc201b4",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sl_section",
+      "type": "/Settings/Section",
+      "label": "Lessons",
+      "x": 40,
+      "y": 40,
+      "children": [
+        "sl_keep",
+        "sl_hint",
+        "sl_said"
+      ],
+      "parameters": {
+        "title": "Lessons",
+        "note": "A lesson's pack (the replay, the answers, the notes) stays in your export folder until you delete it. Spark also keeps the lesson's own folder on this Mac, with its keys and its raw log, and deletes it this long after the pack is written."
+      }
+    },
+    {
+      "id": "sl_keep",
+      "type": "net.noodl.controls.options",
+      "label": "How long the log is kept",
+      "x": 100,
+      "y": 160,
+      "parent": "sl_section",
+      "parameters": {
+        "useLabel": true,
+        "label": "A lesson's log is kept",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "maxWidth": {
+          "value": 320,
+          "unit": "px"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)"
+      }
+    },
+    {
+      "id": "sl_hint",
+      "type": "Text",
+      "label": "What a shorter time does",
+      "x": 100,
+      "y": 280,
+      "parent": "sl_section",
+      "parameters": {
+        "text": "Spark starts at 30 days. A shorter time also deletes the logs of lessons already older than it, the next time the lessons are listed; their packs stay.",
+        "fontSize": 12,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "sl_said",
+      "type": "Text",
+      "label": "What the save said",
+      "x": 100,
+      "y": 400,
+      "parent": "sl_section",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      }
+    },
+    {
+      "id": "sl_view",
+      "type": "JavaScriptFunction",
+      "label": "Settings into the choice",
+      "x": 410,
+      "y": 160,
+      "parameters": {
+        "functionScript": "const s = Inputs.read && Inputs.read.settings;\nif (!s) return;\nconst name = (d) => (d === 365 ? '1 year' : d + ' days');\nOutputs.days = String(s.room_keep_days || 30);\nOutputs.choices = (Inputs.read.room_keep_days || [7, 30, 90, 365]).map((d) => ({ Label: name(d), Value: String(d) }));"
+      },
+      "ports": [
+        {
+          "name": "in-read",
+          "plug": "input",
+          "type": "*",
+          "displayName": "read",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-days",
+          "plug": "output",
+          "type": "*",
+          "displayName": "days",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-choices",
+          "plug": "output",
+          "type": "*",
+          "displayName": "choices",
+          "group": "Outputs"
+        }
+      ]
+    },
+    {
+      "id": "sl_save",
+      "type": "JavaScriptFunction",
+      "label": "Save what changed",
+      "x": 410,
+      "y": 400,
+      "parameters": {
+        "runOnChange-in-read": false,
+        "runOnChange-in-days": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "functionScript": "const s = Inputs.read && Inputs.read.settings;\nif (!s || !Inputs.days) return;\nconst days = Number(Inputs.days);\nif (days === (s.room_keep_days || 30)) return;\nlet res;\ntry {\n  res = await fetch(Inputs.engine + '/settings?token=' + Inputs.token, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ room_keep_days: days }) });\n} catch (e) {\n  Outputs.said = 'Not saved: the engine did not answer.';\n  return;\n}\nOutputs.said = res.ok ? 'Saved: a lesson\\'s log is deleted ' + (days === 365 ? '1 year' : days + ' days') + ' after its pack is written.' : 'Not saved: ' + (await res.json()).error + '.';\nif (res.ok) Outputs.saved();"
+      },
+      "ports": [
+        {
+          "name": "in-read",
+          "plug": "input",
+          "type": "*",
+          "displayName": "read",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-days",
+          "plug": "input",
+          "type": "*",
+          "displayName": "days",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-saved",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "saved",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Only a choice that differs from the engine's setting is sent, so opening the page saves nothing."
+      }
+    },
+    {
+      "id": "sl_in",
+      "type": "Component Inputs",
+      "label": "The settings",
+      "x": 410,
+      "y": 520,
+      "ports": [
+        {
+          "name": "read",
+          "plug": "output",
+          "type": "object"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "sl_out",
+      "type": "Component Outputs",
+      "label": "Saved",
+      "x": 410,
+      "y": 640,
+      "ports": [
+        {
+          "name": "saved",
+          "plug": "input",
+          "type": "signal"
+        }
+      ]
+    }
+  ],
+  "visualRoots": [
+    "sl_section"
+  ]
+}

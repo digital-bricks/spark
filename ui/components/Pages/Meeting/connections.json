@@ -558,20 +558,8 @@
     {
       "fromId": "mg_part_view",
       "fromProperty": "out-project",
-      "toId": "mg_project",
-      "toProperty": "startValue"
-    },
-    {
-      "fromId": "mg_part_view",
-      "fromProperty": "out-project",
       "toId": "mg_project_save",
       "toProperty": "in-was"
-    },
-    {
-      "fromId": "mg_project",
-      "fromProperty": "onTextChanged",
-      "toId": "mg_project_save",
-      "toProperty": "in-name"
     },
     {
       "fromId": "mg_engine_url",
@@ -592,18 +580,6 @@
       "toProperty": "in-slug"
     },
     {
-      "fromId": "mg_project",
-      "fromProperty": "onEnter",
-      "toId": "mg_project_save",
-      "toProperty": "run"
-    },
-    {
-      "fromId": "mg_project",
-      "fromProperty": "onBlur",
-      "toId": "mg_project_save",
-      "toProperty": "run"
-    },
-    {
       "fromId": "mg_project_save",
       "fromProperty": "out-said",
       "toId": "mg_project_said",
@@ -613,6 +589,30 @@
       "fromId": "mg_project_save",
       "fromProperty": "out-saved",
       "toId": "mg_feed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "mg_part_view",
+      "fromProperty": "out-project",
+      "toId": "mg_project_pick",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "mg_project_pick",
+      "fromProperty": "name",
+      "toId": "mg_project_save",
+      "toProperty": "in-name"
+    },
+    {
+      "fromId": "mg_project_pick",
+      "fromProperty": "id",
+      "toId": "mg_project_save",
+      "toProperty": "in-id"
+    },
+    {
+      "fromId": "mg_project_pick",
+      "fromProperty": "picked",
+      "toId": "mg_project_save",
       "toProperty": "run"
     }
   ]

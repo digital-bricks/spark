@@ -34,24 +34,37 @@
             "pattern": "^L[0-9]+$"
           },
           "start": {
-            "type": "number",
-            "minimum": 0
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "seconds; null for notes"
           },
           "end": {
-            "type": "number",
-            "minimum": 0
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "seconds; null for notes"
           },
           "track": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "enum": [
               "mic",
               "system",
-              "import"
-            ]
+              "import",
+              null
+            ],
+            "description": "null for notes"
           },
           "speaker": {
             "type": "string",
-            "pattern": "^S[0-9]+$"
+            "pattern": "^[SW][0-9]+$"
           },
           "text": {
             "type": "string"

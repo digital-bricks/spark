@@ -36,6 +36,9 @@ import { sfuBody, sfuAnswer } from './sfu-body.mjs';
 
 const WID = /^[A-Za-z0-9_-]{22}$/;
 const MAX_AUDIENCE = 1000; // the agreed size of one object (§2j: sharding is written down, built when the numbers ask)
+const MAX_WAITING = 200; // who waits for a place once the audience is full; past it, "full" as before
+const HOLD = 20e3; // a place is kept this long for the one let in from the waiting list (their page connects again), and for
+// an attendee whose socket closed while others wait (a page opened again, a network's hiccup)
 const MAX_REGISTERED = 5000;
 const STAGE_MAX = 3; // the host and two panelists: three cameras at most
 const CHAT_EVERY = 300;
@@ -52,6 +55,9 @@ const PACK_PART = /^[a-z0-9-]{1,24}$/, PACK_GEN = /^[A-Za-z0-9_-]{8,32}$/;
 const SFU_OPS = /^sessions\/([A-Za-z0-9_-]{1,128})\/(tracks\/new|tracks\/update|tracks\/close|renegotiate)$/;
 const MAX_MESSAGE = 1_000_000; // an activity poll's page (900 KB at most), a snapshot of a presented page (300 KB)
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+
+/** The audience one webinar takes: 1,000, or WEBINAR_MAX (a drive's, to fill a webinar with a handful). */
+const maxAudience = (env) => { const n = Number(env && env.WEBINAR_MAX); return Number.isInteger(n) && n > 0 && n < MAX_AUDIENCE ? n : MAX_AUDIENCE; };
 
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS' };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...cors } });
@@ -114,7 +120,7 @@ async function make(request, env, url) {
 		host: await sha256(host), panel: await sha256(panel)
 	});
 	const link = `${url.origin}/w/${id}`;
-	return json({ id, host, panel, link, panelLink: `${link}#panel=${panel}`, expires: new Date(expires).toISOString(), audience: MAX_AUDIENCE, stage: STAGE_MAX, sfu: sfuKeys(env) }, 201);
+	return json({ id, host, panel, link, panelLink: `${link}#panel=${panel}`, expires: new Date(expires).toISOString(), audience: maxAudience(env), stage: STAGE_MAX, sfu: sfuKeys(env) }, 201);
 }
 
 /**
@@ -134,6 +140,8 @@ export class Webinar extends DurableObject {
 		this.mem = null; // loaded from storage on first use (after a sleep, again)
 		this.out = { chat: [], del: [], qa: new Map(), timer: 0 };
 		this.resultsAt = 0; this.resultsTimer = 0; this.dirtyPolls = new Set();
+		this.holds = new Map(); // id -> until: places kept for those just let in from the waiting list
+		this.holdTimer = 0;
 	}
 
 	async make(w) {
@@ -176,7 +184,28 @@ export class Webinar extends DurableObject {
 	setAtt(ws, more) { try { ws.serializeAttachment({ ...this.att(ws), ...more }); } catch {} }
 	sockets(id) { return this.ctx.getWebSockets('id:' + id); }
 	stageSockets() { return this.ctx.getWebSockets('stage'); }
-	audience() { return new Set(this.ctx.getWebSockets('att').map((ws) => (this.who(ws) || {}).id).filter(Boolean)); }
+	audience(gone = null) { return new Set(this.ctx.getWebSockets('att').filter((ws) => ws !== gone).map((ws) => (this.who(ws) || {}).id).filter(Boolean)); }
+
+	// The waiting list (§2j): past the audience's size, a registered attendee's socket is kept without a part in the
+	// webinar (tagged wait, no id: tag, so who() is null and nothing of the webinar is sent to it). When a place is
+	// free, the first in line is told, their place held for HOLD, and their page connects again as an attendee.
+	waiting(gone = null) { // (one let in has no id any more: their socket may take a moment to close)
+		return this.ctx.getWebSockets('wait').filter((ws) => ws !== gone).map((ws) => ({ ws, ...this.att(ws) })).filter((x) => x.id).sort((a, b) => a.at - b.at);
+	}
+	held(but = '') { const now = Date.now(); let n = 0; for (const [id, until] of this.holds) { if (until <= now) this.holds.delete(id); else if (id !== but) n++; } return n; }
+	admit(gone = null) {
+		const line = this.waiting(gone);
+		let free = maxAudience(this.env) - this.audience(gone).size - this.held();
+		while (free > 0 && line.length) {
+			const next = line.shift();
+			this.holds.set(next.id, Date.now() + HOLD);
+			try { next.ws.serializeAttachment({}); next.ws.send(JSON.stringify({ type: 'admitted' })); next.ws.close(4003, 'admitted'); } catch {}
+			free--;
+		}
+		line.forEach((x, i) => { try { x.ws.send(JSON.stringify({ type: 'waiting', place: i + 1, of: line.length })); } catch {} });
+		// a place held for someone who did not come back goes to the next in line
+		if (this.held() && !this.holdTimer) this.holdTimer = setTimeout(() => { this.holdTimer = 0; this.admit(); }, Math.max(500, Math.min(...this.holds.values()) - Date.now() + 300));
+	}
 	tell(sockets, msg) {
 		const s = typeof msg === 'string' ? msg : JSON.stringify(msg);
 		for (const ws of sockets) { try { ws.send(s); } catch {} }
@@ -205,7 +234,7 @@ export class Webinar extends DurableObject {
 		if (!m.w) return json({ error: 'no such webinar (ended, or the link is wrong)' }, 404);
 		if (what === 'info' && request.method === 'GET') {
 			const w = m.w;
-			return json({ title: w.title, starts: w.starts ? new Date(w.starts).toISOString() : null, state: w.state, email: w.email, record: w.record, by: w.by, full: this.audience().size >= MAX_AUDIENCE });
+			return json({ title: w.title, starts: w.starts ? new Date(w.starts).toISOString() : null, state: w.state, email: w.email, record: w.record, by: w.by, full: this.audience().size + this.held() >= maxAudience(this.env), waiting: this.waiting().length });
 		}
 		if (what === 'register' && request.method === 'POST') return this.register(request);
 		if (what === 'registrants' && request.method === 'GET') {
@@ -267,7 +296,20 @@ export class Webinar extends DurableObject {
 			return new Response(null, { status: 101, webSocket: client });
 		};
 		if (role === 'att' && (await this.ctx.storage.get('out:' + id))) return refuse(4002, 'removed', { type: 'removed' });
-		if (role === 'att' && !this.audience().has(id) && this.audience().size >= MAX_AUDIENCE) return refuse(4001, 'full', { type: 'full', max: MAX_AUDIENCE });
+		if (role === 'att' && !this.audience().has(id)) {
+			const max = maxAudience(this.env);
+			if (this.holds.get(id) > Date.now()) this.holds.delete(id); // let in from the waiting list: this is their place
+			else if (this.audience().size + this.held(id) >= max) {
+				const line = this.waiting().filter((x) => x.id !== id);
+				if (line.length >= MAX_WAITING) return refuse(4001, 'full', { type: 'full', max });
+				for (const old of this.ctx.getWebSockets('w:' + id)) { try { old.close(4000, 'opened elsewhere'); } catch {} }
+				this.ctx.acceptWebSocket(server, ['wait', 'w:' + id]);
+				server.serializeAttachment({ id, at: Date.now() });
+				server.send(JSON.stringify({ type: 'waiting', place: line.length + 1, of: line.length + 1, title: m.w.title }));
+				this.countSoon();
+				return new Response(null, { status: 101, webSocket: client });
+			}
+		}
 		if (role === 'panel') {
 			const panel = new Set(this.ctx.getWebSockets('panel').map((ws) => (this.who(ws) || {}).id).filter((x) => x && x !== id));
 			if (panel.size >= STAGE_MAX - 1) return refuse(4001, 'stage full', { type: 'full', stage: STAGE_MAX });
@@ -619,7 +661,12 @@ export class Webinar extends DurableObject {
 	qaView(x, id) { return { qid: x.qid, id: x.id, name: x.name, text: x.text, at: x.at, votes: x.voters.length, answered: x.answered, ...(x.gone ? { gone: true } : {}), ...(id && x.voters.includes(id) ? { mine: true } : {}) }; }
 	countSoon() {
 		if (this.countTimer) return;
-		this.countTimer = setTimeout(() => { this.countTimer = 0; this.tell(this.everyone(), { type: 'count', n: this.audience().size }); }, 2000);
+		this.countTimer = setTimeout(() => {
+			this.countTimer = 0;
+			const n = this.audience().size, waiting = this.waiting().length;
+			this.tell(this.everyone().filter((ws) => !this.who(ws).stage), { type: 'count', n });
+			this.tell(this.stageSockets(), { type: 'count', n, waiting }); // the stage alone is told who waits
+		}, 2000);
 	}
 
 	async end(why) {
@@ -640,12 +687,20 @@ export class Webinar extends DurableObject {
 
 	async webSocketClose(ws, code) {
 		const me = this.who(ws);
-		if (!me) return;
+		if (!me) {
+			// someone on the waiting list gave up (not: let in, or their page opened again): those behind move up
+			if (code !== 4003 && code !== 4000 && this.ctx.getTags(ws).includes('wait')) { this.admit(ws); this.countSoon(); }
+			return;
+		}
 		const m = await this.load();
 		if (code === 4000) return;
 		if (me.stage) return this.sayStage(ws);
 		if (m.speaker && m.speaker.id === me.id && !this.sockets(me.id).some((s) => s !== ws)) { m.speaker = null; await this.save('speaker'); this.sayStage(ws); }
 		if (this.att(ws).hand) this.hands();
+		// A place is free: the first on the waiting list comes in. Unless the one who left was not put out and others
+		// wait: their place is held a moment first, so a page opened again (or a network's hiccup) keeps it.
+		if (code !== 4002 && this.waiting().length && !this.sockets(me.id).some((s) => s !== ws)) this.holds.set(me.id, Date.now() + HOLD);
+		this.admit(ws);
 		this.countSoon();
 	}
 	async webSocketError(ws) { return this.webSocketClose(ws, 1011); }

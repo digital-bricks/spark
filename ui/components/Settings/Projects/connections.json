@@ -1,0 +1,79 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "c963453d-f711-5b65-8e0a-b3336c710288",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sp_in-2",
+      "fromProperty": "read",
+      "toId": "sp_view",
+      "toProperty": "in-read"
+    },
+    {
+      "fromId": "sp_view",
+      "fromProperty": "out-state",
+      "toId": "sp_state",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sp_view",
+      "fromProperty": "out-signedOut",
+      "toId": "sp_form",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sp_view",
+      "fromProperty": "out-signedIn",
+      "toId": "sp_out",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sp_email",
+      "fromProperty": "onTextChanged",
+      "toId": "sp_signin",
+      "toProperty": "in-email"
+    },
+    {
+      "fromId": "sp_password",
+      "fromProperty": "onTextChanged",
+      "toId": "sp_signin",
+      "toProperty": "in-password"
+    },
+    {
+      "fromId": "sp_signin_btn",
+      "fromProperty": "onClick",
+      "toId": "sp_signin",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sp_signin",
+      "fromProperty": "out-said",
+      "toId": "sp_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sp_signin",
+      "fromProperty": "out-clearPassword",
+      "toId": "sp_password",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "sp_signin",
+      "fromProperty": "out-done",
+      "toId": "sp_view",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sp_signout_btn",
+      "fromProperty": "onClick",
+      "toId": "sp_signout",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sp_signout",
+      "fromProperty": "out-done",
+      "toId": "sp_view",
+      "toProperty": "run"
+    }
+  ]
+}

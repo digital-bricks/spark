@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "ca86b5e0-3547-50cc-8557-ef02fc8a0f25",
+  "name": "ScreenView",
+  "path": "/Project/ScreenView",
+  "type": "visual",
+  "created": "2026-12-12T20:13:55.075Z",
+  "modified": "2026-12-12T20:43:13.227Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The slides in another language, under the dub on the Project page's Dub tab: where the screen text stands, its blocks to read and correct, and Translate the slides, Make stills, Make the video or Start again. Read from the engine when shown and with each of the page's reads."
+}

@@ -411,7 +411,7 @@ async function register(name, email, consent) {
 function endScreen(t, x) { $('ended').hidden = false; $('endedTitle').textContent = t; $('endedText').textContent = x || ''; }
 
 // ============================================================================================ the socket
-let tries = 0, pinger = 0;
+let tries = 0, pinger = 0, waiting = false;
 function connect() {
 	const q = new URLSearchParams();
 	if (role === 'host') { q.set('host', params.get('host')); if (params.get('name')) q.set('name', params.get('name')); }
@@ -446,6 +446,8 @@ function record(k, data) { W.events.push({ t: Date.now(), k, ...data }); }
 function on(m) {
 	switch (m.type) {
 		case 'hello': {
+			if (waiting || !ended) $('ended').hidden = true; // in from the waiting list, or back after a closed socket
+			waiting = false;
 			W.id = m.you.id; W.name = m.you.name; W.member = m.member; W.sfuThere = m.sfu;
 			W.webinar = { ...W.webinar, ...m.webinar }; W.settings = m.settings; W.n = m.n;
 			W.chat = m.chat; W.qa = new Map(m.qa.map((x) => [x.qid, x])); W.polls = new Map(m.polls.map((p) => [p.pid, p]));
@@ -470,7 +472,7 @@ function on(m) {
 			if (m.qa) { for (const x of m.qa) { const was = W.qa.get(x.qid); W.qa.set(x.qid, { ...x, mine: x.mine || (was && was.mine) }); record('qa', { q: x }); } renderQa(true); }
 			return;
 		}
-		case 'count': return setCount(m.n);
+		case 'count': return setCount(m.n, m.waiting);
 		case 'settings': W.settings = m.settings; record('settings', { settings: m.settings }); renderSettings(); renderChat(); return;
 		case 'hands': W.hands = m.list; setCount(m.n); renderPeople(); return;
 		case 'timed-out': if (m.until) W.out.set(m.who, { name: m.name, until: m.until }); else W.out.delete(m.who); renderPeople(); return;
@@ -486,6 +488,11 @@ function on(m) {
 		case 'declined': toast(m.name + ' would rather not speak now.'); return;
 		case 'removed': ended = true; return endScreen('You are no longer in this webinar', 'The host removed you.');
 		case 'full': return;
+		// the audience is full: this page is kept in line, and comes in by itself when a place is free
+		case 'waiting': waiting = true; if (m.title) document.title = m.title; return endScreen('The webinar is full', (m.place === 1 ? 'You are next on the waiting list.' : 'You are number ' + m.place + ' on the waiting list.') + ' Keep this page open: you come in as soon as a place is free.');
+		// let in: the place is held for this page, which connects again as an attendee (on the message, not on the
+		// socket's close, which may come late)
+		case 'admitted': { const old = ws; old.onclose = null; clearInterval(pinger); try { old.close(); } catch {} return connect(); }
 		case 'error': toast(m.why || 'That did not work.'); return;
 		case 'end': ended = true; record('state', { state: 'ended' }); hangUp().then(() => liveTick(true)); return endScreen('The webinar has ended', role === 'host' ? (bridge ? 'The recording and the webinar\'s pack are being written in Spark.' : 'It is over.') : 'Thank you for coming.');
 	}
@@ -497,7 +504,7 @@ function snapLog(s) { // what the replay shows of a presented page: when it chan
 	snapLast = Date.now(); snapHtml = s.html;
 	record('snap', { html: s.html, sy: s.sy, title: s.title });
 }
-function setCount(n) { W.n = n; const say = n === 1 ? '1 watching' : n + ' watching'; $('countN').textContent = String(n); $('count').setAttribute('aria-label', say); $('count').dataset.tip = say; $('peopleCount').textContent = say; }
+function setCount(n, waits = W.waiting || 0) { W.n = n; W.waiting = waits; const say = (n === 1 ? '1 watching' : n + ' watching') + (waits ? ' · ' + waits + ' on the waiting list' : ''); $('countN').textContent = String(n); $('count').setAttribute('aria-label', say); $('count').dataset.tip = say; $('peopleCount').textContent = say; }
 function showState() {
 	const s = W.webinar.state;
 	$('stateChip').textContent = s === 'live' ? 'Live' : s === 'ended' ? 'Ended' : W.webinar.starts ? 'Starts ' + new Date(W.webinar.starts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not started';
@@ -1114,7 +1121,7 @@ async function recordStart() {
 	if (rec || !bridge || !bridge.begin || !W.webinar.record || ended) return;
 	rec = { srcs: [] };
 	const take = await bridge.begin({ started: new Date().toISOString() });
-	if (!take) { rec = null; return; }
+	if (!take || take.error) { rec = null; if (take) toast(take.error); return; } // the Mac's own recorder is running
 	rec.take = take; rec.t0 = Date.now();
 	rec.ctx = ear(); rec.mix = rec.ctx.createMediaStreamDestination();
 	if (mic) recMix(mic.getAudioTracks()[0]);

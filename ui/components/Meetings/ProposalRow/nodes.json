@@ -577,6 +577,11 @@
           "name": "url",
           "plug": "output",
           "type": "string"
+        },
+        {
+          "name": "audible",
+          "plug": "output",
+          "type": "boolean"
         }
       ],
       "x": 470,

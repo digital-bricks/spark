@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "c963453d-f711-5b65-8e0a-b3336c710288",
+  "name": "Projects",
+  "path": "/Settings/Projects",
+  "type": "visual",
+  "created": "2026-12-11T22:09:18.153Z",
+  "modified": "2026-12-12T20:25:33.035Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "The Settings page's Projects section: signs Spark in to the todo list once, so a meeting's or a call's project is picked from the todo list's Projects. The shell keeps the session in the macOS Keychain and only reads the projects."
+}

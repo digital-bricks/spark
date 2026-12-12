@@ -252,7 +252,10 @@ try {
 	await main.getByRole('button', { name: 'Start a call' }).waitFor({ timeout: 8000 });
 	await wait(1000); // the card asks the shell whether calls are set up
 	await main.getByLabel('Name', { exact: true }).last().fill('Drive call');
-	await main.getByLabel('Project (optional)').fill('Orchard');
+	// the project picker (Shared/ProjectPicker): not signed in to the todo list, a field to type a name; Tab keeps it
+	const project = main.getByPlaceholder('Which project is this for?').last();
+	await project.fill('Orchard');
+	await project.press('Tab');
 	await main.getByRole('button', { name: 'Start a call' }).click();
 	const startSaid = await main.getByText(/^(The call is open|Not started)/).first().textContent({ timeout: 10000 }).catch(() => '');
 	check(/link to send is copied/.test(startSaid), 'Start a call: ' + startSaid);

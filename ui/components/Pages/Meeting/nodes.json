@@ -612,7 +612,7 @@
       "type": "JavaScriptFunction",
       "label": "Meeting into the page",
       "parameters": {
-        "functionScript": "// The meeting, its transcript and its proposals, as the page draws them.\nconst m = Inputs.meeting;\nif (!m || !m.meeting) return;\nconst tr = Inputs.transcript;\nconst pr = Inputs.proposals;\nconst mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nconst day = (iso) => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });\nconst base = Inputs.engine + '/meetings/' + encodeURIComponent(m.slug);\nconst t = '?token=' + Inputs.token;\n// A track's file starts at its offset on the meeting's clock.\nconst off = {};\nfor (const k of m.meeting.tracks || []) off[k.id] = k.offset || 0;\nconst clip = (track, a, b) => ({ url: base + '/audio/' + track + t, start: Math.max(0, a - (off[track] || 0)), end: b - (off[track] || 0) });\n// An unnamed voice is S1, S2… everywhere: here, in the transcript, and in what the model wrote.\nconst voiceName = (s) => s.name || s.id;\nconst speakers = m.speakers || [];\n\nOutputs.title = m.title || m.slug;\nconst how = { call: 'A call, two tracks', room: 'In the room', import: 'Imported' };\nconst lang = { fr: 'French', en: 'English', auto: 'language found by Whisper' };\nOutputs.meta = [m.started ? day(m.started) : '', m.duration ? mmss(m.duration) : '', how[m.mode], lang[m.language], m.description]\n  .filter(Boolean).join(' · ');\n\nconst jobs = m.jobs || [];\nconst live = jobs.find((j) => j.state === 'running' || j.state === 'queued');\nconst last = jobs[jobs.length - 1];\nconst doing = { import: 'Copying it in', transcribe: 'Transcribing on this Mac', voices: 'Telling the voices apart', lines: 'Writing the lines', propose: 'The local model is reading it' };\nconst stage = live && (live.stage || '').split(' ')[0];\nconst said = {\n  new: 'Nothing recorded.', recorded: 'Not transcribed yet.',\n  transcribed: 'Transcribed. Name the voices, then make the proposals.',\n  named: 'Voices named. Make the proposals on the Proposals tab.',\n  proposed: 'Proposals to review.', reviewed: 'Every proposal reviewed: export it when you are ready.', exported: 'Exported.'\n};\nOutputs.status = m.recording ? 'Recording: stop it on the Meetings page.'\n  : live ? (live.state === 'queued' ? 'Waiting its turn' : (doing[stage] || live.stage || 'Working') + (live.progress != null ? ' · ' + Math.round(live.progress * 100) + '%' : '') + '…')\n  : last && last.state === 'failed' ? 'Failed: ' + last.error : said[m.stage] || '';\nOutputs.canTranscribe = !live && !m.recording && (m.stage === 'recorded' || Boolean(last && last.state === 'failed' && last.kind === 'meeting'));\n\nconst total = speakers.reduce((a, s) => a + (s.seconds || 0), 0) || 1;\nconst side = m.mode === 'call' ? { mic: 'us, on the microphone', system: 'them, on the computer\\'s sound' } : {};\nconst kinds = [{ Label: 'Team', Value: 'team' }, { Label: 'Guest', Value: 'guest' }, { Label: 'Not sure', Value: 'unknown' }];\nOutputs.voices = speakers.map((s) => {\n  const others = speakers.filter((o) => o.id !== s.id && o.track === s.track);\n  return {\n    id: s.id, speaker: s.id, title: voiceName(s), name: s.name || '', kind: s.kind, kinds,\n    share: mmss(s.seconds || 0) + ' of talking · ' + Math.round(100 * (s.seconds || 0) / total) + '%' + (side[s.track] ? ' · ' + side[s.track] : ''),\n    others: others.map((o) => ({ Label: voiceName(o), Value: o.id })), canMerge: others.length > 0,\n    clips: (s.samples || []).map(([a, b]) => clip(s.track, a, b)), url: base + '/speakers' + t\n  };\n});\nOutputs.noVoices = speakers.length === 0;\nconst unnamed = speakers.filter((s) => !s.name).length;\nOutputs.voicesTab = 'Voices' + (unnamed ? ' · ' + unnamed + ' to name' : '');\nOutputs.how = Object.entries(m.voices || {}).map(([track, h]) => (Object.keys(off).length > 1 ? track + ': ' : '') + h.k + ' voice(s), ' + h.chosen).join(' · ')\n  + (m.voice_tools !== 'ready' ? ' The voice tools are missing: ' + m.voice_tools : '');\n\nconst lines = {};\nconst turnOf = {};\nconst turns = tr ? tr.turns : [];\nfor (const l of tr ? tr.lines : []) lines[l.id] = l;\nfor (const u of turns) for (const id of u.lines) turnOf[id] = u;\nOutputs.turns = turns.map((u) => {\n  const track = lines[u.lines[0]].track;\n  const health = u.flags.includes('health');\n  const s = speakers.find((x) => x.id === u.speaker);\n  return {\n    id: u.lines[0], at: u.at, name: s ? voiceName(s) : u.name, nameInk: s && s.name ? 'var(--foreground)' : 'var(--flag-foreground)',\n    text: u.text, textInk: u.masked ? 'var(--muted-foreground)' : 'var(--foreground)',\n    note: health ? 'About someone\\'s health: ' + (u.masked ? 'kept from the model.' : 'the model may read it.') : u.masked ? 'Kept from the model.' : '',\n    hasNote: health || u.masked, masked: u.masked, maskLabel: u.masked ? 'Let the model read it' : 'Keep from the model',\n    lines: u.lines, clips: [clip(track, u.start, u.end)],\n    others: speakers.filter((x) => x.track === track && x.id !== u.speaker).map((x) => ({ Label: voiceName(x), Value: x.id }))\n      .concat([{ Label: 'Someone else (a new voice)', Value: 'new' }]),\n    speakersUrl: base + '/speakers' + t, linesUrl: base + '/lines' + t\n  };\n});\nOutputs.noTurns = turns.length === 0;\n\nconst items = pr ? pr.items : [];\nconst kind = { fact: 'Fact', decision: 'Decision', action: 'Action', person: 'Someone mentioned', question: 'Open question' };\nconst state = { proposed: ['To review', 'var(--flag)', 'var(--flag-foreground)'], validated: ['Validated', 'var(--chip-done)', 'var(--chip-done-foreground)'], rejected: ['Rejected', 'var(--chip-draft)', 'var(--chip-draft-foreground)'] };\nconst firm = { agreed: 'agreed by both', stated: 'said', suggested: 'suggested' };\nOutputs.items = items.map((i) => ({\n  id: i.id, item: i.id, kindLabel: kind[i.kind] || i.kind, state: state[i.status][0], stateColor: state[i.status][1], stateText: state[i.status][2],\n  firmness: [firm[i.firmness], i.downgraded ? 'proposed as a decision, not agreed by both' : '', i.who ? 'who: ' + i.who : '', i.due ? 'by: ' + i.due : '',\n    i.written_by === 'person' ? 'added by you' : '', i.edited_from ? 'corrected' : ''].filter(Boolean).join(' · '),\n  text: i.text, moments: i.cites.map((c) => c.at).join(', '),\n  clips: i.cites.map((c) => turnOf[c.line] || lines[c.line]).filter(Boolean).filter((u, k, all) => all.indexOf(u) === k)\n    .map((u) => clip(lines[(u.lines || [u.id])[0]].track, u.start, u.end)),\n  sensitive: Boolean(i.sensitive), isProposed: i.status === 'proposed', isDecided: i.status !== 'proposed', url: base + '/proposals' + t\n}));\nconst count = (s) => items.filter((i) => i.status === s).length;\nOutputs.counts = !pr ? 'No proposals yet.' : [count('proposed') + ' to review', count('validated') + ' validated', count('rejected') + ' rejected'].join(' · ');\nOutputs.proposalsTab = 'Proposals' + (count('proposed') ? ' · ' + count('proposed') + ' to review' : '');\nconst p = Inputs.proposer || {};\nOutputs.canPropose = Boolean(tr) && !live && !m.recording && p.ready === true;\nOutputs.proposeLabel = pr ? 'Make them again' : 'Make proposals';\nOutputs.proposeNote = !tr ? 'Transcribe the meeting first.' : p.ready !== true ? (p.why || 'The local model is not ready.') + '.'\n  : 'With ' + p.model + ' on this Mac: a few minutes.' + (pr ? ' What you reviewed is kept.' : '') + (unnamed ? ' Name the voices first: the proposals use the names.' : '');\nOutputs.summary = pr && pr.summary ? pr.summary : 'No summary until the proposals are made.';\n\nconst x = m.exported;\nOutputs.exportedLine = !x ? 'Export writes the meeting package (the sound, the transcript, the voices\\' names, the proposals and the summary) to the export folder.'\n  : 'Exported ' + day(x.at) + ' to ' + x.folder + (x.cleaned ? ', and cleaned up ' + day(x.cleaned) + '.' : '.');\nOutputs.canClean = Boolean(x) && !x.cleaned && !live;"
+        "functionScript": "// The meeting, its transcript and its proposals, as the page draws them.\nconst m = Inputs.meeting;\nif (!m || !m.meeting) return;\nconst tr = Inputs.transcript;\nconst pr = Inputs.proposals;\nconst mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nconst day = (iso) => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });\nconst base = Inputs.engine + '/meetings/' + encodeURIComponent(m.slug);\nconst t = '?token=' + Inputs.token;\n// A track's file starts at its offset on the meeting's clock.\nconst off = {};\nfor (const k of m.meeting.tracks || []) off[k.id] = k.offset || 0;\nconst clip = (track, a, b) => ({ url: base + '/audio/' + track + t, start: Math.max(0, a - (off[track] || 0)), end: b - (off[track] || 0) });\n// An unnamed voice is S1, S2… everywhere: here, in the transcript, and in what the model wrote.\nconst voiceName = (s) => s.name || s.id;\nconst speakers = m.speakers || [];\n// A note (mode notes): written or dictated after a call that was not recorded; no sound, its lines have no time.\nconst notes = m.mode === 'notes';\nconst dictated = notes && /dictated/.test((m.meeting.made_by || {}).notes || '');\n\nOutputs.title = m.title || m.slug;\nconst how = { call: 'A call, two tracks', room: 'In the room', import: 'Imported', notes: dictated ? 'Notes, dictated' : 'Notes' };\nconst lang = { fr: 'French', en: 'English', auto: 'language found by Whisper' };\nOutputs.meta = [m.started ? day(m.started) : '', m.duration ? mmss(m.duration) : '', how[m.mode], lang[m.language], m.description]\n  .filter(Boolean).join(' · ');\n\nconst jobs = m.jobs || [];\nconst live = jobs.find((j) => j.state === 'running' || j.state === 'queued');\nconst last = jobs[jobs.length - 1];\nconst doing = { import: 'Copying it in', transcribe: 'Transcribing on this Mac', voices: 'Telling the voices apart', lines: 'Writing the lines', propose: 'The local model is reading it' };\nconst stage = live && (live.stage || '').split(' ')[0];\nconst said = {\n  new: 'Nothing recorded.', recorded: 'Not transcribed yet.',\n  transcribed: 'Transcribed. Name the voices, then make the proposals.',\n  named: notes ? 'Notes of a meeting that was not recorded. Make the proposals on the Proposals tab.' : 'Voices named. Make the proposals on the Proposals tab.',\n  proposed: 'Proposals to review.', reviewed: 'Every proposal reviewed: export it when you are ready.', exported: 'Exported.'\n};\nOutputs.status = m.recording ? 'Recording: stop it on the Meetings page.'\n  : live ? (live.state === 'queued' ? 'Waiting its turn' : (doing[stage] || live.stage || 'Working') + (live.progress != null ? ' · ' + Math.round(live.progress * 100) + '%' : '') + '…')\n  : last && last.state === 'failed' ? 'Failed: ' + last.error : said[m.stage] || '';\nOutputs.canTranscribe = !live && !m.recording && (m.stage === 'recorded' || Boolean(last && last.state === 'failed' && last.kind === 'meeting'));\n\nconst total = speakers.reduce((a, s) => a + (s.seconds || 0), 0) || 1;\nconst side = m.mode === 'call' ? { mic: 'us, on the microphone', system: 'them, on the computer\\'s sound' } : {};\nconst kinds = [{ Label: 'Team', Value: 'team' }, { Label: 'Guest', Value: 'guest' }, { Label: 'Not sure', Value: 'unknown' }];\nOutputs.voices = speakers.map((s) => {\n  const others = speakers.filter((o) => o.id !== s.id && o.track === s.track);\n  return {\n    id: s.id, speaker: s.id, title: voiceName(s), name: s.name || '', kind: s.kind, kinds,\n    share: notes ? 'Wrote the notes' : mmss(s.seconds || 0) + ' of talking · ' + Math.round(100 * (s.seconds || 0) / total) + '%' + (side[s.track] ? ' · ' + side[s.track] : ''),\n    others: others.map((o) => ({ Label: voiceName(o), Value: o.id })), canMerge: others.length > 0,\n    clips: (s.samples || []).map(([a, b]) => clip(s.track, a, b)), url: base + '/speakers' + t\n  };\n});\nOutputs.noVoices = speakers.length === 0;\nconst unnamed = speakers.filter((s) => !s.name).length;\nOutputs.voicesTab = 'Voices' + (unnamed ? ' · ' + unnamed + ' to name' : '');\nOutputs.how = notes ? '' : Object.entries(m.voices || {}).map(([track, h]) => (Object.keys(off).length > 1 ? track + ': ' : '') + h.k + ' voice(s), ' + h.chosen).join(' · ')\n  + (m.voice_tools !== 'ready' ? ' The voice tools are missing: ' + m.voice_tools : '');\n\nconst lines = {};\nconst turnOf = {};\nconst turns = tr ? tr.turns : [];\nfor (const l of tr ? tr.lines : []) lines[l.id] = l;\nfor (const u of turns) for (const id of u.lines) turnOf[id] = u;\nOutputs.turns = turns.map((u) => {\n  const track = lines[u.lines[0]].track;\n  const health = u.flags.includes('health');\n  const s = speakers.find((x) => x.id === u.speaker);\n  return {\n    id: u.lines[0], at: u.at, name: s ? voiceName(s) : u.name, nameInk: s && s.name ? 'var(--foreground)' : 'var(--flag-foreground)',\n    text: u.text, textInk: u.masked ? 'var(--muted-foreground)' : 'var(--foreground)',\n    note: health ? 'About someone\\'s health: ' + (u.masked ? 'kept from the model.' : 'the model may read it.') : u.masked ? 'Kept from the model.' : '',\n    hasNote: health || u.masked, masked: u.masked, maskLabel: u.masked ? 'Let the model read it' : 'Keep from the model',\n    lines: u.lines, clips: notes ? [] : [clip(track, u.start, u.end)], audible: !notes,\n    others: speakers.filter((x) => x.track === track && x.id !== u.speaker).map((x) => ({ Label: voiceName(x), Value: x.id }))\n      .concat([{ Label: 'Someone else (a new voice)', Value: 'new' }]),\n    speakersUrl: base + '/speakers' + t, linesUrl: base + '/lines' + t\n  };\n});\nOutputs.noTurns = turns.length === 0;\n\nconst items = pr ? pr.items : [];\nconst kind = { fact: 'Fact', decision: 'Decision', action: 'Action', person: 'Someone mentioned', question: 'Open question' };\nconst state = { proposed: ['To review', 'var(--flag)', 'var(--flag-foreground)'], validated: ['Validated', 'var(--chip-done)', 'var(--chip-done-foreground)'], rejected: ['Rejected', 'var(--chip-draft)', 'var(--chip-draft-foreground)'] };\nconst firm = { agreed: 'agreed by both', stated: 'said', suggested: 'suggested' };\nOutputs.items = items.map((i) => ({\n  id: i.id, item: i.id, kindLabel: kind[i.kind] || i.kind, state: state[i.status][0], stateColor: state[i.status][1], stateText: state[i.status][2],\n  firmness: [firm[i.firmness], i.downgraded ? 'proposed as a decision, not agreed by both' : '', i.who ? 'who: ' + i.who : '', i.due ? 'by: ' + i.due : '',\n    i.written_by === 'person' ? 'added by you' : '', i.edited_from ? 'corrected' : '', notes && i.cites.length ? 'from line ' + i.cites.map((c) => String(c.line).replace(/^L/, '')).join(', ') : ''].filter(Boolean).join(' · '),\n  text: i.text, moments: notes ? '' : i.cites.map((c) => c.at).filter(Boolean).join(', '),\n  clips: notes ? [] : i.cites.map((c) => turnOf[c.line] || lines[c.line]).filter(Boolean).filter((u, k, all) => all.indexOf(u) === k)\n    .map((u) => clip(lines[(u.lines || [u.id])[0]].track, u.start, u.end)),\n  audible: !notes, sensitive: Boolean(i.sensitive), isProposed: i.status === 'proposed', isDecided: i.status !== 'proposed', url: base + '/proposals' + t\n}));\nconst count = (s) => items.filter((i) => i.status === s).length;\nOutputs.counts = !pr ? 'No proposals yet.' : [count('proposed') + ' to review', count('validated') + ' validated', count('rejected') + ' rejected'].join(' · ');\nOutputs.proposalsTab = 'Proposals' + (count('proposed') ? ' · ' + count('proposed') + ' to review' : '');\nconst p = Inputs.proposer || {};\nOutputs.canPropose = Boolean(tr) && !live && !m.recording && p.ready === true;\nOutputs.proposeLabel = pr ? 'Make them again' : 'Make proposals';\nOutputs.proposeNote = !tr ? 'Transcribe the meeting first.' : p.ready !== true ? (p.why || 'The local model is not ready.') + '.'\n  : 'With ' + p.model + ' on this Mac: a few minutes.' + (pr ? ' What you reviewed is kept.' : '') + (unnamed && !notes ? ' Name the voices first: the proposals use the names.' : '');\nOutputs.summary = pr && pr.summary ? pr.summary : 'No summary until the proposals are made.';\n\nconst x = m.exported;\nOutputs.exportedLine = !x ? (notes ? 'Export writes the meeting package (the notes as written, their lines, the proposals and the summary) to the export folder.'\n  : 'Export writes the meeting package (the sound, the transcript, the voices\\' names, the proposals and the summary) to the export folder.')\n  : 'Exported ' + day(x.at) + ' to ' + x.folder + (x.cleaned ? ', and cleaned up ' + day(x.cleaned) + '.' : '.');\nOutputs.canClean = Boolean(x) && !x.cleaned && !live;"
       },
       "ports": [
         {
@@ -853,7 +853,7 @@
       "y": 1180,
       "parent": "mg_head",
       "children": [
-        "mg_project",
+        "mg_project_pick",
         "mg_project_said"
       ],
       "parameters": {
@@ -869,50 +869,6 @@
         "rowGap": "var(--space-1)",
         "paddingTop": "var(--space-1)"
       }
-    },
-    {
-      "id": "mg_project",
-      "type": "net.noodl.controls.textinput",
-      "label": "Project name",
-      "parent": "mg_project_row",
-      "parameters": {
-        "placeholder": "Which project is this for?",
-        "startValue": "",
-        "runOnChange-startValue": true,
-        "sizeMode": "contentHeight",
-        "width": {
-          "value": 320,
-          "unit": "px"
-        },
-        "fontSize": 14,
-        "enterKeyHint": "done",
-        "backgroundColor": "var(--background)",
-        "color": "var(--foreground)",
-        "borderStyle": "solid",
-        "borderWidth": "var(--border-1)",
-        "borderColor": "var(--border-control)",
-        "borderRadius": "var(--radius-md)",
-        "paddingTop": "var(--space-2)",
-        "paddingBottom": "var(--space-2)",
-        "paddingLeft": "var(--space-3)",
-        "paddingRight": "var(--space-3)",
-        "useIcon": true,
-        "iconSourceType": "icon",
-        "iconIconSource": {
-          "class": "lucide",
-          "code": "icon-folder",
-          "codeAsClass": true
-        },
-        "iconPlacement": "left",
-        "iconSize": 16,
-        "iconSpacing": 8,
-        "iconColor": "var(--muted-foreground)"
-      },
-      "metadata": {
-        "comment": "Goes into the meeting package as project.name, so a reader files what the meeting says under this project only. Saved on Enter or when the field loses focus."
-      },
-      "x": 340,
-      "y": 1480
     },
     {
       "id": "mg_project_said",
@@ -1046,7 +1002,8 @@
         "runOnChange-in-token": false,
         "runOnChange-in-slug": false,
         "runOnChange-in-was": false,
-        "functionScript": "const name = String(Inputs.name == null ? '' : Inputs.name).trim();\nif (name === (Inputs.was || '')) return;\nlet res;\ntry {\n  res = await fetch(Inputs.engine + '/meetings/' + encodeURIComponent(Inputs.slug) + '/about?token=' + Inputs.token, {\n    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: name || null })\n  });\n} catch (e) {\n  Outputs.said = 'Not saved: the engine did not answer.';\n  return;\n}\nOutputs.said = res.ok ? (name ? 'Saved: filed under ' + name + '.' : 'No project.') : 'Not saved: ' + ((await res.json()).error || res.status) + '.';\nOutputs.saved();"
+        "functionScript": "const name = String(Inputs.name == null ? '' : Inputs.name).trim();\nconst id = String(Inputs.id || '');\nif (name === (Inputs.was || '') && !id) return;\nlet res;\ntry {\n  res = await fetch(Inputs.engine + '/meetings/' + encodeURIComponent(Inputs.slug) + '/about?token=' + Inputs.token, {\n    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: name ? (id ? { name, id } : name) : null })\n  });\n} catch (e) {\n  Outputs.said = 'Not saved: the engine did not answer.';\n  return;\n}\nOutputs.said = res.ok ? (name ? 'Saved: filed under ' + name + '.' : 'No project.') : 'Not saved: ' + ((await res.json()).error || res.status) + '.';\nOutputs.saved();",
+        "runOnChange-in-id": false
       },
       "ports": [
         {
@@ -1054,6 +1011,13 @@
           "plug": "input",
           "type": "*",
           "displayName": "name",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-id",
+          "plug": "input",
+          "type": "*",
+          "displayName": "id",
           "group": "Inputs"
         },
         {
@@ -1136,6 +1100,17 @@
       },
       "x": 160,
       "y": 400
+    },
+    {
+      "id": "mg_project_pick",
+      "type": "/Shared/ProjectPicker",
+      "label": "Project",
+      "parent": "mg_project_row",
+      "metadata": {
+        "comment": "Goes into the meeting package as project {name, id}: the todo list's project when Spark is signed in to it, so a reader files what the meeting says under this project only."
+      },
+      "x": 400,
+      "y": 1480
     }
   ],
   "visualRoots": [

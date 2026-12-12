@@ -3,7 +3,8 @@
 Every recording Spark holds, whatever made it, in one list the window can filter and search:
 
   session   a Spark call, lesson or webinar, recorded (a meeting made by meetings.import_call, or a webinar's)
-  meeting   a meeting recorded on this Mac (a call in another app, or a room), meetings.create
+  meeting   a meeting recorded on this Mac (a call in another app, or a room), meetings.create; or the notes of one
+            that was not recorded, typed or dictated (meetings.create_notes)
   import    an audio file imported (meetings.import_file), or an OBS recording a Make project was made from
   note      a note the creator typed in the Library: work/_notes/<id>.json {id, title, text, created, modified}
 
@@ -150,6 +151,9 @@ def source_of(m: dict, webinar: str | None = None) -> tuple[str, str]:
             return "session", "Spark lesson" + (f" with {guest}" if guest else "")
         return "session", "Spark call" + (f" with {guest}" if guest else "")
     mode = m.get("mode")
+    if mode == "notes":  # written or dictated after a call that was not recorded (meetings.create_notes)
+        how = (m.get("made_by") or {}).get("notes") or "typed"
+        return "meeting", "Notes of a meeting" + (", dictated" if "dictated" in how else "")
     if mode == "import":
         return "import", "Imported audio"
     if mode == "room":

@@ -212,6 +212,12 @@
       "fromProperty": "out-changed",
       "toId": "pr_out",
       "toProperty": "changed"
+    },
+    {
+      "fromId": "pr_in-2",
+      "fromProperty": "audible",
+      "toId": "pr_play",
+      "toProperty": "mounted"
     }
   ]
 }

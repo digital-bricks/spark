@@ -1,0 +1,259 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "ca86b5e0-3547-50cc-8557-ef02fc8a0f25",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sv_in",
+      "fromProperty": "shown",
+      "toId": "sv_root",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "shown",
+      "toId": "sv_read",
+      "toProperty": "in-shown"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "slug",
+      "toId": "sv_read",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "engine",
+      "toId": "sv_read",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "token",
+      "toId": "sv_read",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "refresh",
+      "toId": "sv_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-title",
+      "toId": "sv_title",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-note",
+      "toId": "sv_note",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-rows",
+      "toId": "sv_blocks",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-canStart",
+      "toId": "sv_start",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-canAgain",
+      "toId": "sv_again",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-canStills",
+      "toId": "sv_stills",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-canRender",
+      "toId": "sv_render",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-renderLabel",
+      "toId": "sv_render",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "sv_blocks",
+      "fromProperty": "itemOutputSignal-saved",
+      "toId": "sv_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "slug",
+      "toId": "sv_do_start",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "engine",
+      "toId": "sv_do_start",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "token",
+      "toId": "sv_do_start",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "sv_start",
+      "fromProperty": "onClick",
+      "toId": "sv_do_start",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "slug",
+      "toId": "sv_do_again",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "engine",
+      "toId": "sv_do_again",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "token",
+      "toId": "sv_do_again",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-lang",
+      "toId": "sv_do_again",
+      "toProperty": "in-lang"
+    },
+    {
+      "fromId": "sv_again",
+      "fromProperty": "onClick",
+      "toId": "sv_do_again",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "slug",
+      "toId": "sv_do_stills",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "engine",
+      "toId": "sv_do_stills",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "token",
+      "toId": "sv_do_stills",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-lang",
+      "toId": "sv_do_stills",
+      "toProperty": "in-lang"
+    },
+    {
+      "fromId": "sv_stills",
+      "fromProperty": "onClick",
+      "toId": "sv_do_stills",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "slug",
+      "toId": "sv_do_render",
+      "toProperty": "in-slug"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "engine",
+      "toId": "sv_do_render",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "sv_in",
+      "fromProperty": "token",
+      "toId": "sv_do_render",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "sv_read",
+      "fromProperty": "out-lang",
+      "toId": "sv_do_render",
+      "toProperty": "in-lang"
+    },
+    {
+      "fromId": "sv_render",
+      "fromProperty": "onClick",
+      "toId": "sv_do_render",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sv_do_start",
+      "fromProperty": "out-said",
+      "toId": "sv_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sv_do_again",
+      "fromProperty": "out-said",
+      "toId": "sv_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sv_do_stills",
+      "fromProperty": "out-said",
+      "toId": "sv_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sv_do_render",
+      "fromProperty": "out-said",
+      "toId": "sv_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sv_do_start",
+      "fromProperty": "out-asked",
+      "toId": "sv_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sv_do_again",
+      "fromProperty": "out-asked",
+      "toId": "sv_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sv_do_stills",
+      "fromProperty": "out-asked",
+      "toId": "sv_read",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sv_do_render",
+      "fromProperty": "out-asked",
+      "toId": "sv_read",
+      "toProperty": "run"
+    }
+  ]
+}

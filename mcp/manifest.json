@@ -2,7 +2,7 @@
 	"manifest_version": "0.3",
 	"name": "spark",
 	"display_name": "Spark",
-	"version": "0.2.2",
+	"version": "0.2.3",
 	"description": "Spark. Edit your screen recordings with your AI, and read the meetings it transcribes: the cut, drafts, captions, chapters, a teaser, Shorts and the final video, on your own computer.",
 	"long_description": "Spark transcribes an OBS recording, applies your code words and writes a first cut list. This extension lets your AI chat app read the transcript, change the cut, look at frames, render drafts and the final video, and write the captions, the description with its chapters, a teaser, Shorts and an end screen, through the Spark app running on this computer. What it makes is shown inside the chat, where you compose the covers, remake a Short or correct the description yourself. Your video never leaves your computer.",
 	"author": {
@@ -132,6 +132,26 @@
 			"description": "Voice a dub"
 		},
 		{
+			"name": "translate_screen_text",
+			"description": "Translate the slides"
+		},
+		{
+			"name": "get_screen_text",
+			"description": "Read the slides' text"
+		},
+		{
+			"name": "update_screen_text",
+			"description": "Correct the slides' text"
+		},
+		{
+			"name": "render_screen_text",
+			"description": "Draw the slides in the other language"
+		},
+		{
+			"name": "get_screen_still",
+			"description": "Look at a translated slide"
+		},
+		{
 			"name": "export",
 			"description": "Export the finished files"
 		},
@@ -158,6 +178,10 @@
 		{
 			"name": "update_meeting",
 			"description": "Rename a meeting or set the project it belongs to"
+		},
+		{
+			"name": "write_notes",
+			"description": "File notes of a call that was not recorded, so Spark proposes its facts, decisions and actions"
 		},
 		{
 			"name": "create_room",

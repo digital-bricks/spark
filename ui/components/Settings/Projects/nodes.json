@@ -1,0 +1,389 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "c963453d-f711-5b65-8e0a-b3336c710288",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sp_section",
+      "type": "/Settings/Section",
+      "label": "Projects",
+      "children": [
+        "sp_form",
+        "sp_out",
+        "sp_state"
+      ],
+      "parameters": {
+        "title": "Projects",
+        "note": "File a meeting or a call under one of the projects in your todo list. Sign in once: Spark keeps the sign-in in the macOS Keychain and only reads your projects, it never changes your list."
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "sp_form",
+      "type": "Group",
+      "label": "Sign in (when signed out)",
+      "parent": "sp_section",
+      "children": [
+        "sp_row",
+        "sp_in_actions"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "sp_row",
+      "type": "net.noodl.visual.columns",
+      "label": "Email and password",
+      "parent": "sp_form",
+      "children": [
+        "sp_email",
+        "sp_password"
+      ],
+      "parameters": {
+        "layoutString": "1 1",
+        "smallBreakpoint": {
+          "value": 560,
+          "unit": "px"
+        },
+        "smallLayout": "1",
+        "marginX": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "sp_email",
+      "type": "net.noodl.controls.textinput",
+      "label": "The todo list's email",
+      "parent": "sp_row",
+      "parameters": {
+        "type": "email",
+        "useLabel": true,
+        "label": "Todo list email",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "you@example.com",
+        "enterKeyHint": "next",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 220,
+      "y": 400
+    },
+    {
+      "id": "sp_password",
+      "type": "net.noodl.controls.textinput",
+      "label": "The todo list's password",
+      "parent": "sp_row",
+      "parameters": {
+        "type": "password",
+        "useLabel": true,
+        "label": "Password",
+        "labelfontSize": 13,
+        "labelcolor": "var(--muted-foreground)",
+        "labelSpacing": 6,
+        "placeholder": "",
+        "enterKeyHint": "done",
+        "sizeMode": "contentHeight",
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "backgroundColor": "var(--background)",
+        "color": "var(--foreground)",
+        "fontSize": 14,
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border-control)",
+        "borderRadius": "var(--radius-md)",
+        "paddingTop": "var(--space-3)",
+        "paddingBottom": "var(--space-3)",
+        "paddingLeft": "var(--space-3)",
+        "paddingRight": "var(--space-3)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "sp_in_actions",
+      "type": "Group",
+      "label": "Sign in",
+      "parent": "sp_form",
+      "children": [
+        "sp_signin_btn",
+        "sp_said"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "columnGap": "var(--space-4)",
+        "rowGap": "var(--space-2)"
+      },
+      "x": 160,
+      "y": 640
+    },
+    {
+      "id": "sp_signin_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Sign in",
+      "parent": "sp_in_actions",
+      "parameters": {
+        "label": "Sign in",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14
+      },
+      "x": 220,
+      "y": 760
+    },
+    {
+      "id": "sp_said",
+      "type": "Text",
+      "label": "What the sign-in said",
+      "parent": "sp_in_actions",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)",
+        "sizeMode": "contentSize"
+      },
+      "x": 220,
+      "y": 880
+    },
+    {
+      "id": "sp_out",
+      "type": "Group",
+      "label": "Sign out (when signed in)",
+      "parent": "sp_section",
+      "children": [
+        "sp_signout_btn"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "mounted": false
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "sp_signout_btn",
+      "type": "net.noodl.controls.button",
+      "label": "Sign out",
+      "parent": "sp_out",
+      "parameters": {
+        "label": "Sign out",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14
+      },
+      "x": 160,
+      "y": 1120
+    },
+    {
+      "id": "sp_state",
+      "type": "Text",
+      "label": "Signed in or not, and the projects",
+      "parent": "sp_section",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-snug)",
+        "color": "var(--muted-foreground)",
+        "marginTop": "var(--space-3)"
+      },
+      "x": 100,
+      "y": 1240
+    },
+    {
+      "id": "sp_in-2",
+      "type": "Component Inputs",
+      "label": "The page's read",
+      "ports": [
+        {
+          "name": "read",
+          "plug": "output",
+          "type": "object"
+        }
+      ],
+      "x": 470,
+      "y": 1360
+    },
+    {
+      "id": "sp_view",
+      "type": "JavaScriptFunction",
+      "label": "The sign-in as it is",
+      "parameters": {
+        "functionScript": "// The todo list's sign-in lives in the shell (window.spark.projects), never in the engine's settings.\nconst p = window.spark && window.spark.projects;\nif (!p) { Outputs.state = 'Projects are set up in the Spark app.'; Outputs.signedOut = false; Outputs.signedIn = false; return; }\nconst s = await p.status();\nif (!s) return;\nOutputs.signedOut = !s.signedIn;\nOutputs.signedIn = s.signedIn;\nif (!s.signedIn) { Outputs.state = s.keychain ? 'Not signed in: meetings and calls take a project name you type.' : 'This Mac cannot keep a sign-in encrypted, so Spark will not keep one.'; return; }\nconst list = await p.list();\nconst n = (list.projects || []).length;\nOutputs.state = 'Signed in to ' + s.endpoint + ' as ' + s.username + '. ' + (list.error ? 'The projects could not be read: ' + list.error + '.' : n === 1 ? '1 project to pick from.' : n + ' projects to pick from.');"
+      },
+      "ports": [
+        {
+          "name": "in-read",
+          "plug": "input",
+          "type": "*",
+          "displayName": "read",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-signedOut",
+          "plug": "output",
+          "type": "*",
+          "displayName": "signedOut",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-signedIn",
+          "plug": "output",
+          "type": "*",
+          "displayName": "signedIn",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-state",
+          "plug": "output",
+          "type": "*",
+          "displayName": "state",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1240
+    },
+    {
+      "id": "sp_signin",
+      "type": "JavaScriptFunction",
+      "label": "Sign in",
+      "parameters": {
+        "runOnChange-in-email": false,
+        "runOnChange-in-password": false,
+        "functionScript": "const p = window.spark && window.spark.projects;\nif (!p) { Outputs.said = 'Only in the Spark app.'; return; }\nOutputs.said = 'Signing in…';\nconst res = await p.signIn({ username: Inputs.email || '', password: Inputs.password || '' });\nif (!res || res.error) { Outputs.said = 'Not signed in: ' + ((res && res.error) || 'no answer') + '.'; return; }\nOutputs.said = '';\nOutputs.clearPassword = '';\nOutputs.done();"
+      },
+      "ports": [
+        {
+          "name": "in-email",
+          "plug": "input",
+          "type": "*",
+          "displayName": "email",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-password",
+          "plug": "input",
+          "type": "*",
+          "displayName": "password",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-clearPassword",
+          "plug": "output",
+          "type": "*",
+          "displayName": "clearPassword",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-done",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "done",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Run by its button alone: a password is never sent half typed."
+      },
+      "x": 470,
+      "y": 880
+    },
+    {
+      "id": "sp_signout",
+      "type": "JavaScriptFunction",
+      "label": "Sign out",
+      "parameters": {
+        "functionScript": "const p = window.spark && window.spark.projects;\nif (!p) return;\nawait p.signOut();\nOutputs.done();"
+      },
+      "ports": [
+        {
+          "name": "out-done",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "done",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1120
+    }
+  ],
+  "visualRoots": [
+    "sp_section"
+  ]
+}

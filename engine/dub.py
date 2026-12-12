@@ -1017,12 +1017,100 @@ def digits(text: str) -> str:
     return re.sub(rf"(?i)(\d) (à|sur) ({word})\b", lambda m: f"{m[1]} {m[2]} {UNITS[m[3].lower()]}", out)
 
 
+# English numbers in words, the same way (HC-033's rest, 2026-12-12): "thirty percent" 30%, "nineteen fifty-four"
+# 1954, "twelve thousand" 12,000; under ten and a lone round word stay words, as in French.
+UNITS_EN = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+            "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+            "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40,
+            "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+SCALES_EN = {"hundred": 100, "thousand": 1000, "million": 1_000_000}
+NUMBER_EN = re.compile(r"\b(?:(?:%s|hundred|thousand|million|and|a(?=[ -](?:hundred|thousand|million)\b))(?:[ -]|\b))+"
+                       % "|".join(sorted(UNITS_EN, key=len, reverse=True)), re.IGNORECASE)
+
+
+def value_en(words: list[str]) -> int | None:
+    """English number words to their value: "ninety-nine" 99, "two thousand and twenty-six" 2026, "nineteen
+    fifty-four" 1954 (a year said in pairs). None when the words are not one number."""
+    total, part = 0, 0
+    for w in words:
+        if w == "and":
+            continue
+        if w == "a":
+            part = 1 if part == 0 else -1
+        elif w == "hundred":
+            part = max(part, 1) * 100 if 0 <= part < 10 else -1
+        elif w in ("thousand", "million"):
+            total, part = total + max(part, 1) * SCALES_EN[w], 0
+        elif w in UNITS_EN:
+            n = UNITS_EN[w]
+            if part % 100 == 0 or n < 10 and part % 10 == 0 and part % 100 >= 20:
+                part += n
+            else:
+                part = -1
+        else:
+            return None
+        if part < 0:
+            break
+    if part >= 0:
+        return total + part
+    # A year said in pairs: "nineteen fifty-four", "twenty twenty-six", "nineteen hundred".
+    for k in range(1, len(words)):
+        a, b = value_en(words[:k]), (100 if words[k:] == ["hundred"] else value_en(words[k:]))
+        if a is not None and b is not None and 15 <= a <= 20 and 10 <= b <= 100:
+            year = a * 100 + (0 if b == 100 else b)
+            if 1500 <= year < 2100:
+                return year
+    return None
+
+
+def digits_en(text: str) -> str:
+    """English numbers the voice needed as words, as digits: "thirty percent" 30%, "in nineteen fifty-four" 1954,
+    "twelve thousand" 12,000. Under ten stays a word, as does a lone round word ("a hundred times", "four out of
+    twenty")."""
+    def number(raw: str, end: int | None) -> str:
+        lead = re.match(r"(?i)(?:and[ -])+", raw)  # "bread and twenty": not the number's "and"
+        if lead:
+            return lead[0] + number(raw[lead.end():], end)
+        body = raw.rstrip(" -")
+        trail = re.search(r"(?i)(?:[ -]and)+$", body)
+        if trail:
+            body = body[:trail.start()]
+        words = [w for w in re.split(r"[ -]", body.lower()) if w]
+        n = value_en(words) if words else None
+        if n is None and (two := re.search(r"(?i)[ -]and[ -]", body)):  # "forty-two and nine": two numbers
+            return number(raw[:two.start()], None) + raw[two.start():two.end()] + number(raw[two.end():], end)
+        percent = end is not None and \
+            re.match(r"(?i)\s*per ?cent\b", text[end - (len(raw) - len(raw.rstrip(" -"))):]) is not None
+        counted = [w for w in words if w not in ("a", "and")]
+        if n is None or n < 10 and not percent or len(counted) <= 1 and not percent and n % 10 == 0:
+            return raw
+        if not percent and len(counted) == 2 and counted[1] in SCALES_EN:
+            return raw  # "a hundred", "two thousand": a lone round number, as in French
+        paired = 1500 <= n < 2100 and words[0] in UNITS_EN and 15 <= UNITS_EN[words[0]] <= 20 \
+            and (len(words) < 2 or words[1] != "thousand")
+        is_year = paired or 2000 < n < 2100 and words[:2] == ["two", "thousand"]
+        shown = str(n) if is_year or n < 1000 else f"{n:,}"
+        return shown + raw[len(body):]
+
+    out = NUMBER_EN.sub(lambda m: number(m[0], m.end()), text)
+    out = re.sub(r"(?i)(\d) ?per ?cent\b", "\\1%", out)
+    # A decade: "the nineteen eighties" 1980s.
+    decades = {w[:-1] + "ies": n for w, n in UNITS_EN.items() if n >= 20 and n % 10 == 0}
+    out = re.sub(rf"(?i)\b(1[5-9]|20) ({'|'.join(decades)})\b", lambda m: f"{m[1]}{decades[m[2].lower()]}s", out)
+    # A range or a score reads one way: "10 to 20%", "19 out of 20".
+    word = "|".join(k for k in UNITS_EN if UNITS_EN[k] >= 10)
+    out = re.sub(rf"(?i)\b({word}) (to|out of) (?=\d)", lambda m: f"{UNITS_EN[m[1].lower()]} {m[2]} ", out)
+    return re.sub(rf"(?i)(\d) (to|out of) ({word})\b", lambda m: f"{m[1]} {m[2]} {UNITS_EN[m[3].lower()]}", out)
+
+
 def readable(text: str, lang: str) -> str:
     """What the voice was given, written for a reader (the earlier tool's subs.py): letters spelled for the voice joined
-    ("R G P D" → "RGPD"); in French, numbers in words as digits and the non-breaking space before ? ! : ; »."""
+    ("R G P D" → "RGPD"); numbers in words as digits; in French the non-breaking space before ? ! : ; »."""
     text = re.sub(r"\b[A-Z](?: [A-Z]\b)+", lambda m: m[0].replace(" ", ""), " ".join(text.split()))
     if lang == "fr":
         text = re.sub(r" ([?!:;»])", "\u00a0\\1", digits(text)).replace("« ", "«\u00a0")
+    elif lang == "en":
+        text = digits_en(text)
     return text
 
 

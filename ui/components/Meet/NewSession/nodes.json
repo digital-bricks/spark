@@ -179,7 +179,8 @@
       },
       "children": [
         "ns_name",
-        "ns_who"
+        "ns_who",
+        "ns_proj"
       ],
       "x": 100,
       "y": 880
@@ -566,7 +567,7 @@
       "type": "JavaScriptFunction",
       "label": "The sheet for this kind",
       "parameters": {
-        "functionScript": "const kind = Inputs.kind || 'call';\nconst later = Inputs.when === 'later';\nOutputs.what = {\n  call: 'A video call from Spark to their browser, up to 20 people: you send a link, they need nothing else. If you record it, their page tells them so, and it ends in the Library with its transcript.',\n  lesson: 'A call with the lesson open in it: pages you both see, ink, and control you can hand over. Put activities in it ahead of time, and send the learner a pack of it afterwards.',\n  webinar: 'Up to 1,000 people watch from their browser: they register with a name, then chat, ask questions and answer polls. You and up to two panelists are on stage.'\n}[kind];\nOutputs.placeholder = { call: 'Call with Léo', lesson: 'For or since, with Sam', webinar: 'Since or for: the webinar' }[kind];\nOutputs.whoShown = kind === 'lesson' || (kind === 'call' && !later);\nOutputs.whoLabel = kind === 'lesson' ? \"Learner's first name (optional)\" : 'Project (optional)';\nOutputs.whoHint = kind === 'lesson' ? 'Sam' : 'Orchard';\nOutputs.later = later;\nOutputs.webinar = kind === 'webinar';\nOutputs.goLabel = later ? 'Plan it' : { call: 'Start a call', lesson: 'Start the lesson', webinar: 'Start the webinar' }[kind];\nOutputs.goIcon = { class: 'lucide', code: later ? 'icon-calendar-plus' : { call: 'icon-video', lesson: 'icon-presentation', webinar: 'icon-radio' }[kind], codeAsClass: true };\nconst pad = (n) => String(n).padStart(2, '0');\nconst ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst days = [];\nfor (let i = 0; i < 7; i++) {\n  const d = new Date(); d.setDate(d.getDate() + i);\n  days.push({ Label: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' }), Value: ymd(d) });\n}\nOutputs.days = days;\nconst times = [];\nfor (let m = 7 * 60; m <= 22 * 60; m += 15) times.push({ Label: pad(Math.floor(m / 60)) + ':' + pad(m % 60), Value: pad(Math.floor(m / 60)) + ':' + pad(m % 60) });\nOutputs.times = times;\n// What Later starts on: an hour from now on the quarter, inside 07:00–22:00 (late at night: tomorrow at 09:00).\nconst at = new Date(Date.now() + 60 * 60000);\nlet mins = Math.ceil((at.getHours() * 60 + at.getMinutes()) / 15) * 15;\nlet onDay = new Date();\nif (at.getDate() !== onDay.getDate() || mins > 22 * 60) { onDay.setDate(onDay.getDate() + 1); mins = 9 * 60; }\nif (mins < 7 * 60) mins = 7 * 60;\nOutputs.day = ymd(onDay);\nOutputs.time = pad(Math.floor(mins / 60)) + ':' + pad(mins % 60);"
+        "functionScript": "const kind = Inputs.kind || 'call';\nconst later = Inputs.when === 'later';\nOutputs.what = {\n  call: 'A video call from Spark to their browser, up to 20 people: you send a link, they need nothing else. If you record it, their page tells them so, and it ends in the Library with its transcript.',\n  lesson: 'A call with the lesson open in it: pages you both see, ink, and control you can hand over. Put activities in it ahead of time, and send the learner a pack of it afterwards.',\n  webinar: 'Up to 1,000 people watch from their browser: they register with a name, then chat, ask questions and answer polls. You and up to two panelists are on stage.'\n}[kind];\nOutputs.placeholder = { call: 'Call with Léo', lesson: 'For or since, with Sam', webinar: 'Since or for: the webinar' }[kind];\n// a call's project is picked from the todo list (Shared/ProjectPicker); the field is the lesson's learner\nOutputs.whoShown = kind === 'lesson';\nOutputs.projShown = kind === 'call' && !later;\nOutputs.whoLabel = kind === 'lesson' ? \"Learner's first name (optional)\" : 'Project (optional)';\nOutputs.whoHint = kind === 'lesson' ? 'Sam' : 'Orchard';\nOutputs.later = later;\nOutputs.webinar = kind === 'webinar';\nOutputs.goLabel = later ? 'Plan it' : { call: 'Start a call', lesson: 'Start the lesson', webinar: 'Start the webinar' }[kind];\nOutputs.goIcon = { class: 'lucide', code: later ? 'icon-calendar-plus' : { call: 'icon-video', lesson: 'icon-presentation', webinar: 'icon-radio' }[kind], codeAsClass: true };\nconst pad = (n) => String(n).padStart(2, '0');\nconst ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst days = [];\nfor (let i = 0; i < 7; i++) {\n  const d = new Date(); d.setDate(d.getDate() + i);\n  days.push({ Label: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' }), Value: ymd(d) });\n}\nOutputs.days = days;\nconst times = [];\nfor (let m = 7 * 60; m <= 22 * 60; m += 15) times.push({ Label: pad(Math.floor(m / 60)) + ':' + pad(m % 60), Value: pad(Math.floor(m / 60)) + ':' + pad(m % 60) });\nOutputs.times = times;\n// What Later starts on: an hour from now on the quarter, inside 07:00–22:00 (late at night: tomorrow at 09:00).\nconst at = new Date(Date.now() + 60 * 60000);\nlet mins = Math.ceil((at.getHours() * 60 + at.getMinutes()) / 15) * 15;\nlet onDay = new Date();\nif (at.getDate() !== onDay.getDate() || mins > 22 * 60) { onDay.setDate(onDay.getDate() + 1); mins = 9 * 60; }\nif (mins < 7 * 60) mins = 7 * 60;\nOutputs.day = ymd(onDay);\nOutputs.time = pad(Math.floor(mins / 60)) + ':' + pad(mins % 60);"
       },
       "metadata": {
         "comment": "Days run to a week ahead: a planned session's link lives a week (engine/plans.py)."
@@ -576,93 +577,114 @@
       "ports": [
         {
           "name": "in-kind",
-          "displayName": "kind",
           "plug": "input",
           "type": "*",
+          "displayName": "kind",
           "group": "Inputs"
         },
         {
           "name": "in-when",
-          "displayName": "when",
           "plug": "input",
           "type": "*",
+          "displayName": "when",
           "group": "Inputs"
         },
         {
           "name": "out-what",
-          "displayName": "what",
           "plug": "output",
           "type": "*",
+          "displayName": "what",
           "group": "Outputs"
         },
         {
           "name": "out-placeholder",
-          "displayName": "placeholder",
           "plug": "output",
           "type": "*",
+          "displayName": "placeholder",
           "group": "Outputs"
         },
         {
           "name": "out-whoShown",
-          "displayName": "whoShown",
           "plug": "output",
           "type": "*",
+          "displayName": "whoShown",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-projShown",
+          "plug": "output",
+          "type": "*",
+          "displayName": "projShown",
           "group": "Outputs"
         },
         {
           "name": "out-whoLabel",
-          "displayName": "whoLabel",
           "plug": "output",
           "type": "*",
+          "displayName": "whoLabel",
           "group": "Outputs"
         },
         {
           "name": "out-whoHint",
-          "displayName": "whoHint",
           "plug": "output",
           "type": "*",
+          "displayName": "whoHint",
           "group": "Outputs"
         },
         {
           "name": "out-later",
-          "displayName": "later",
           "plug": "output",
           "type": "*",
+          "displayName": "later",
           "group": "Outputs"
         },
         {
           "name": "out-webinar",
-          "displayName": "webinar",
           "plug": "output",
           "type": "*",
+          "displayName": "webinar",
           "group": "Outputs"
         },
         {
           "name": "out-goLabel",
-          "displayName": "goLabel",
           "plug": "output",
           "type": "*",
+          "displayName": "goLabel",
           "group": "Outputs"
         },
         {
           "name": "out-goIcon",
-          "displayName": "goIcon",
           "plug": "output",
           "type": "*",
+          "displayName": "goIcon",
           "group": "Outputs"
         },
         {
           "name": "out-days",
-          "displayName": "days",
           "plug": "output",
           "type": "*",
+          "displayName": "days",
           "group": "Outputs"
         },
         {
           "name": "out-times",
-          "displayName": "times",
           "plug": "output",
           "type": "*",
+          "displayName": "times",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-day",
+          "plug": "output",
+          "type": "*",
+          "displayName": "day",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-time",
+          "plug": "output",
+          "type": "*",
+          "displayName": "time",
           "group": "Outputs"
         }
       ]
@@ -681,9 +703,11 @@
         "runOnChange-in-time": false,
         "runOnChange-in-email": false,
         "runOnChange-in-record": false,
-        "functionScript": "const calls = window.spark && window.spark.calls;\nif (!calls) { Outputs.said = 'Sessions start in the Spark app.'; return; }\nconst kind = Inputs.kind || 'call';\nconst later = Inputs.when === 'later';\nconst title = (Inputs.title || '').trim();\nconst who = (Inputs.who || '').trim();\nif (kind === 'call' && !later) {\n  Outputs.said = 'Opening the call…';\n  const res = await calls.start({ title, project: who || undefined });\n  Outputs.said = res.error ? 'Not started: ' + res.error + '.' : 'The call is open in its own window, and the link to send is copied: ' + res.guest;\n  if (!res.error) Outputs.made();\n  return;\n}\nif (!title) { Outputs.said = 'Give it a name first: the invite and the Library call it that.'; return; }\nlet starts = null;\nif (later) {\n  const day = Inputs.day || Inputs.dayDefault;\n  const time = Inputs.time || Inputs.timeDefault;\n  if (!day || !time) { Outputs.said = 'Pick a day and a time.'; return; }\n  starts = day + 'T' + time;\n  if (new Date(starts) < new Date()) { Outputs.said = 'That time has passed: pick a later one, or Now.'; return; }\n}\nconst engine = Noodl.Variables.engineUrl, token = Noodl.Variables.engineToken;\nconst ask = async (path, body) => {\n  const r = await fetch(engine + path + '?token=' + token, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);\n  return { ok: r.ok, body: await r.json() };\n};\nconst webinar = kind === 'webinar';\nconst base = webinar ? '/webinars/' : '/calls/';\nOutputs.said = later ? 'Planning it…' : 'Opening it…';\nlet made;\ntry {\n  made = webinar ? await ask('/webinars', { title, starts: starts || '', email: Inputs.email === true, record: Inputs.record !== false })\n    : await ask('/calls', { title, learner: kind === 'lesson' ? who : '', lesson: kind === 'lesson', starts });\n} catch (e) { Outputs.said = 'Not done: Spark\\'s engine does not answer.'; return; }\nif (!made.ok) { Outputs.said = 'Not ' + (later ? 'planned' : 'started') + ': ' + made.body.error + '.'; return; }\nlet it = made.body;\nfor (let i = 0; i < 40 && !it.link && !it.error; i++) { await new Promise((r) => setTimeout(r, 500)); it = (await ask(base + it.id)).body; }\nOutputs.made();\nif (it.error) { Outputs.said = 'Planned, but its link could not be made: ' + it.error + '.'; return; }\nif (!it.link) { Outputs.said = 'Planned. Spark is still making its link: it appears below.'; return; }\nif (!later) {\n  const go = await ask(base + it.id + '/start', {});\n  if (!go.ok) { Outputs.said = 'Planned, but not started: ' + go.body.error + '.'; return; }\n}\nlet copied = false;\ntry { await navigator.clipboard.writeText(it.link); copied = true; } catch (e) { /* the window was not focused */ }\nconst link = (copied ? 'the link to send is copied: ' : 'the link to send: ') + it.link;\nconst at = starts ? new Date(starts).toLocaleString(undefined, { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';\nOutputs.said = later ? 'Planned for ' + at + ', and ' + link\n  : (webinar ? 'The webinar is open in its own window, and ' : 'The lesson is open in its own window, and ') + link;",
+        "functionScript": "const calls = window.spark && window.spark.calls;\nif (!calls) { Outputs.said = 'Sessions start in the Spark app.'; return; }\nconst kind = Inputs.kind || 'call';\nconst later = Inputs.when === 'later';\nconst title = (Inputs.title || '').trim();\nconst who = (Inputs.who || '').trim();\nif (kind === 'call' && !later) {\n  Outputs.said = 'Opening the call…';\n  const pname = (Inputs.projName || '').trim();\n  const res = await calls.start({ title, project: pname ? (Inputs.projId ? { name: pname, id: Inputs.projId } : pname) : undefined });\n  Outputs.said = res.error ? 'Not started: ' + res.error + '.' : 'The call is open in its own window, and the link to send is copied: ' + res.guest;\n  if (!res.error) Outputs.made();\n  return;\n}\nif (!title) { Outputs.said = 'Give it a name first: the invite and the Library call it that.'; return; }\nlet starts = null;\nif (later) {\n  const day = Inputs.day || Inputs.dayDefault;\n  const time = Inputs.time || Inputs.timeDefault;\n  if (!day || !time) { Outputs.said = 'Pick a day and a time.'; return; }\n  starts = day + 'T' + time;\n  if (new Date(starts) < new Date()) { Outputs.said = 'That time has passed: pick a later one, or Now.'; return; }\n}\nconst engine = Noodl.Variables.engineUrl, token = Noodl.Variables.engineToken;\nconst ask = async (path, body) => {\n  const r = await fetch(engine + path + '?token=' + token, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);\n  return { ok: r.ok, body: await r.json() };\n};\nconst webinar = kind === 'webinar';\nconst base = webinar ? '/webinars/' : '/calls/';\nOutputs.said = later ? 'Planning it…' : 'Opening it…';\nlet made;\ntry {\n  made = webinar ? await ask('/webinars', { title, starts: starts || '', email: Inputs.email === true, record: Inputs.record !== false })\n    : await ask('/calls', { title, learner: kind === 'lesson' ? who : '', lesson: kind === 'lesson', starts });\n} catch (e) { Outputs.said = 'Not done: Spark\\'s engine does not answer.'; return; }\nif (!made.ok) { Outputs.said = 'Not ' + (later ? 'planned' : 'started') + ': ' + made.body.error + '.'; return; }\nlet it = made.body;\nfor (let i = 0; i < 40 && !it.link && !it.error; i++) { await new Promise((r) => setTimeout(r, 500)); it = (await ask(base + it.id)).body; }\nOutputs.made();\nif (it.error) { Outputs.said = 'Planned, but its link could not be made: ' + it.error + '.'; return; }\nif (!it.link) { Outputs.said = 'Planned. Spark is still making its link: it appears below.'; return; }\nif (!later) {\n  const go = await ask(base + it.id + '/start', {});\n  if (!go.ok) { Outputs.said = 'Planned, but not started: ' + go.body.error + '.'; return; }\n}\nlet copied = false;\ntry { await navigator.clipboard.writeText(it.link); copied = true; } catch (e) { /* the window was not focused */ }\nconst link = (copied ? 'the link to send is copied: ' : 'the link to send: ') + it.link;\nconst at = starts ? new Date(starts).toLocaleString(undefined, { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';\nOutputs.said = later ? 'Planned for ' + at + ', and ' + link\n  : (webinar ? 'The webinar is open in its own window, and ' : 'The lesson is open in its own window, and ') + link;",
         "runOnChange-in-dayDefault": false,
-        "runOnChange-in-timeDefault": false
+        "runOnChange-in-timeDefault": false,
+        "runOnChange-in-projName": false,
+        "runOnChange-in-projId": false
       },
       "metadata": {
         "comment": "Run by its button alone. A call now goes through the shell (calls.start), as Call someone did; a lesson, a webinar and anything later is planned in the engine, which the shell gives a link within 2 s, then started."
@@ -693,82 +717,157 @@
       "ports": [
         {
           "name": "in-kind",
-          "displayName": "kind",
           "plug": "input",
           "type": "*",
+          "displayName": "kind",
           "group": "Inputs"
         },
         {
           "name": "in-when",
-          "displayName": "when",
           "plug": "input",
           "type": "*",
+          "displayName": "when",
           "group": "Inputs"
         },
         {
           "name": "in-title",
-          "displayName": "title",
           "plug": "input",
           "type": "*",
+          "displayName": "title",
           "group": "Inputs"
         },
         {
           "name": "in-who",
-          "displayName": "who",
           "plug": "input",
           "type": "*",
+          "displayName": "who",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-projName",
+          "plug": "input",
+          "type": "*",
+          "displayName": "projName",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-projId",
+          "plug": "input",
+          "type": "*",
+          "displayName": "projId",
           "group": "Inputs"
         },
         {
           "name": "in-day",
-          "displayName": "day",
           "plug": "input",
           "type": "*",
+          "displayName": "day",
           "group": "Inputs"
         },
         {
           "name": "in-days",
-          "displayName": "days",
           "plug": "input",
           "type": "*",
+          "displayName": "days",
           "group": "Inputs"
         },
         {
           "name": "in-time",
-          "displayName": "time",
           "plug": "input",
           "type": "*",
+          "displayName": "time",
           "group": "Inputs"
         },
         {
           "name": "in-email",
-          "displayName": "email",
           "plug": "input",
           "type": "*",
+          "displayName": "email",
           "group": "Inputs"
         },
         {
           "name": "in-record",
-          "displayName": "record",
           "plug": "input",
           "type": "*",
+          "displayName": "record",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-dayDefault",
+          "plug": "input",
+          "type": "*",
+          "displayName": "dayDefault",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-timeDefault",
+          "plug": "input",
+          "type": "*",
+          "displayName": "timeDefault",
           "group": "Inputs"
         },
         {
           "name": "out-made",
-          "displayName": "made",
           "plug": "output",
           "type": "signal",
+          "displayName": "made",
           "group": "Outputs"
         },
         {
           "name": "out-said",
-          "displayName": "said",
           "plug": "output",
           "type": "*",
+          "displayName": "said",
           "group": "Outputs"
         }
       ]
+    },
+    {
+      "id": "ns_proj",
+      "type": "Group",
+      "label": "Project (a call, Now only)",
+      "parent": "ns_fields",
+      "children": [
+        "ns_proj_label",
+        "ns_proj_pick"
+      ],
+      "parameters": {
+        "mounted": false,
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-1-5)",
+        "marginBottom": "var(--space-3)"
+      },
+      "x": 160,
+      "y": 1240
+    },
+    {
+      "id": "ns_proj_label",
+      "type": "Text",
+      "label": "Project (optional)",
+      "parent": "ns_proj",
+      "parameters": {
+        "text": "Project (optional)",
+        "fontSize": 13,
+        "color": "var(--muted-foreground)"
+      },
+      "x": 220,
+      "y": 1360
+    },
+    {
+      "id": "ns_proj_pick",
+      "type": "/Shared/ProjectPicker",
+      "label": "The call's project",
+      "parent": "ns_proj",
+      "metadata": {
+        "comment": "The todo list's projects once Spark is signed in to it (Settings, Projects); a typed name before that, which the engine matches to the list's id when it can."
+      },
+      "x": 220,
+      "y": 1480
     }
   ],
   "visualRoots": [

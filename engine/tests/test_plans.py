@@ -112,6 +112,47 @@ class Plans(unittest.TestCase):
         status, lesson = self.api("POST", "/calls", {"title": "For or since, with Sam", "learner": "Sam"})
         self.assertEqual((status, lesson["kind"], lesson["starts"]), (201, "lesson", None), "a lesson, now, as before")
 
+    def test_another_app_waits_for_the_link_in_one_ask(self):
+        """docs/CALLS.md C5: another app on this Mac (a mail app) plans a plain call and waits for its link in one GET,
+        rather than asking every second; the wait ends as soon as the shell answers, or empty-handed when it does not."""
+        import time
+        _, made = self.api("POST", "/calls", {"title": "Point with Ana", "lesson": False})
+        link = "https://spark-calls.example.workers.dev/call#room=" + "a" * 22
+        later = threading.Timer(0.6, lambda: self.api("POST", f"/calls/{made['id']}", {"link": link, "expires": "2026-12-18"}))
+        later.start()
+        t = time.monotonic()
+        status, got = self.api("GET", f"/calls/{made['id']}?wait=8")
+        self.assertEqual((status, got["link"], got["expires"]), (200, link, "2026-12-18"))
+        self.assertLess(time.monotonic() - t, 4, "it came back as soon as the link was made")
+        _, other = self.api("POST", "/calls", {"title": "Nobody answers", "lesson": False})
+        t = time.monotonic()
+        status, got = self.api("GET", f"/calls/{other['id']}?wait=1")
+        self.assertEqual((status, got["link"], got["ask"]), (200, None, "link"), "no shell: still asked, no link")
+        self.assertGreaterEqual(time.monotonic() - t, 0.9)
+        for bad in ("x", "-1", "31"):
+            self.assertEqual(self.api("GET", f"/calls/{other['id']}?wait={bad}")[0], 400, bad)
+
+    def test_a_past_session_deleted_its_pack_kept(self):
+        """Meet's Past, Delete: the planned call and its lesson room go; the lesson's pack stays where it was written.
+        A lesson still running is not deleted."""
+        _, made = self.api("POST", "/calls", {"title": "For or since, with Sam", "learner": "Sam"})
+        status, out = self.api("POST", f"/calls/{made['id']}/delete")
+        self.assertEqual(status, 409, "its lesson has not ended")
+        self.assertIn("not ended", out["error"])
+        rooms.end(self.work, made["lesson"], self.engine.port, meeting=None)
+        pack = self.work / "export" / "Rooms" / "p"
+        pack.mkdir(parents=True)
+        rooms.write(rooms.folder(self.work, made["lesson"]) / "pack.json", {"folder": str(pack), "at_ms": 1})
+        status, out = self.api("POST", f"/calls/{made['id']}/delete")
+        self.assertEqual((status, out["deleted"]), (200, made["id"]), out)
+        self.assertEqual(out["kept"], str(pack))
+        self.assertTrue(pack.is_dir(), "the pack is kept")
+        self.assertFalse((rooms.root(self.work) / made["lesson"]).exists(), "its room is gone")
+        self.assertEqual((self.api("GET", "/calls")[1]["calls"], self.api("GET", f"/calls/{made['id']}")[0]), ([], 404))
+        _, plain = self.api("POST", "/calls", {"title": "Catch-up", "lesson": False})
+        self.assertEqual(self.api("POST", f"/calls/{plain['id']}/delete")[1], {"deleted": plain["id"], "kept": None})
+        self.assertEqual(self.api("POST", "/calls/aaaaaaaaaaaa/delete")[0], 404)
+
     def test_a_start_time_refused(self):
         from datetime import datetime, timedelta
         far = (datetime.now() + timedelta(days=8)).strftime("%Y-%m-%dT%H:%M")

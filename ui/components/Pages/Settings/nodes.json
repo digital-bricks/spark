@@ -56,6 +56,7 @@
         "st_studios_box",
         "st_transcription",
         "st_meetings",
+        "st_projects",
         "st_meet_box",
         "st_make_box"
       ],
@@ -919,7 +920,8 @@
       },
       "children": [
         "st_meet_head",
-        "st_calls"
+        "st_calls",
+        "st_lessons"
       ],
       "x": 280,
       "y": 2560
@@ -1005,6 +1007,22 @@
       },
       "x": 590,
       "y": 2560
+    },
+    {
+      "id": "st_projects",
+      "type": "/Settings/Projects",
+      "label": "Projects",
+      "parent": "st_main",
+      "x": 280,
+      "y": 3880
+    },
+    {
+      "id": "st_lessons",
+      "type": "/Settings/Lessons",
+      "label": "Lessons",
+      "x": 220,
+      "y": 4000,
+      "parent": "st_meet_box"
     }
   ],
   "visualRoots": [

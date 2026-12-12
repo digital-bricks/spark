@@ -604,6 +604,9 @@ def export(d: Path, signals: dict, edit: dict, folder: str | None = None) -> dic
         put(dest / name, text)
         files.append(name)
     files += [send(p) for p in deliverables(d) if p != final]
+    for lang, why in screens(d).items():
+        if why:
+            notes.append(f"the {lang} screen text is not copied: {why}; make it again")
     for lang, why in dubs(d).items():
         if why:
             notes.append(f"the {lang} dub is not copied: {why}; dub it again")
@@ -619,12 +622,20 @@ def dubs(d: Path) -> dict[str, str | None]:
     return {lang: stale(d, lang) for lang in LANGUAGES if (d / f"{d.name}.{lang}.mp4").exists()}
 
 
+def screens(d: Path) -> dict[str, str | None]:
+    """Each final with its slides in another language (screen.py: <slug>.<lang>.screen.mp4), and why it is not of
+    the final as it stands, or None."""
+    from .screen import LANGUAGES, stale  # screen reads this
+    return {lang: stale(d, lang) for lang in LANGUAGES if (d / f"{d.name}.{lang}.screen.mp4").exists()}
+
+
 def deliverables(d: Path) -> list[Path]:
     """The videos, sounds and pictures export copies: the final, the dubs of it (the video, the sound alone for
     YouTube's audio tracks, the video with its captions drawn on), the Shorts and their covers, the covers."""
     final = [d / f"{d.name}.mp4"] if (d / f"{d.name}.mp4").exists() else []
     dubbed = [d / f"{d.name}.{lang}.{kind}" for lang, why in dubs(d).items() if not why
               for kind in ("mp4", "m4a", "subtitled.mp4")]
+    dubbed += [d / f"{d.name}.{lang}.screen.mp4" for lang, why in screens(d).items() if not why]
     shorts = [q for p in shorts_of(d) for q in (p, short_cover(p)) if q]
     return final + [p for p in dubbed if p.exists()] + shorts + sorted([*d.glob("cover-*.png"), *d.glob("cover-*.jpg")],
                                                                        key=lambda p: p.stem)
@@ -651,8 +662,10 @@ def clean(d: Path, recording: Path | None = None) -> dict:
         if not there.is_file() or print_of(there) != was:
             raise Invalid(f"{name} is no longer in {folder} as it was exported: export again first")
     deleted, freed = [], 0
-    # A dub's sound (dub-<lang>/: the final's, the clips) goes too; its script stays.
-    for p in sorted([*d.iterdir(), *d.glob("dub-*/*.wav"), *d.glob("dub-*/*/*.wav")]):
+    # A dub's sound (dub-<lang>/: the final's, the clips) goes too; its script stays. So do the screen text's
+    # covers and stills (screen-<lang>/: made again by its render); its blocks stay.
+    for p in sorted([*d.iterdir(), *d.glob("dub-*/*.wav"), *d.glob("dub-*/*/*.wav"),
+                     *d.glob("screen-*/patches/*"), *d.glob("screen-*/stills/*")]):
         if not p.is_file() or p.name.startswith(".") or p.suffix.lower() in KEPT:
             continue
         if recording is not None and p.resolve() == recording.resolve():

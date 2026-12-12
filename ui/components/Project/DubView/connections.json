@@ -206,6 +206,36 @@
       "fromProperty": "out-asked",
       "toId": "dv_read",
       "toProperty": "run"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "shown",
+      "toId": "dv_screen",
+      "toProperty": "shown"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "slug",
+      "toId": "dv_screen",
+      "toProperty": "slug"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "engine",
+      "toId": "dv_screen",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "token",
+      "toId": "dv_screen",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "dv_in",
+      "fromProperty": "refresh",
+      "toId": "dv_screen",
+      "toProperty": "refresh"
     }
   ]
 }

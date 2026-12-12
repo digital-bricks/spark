@@ -212,6 +212,24 @@
       "fromProperty": "out-time",
       "toId": "ns_go",
       "toProperty": "in-timeDefault"
+    },
+    {
+      "fromId": "ns_look",
+      "fromProperty": "out-projShown",
+      "toId": "ns_proj",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "ns_proj_pick",
+      "fromProperty": "name",
+      "toId": "ns_go",
+      "toProperty": "in-projName"
+    },
+    {
+      "fromId": "ns_proj_pick",
+      "fromProperty": "id",
+      "toId": "ns_go",
+      "toProperty": "in-projId"
     }
   ]
 }

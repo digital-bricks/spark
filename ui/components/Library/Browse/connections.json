@@ -134,6 +134,96 @@
       "fromProperty": "out-saved",
       "toId": "lb_n_text",
       "toProperty": "clear"
+    },
+    {
+      "fromId": "lb_n_dictate",
+      "fromProperty": "onClick",
+      "toId": "lb_dictate",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lb_n_text",
+      "fromProperty": "onTextChanged",
+      "toId": "lb_dictate",
+      "toProperty": "in-text"
+    },
+    {
+      "fromId": "lb_n_title",
+      "fromProperty": "onTextChanged",
+      "toId": "lb_dictate",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "lb_dictate",
+      "fromProperty": "out-label",
+      "toId": "lb_n_dictate",
+      "toProperty": "label"
+    },
+    {
+      "fromId": "lb_dictate",
+      "fromProperty": "out-said",
+      "toId": "lb_n_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "lb_dictate",
+      "fromProperty": "out-text",
+      "toId": "lb_n_text",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "lb_n_meeting",
+      "fromProperty": "onClick",
+      "toId": "lb_n_meet_do",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "lb_n_title",
+      "fromProperty": "onTextChanged",
+      "toId": "lb_n_meet_do",
+      "toProperty": "in-title"
+    },
+    {
+      "fromId": "lb_n_text",
+      "fromProperty": "onTextChanged",
+      "toId": "lb_n_meet_do",
+      "toProperty": "in-text"
+    },
+    {
+      "fromId": "lb_n_meet_do",
+      "fromProperty": "out-said",
+      "toId": "lb_n_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "lb_n_meet_do",
+      "fromProperty": "out-open",
+      "toId": "lb_note_box",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "lb_n_meet_do",
+      "fromProperty": "out-saved",
+      "toId": "lb_n_title",
+      "toProperty": "clear"
+    },
+    {
+      "fromId": "lb_n_meet_do",
+      "fromProperty": "out-saved",
+      "toId": "lb_n_text",
+      "toProperty": "clear"
+    },
+    {
+      "fromId": "lb_n_meet_do",
+      "fromProperty": "out-slug",
+      "toId": "lb_to_notes",
+      "toProperty": "p-slug"
+    },
+    {
+      "fromId": "lb_n_meet_do",
+      "fromProperty": "out-go",
+      "toId": "lb_to_notes",
+      "toProperty": "navigate"
     }
   ]
 }

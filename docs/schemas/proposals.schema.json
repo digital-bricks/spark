@@ -92,7 +92,11 @@
                   "pattern": "^L[0-9]+$"
                 },
                 "at": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "m:ss; null for notes"
                 }
               }
             }

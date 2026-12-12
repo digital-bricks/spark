@@ -5,7 +5,7 @@
   "path": "/Meet/SessionRow",
   "type": "visual",
   "created": "2026-12-08T21:15:35.485Z",
-  "modified": "2026-12-11T14:06:53.051Z",
+  "modified": "2026-12-11T22:49:07.875Z",
   "modifiedBy": "noodl-mcp",
   "description": "One session in Meet's list: a call, a lesson or a webinar (or a lesson given in someone else's call), upcoming, live or past, with its next actions (Start, Copy the link, Share the replay; for a past lesson, Share with the learner, Open the pack, Notes with Claude, Stop sharing)."
 }

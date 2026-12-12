@@ -1,0 +1,67 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "57b6acbc-cc1d-5399-8fcb-ff96ecc201b4",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "sl_in",
+      "fromProperty": "read",
+      "toId": "sl_view",
+      "toProperty": "in-read"
+    },
+    {
+      "fromId": "sl_view",
+      "fromProperty": "out-choices",
+      "toId": "sl_keep",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "sl_view",
+      "fromProperty": "out-days",
+      "toId": "sl_keep",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "sl_in",
+      "fromProperty": "read",
+      "toId": "sl_save",
+      "toProperty": "in-read"
+    },
+    {
+      "fromId": "sl_in",
+      "fromProperty": "engine",
+      "toId": "sl_save",
+      "toProperty": "in-engine"
+    },
+    {
+      "fromId": "sl_in",
+      "fromProperty": "token",
+      "toId": "sl_save",
+      "toProperty": "in-token"
+    },
+    {
+      "fromId": "sl_keep",
+      "fromProperty": "value",
+      "toId": "sl_save",
+      "toProperty": "in-days"
+    },
+    {
+      "fromId": "sl_keep",
+      "fromProperty": "onChange",
+      "toId": "sl_save",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "sl_save",
+      "fromProperty": "out-said",
+      "toId": "sl_said",
+      "toProperty": "text"
+    },
+    {
+      "fromId": "sl_save",
+      "fromProperty": "out-saved",
+      "toId": "sl_out",
+      "toProperty": "saved"
+    }
+  ]
+}

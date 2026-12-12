@@ -7,6 +7,8 @@
   export_folder   where export puts a project's folder when it is given none; null: Spark in Movies
   dub_lang        the language a dub goes into: fr, or en for a video in French
   dub_voice       the dub's narrator, one of Gemini's 30 voices (dub.VOICES); a dub keeps the voice it began with
+  screen_font     the font of the creator's slides, a folder holding its files (its light, regular and bold
+                  weights, found by name), so their screen text is redrawn in it; null: Roboto Condensed, bundled
   meeting_language  the language a new meeting is in, unless told (fr, en, auto)
   team            the names of the user's own people: Whisper is told them, "Who was this?" suggests them (names
                   only: no voiceprint)
@@ -15,6 +17,8 @@
                   Spark Calls has no relay set (one relay); null: the relay on this Mac (rooms.py)
   room_lan        the relay on this Mac listens on the network, for a learner on the same Wi-Fi (plain http:
                   such a room is not end-to-end encrypted)
+  room_keep_days  how long a lesson room's own folder (its keys, its raw log) stays on this Mac after its
+                  pack is written: 7, 30, 90 or 365 days. The pack is not touched by it
   studios         the redesign's phase 2: which of Spark's two studios are on, a list of make (videos) and meet (calls,
                   lessons, webinars); [] keeps both off (recordings and their transcripts only). null: not chosen yet,
                   so the window asks on its first run and shows both until then. Switching one off hides it; nothing
@@ -37,8 +41,10 @@ from .yt import KEEP_PAUSE, MAX_PAUSE
 
 FILE = "_settings.json"  # the underscore keeps it out of the project list
 DEFAULTS = {"transcriber": "auto", "whisper_model": whisper.MODEL, "max_pause": MAX_PAUSE, "keep_pause": KEEP_PAUSE,
-            "export_folder": None, "dub_lang": "fr", "dub_voice": "Charon", "meeting_language": "fr", "team": [],
-            "ollama_model": "gemma4:12b-it-qat", "room_relay": None, "room_lan": False, "studios": None}
+            "export_folder": None, "dub_lang": "fr", "dub_voice": "Charon", "screen_font": None, "meeting_language": "fr", "team": [],
+            "ollama_model": "gemma4:12b-it-qat", "room_relay": None, "room_lan": False, "room_keep_days": 30,
+            "studios": None}
+ROOM_KEEP_DAYS = (7, 30, 90, 365)  # the choices the window offers for a lesson room's own log
 STUDIOS = ("make", "meet")  # in the order the window shows them
 LONGEST_PAUSE = 5.0  # seconds: a "pause" longer than this is a stretch to cut by hand, not a setting
 
@@ -82,6 +88,7 @@ def read(work: Path) -> dict:
             "whisper_models": {name: {"mb": round(size / 1e6), "downloaded": whisper.model_path(name).exists()}
                                for name, (size, _) in whisper.MODELS.items() if name in whisper.RECORDING_MODELS},
             "export_root": str(export_root(work)), "export_default": str(default_export()),
+            "room_keep_days": list(ROOM_KEEP_DAYS),
             "dub_languages": {code: name for code, (name, *_) in dub.LANGUAGES.items()}, "dub_voices": list(dub.VOICES)}
 
 
@@ -137,10 +144,27 @@ def check(name: str, value, work: Path):
         case "room_lan":
             if not isinstance(value, bool):
                 raise Invalid("room_lan must be true or false")
+        case "room_keep_days":
+            if type(value) is not int or value not in ROOM_KEEP_DAYS:
+                raise Invalid(f"room_keep_days must be one of {', '.join(map(str, ROOM_KEEP_DAYS))}")
         case "studios":
             if not isinstance(value, list) or not all(v in STUDIOS for v in value):
                 raise Invalid(f"studios must be a list of {' and '.join(STUDIOS)} ([] for neither)")
             return [v for v in STUDIOS if v in value]
+        case "screen_font":
+            if not isinstance(value, str):
+                raise Invalid("screen_font must be the path of a folder holding the slides' font")
+            if not value.strip():
+                return None
+            folder = Path(value.strip()).expanduser()
+            if not folder.is_absolute() or not folder.is_dir():
+                raise Invalid(f"screen_font must be the full path of a folder, not {value!r}")
+            from .screen import font_files  # screen reads the settings
+            try:
+                font_files(folder)
+            except SystemExit as exc:
+                raise Invalid(str(exc)) from None
+            return str(folder.resolve())
         case "export_folder":
             if not isinstance(value, str):
                 raise Invalid("export_folder must be a path")

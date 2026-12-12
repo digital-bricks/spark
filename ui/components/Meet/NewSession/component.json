@@ -5,7 +5,7 @@
   "path": "/Meet/NewSession",
   "type": "visual",
   "created": "2026-12-08T21:13:15.804Z",
-  "modified": "2026-12-10T20:04:53.490Z",
+  "modified": "2026-12-11T22:12:09.358Z",
   "modifiedBy": "noodl-mcp",
   "description": "The New session sheet (the redesign's phase 3): a call, a lesson or a webinar, now or later. Now opens the room window; Later plans it, its link made at once to send ahead. Webinar's extras (email, recording) only when Webinar is picked."
 }

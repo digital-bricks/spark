@@ -73,6 +73,18 @@ picks up at the first stage not done.
   POST /projects/<slug>/dub/<lang> {"lines": [{"id", "dub"?, "keep"?, "mute"?}]}  the script corrected, all or none
   POST /projects/<slug>/dub/<lang>/speak {"voice"?, "revoice"?, "subtitled"?}  voiced, assembled and put on the
                                       final (subtitled: its captions drawn on a copy too): 201, the job
+  POST /projects/<slug>/screen {"lang"?, "again"?}  the text on the final's slides found, measured, timed and
+                                      translated (the settings' dub_lang unless told), then a stop for review: 201
+                                      and the job (screen.py)
+  GET  /projects/<slug>/screen/<lang> the screen text: each block, what it says, its translation, whether it is
+                                      translated (if not, why), when it shows, whether it must shrink; the stills
+                                      and when they were made (stills_made: a still made again keeps its name)
+  POST /projects/<slug>/screen/<lang> {"blocks": [{"id", "translation"?, "translate"?, "weight"?}]}  corrected, all
+                                      or none, and kept on the block's text so a detect made again keeps them
+  POST /projects/<slug>/screen/<lang>/render {"stills"?}  drawn on the final (<slug>.<lang>.screen.mp4, with the
+                                      dub's sound when there is one of this final), or one still a block's
+                                      appearance (stills: true): 201, the job
+  GET  /projects/<slug>/screen/<lang>/stills/<file>  one of those stills (JPEG)
   meetings (meetings.py), in work/_meetings/:
   GET  /meetings                      the meetings, newest first, and the recording if one is running
   GET  /meetings/status               what a meeting can use here: the recorder, the voice tools, the local model
@@ -85,12 +97,20 @@ picks up at the first stage not done.
   POST /meetings/call {"folder", "title"?, "description"?, "language"?, "project"?}  a Spark call's recording (the
                                       shell's folder: rec.json, mic.webm, system.webm) as a two-track
                                       meeting, mode call, its transcription queued: 201 and the job
+  POST /meetings/notes {"title", "text", "language"?, "description"?, "project"?, "dictated"?: true|"partly"}  a meeting from notes
+                                      written or dictated after a call that was not recorded (mode notes, no sound):
+                                      its lines are the text's paragraphs and list items, with no time; 201
+  POST /meetings/<slug>/notes {"text", "dictated"?}  a note's text changed (409-like refusal once it has proposals)
+  POST /dictate?language=fr&title=    the body a few minutes of sound (WebM, any type ffmpeg reads): {"text", "seconds",
+                                      "language"} by whisper on this computer; the sound is deleted at once
   GET  /meetings/<slug>               one: its tracks, voices, stage, items, jobs, the recording's levels
   POST /meetings/<slug>/stop          the recording stopped, its tracks lined up, the transcription queued: 200 and the job
   POST /meetings/<slug>/transcribe {"again"?, "start"?, "end"?}  transcribe (again): the job. With start/end, an
                                       imported file not yet transcribed is first cut to that part (meetings.part)
   POST /meetings/<slug>/about {"title"?, "description"?, "project"?}  what a person may change at any time; project
-                                      is {"name", "id"?} (id: the project's id in a task manager, when it has one), or null
+                                      is {"name", "id"?} (id: the project's id in a task manager, when it has one), or null; a name
+                                      alone takes the todo list's id for that name (<work>/_projects.json, written by the
+                                      shell); a name it does not know is kept, and the answer lists the names it knows
   GET  /meetings/<slug>/transcript    lines and turns (?start=&end=, ?speaker=, ?masked=1: what a model may read)
   POST /meetings/<slug>/speakers {"ops"}  the voices named, merged, split, a line moved (meetings.edit_speakers)
   POST /meetings/<slug>/lines {"ops"}     a line masked or unmasked for the model (health.py)
@@ -140,8 +160,10 @@ picks up at the first stage not done.
   POST /calls {"title", "learner"?, "starts"?, "lesson"?}  a planned call and its lesson (on Spark Calls' relay; none
                                       with lesson: false), starting at starts (at most a week ahead): 201; its link
                                       comes when the shell has made it (it asks GET /calls/asks every 2 s)
-  GET  /calls                         the planned calls, newest first; GET /calls/<id> one, with its lesson's tabs
+  GET  /calls                         the planned calls, newest first; GET /calls/<id> one, with its lesson's tabs;
+                                      ?wait=<s> (at most 30) waits for its link or the shell's error (another app)
   POST /calls/<id>/start              the shell opens its window, its lesson ready
+  POST /calls/<id>/delete             a past one off the list: the plan and its lesson room (its pack is kept)
   GET  /calls/asks, POST /calls/<id> {"link", "expires"} | {"started": true} | {"error"}  the shell's side
   Webinars (webinars.py), in work/_webinars/:
   POST /webinars {"title", "starts"?, "email"?, "record"?}  a webinar: 201; its links come when the shell has made it
@@ -187,14 +209,22 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from . import activity, covers, cut, dub, extras, gemini, library, meetings, plans, propose, publish, recorder, rooms, settings, voices, webinars, yt
+from . import activity, covers, cut, dub, extras, gemini, library, meetings, plans, propose, publish, recorder, rooms, screen, settings, voices, webinars, yt
 from .ingest import ROOT, write  # ROOT: where `python3 -m engine` is run from
 
 STOP_GRACE = 5.0      # seconds between asking a job to stop and killing it
 LOG_LINES = 2000      # lines kept per job; ffmpeg's progress lines are not kept, only the last one
 MAX_BODY = 1 << 20    # bytes
+DICTATE_MAX = 60_000_000  # bytes of a dictation's sound: about half an hour of Opus
 MAX_TAB_BODY = 21 << 20  # a lesson tab's file in base64 (rooms.MAX_FILE), or a page of 15 MB with its JSON escapes
 CHUNK = 1 << 16       # bytes per read, from a job and from a file being served
+
+
+def dictated_of(body: dict) -> bool | str:
+    """A note's "dictated": true (all of it), "partly" (some typed too), else not."""
+    d = body.get("dictated")
+    return "partly" if d == "partly" else d is True
+
 
 # What a job may ask of the CLI: each command's first argument (a video, or a project), then its options.
 KINDS = {
@@ -214,6 +244,8 @@ KINDS = {
     "short-cover": ("slug", {"file": str}),  # covers.py: the Short's record has its cover first (POST …/shorts/<file>/cover)
     "dub": ("slug", {"lang": str, "until": float, "again": bool}),  # dub.py; the language and voice from the settings
     "dub-speak": ("slug", {"lang": str, "voice": str, "revoice": bool, "subtitled": bool}),
+    "screen": ("slug", {"lang": str, "again": bool}),  # screen.py; the language from the settings
+    "screen-render": ("slug", {"lang": str, "stills": bool, "until": float}),
     # meetings.py, propose.py: a meeting is made (POST /meetings, /meetings/import) before its job is queued
     "meeting": ("meeting", {"again": bool}),
     "meeting-propose": ("meeting", {}),
@@ -509,6 +541,12 @@ def summary(d: Path) -> dict:
                 for lang in dub.LANGUAGES if (dub.folder(d, lang) / "00-source.json").exists()}
         if dubs:
             out["dubs"] = dubs
+        # The screen text, likewise.
+        screens = {lang: {"review": (screen.folder(d, lang) / "10-slides.json").exists(),
+                          "rendered": (d / f"{d.name}.{lang}.screen.mp4").exists(), "stale": screen.stale(d, lang)}
+                   for lang in dub.LANGUAGES if (screen.folder(d, lang) / "00-source.json").exists()}
+        if screens:
+            out["screens"] = screens
     except (OSError, ValueError, KeyError) as exc:
         out["unreadable"] = str(exc)
     return out
@@ -838,6 +876,58 @@ class Handler(BaseHTTPRequestHandler):
                     job = jobs.add("dub-speak", {"slug": slug, "lang": lang,
                                                  **{k: body[k] for k in ("voice", "revoice", "subtitled") if k in body}})
                     self.send_json(job.view(0), 201)
+                case "POST", ["projects", slug, "screen"]:
+                    body = self.read_json() if self.headers.get("Content-Length", "0") != "0" else {}
+                    d = self.folder(slug)
+                    if unknown := set(body) - {"lang", "again"}:
+                        raise Refused(400, f"screen text takes lang and again, not {', '.join(sorted(unknown))}")
+                    lang = body.get("lang") or settings.saved(work).get("dub_lang") or "fr"
+                    if lang not in dub.LANGUAGES:
+                        raise Refused(400, f"no screen text into {lang!r} yet: one of {', '.join(dub.LANGUAGES)}")
+                    try:
+                        dub.check_final(d)
+                    except SystemExit as exc:
+                        raise Refused(409, str(exc))
+                    if (why := screen.stale(d, lang)) and body.get("again") is not True:
+                        raise Refused(409, f"the {lang} screen text was made from another final ({why}): again: true "
+                                           f"starts it over (the creator's corrections are kept)")
+                    self.idle(slug, "screen text")
+                    job = jobs.add("screen", {"slug": slug, "lang": lang, **({"again": True} if body.get("again") else {})})
+                    self.send_json(job.view(0), 201)
+                case "GET", ["projects", slug, "screen", lang]:
+                    try:
+                        self.send_json(screen.status(self.folder(slug), lang))
+                    except FileNotFoundError:
+                        raise Refused(404, f"no {lang!r} screen text of {slug!r} yet: start it first")
+                case "POST", ["projects", slug, "screen", lang]:
+                    body = self.read_json()
+                    with self.server.editing:
+                        self.idle(slug, "a correction")
+                        try:
+                            self.send_json(screen.edit(self.folder(slug), lang, body.get("blocks")))
+                        except FileNotFoundError:
+                            raise Refused(404, f"no {lang!r} screen text of {slug!r} yet: start it, and let it finish")
+                case "POST", ["projects", slug, "screen", lang, "render"]:
+                    body = self.read_json() if self.headers.get("Content-Length", "0") != "0" else {}
+                    d = self.folder(slug)
+                    if unknown := set(body) - {"stills", "until"}:
+                        raise Refused(400, f"render takes stills and until, not {', '.join(sorted(unknown))}")
+                    if not (screen.folder(d, lang) / "10-slides.json").exists():
+                        raise Refused(404, f"no {lang!r} screen text of {slug!r} yet: start it, and let it finish")
+                    if why := screen.stale(d, lang):
+                        raise Refused(409, f"the {lang} screen text was made from another final ({why}): start it "
+                                           f"again (again: true)")
+                    self.idle(slug, "screen text")
+                    job = jobs.add("screen-render", {"slug": slug, "lang": lang,
+                                                     **{k: body[k] for k in ("stills", "until") if k in body}})
+                    self.send_json(job.view(0), 201)
+                case "GET", ["projects", slug, "screen", lang, "stills", name]:
+                    if not re.fullmatch(r"\d{4}\.\d{2}\.jpg", name):
+                        raise Refused(400, "a still is named by its time, e.g. 0012.50.jpg")
+                    path = screen.folder(self.folder(slug), lang) / "stills" / name
+                    if not path.is_file():
+                        raise Refused(404, f"no still {name}: render the stills first")
+                    self.send_file(path)
                 case "GET", ["meetings"]:
                     rec = self.server.recorder.view()
                     self.send_json({"meetings": meetings.listing(work, rec and rec["slug"]), "recording": rec})
@@ -876,6 +966,28 @@ class Handler(BaseHTTPRequestHandler):
                     else:
                         job = jobs.add("meeting", {"meeting": slug})
                         self.send_json({**meetings.detail(work, slug), "job": job.view(0)}, 201)
+                case "POST", ["meetings", "notes"]:
+                    body = self.read_json()
+                    with self.server.editing:
+                        slug = meetings.create_notes(work, body.get("title", ""), body.get("text", ""),
+                                                     body.get("language") or settings.saved(work).get("meeting_language", "fr"),
+                                                     body.get("description", ""), body.get("project"),
+                                                     dictated_of(body))
+                    self.send_json(meetings.detail(work, slug), 201)
+                case "POST", ["meetings", slug, "notes"]:
+                    body = self.read_json()
+                    with self.server.editing:
+                        self.send_json(meetings.set_notes(work, slug, body.get("text", ""), dictated_of(body)))
+                case "POST", ["dictate"]:
+                    # a few minutes of the user's microphone (the window's Dictate), as text; the sound is not kept
+                    size = int(self.headers.get("Content-Length") or 0)
+                    if size > DICTATE_MAX:
+                        raise Refused(413, "dictate at most about half an hour at a time")
+                    self.body_read = True
+                    audio = self.rfile.read(size) if size > 0 else b""
+                    self.send_json(meetings.dictate(work, audio, query.get("language", [""])[0]
+                                                    or settings.saved(work).get("meeting_language", "fr"),
+                                                    query.get("title", [""])[0]))
                 case "POST", ["meetings", "call"]:
                     body = self.read_json()
                     path = body.get("folder")
@@ -909,9 +1021,16 @@ class Handler(BaseHTTPRequestHandler):
                 case "POST", ["meetings", slug, "about"]:
                     body = self.read_json()
                     with self.server.editing:
-                        self.send_json(meetings.set_about(work, slug, body))
+                        out = meetings.set_about(work, slug, body)
+                    # a project named that is not one of the todo list's (when Spark has read it): its names, to pick from
+                    known = meetings.known_projects(work)
+                    if isinstance(body, dict) and body.get("project") and known and not (out.get("project") or {}).get("id"):
+                        out = {**out, "projects": [p["name"] for p in known]}
+                    self.send_json(out)
                 case "POST", ["meetings", slug, "transcribe"]:
                     body = self.read_json() if self.headers.get("Content-Length", "0") != "0" else {}
+                    if (meetings.load(meetings.folder(slug, work) / "meeting.json") or {}).get("mode") == "notes":
+                        raise Refused(409, "a note has no sound to transcribe: its lines are its text")
                     self.meeting_idle(slug)
                     if body.get("start") not in (None, "") or body.get("end") not in (None, ""):
                         with self.server.editing:
@@ -1053,7 +1172,17 @@ class Handler(BaseHTTPRequestHandler):
                 case "GET", ["calls", "asks"]:
                     self.send_json({"asks": plans.asks(work)})
                 case "GET", ["calls", cid]:
-                    self.send_json(plans.view(work, plans.get(work, cid), self.server.port))
+                    wait = query.get("wait", ["0"])[0]
+                    try:
+                        wait = float(wait)
+                    except ValueError:
+                        wait = -1
+                    if not 0 <= wait <= plans.WAIT_MAX:
+                        raise Refused(400, f"wait: seconds, at most {plans.WAIT_MAX}")
+                    self.send_json(plans.view(work, plans.waited(work, cid, wait) if wait else plans.get(work, cid),
+                                              self.server.port))
+                case "POST", ["calls", cid, "delete"]:
+                    self.send_json(plans.delete(work, cid))
                 case "POST", ["calls", cid, "start"]:
                     self.send_json(plans.view(work, plans.start(work, cid), self.server.port))
                 case "POST", ["calls", cid]:
@@ -1164,10 +1293,12 @@ class Handler(BaseHTTPRequestHandler):
             raise Refused(409, f"{slug!r} is being transcribed or read: wait until its job is done")
 
     def idle(self, slug: str, what: str) -> None:
-        """Refused while a dub of the project waits or runs: it writes the script and the clips."""
-        if any(j.slug == slug and j.kind in ("dub", "dub-speak") and j.state in ("queued", "running")
-               for j in self.server.jobs.jobs.values()):
-            raise Refused(409, f"a dub of {slug!r} is waiting or running: {what} waits until it is done")
+        """Refused while a dub or the screen text of the project waits or runs: they write the script, the clips,
+        the blocks."""
+        if any(j.slug == slug and j.kind in ("dub", "dub-speak", "screen", "screen-render")
+               and j.state in ("queued", "running") for j in self.server.jobs.jobs.values()):
+            raise Refused(409, f"a dub or the screen text of {slug!r} is waiting or running: {what} waits until it "
+                               f"is done")
 
     def remove_short(self, slug: str, name) -> dict:
         """A Short the creator does not want, deleted so export does not copy it: its video, the record of the graph

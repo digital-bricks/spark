@@ -589,6 +589,112 @@ class Api(unittest.TestCase):
         self.assertEqual(self.call("POST", f"/meetings/{slug}/about", {"mode": "call"})[0], 400)
         self.assertEqual(self.call("POST", f"/meetings/{slug}/about", {"title": " "})[0], 400)
 
+    NOTE = ("Point with Sam about the orchard.\nWe agreed on the March date.\n\n- Send the quote by Friday\n"
+            "- Call Léo\n  about the trees\n\nOpen: who pays for the fence?")
+
+    def test_a_note_is_a_meeting_with_no_sound(self):
+        status, body = self.call("POST", "/meetings/notes", {"title": "Point with Sam", "text": self.NOTE,
+                                                              "language": "en", "project": "Orchard"})
+        self.assertEqual(status, 201, body)
+        slug = body["slug"]
+        m = body["meeting"]
+        self.assertEqual((m["mode"], m["tracks"], m["consent"], m["duration"]), ("notes", [], None, None))
+        self.assertEqual((m["made_by"]["notes"], m["project"]), ("typed", {"name": "Orchard"}))
+        self.assertEqual(body["stage"], "named")  # one voice, the writer, named: ready for proposals
+        self.assertEqual(body["notes"], self.NOTE + "\n")
+        self.assertEqual([(s["id"], s["name"], s["seconds"]) for s in body["speakers"]], [("W1", "Me", None)])
+        view = meetings.transcript(self.work, slug)
+        self.assertEqual([l["text"] for l in view["lines"]], [
+            "Point with Sam about the orchard. We agreed on the March date.", "- Send the quote by Friday",
+            "- Call Léo about the trees", "Open: who pays for the fence?"])
+        self.assertEqual({(l["start"], l["end"], l["at"]) for l in view["lines"]}, {(None, None, None)})
+        self.assertEqual(len(view["turns"]), 4)  # one writer, but a note's lines are never joined
+        # nothing to transcribe
+        self.assertEqual(self.call("POST", f"/meetings/{slug}/transcribe", {})[0], 409)
+        # the text changed while there are no proposals; once there are, it stays
+        status, body = self.call("POST", f"/meetings/{slug}/notes", {"text": "Only this.", "dictated": True})
+        self.assertEqual((status, body["notes"]), (200, "Only this.\n"))
+        self.assertEqual(body["meeting"]["made_by"]["notes"], "typed and dictated")
+        d = meetings.folder(slug, self.work)
+        (d / "proposals.json").write_text(json.dumps({"written_by": "local", "model": "m", "items": [
+            {"id": "P1", "kind": "action", "text": "Do it", "firmness": "stated", "status": "validated",
+             "cites": [{"line": "L1", "at": None}]}]}))
+        self.assertEqual(self.call("POST", f"/meetings/{slug}/notes", {"text": "Again"})[0], 400)
+        self.assertEqual(self.call("POST", "/meetings/notes", {"title": "Empty", "text": "  "})[0], 400)
+        self.assertEqual(self.call("POST", "/meetings/notes", {"title": "", "text": "x"})[0], 400)
+
+    def test_a_notes_package_has_its_text_and_no_audio(self):
+        slug = meetings.create_notes(self.work, "Point with Sam", self.NOTE, "en")
+        d = meetings.folder(slug, self.work)
+        (d / "proposals.json").write_text(json.dumps({"written_by": "local", "model": "m", "items": [
+            {"id": "P1", "kind": "action", "text": "Send the quote", "firmness": "stated", "status": "validated",
+             "cites": [{"line": "L2", "at": None}]}]}))
+        out = self.work / "pkg"
+        out = Path(meetings.export(self.work, slug, out)["folder"])
+        self.assertEqual(sorted(p.name for p in out.iterdir()), ["README.md", "meeting.json", "notes.md",
+                                                                 "proposals.json", "speakers.json", "summary.md",
+                                                                 "transcript.json"])
+        meta = json.loads((out / "meeting.json").read_text())
+        self.assertEqual((meta["mode"], meta["tracks"], meta["made_by"]["notes"]), ("notes", [], "typed"))
+        lines = json.loads((out / "transcript.json").read_text())["lines"]
+        self.assertEqual((lines[1]["start"], lines[1]["end"], lines[1]["track"], lines[1]["speaker"]), (None, None, None, "W1"))
+        self.assertIn("- Send the quote", (out / "summary.md").read_text())
+        self.assertNotIn("[]", (out / "summary.md").read_text())
+        self.assertEqual((out / "notes.md").read_text(), self.NOTE + "\n")
+        for name in ("meeting", "transcript", "speakers", "proposals"):
+            data = json.loads((out / f"{name}.json").read_text())
+            self.assertEqual(valid(data, json.loads((SCHEMAS / f"{name}.schema.json").read_text())), [], name)
+
+    def test_dictation_keeps_no_sound(self):
+        from unittest import mock
+        src = self.work / "said.webm"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=300:duration=2",
+                        "-c:a", "libopus", str(src)], check=True)
+        heard = {}
+
+        def fake(wav, meeting, names):
+            heard.update(wav=wav, exists=wav.exists(), language=meeting["language"], title=meeting["title"])
+            return {"transcription": [{"offsets": {"from": 0, "to": 1500}, "text": " Send the quote.",
+                                       "tokens": [{"text": " Send", "offsets": {"from": 0, "to": 500}, "p": 0.9},
+                                                  {"text": " the quote.", "offsets": {"from": 500, "to": 1500}, "p": 0.9}]}]}
+        with mock.patch.object(meetings, "run_whisper", fake):
+            c = http.client.HTTPConnection("127.0.0.1", self.engine.port, timeout=20)
+            c.request("POST", "/dictate?language=en&title=Point", src.read_bytes(),
+                      {"Authorization": "Bearer t", "Content-Type": "audio/webm"})
+            r = c.getresponse()
+            body = json.loads(r.read())
+            c.close()
+        self.assertEqual(r.status, 200, body)
+        self.assertTrue(heard["exists"])
+        self.assertEqual((heard["language"], heard["title"]), ("en", "Point"))
+        self.assertTrue(body["text"].strip())
+        self.assertAlmostEqual(body["seconds"], 2.0, delta=0.2)
+        self.assertFalse(heard["wav"].exists())
+        self.assertEqual(list((self.work / "_dictation").iterdir()), [])  # nothing of the sound left
+        c = http.client.HTTPConnection("127.0.0.1", self.engine.port, timeout=20)
+        c.request("POST", "/dictate", b"", {"Authorization": "Bearer t"})
+        self.assertEqual(c.getresponse().status, 400)
+        c.close()
+
+    def test_a_project_named_takes_the_todo_lists_id(self):
+        slug = meetings.create(self.work, "Un fichier", mode="import")
+        # before Spark has read the todo list: the name alone, and no list of names in the answer
+        status, body = self.call("POST", f"/meetings/{slug}/about", {"project": "Orchard"})
+        self.assertEqual((status, body["project"], "projects" in body), (200, {"name": "Orchard"}, False))
+        (self.work / "_projects.json").write_text(json.dumps({"projects": [
+            {"id": "p1", "name": "Orchard Lane", "kind": "earning"}, {"id": "p2", "name": "Tide", "kind": "dormant"}]}))
+        # the list's own name and id, case and spaces aside
+        status, body = self.call("POST", f"/meetings/{slug}/about", {"project": "  orchard   LANE "})
+        self.assertEqual((body["project"], "projects" in body), ({"name": "Orchard Lane", "id": "p1"}, False))
+        # a name the list does not have is kept, and the answer gives the names it has
+        status, body = self.call("POST", f"/meetings/{slug}/about", {"project": "Orchrd"})
+        self.assertEqual((body["project"], body["projects"]), ({"name": "Orchrd"}, ["Orchard Lane", "Tide"]))
+        # an id given is never replaced
+        status, body = self.call("POST", f"/meetings/{slug}/about", {"project": {"name": "Tide", "id": "x9"}})
+        self.assertEqual(body["project"], {"name": "Tide", "id": "x9"})
+        self.assertEqual(meetings.project_of("Tide", self.work), {"name": "Tide", "id": "p2"})
+        self.assertEqual(meetings.project_of("Tide"), {"name": "Tide"})
+
     def test_a_meeting_job_names_its_meeting(self):
         slug = meetings.create(self.work, "Un fichier", mode="import")
         argv, s, _ = command("meeting", {"meeting": slug, "again": True}, self.work)
@@ -651,6 +757,10 @@ class Windows(unittest.TestCase):
     def test_a_short_last_part_goes_with_the_one_before(self):
         parts = propose.windows(self.turns((0, 100), (100, 230), (230, 300), (300, 470), (470, 485)))
         self.assertEqual([len(p) for p in parts], [2, 3])
+
+    def test_a_notes_parts_are_cut_by_characters(self):
+        turns = [{"start": None, "end": None, "text": "x" * 3000} for _ in range(5)]
+        self.assertEqual([len(p) for p in propose.windows(turns)], [2, 2, 1])
 
     def test_a_long_last_part_is_its_own(self):
         parts = propose.windows(self.turns((0, 100), (100, 230), (230, 350), (350, 460)))

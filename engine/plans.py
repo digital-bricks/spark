@@ -132,6 +132,20 @@ def get(work: Path, cid: str) -> dict:
     return _load(_file(work, cid))
 
 
+WAIT_MAX = 30  # seconds a GET may wait for the shell to make a link
+
+
+def waited(work: Path, cid: str, seconds: float) -> dict:
+    """The plan once the shell has answered its ask for a link (a link or an error), or as it is after `seconds`:
+    another app on this Mac (a mail app planning an invite) asks once rather than every second."""
+    end = time.monotonic() + seconds
+    while True:
+        plan = get(work, cid)
+        if plan.get("link") or plan.get("error") or plan.get("ask") != "link" or time.monotonic() >= end:
+            return plan
+        time.sleep(0.25)
+
+
 def asks(work: Path) -> list[dict]:
     """What the shell is to do: each plan with an ask, and what it needs for it."""
     return [{k: p.get(k) for k in ("id", "title", "learner", "lesson", "ask")} for p in listing(work) if p.get("ask") in ASKS]
@@ -164,3 +178,25 @@ def answer(work: Path, cid: str, body: dict) -> dict:
             plan["started"], plan["ask"] = time.strftime("%Y-%m-%dT%H:%M:%S%z"), None
         _save(work, plan)
     return plan
+
+
+def delete(work: Path, cid: str) -> dict:
+    """A past session taken off Meet's list: the plan and its lesson room (rooms.delete, which stops sharing it first).
+    The lesson's pack, written to the export folder, is kept: it is the record, deleted by hand or with
+    POST /rooms/<slug>/delete {"pack": true}. A lesson that has not ended is refused."""
+    with _lock:
+        f = _file(work, cid)
+        plan = _load(f)
+        kept = None
+        if plan.get("lesson"):
+            try:
+                room = rooms.detail(work, plan["lesson"], 0)
+            except rooms.Refused:
+                room = None  # its room is gone already
+            if room is not None:
+                if not room.get("ended"):
+                    raise Refused(409, "its lesson has not ended: end it first, from its window")
+                kept = (rooms.load(rooms.folder(work, plan["lesson"]) / "pack.json") or {}).get("folder")
+                rooms.delete(work, plan["lesson"], pack=False)
+        f.unlink()
+    return {"deleted": cid, "kept": kept}

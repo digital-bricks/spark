@@ -11,7 +11,8 @@
         "dv_head",
         "dv_note",
         "dv_said",
-        "dv_lines"
+        "dv_lines",
+        "dv_screen"
       ],
       "parameters": {
         "width": {
@@ -519,6 +520,14 @@
           "group": "Outputs"
         }
       ]
+    },
+    {
+      "id": "dv_screen",
+      "type": "/Project/ScreenView",
+      "label": "The slides in the other language",
+      "x": 100,
+      "y": 1240,
+      "parent": "dv_root"
     }
   ],
   "visualRoots": [

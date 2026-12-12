@@ -490,6 +490,19 @@ class Room(unittest.TestCase):
         rooms.write(self.d / "pack.json", {"folder": "/nowhere", "at_ms": int(time.time() * 1000)})
         self.assertEqual([r["slug"] for r in rooms.listing(self.work)], [self.slug])
 
+    def test_its_log_is_kept_as_long_as_the_settings_say(self):
+        from engine import settings
+        old = rooms.create(self.work, RELAY, "Old lesson")
+        at = lambda days: int((time.time() - days * 86400) * 1000)
+        rooms.write(rooms.folder(self.work, old) / "pack.json", {"folder": "/nowhere", "at_ms": at(31)})
+        rooms.write(self.d / "pack.json", {"folder": "/nowhere", "at_ms": at(8)})
+        settings.update(self.work, {"room_keep_days": 90})
+        self.assertEqual({r["slug"] for r in rooms.listing(self.work)}, {self.slug, old})  # 31 days: still there
+        (self.work / settings.FILE).write_text('{"room_keep_days": 1}')  # written by hand: not a choice, so 30
+        self.assertEqual([r["slug"] for r in rooms.listing(self.work)], [self.slug])
+        settings.update(self.work, {"room_keep_days": 7})
+        self.assertEqual(rooms.listing(self.work), [])
+
     def test_deleted_with_its_pack_when_asked(self):
         pack = self.work / "export" / "Rooms" / "p"
         pack.mkdir(parents=True)

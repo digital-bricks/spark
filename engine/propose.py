@@ -125,6 +125,23 @@ At most 8 items; none if nothing matters. gist: one sentence on what this part i
 The part:
 {turns}""",
 }
+# A note (mode notes): written or dictated after a call that was not recorded, by one person. Its lines are "turns"
+# to the model all the same, so the rest of PROMPT holds.
+NOTES_INTRO = {
+    "fr": ("Tu lis un extrait d'une réunion, tour de parole par tour de parole. Chaque tour commence par son numéro entre crochets, son heure et qui parle.",
+           "Tu lis des notes qu'une personne a écrites ou dictées après une réunion qui n'a pas été enregistrée, ligne par ligne. Chaque ligne (un « tour ») commence par son numéro entre crochets et qui l'a écrite. « Nous », « on » : l'auteur et les autres personnes de la réunion. Une décision est agreed seulement si les notes disent qu'elle a été acceptée."),
+    "en": ("You are reading part of a meeting, turn by turn. Each turn starts with its number in brackets, its time and who is speaking.",
+           "You are reading notes one person wrote or dictated after a meeting that was not recorded, line by line. Each line (a \"turn\") starts with its number in brackets and who wrote it. \"We\": the writer and the others in the meeting. A decision is agreed only if the notes say it was accepted."),
+}
+
+
+def prompt_for(lang: str, mode: str | None) -> str:
+    if mode != "notes":
+        return PROMPT[lang]
+    was, now = NOTES_INTRO[lang]
+    return PROMPT[lang].replace(was, now)
+
+
 CONTEXT_PROMPT = {
     "fr": """Voici, dans l'ordre, une phrase sur chaque partie d'une réunion « {title} » ({description}). Écris en 2 à 4 phrases, en français, de quoi la réunion a parlé, sans rien ajouter. Rien sur la santé ou le handicap de personne.
 
@@ -160,7 +177,9 @@ def chat(model: str, prompt: str, schema: dict) -> dict:
 def windows(turns: list[dict]) -> list[list[dict]]:
     out, cur = [], []
     for t in turns:
-        if cur and (t["end"] - cur[0]["start"] > WINDOW or sum(len(x["text"]) for x in cur) + len(t["text"]) > MAX_CHARS):
+        # a note's turns have no time (mode notes): its parts are cut by characters alone
+        timed = t["end"] is not None and cur and cur[0]["start"] is not None
+        if cur and (timed and t["end"] - cur[0]["start"] > WINDOW or sum(len(x["text"]) for x in cur) + len(t["text"]) > MAX_CHARS):
             out.append(cur)
             cur = []
         cur.append(t)
@@ -168,7 +187,8 @@ def windows(turns: list[dict]) -> list[list[dict]]:
         out.append(cur)
     # A last part of a few seconds is a whole call for a goodbye (17 Nov call: 19:14–19:29): it goes with the part
     # before when the two still fit, a little over MAX_CHARS being well inside NUM_CTX.
-    if len(out) > 1 and out[-1][-1]["end"] - out[-1][0]["start"] < TAIL \
+    if len(out) > 1 and out[-1][-1]["end"] is not None and out[-1][0]["start"] is not None \
+            and out[-1][-1]["end"] - out[-1][0]["start"] < TAIL \
             and sum(len(x["text"]) for x in out[-2] + out[-1]) <= MAX_CHARS * 1.25:
         out[-2:] = [out[-2] + out[-1]]
     return out
@@ -259,9 +279,11 @@ def run(work: Path, slug: str) -> dict:
     print(f"[propose] {len(turns)} turns in {len(parts)} parts, {model} on this Mac", flush=True)
     raws, items, gists, started, n = [], [], [], time.time(), 1
     for k, window in enumerate(parts, 1):
-        text = "\n".join(f"[{n + i}] {t['at']} {t['name']}: {t['text']}" for i, t in enumerate(window))
-        print(f"  part {k} of {len(parts) + 1}: {window[0]['at']}–{mmss(window[-1]['end'])}", flush=True)
-        raw = chat(model, PROMPT[lang].replace("{context}", context).replace("{turns}", text), SCHEMA)
+        text = "\n".join(f"[{n + i}] " + (f"{t['at']} " if t["at"] else "") + f"{t['name']}: {t['text']}"
+                         for i, t in enumerate(window))
+        span = f"{window[0]['at']}–{mmss(window[-1]['end'])}" if window[0]["at"] else f"lines {n}–{n + len(window) - 1}"
+        print(f"  part {k} of {len(parts) + 1}: {span}", flush=True)
+        raw = chat(model, prompt_for(lang, m.get("mode")).replace("{context}", context).replace("{turns}", text), SCHEMA)
         raws.append({"part": k, "first": n, **raw})
         items += checked(raw, window, n, lines)
         if isinstance(raw.get("gist"), str) and raw["gist"].strip():

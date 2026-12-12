@@ -467,9 +467,19 @@ module.exports = function calls({ app, root, mainWindow, engine, say }) {
 		return { id: wc.getMediaSourceId(event.sender) };
 	});
 
-	ipcMain.handle('call-begin', (event, info) => {
+	ipcMain.handle('call-begin', async (event, info) => {
 		const w = callWindow(event);
 		if (!w) return null;
+		// one recording at a time: the Mac's own recorder (a call in another app, or the room) holds the microphone and
+		// the Mac's sound, and two meetings of the same minutes would each have half of what was said
+		const e = engine();
+		if (e) {
+			try {
+				const res = await fetch(`http://127.0.0.1:${e.port}/meetings/status`, { headers: { Authorization: `Bearer ${e.token}` }, signal: AbortSignal.timeout(3000) });
+				const st = await res.json();
+				if (st.recording) return { error: 'Spark is already recording a meeting on this Mac: stop it in the Library first, then record the call' };
+			} catch {}
+		}
 		const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
 		const take = `${stamp}-${crypto.randomBytes(4).toString('hex')}`;
 		const dir = path.join(takes(), take);

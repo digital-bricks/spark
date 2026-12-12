@@ -34,11 +34,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import gemini, health, voices, whisper
-from .ingest import mmss, write
+from .ingest import mmss as _mmss, write
+
+
+def mmss(seconds) -> str | None:
+    """mm:ss of a time, or None for a line with no time (a note's: mode notes)."""
+    return None if seconds is None else _mmss(seconds)
 
 FORMAT = "spark-meeting/1"
 FOLDER = "_meetings"
-MODES = ("call", "room", "import")
+MODES = ("call", "room", "import", "notes")  # notes: typed or dictated, no sound (create_notes)
 LANGUAGES = {"fr": "French", "en": "English", "auto": "found by Whisper"}
 TRACK_NAMES = {"mic": "us (the microphone)", "system": "them (the computer's sound)", "import": "the file"}
 
@@ -109,7 +114,7 @@ def create(work: Path, title: str, description: str = "", language: str = "fr", 
         raise Refused(f"mode must be one of {', '.join(MODES)}")
     if language not in LANGUAGES:
         raise Refused(f"language must be one of {', '.join(LANGUAGES)}")
-    if mode != "import" and told_everyone is not True:
+    if mode in ("call", "room") and told_everyone is not True:
         raise Refused("tell everyone it is being recorded first: recording a private conversation without their "
                       "agreement is an offence in France (Code pénal art. 226-1)")
     when = datetime.now(timezone.utc).astimezone()
@@ -119,7 +124,7 @@ def create(work: Path, title: str, description: str = "", language: str = "fr", 
     meeting = {"format": FORMAT, "id": str(uuid.uuid4()), "title": title, "description": (description or "").strip(),
                "language": language, "started": when.isoformat(timespec="seconds"), "duration": None, "mode": mode,
                "tracks": [], "consent": {"told_everyone": bool(told_everyone), "at": when.isoformat(timespec="seconds")}
-               if mode != "import" else None,
+               if mode in ("call", "room") else None,
                "made_by": {"app": "Spark", "transcriber": f"whisper.cpp {whisper.MEETING_MODEL}"}}
     write(d / "meeting.json", meeting)
     return slug
@@ -157,12 +162,135 @@ def import_file(work: Path, source: Path, title: str = "", description: str = ""
         if span:
             meeting["excerpt"] = {"start": span[0], "end": span[1], "of": round(duration, 2)}
         if project is not None:
-            meeting["project"] = project_of(project)
+            meeting["project"] = project_of(project, work)
         write(d / "meeting.json", meeting)
     except BaseException:
         shutil.rmtree(d, ignore_errors=True)
         raise
     return slug
+
+
+NOTES_MAX = 200_000   # characters of a note: a long day's notes, far below what a model is given in parts
+LIST_ITEM = re.compile(r"^\s*(?:[-*•–]|\d{1,3}[.)])\s+")
+
+
+def notes_lines(text: str) -> list[str]:
+    """A note's lines, as a model reads them and a proposal cites them: its paragraphs (blank lines between), and
+    each item of a list on its own; the lines inside a paragraph that is not a list are joined."""
+    out = []
+    for para in re.split(r"\n\s*\n", text.replace("\r\n", "\n").strip()):
+        rows = [r.rstrip() for r in para.split("\n") if r.strip()]
+        if not rows:
+            continue
+        if any(LIST_ITEM.match(r) for r in rows):
+            cur = []
+            for r in rows:
+                if LIST_ITEM.match(r) and cur:
+                    out.append(" ".join(cur))
+                    cur = []
+                cur.append(r.strip())
+            if cur:
+                out.append(" ".join(cur))
+        else:
+            out.append(" ".join(r.strip() for r in rows))
+    return out
+
+
+def writer_name(work: Path, language: str) -> str:
+    """Who wrote a note: the first of the team in Settings (the user), else "Moi" / "Me" until they name it."""
+    names = team(work)
+    return names[0] if names else ("Moi" if language == "fr" else "Me")
+
+
+def write_notes(d: Path, m: dict, text: str, work: Path) -> None:
+    """notes.md as written, and the transcript and the one voice (the writer) a note's proposals read."""
+    if not isinstance(text, str) or not text.strip():
+        raise Refused("the notes are empty: write or dictate something first")
+    if len(text) > NOTES_MAX:
+        raise Refused(f"notes of at most {NOTES_MAX:,} characters")
+    rows = notes_lines(text)
+    (d / "notes.md").write_text(text.strip() + "\n")
+    lines = [{"id": f"L{n}", "start": None, "end": None, "track": None, "speaker": "W1", "piece": n - 1, "text": t,
+              "words": [], "flags": []} for n, t in enumerate(rows, 1)]
+    health.flag_all(lines, m["language"], team(work))
+    write(d / "transcript.json", {"lines": lines})
+    old = load(d / "speakers.json") or {}
+    name = next((sp["name"] for sp in old.get("speakers", []) if sp.get("id") == "W1" and sp.get("name")), None)
+    write(d / "speakers.json", {"speakers": [{"id": "W1", "name": name or writer_name(work, m["language"]),
+                                              "kind": "team", "track": None, "seconds": None, "lines": len(lines),
+                                              "samples": []}]})
+
+
+def create_notes(work: Path, title: str, text: str, language: str = "fr", description: str = "",
+                 project: dict | str | None = None, dictated: bool | str = False) -> str:
+    """A meeting from what the user wrote or dictated about a call that was not recorded (mode notes): no sound, its
+    lines the note's paragraphs (notes_lines), with no time; then proposals, review and the package as for a call.
+    A dictated note says so (made_by.notes: typed, dictated, or typed and dictated when `dictated` is "partly"); its
+    sound is never kept (POST /dictate turns it into text first)."""
+    if language not in ("fr", "en"):
+        raise Refused("a note's language: fr or en")
+    if not isinstance(text, str) or not text.strip():
+        raise Refused("the notes are empty: write or dictate something first")
+    slug = create(work, title, description, language, mode="notes")
+    d = root(work) / slug
+    try:
+        m = load(d / "meeting.json")
+        # dictated: True when all of it was, "partly" when some was typed too
+        m["made_by"] = {"app": "Spark", "notes": "typed and dictated" if dictated == "partly" else "dictated" if dictated else "typed"}
+        if dictated:
+            m["made_by"]["transcriber"] = f"whisper.cpp {whisper.MEETING_MODEL}"
+        if project is not None:
+            m["project"] = project_of(project, work)
+        shutil.rmtree(d / "audio", ignore_errors=True)
+        write_notes(d, m, text, work)
+        write(d / "meeting.json", m)
+    except BaseException:
+        shutil.rmtree(d, ignore_errors=True)
+        raise
+    return slug
+
+
+def set_notes(work: Path, slug: str, text: str, dictated: bool | str = False) -> dict:
+    """A note's text changed. Its proposals cite its lines, so once there are proposals the text stays as it is."""
+    d = folder(slug, work)
+    m = load(d / "meeting.json")
+    if not m or m.get("mode") != "notes":
+        raise Refused(f"{slug!r} is not a note")
+    if (d / "proposals.json").exists():
+        raise Refused("this note has proposals, which cite its lines: write a new note rather than change this one")
+    write_notes(d, m, text, work)
+    if dictated and m.get("made_by", {}).get("notes") == "typed":
+        m["made_by"].update(notes="typed and dictated", transcriber=f"whisper.cpp {whisper.MEETING_MODEL}")
+        write(d / "meeting.json", m)
+    return detail(work, slug)
+
+
+def dictate(work: Path, audio: bytes, language: str = "fr", prompt: str = "") -> dict:
+    """What the user said, as text, from a few minutes of their microphone (the window's Dictate): the sound goes
+    to a folder of its own, whisper-cli reads it, and the folder is deleted, sound and all, whatever happens."""
+    import tempfile
+    if not audio or len(audio) < 1000:
+        raise Refused("nothing was recorded: is the microphone on?")
+    if len(audio) > 60_000_000:
+        raise Refused("dictate at most about half an hour at a time")
+    if language not in ("fr", "en", "auto"):
+        language = "fr"
+    (Path(work) / "_dictation").mkdir(parents=True, exist_ok=True)  # beside the meetings, never one of them
+    tmp = Path(tempfile.mkdtemp(prefix="dictate-", dir=Path(work) / "_dictation"))
+    try:
+        src, wav = tmp / "said.webm", tmp / "said.wav"
+        src.write_bytes(audio)
+        run = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", "16000", str(wav)],
+                             capture_output=True, text=True)
+        if run.returncode or not wav.exists():
+            raise Refused("that sound could not be read: " + (run.stderr.strip().splitlines() or ["?"])[-1])
+        result = run_whisper(wav, {"title": prompt[:200] or ("Notes" if language == "en" else "Notes"),
+                                   "description": "", "language": language}, team(work))
+        text = " ".join(seg["text"] for seg in segments_of(result)).strip()
+        seconds = probe(wav)
+        return {"text": text, "seconds": round(seconds, 1), "language": language}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def part_of(duration: float, start: float | None, end: float | None) -> tuple[float, float] | None:
@@ -245,10 +373,21 @@ def part(work: Path, slug: str, start: float | None, end: float | None) -> dict:
     return detail(work, slug)
 
 
-def project_of(value) -> dict | None:
+def known_projects(work: Path | None) -> list[dict]:
+    """The todo list's projects as Spark last read them ([{"id", "name", "kind"}]): the shell writes
+    <work>/_projects.json each time it reads the list (shell/projects.cjs); [] before a sign-in."""
+    if work is None:
+        return []
+    data = load(Path(work) / "_projects.json", {}) or {}
+    return [p for p in data.get("projects") or [] if isinstance(p, dict) and isinstance(p.get("id"), str)
+            and isinstance(p.get("name"), str)]
+
+
+def project_of(value, work: Path | None = None) -> dict | None:
     """A meeting's project: {"name", "id"?}. The name is what a person reads; the id, when there is one, is the
     project's id in a task manager (so a notes or mail app reading the package can file the meeting under that project).
-    A string is a name alone; "" or None takes the project off."""
+    A string is a name alone; "" or None takes the project off. A name given without an id takes the id of the todo
+    list's project of that name (case and spaces aside), when Spark has read the list (known_projects)."""
     if value is None or value == "":
         return None
     if isinstance(value, str):
@@ -260,6 +399,11 @@ def project_of(value) -> dict | None:
         if not isinstance(value["id"], str):
             raise Refused("project id: a string")
         out["id"] = value["id"].strip()[:120]
+    else:
+        key = " ".join(out["name"].split()).casefold()
+        same = [p for p in known_projects(work) if " ".join(p["name"].split()).casefold() == key]
+        if len(same) == 1:
+            out["name"], out["id"] = same[0]["name"].strip()[:120], same[0]["id"][:120]
     return out
 
 
@@ -280,7 +424,7 @@ def set_about(work: Path, slug: str, changes: dict) -> dict:
             raise Refused("description: text")
         m["description"] = changes["description"].strip()
     if "project" in changes:
-        p = project_of(changes["project"])
+        p = project_of(changes["project"], work)
         if p:
             m["project"] = p
         else:
@@ -410,7 +554,7 @@ def import_call(work: Path, source: Path, title: str = "", description: str = ""
                  "by": "host" if l.get("by") == "host" else "guest", "name": str(l.get("name") or "")[:60],
                  "text": l["text"][:2000]} for l in chat]})
         if project is not None:
-            meeting["project"] = project_of(project)
+            meeting["project"] = project_of(project, work)
         meeting.pop("importing", None)
         write(d / "meeting.json", meeting)
     except BaseException:
@@ -614,10 +758,11 @@ def refresh_speakers(d: Path) -> dict:
     data = load(d / "speakers.json")
     for s in data["speakers"]:
         own = [l for l in lines if l["speaker"] == s["id"]]
-        s["seconds"] = round(sum(l["end"] - l["start"] for l in own), 1)
+        timed = [l for l in own if l["start"] is not None]
+        s["seconds"] = round(sum(l["end"] - l["start"] for l in timed), 1) if timed or not own else None
         s["lines"] = len(own)
         picks, total = [], 0.0
-        for l in sorted(own, key=lambda l: l["end"] - l["start"], reverse=True):
+        for l in sorted(timed, key=lambda l: l["end"] - l["start"], reverse=True):
             if total >= SAMPLE_SECONDS or len(picks) == 3:
                 break
             length = min(l["end"] - l["start"], SAMPLE_SECONDS - total + 1)
@@ -886,6 +1031,8 @@ def detail(work: Path, slug: str, recording: bool = False) -> dict:
     if not m:
         raise Refused(f"no meeting {slug!r}")
     out = {**summary(d, recording), "meeting": m}
+    if m.get("mode") == "notes" and (d / "notes.md").exists():
+        out["notes"] = (d / "notes.md").read_text()
     if sp := load(d / "speakers.json"):
         out["speakers"] = sp["speakers"]
     voices_how = {t["id"]: (load(d / f"20-voices-{t['id']}.json") or {}).get("how") for t in m["tracks"]}
@@ -900,7 +1047,8 @@ def turns(lines: list[dict]) -> list[dict]:
     for l in lines:
         if "echo" in l["flags"]:
             continue
-        if out and out[-1]["speaker"] == l["speaker"] and l["start"] - out[-1]["end"] < 2.0:
+        if out and out[-1]["speaker"] == l["speaker"] and l["start"] is not None and out[-1]["end"] is not None \
+                and l["start"] - out[-1]["end"] < 2.0:
             t = out[-1]
             t["end"], t["text"] = l["end"], t["text"] + " " + l["text"]
             t["lines"].append(l["id"])
@@ -924,7 +1072,7 @@ def transcript(work: Path, slug: str, start: float | None = None, end: float | N
     lang = load(d / "meeting.json")["language"]
     lines = []
     for l in data["lines"]:
-        if start is not None and l["end"] < start or end is not None and l["start"] > end:
+        if l["start"] is not None and (start is not None and l["end"] < start or end is not None and l["start"] > end):
             continue
         if speaker and l["speaker"] != speaker:
             continue
@@ -970,8 +1118,8 @@ def write_summary(d: Path) -> str:
             bits.append(f"({i['who']}" + (f", {i['due']})" if i.get("due") else ")"))
         elif i.get("due"):
             bits.append(f"({i['due']})")
-        at = ", ".join(c["at"] for c in i["cites"][:3])
-        return f"- {' '.join(bits)} [{at}]"
+        at = ", ".join(c["at"] for c in i["cites"][:3] if c.get("at"))
+        return f"- {' '.join(bits)}" + (f" [{at}]" if at else "")
 
     for status, heading in (("validated", None), ("proposed", "À relire" if lang == "fr" else "Not yet reviewed")):
         chosen = [i for i in data["items"] if i["status"] == status]
@@ -1016,6 +1164,8 @@ def export(work: Path, slug: str, target: Path | None = None) -> dict:
     except BaseException:
         shutil.rmtree(out, ignore_errors=True)
         raise
+    if not m["tracks"]:  # a note: no sound, no audio folder
+        shutil.rmtree(out / "audio", ignore_errors=True)
     old = final.with_name(final.name + ".old" + PARTIAL)
     if final.exists():
         shutil.rmtree(old, ignore_errors=True)
@@ -1068,6 +1218,8 @@ def _write_package(d: Path, m: dict, transcript_data: dict, speakers: dict, fina
                                    "model": pr.get("model") if pr else None, "items": items})
     (out / "summary.md").write_text(write_summary(d) if pr else (d / "summary.md").read_text()
                                     if (d / "summary.md").exists() else f"# {m['title']}\n")
+    if (d / "notes.md").exists():
+        shutil.copy2(d / "notes.md", out / "notes.md")
     (out / "README.md").write_text(README)
 
 
@@ -1083,6 +1235,8 @@ Made by Spark, on the computer it was recorded or imported on. Every JSON file s
 - proposals.json: facts, decisions, actions, questions and people a model proposed, each citing its lines. Only
   items whose status is "validated" were checked by a person: treat the rest as unverified
 - summary.md: for people
+- notes.md (a note, mode "notes"): the text as it was written or dictated. A note has no audio, and its lines have no
+  times (start, end and a cite's at are null)
 
 The format: https://github.com/digital-bricks/spark/blob/main/docs/MEETING-PACKAGE.md
 """

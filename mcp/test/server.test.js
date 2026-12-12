@@ -84,7 +84,8 @@ test('the tools and the instructions', async () => {
 		'add_room_tab', 'create_room', 'add_call_tab', 'create_call', 'get_call', 'get_call_live', 'get_call_pack', 'list_calls', 'save_lesson_notes', 'share_call_pack', 'start_call', 'create_webinar', 'list_webinars', 'start_webinar', 'get_webinar_live', 'get_webinar_pack', 'share_webinar_pack', 'get_frame', 'get_job', 'get_meeting', 'get_meeting_summary', 'get_meeting_transcript', 'get_metadata', 'get_project',
 		'get_room', 'get_room_pack', 'get_transcript', 'import_meeting', 'import_recording', 'list_meetings', 'list_projects', 'list_rooms', 'make_cover',
 		'make_end_screen', 'make_short', 'make_short_cover', 'make_teaser', 'remove_short', 'render_draft', 'render_final', 'show', 'speak_dub',
-		'update_cut_list', 'update_dub', 'update_meeting', 'write_metadata'].sort());
+		'translate_screen_text', 'get_screen_text', 'update_screen_text', 'render_screen_text', 'get_screen_still',
+		'update_cut_list', 'update_dub', 'update_meeting', 'write_metadata', 'write_notes'].sort());
 	// the extension's manifest (what Claude Desktop lists before it runs the server) names the same tools
 	const listed = JSON.parse(readFileSync(path.join(HERE, '..', 'manifest.json'), 'utf8')).tools.map((t) => t.name).sort();
 	assert.deepEqual(listed, names, 'mcp/manifest.json lists the tools the server has');

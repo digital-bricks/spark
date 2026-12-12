@@ -1,0 +1,127 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/connections-v2.json",
+  "componentId": "9f139f46-5686-51bc-8366-9b1f270c106c",
+  "version": 1,
+  "connections": [
+    {
+      "fromId": "pp_in-3",
+      "fromProperty": "value",
+      "toId": "pp_view",
+      "toProperty": "in-value"
+    },
+    {
+      "fromId": "pp_in-3",
+      "fromProperty": "placeholder",
+      "toId": "pp_text",
+      "toProperty": "placeholder"
+    },
+    {
+      "fromId": "pp_view",
+      "fromProperty": "out-typed",
+      "toId": "pp_text",
+      "toProperty": "startValue"
+    },
+    {
+      "fromId": "pp_view",
+      "fromProperty": "out-useList",
+      "toId": "pp_list-2",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pp_view",
+      "fromProperty": "out-useText",
+      "toId": "pp_text",
+      "toProperty": "mounted"
+    },
+    {
+      "fromId": "pp_view",
+      "fromProperty": "out-items",
+      "toId": "pp_list-2",
+      "toProperty": "items"
+    },
+    {
+      "fromId": "pp_view",
+      "fromProperty": "out-chosen",
+      "toId": "pp_list-2",
+      "toProperty": "value"
+    },
+    {
+      "fromId": "pp_view",
+      "fromProperty": "out-projects",
+      "toId": "pp_pick",
+      "toProperty": "in-projects"
+    },
+    {
+      "fromId": "pp_list-2",
+      "fromProperty": "value",
+      "toId": "pp_pick",
+      "toProperty": "in-choice"
+    },
+    {
+      "fromId": "pp_list-2",
+      "fromProperty": "onChange",
+      "toId": "pp_pick",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_text",
+      "fromProperty": "onTextChanged",
+      "toId": "pp_typed",
+      "toProperty": "in-text"
+    },
+    {
+      "fromId": "pp_text",
+      "fromProperty": "onEnter",
+      "toId": "pp_typed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_text",
+      "fromProperty": "onBlur",
+      "toId": "pp_typed",
+      "toProperty": "run"
+    },
+    {
+      "fromId": "pp_pick",
+      "fromProperty": "out-name",
+      "toId": "pp_out-3",
+      "toProperty": "name"
+    },
+    {
+      "fromId": "pp_pick",
+      "fromProperty": "out-id",
+      "toId": "pp_out-3",
+      "toProperty": "id"
+    },
+    {
+      "fromId": "pp_pick",
+      "fromProperty": "out-picked",
+      "toId": "pp_out-3",
+      "toProperty": "picked"
+    },
+    {
+      "fromId": "pp_typed",
+      "fromProperty": "out-name",
+      "toId": "pp_out-3",
+      "toProperty": "name"
+    },
+    {
+      "fromId": "pp_typed",
+      "fromProperty": "out-id",
+      "toId": "pp_out-3",
+      "toProperty": "id"
+    },
+    {
+      "fromId": "pp_typed",
+      "fromProperty": "out-picked",
+      "toId": "pp_out-3",
+      "toProperty": "picked"
+    },
+    {
+      "fromId": "pp_root",
+      "fromProperty": "didMount",
+      "toId": "pp_view",
+      "toProperty": "run"
+    }
+  ]
+}

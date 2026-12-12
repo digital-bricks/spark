@@ -1,0 +1,624 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/nodes-v2.json",
+  "componentId": "ca86b5e0-3547-50cc-8557-ef02fc8a0f25",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sv_root",
+      "type": "Group",
+      "label": "Slides",
+      "children": [
+        "sv_head",
+        "sv_note",
+        "sv_said",
+        "sv_blocks"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "column",
+        "rowGap": "var(--space-3)",
+        "marginTop": "var(--space-4)",
+        "paddingTop": "var(--space-4)",
+        "borderTopStyle": "solid",
+        "borderTopWidth": "var(--border-1)",
+        "borderTopColor": "var(--border)",
+        "mounted": false
+      },
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "sv_head",
+      "type": "Group",
+      "label": "Where the slides stand, and what to do",
+      "parent": "sv_root",
+      "children": [
+        "sv_title",
+        "sv_actions"
+      ],
+      "parameters": {
+        "width": {
+          "value": 100,
+          "unit": "%"
+        },
+        "sizeMode": "contentHeight",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "columnGap": "var(--space-3)",
+        "rowGap": "var(--space-2)"
+      },
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "sv_title",
+      "type": "Text",
+      "label": "The slides",
+      "parent": "sv_head",
+      "parameters": {
+        "text": "",
+        "fontSize": 15,
+        "fontWeight": "var(--font-semibold)"
+      },
+      "x": 160,
+      "y": 280
+    },
+    {
+      "id": "sv_actions",
+      "type": "Group",
+      "label": "Actions",
+      "parent": "sv_head",
+      "children": [
+        "sv_start",
+        "sv_again",
+        "sv_stills",
+        "sv_render"
+      ],
+      "parameters": {
+        "sizeMode": "contentSize",
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "columnGap": "var(--space-2-5)",
+        "maxWidth": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "x": 160,
+      "y": 400
+    },
+    {
+      "id": "sv_start",
+      "type": "net.noodl.controls.button",
+      "label": "Translate the slides",
+      "parent": "sv_actions",
+      "parameters": {
+        "label": "Translate the slides",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "Once there is a final. Reads the slides with Gemini (a few cents), then stops for review; the language is the dub's, in Settings."
+      },
+      "x": 220,
+      "y": 520
+    },
+    {
+      "id": "sv_again",
+      "type": "net.noodl.controls.button",
+      "label": "Start again",
+      "parent": "sv_actions",
+      "parameters": {
+        "label": "Start again",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "When the final was rendered again since: the creator's corrections are kept."
+      },
+      "x": 220,
+      "y": 640
+    },
+    {
+      "id": "sv_stills",
+      "type": "net.noodl.controls.button",
+      "label": "Make stills",
+      "parent": "sv_actions",
+      "parameters": {
+        "label": "Make stills",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--surface)",
+        "color": "var(--foreground)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-1)",
+        "borderColor": "var(--border)",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "mounted": false
+      },
+      "metadata": {
+        "comment": "One picture per block's appearance: quick, to look at before the video."
+      },
+      "x": 220,
+      "y": 760
+    },
+    {
+      "id": "sv_render",
+      "type": "net.noodl.controls.button",
+      "label": "Make the video",
+      "parent": "sv_actions",
+      "parameters": {
+        "label": "Make the video",
+        "sizeMode": "contentSize",
+        "minHeight": {
+          "value": 44,
+          "unit": "px"
+        },
+        "paddingLeft": "var(--space-4)",
+        "paddingRight": "var(--space-4)",
+        "backgroundColor": "var(--primary)",
+        "color": "var(--primary-foreground)",
+        "borderStyle": "none",
+        "borderRadius": "var(--radius-md)",
+        "fontSize": 14,
+        "fontWeight": "var(--font-semibold)",
+        "mounted": false
+      },
+      "x": 220,
+      "y": 880
+    },
+    {
+      "id": "sv_note",
+      "type": "Text",
+      "label": "What to know",
+      "parent": "sv_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "lineHeight": "var(--leading-relaxed)",
+        "color": "var(--muted-foreground)",
+        "maxWidth": {
+          "value": 720,
+          "unit": "px"
+        }
+      },
+      "x": 100,
+      "y": 1000
+    },
+    {
+      "id": "sv_said",
+      "type": "Text",
+      "label": "What the engine answered",
+      "parent": "sv_root",
+      "parameters": {
+        "text": "",
+        "fontSize": 13,
+        "color": "var(--flag-foreground)"
+      },
+      "x": 100,
+      "y": 1120
+    },
+    {
+      "id": "sv_blocks",
+      "type": "For Each",
+      "label": "One row per block",
+      "parent": "sv_root",
+      "parameters": {
+        "template": "/Project/ScreenBlock"
+      },
+      "x": 100,
+      "y": 1240
+    },
+    {
+      "id": "sv_in",
+      "type": "Component Inputs",
+      "label": "The project and the page's reads",
+      "ports": [
+        {
+          "name": "shown",
+          "plug": "output",
+          "type": "boolean"
+        },
+        {
+          "name": "slug",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "engine",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "plug": "output",
+          "type": "string"
+        },
+        {
+          "name": "refresh",
+          "plug": "output",
+          "type": "signal"
+        }
+      ],
+      "x": 470,
+      "y": 40
+    },
+    {
+      "id": "sv_read",
+      "type": "JavaScriptFunction",
+      "label": "The slides as the tab shows them",
+      "parameters": {
+        "functionScript": "// The project's screen text, read from the engine: where it stands, and its blocks as rows.\nif (!Inputs.shown || !Inputs.engine || !Inputs.slug) return;\nconst base = Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug);\nconst token = '?token=' + Inputs.token;\nconst names = { fr: 'French', en: 'English' };\nconst mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');\nlet p, d = null;\ntry {\n  p = await (await fetch(base + token)).json();\n} catch (e) {\n  return;\n}\nconst screens = (p.summary && p.summary.screens) || {};\nconst lang = Object.keys(screens)[0] || '';\nconst mine = (p.jobs || []).filter((j) => j.kind === 'screen' || j.kind === 'screen-render');\nconst job = mine.find((j) => j.state === 'running' || j.state === 'queued');\n// The last try that failed, said until another starts (the engine's reason, e.g. a final out of date).\nconst last = mine[mine.length - 1];\nconst stopped = !job && last && last.state === 'failed' ? 'The last try stopped: ' + last.error + ' ' : '';\nconst stages = { screen: 'starting', detect: 'reading the slides', measure: 'measuring the text', timing: 'timing each block',\n  translate: 'translating', review: 'getting the review ready', covers: 'rebuilding the slides', render: 'drawing the video' };\nconst working = job ? 'Working: ' + (stages[job.stage] || (job.state === 'queued' ? 'waiting its turn' : 'working')) + (job.progress != null ? ' · ' + Math.round(job.progress * 100) + '%' : '') + '.' : '';\nif (lang && screens[lang].review) {\n  try {\n    d = await (await fetch(base + '/screen/' + lang + token)).json();\n  } catch (e) {\n    return;\n  }\n}\nconst hasFinal = Boolean(p.stages && p.stages.final);\nconst stale = lang ? screens[lang].stale : null;\nconst ready = Boolean(d) && !stale && !job;\nOutputs.lang = lang;\nOutputs.canStart = hasFinal && !lang && !job;\nOutputs.canAgain = Boolean(stale) && !job;\nOutputs.canStills = ready && d.blocks.some((b) => b.translate);\nOutputs.canRender = ready && d.blocks.some((b) => b.translate);\nOutputs.renderLabel = d && d.stage === 'rendered' ? 'Make the video again' : 'Make the video';\nconst todo = d ? d.blocks.filter((b) => b.translate) : [];\nif (!hasFinal) {\n  Outputs.title = 'Slides';\n  Outputs.note = 'The slides are translated on the final video: once there is a final, the text on its slides, title cards and diagrams can be redrawn in the dub\\'s language.';\n} else if (!lang) {\n  Outputs.title = 'Slides';\n  Outputs.note = working || stopped + 'Translate the slides finds every block of text on the final\\'s slides (an app\\'s own menus and buttons, code, names and links are left as they are), measures its font, colour and size, and translates it to fit; then it stops for you to read it here. Gemini reads the slides: a few cents a video.';\n} else if (!d) {\n  Outputs.title = 'Slides in ' + names[lang];\n  Outputs.note = working || stopped + 'The slides are not read: the last try stopped. Start again, or ask Claude why.';\n} else {\n  const short = d.to_shorten.length;\n  Outputs.title = 'Slides in ' + d.language + ' · ' + todo.length + ' to translate · ' + (d.blocks.length - todo.length) + ' left as they are';\n  Outputs.note = working || stopped + (stale ? 'Made from an earlier final (' + stale + '): Start again to translate this one; your corrections are kept.'\n    : (short ? short + ' translation' + (short === 1 ? ' is' : 's are') + ' too long (in red): shorten ' + (short === 1 ? 'it' : 'them') + ' or it is drawn small. ' : '')\n      + (d.stage === 'rendered' ? 'The video is made: it is in Files. A change here needs Make the video again.'\n        : 'Read each translation; a change is saved when you leave its box, one line of the box to a line on the slide. Make stills to see them on the slides, then Make the video.'));\n}\nconst url = base + '/screen/' + lang + token;\n// A still made again keeps its name: &v= (when the stills were made) has the picture asked for again.\nOutputs.rows = d ? d.blocks.map((b) => {\n  const scale = b.scale == null ? 1 : b.scale;\n  const room = b.max_chars ? ' · room for ' + b.max_chars.join(', ') + ' characters a line' : '';\n  return {\n    id: 'b' + b.id,\n    blockId: b.id,\n    t: b.spans.length ? mmss(b.spans[0][0]) + '–' + mmss(b.spans[b.spans.length - 1][1]) : (b.at != null ? mmss(b.at) : ''),\n    text: b.text.split('\\n').join(' / '),\n    translation: b.translation || '',\n    translate: b.translate,\n    fit: !b.translate ? '' : scale < 0.72 ? 'Too long: drawn at ' + Math.round(scale * 100) + '% of the slide\\'s size' + room\n      : scale < 1 ? 'Drawn at ' + Math.round(scale * 100) + '% of the slide\\'s size' + room : 'Fits' + room,\n    fitInk: d.to_shorten.includes(b.id) ? 'var(--flag-foreground)' : 'var(--faint-foreground)',\n    why: b.translate ? '' : 'Left as it is: ' + (b.why_not || 'not slide text') + '.',\n    canFlip: !job && (b.translate || !b.why_not || b.why_not.indexOf('not measured') < 0),\n    flipLabel: b.translate ? 'Leave it as it is' : 'Translate it',\n    still: b.still ? base + '/screen/' + lang + '/stills/' + b.still + token + '&v=' + (d.stills_made || 0) : '',\n    hasStill: Boolean(b.still),\n    url\n  };\n}) : [];",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "ports": [
+        {
+          "name": "in-shown",
+          "plug": "input",
+          "type": "*",
+          "displayName": "shown",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-lang",
+          "plug": "output",
+          "type": "*",
+          "displayName": "lang",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canStart",
+          "plug": "output",
+          "type": "*",
+          "displayName": "canStart",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canAgain",
+          "plug": "output",
+          "type": "*",
+          "displayName": "canAgain",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canStills",
+          "plug": "output",
+          "type": "*",
+          "displayName": "canStills",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-canRender",
+          "plug": "output",
+          "type": "*",
+          "displayName": "canRender",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-renderLabel",
+          "plug": "output",
+          "type": "*",
+          "displayName": "renderLabel",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-title",
+          "plug": "output",
+          "type": "*",
+          "displayName": "title",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-note",
+          "plug": "output",
+          "type": "*",
+          "displayName": "note",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-rows",
+          "plug": "output",
+          "type": "*",
+          "displayName": "rows",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "Run when the tab is shown, with each of the page's reads (every 2 s) and after an action; not on the address arriving."
+      },
+      "x": 470,
+      "y": 280
+    },
+    {
+      "id": "sv_do_start",
+      "type": "JavaScriptFunction",
+      "label": "Ask to translate the slides",
+      "parameters": {
+        "functionScript": "const res = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/screen?token=' + Inputs.token, { method: 'POST' });\nOutputs.said = res.ok ? '' : (await res.json()).error;\nOutputs.asked();",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-asked",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "asked",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ],
+      "metadata": {
+        "comment": "No language is sent: the engine takes the dub's, in Settings."
+      },
+      "x": 470,
+      "y": 1120
+    },
+    {
+      "id": "sv_do_again",
+      "type": "JavaScriptFunction",
+      "label": "Ask to start again",
+      "parameters": {
+        "functionScript": "const res = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/screen?token=' + Inputs.token, {\n  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: Inputs.lang, again: true })\n});\nOutputs.said = res.ok ? '' : (await res.json()).error;\nOutputs.asked();",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-lang": false
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lang",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lang",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-asked",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "asked",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1240
+    },
+    {
+      "id": "sv_do_stills",
+      "type": "JavaScriptFunction",
+      "label": "Ask for the stills",
+      "parameters": {
+        "functionScript": "const res = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/screen/' + Inputs.lang + '/render?token=' + Inputs.token, {\n  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stills: true })\n});\nOutputs.said = res.ok ? '' : (await res.json()).error;\nOutputs.asked();",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-lang": false
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lang",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lang",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-asked",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "asked",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1360
+    },
+    {
+      "id": "sv_do_render",
+      "type": "JavaScriptFunction",
+      "label": "Ask for the video",
+      "parameters": {
+        "functionScript": "const res = await fetch(Inputs.engine + '/projects/' + encodeURIComponent(Inputs.slug) + '/screen/' + Inputs.lang + '/render?token=' + Inputs.token, { method: 'POST' });\nOutputs.said = res.ok ? '' : (await res.json()).error;\nOutputs.asked();",
+        "runOnChange-in-slug": false,
+        "runOnChange-in-engine": false,
+        "runOnChange-in-token": false,
+        "runOnChange-in-lang": false
+      },
+      "ports": [
+        {
+          "name": "in-engine",
+          "plug": "input",
+          "type": "*",
+          "displayName": "engine",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-slug",
+          "plug": "input",
+          "type": "*",
+          "displayName": "slug",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-token",
+          "plug": "input",
+          "type": "*",
+          "displayName": "token",
+          "group": "Inputs"
+        },
+        {
+          "name": "in-lang",
+          "plug": "input",
+          "type": "*",
+          "displayName": "lang",
+          "group": "Inputs"
+        },
+        {
+          "name": "out-asked",
+          "plug": "output",
+          "type": "signal",
+          "displayName": "asked",
+          "group": "Outputs"
+        },
+        {
+          "name": "out-said",
+          "plug": "output",
+          "type": "*",
+          "displayName": "said",
+          "group": "Outputs"
+        }
+      ],
+      "x": 470,
+      "y": 1480
+    }
+  ],
+  "visualRoots": [
+    "sv_root"
+  ]
+}

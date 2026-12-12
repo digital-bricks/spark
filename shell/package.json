@@ -48,6 +48,7 @@
       "preload.cjs",
       "render.cjs",
       "calls.cjs",
+      "projects.cjs",
       "call-preload.cjs",
       "web-preload.cjs",
       "ui-dist/**",
@@ -150,7 +151,7 @@
         }
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Spark records your side of a meeting, when you press Start recording.",
+        "NSMicrophoneUsageDescription": "Spark records your side of a meeting when you press Start recording, carries your voice in a Spark call, and writes down a note you dictate (its sound is not kept).",
         "NSAudioCaptureUsageDescription": "Spark records the other side of a call, as your Mac plays it, when you press Start recording, and sends your Mac's sound to the person you call when you share your screen with it.",
         "NSCameraUsageDescription": "Spark shows your camera to the person you call, when you turn it on."
       }

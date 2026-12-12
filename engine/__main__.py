@@ -81,6 +81,19 @@ def main() -> None:
     ds.add_argument("--revoice", action="store_true", help="voice every line again (with another voice)")
     ds.add_argument("--subtitled", action="store_true", help="also <slug>.<lang>.subtitled.mp4: the captions drawn on")
 
+    sc = sub.add_parser("screen", help="the text on the final's slides found, measured, timed and translated, "
+                                       "then a stop for review (screen.py)")
+    sc.add_argument("slug")
+    sc.add_argument("--lang", default="", help="the language: fr or en (default: the settings' dub language, else fr)")
+    sc.add_argument("--again", action="store_true", help="start again: measurements and translations go; the "
+                                                         "creator's decisions stay")
+    sc.add_argument("--band", type=int, default=0, help=argparse.SUPPRESS)  # a burned-in subtitle band's first row
+    sr = sub.add_parser("screen-render", help="the reviewed screen text drawn on the final (screen.py)")
+    sr.add_argument("slug")
+    sr.add_argument("--lang", default="")
+    sr.add_argument("--stills", action="store_true", help="one picture a block's appearance, no video")
+    sr.add_argument("--until", type=float, default=0.0, help="only the video before here (a quick look)")
+
     mt = sub.add_parser("meeting", help="a meeting's tracks transcribed on this Mac, its voices found (meetings.py)")
     mt.add_argument("slug", help="the meeting's folder in work/_meetings")
     mt.add_argument("--again", action="store_true", help="transcribe again: the voices and lines go too")
@@ -139,6 +152,12 @@ def main() -> None:
     elif a.cmd == "dub-speak":
         from .dub import speak_dub
         speak_dub(a.slug, a.lang, a.voice, a.revoice, a.subtitled)
+    elif a.cmd == "screen":
+        from .screen import screen
+        screen(a.slug, a.lang, a.again, a.band)
+    elif a.cmd == "screen-render":
+        from .screen import render
+        render(a.slug, a.lang, a.stills, a.until)
     elif a.cmd == "meeting":
         from .meetings import meeting
         meeting(a.slug, a.again)

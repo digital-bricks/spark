@@ -82,6 +82,8 @@ let quitting = false;
 let log = null;
 // Calls: the relay's settings, a call's window, its recording into Meetings.
 const calls = require('./calls.cjs')({ app, root: CALLS, mainWindow: () => win, engine: () => engine, say: (line) => say(line) });
+// The todo list's projects: a meeting's and a call's project picked from them.
+require('./projects.cjs')({ app, work: WORK, mainWindow: () => win, say: (line) => say(line) });
 
 function say(line) {
   if (smoke) console.log(`smoke: ${line}`);

@@ -362,6 +362,36 @@
       "fromProperty": "out-showMake",
       "toId": "st_make_box",
       "toProperty": "mounted"
+    },
+    {
+      "fromId": "st_read",
+      "fromProperty": "response",
+      "toId": "st_projects",
+      "toProperty": "read"
+    },
+    {
+      "fromId": "st_read",
+      "fromProperty": "response",
+      "toId": "st_lessons",
+      "toProperty": "read"
+    },
+    {
+      "fromId": "st_engine_url",
+      "fromProperty": "value",
+      "toId": "st_lessons",
+      "toProperty": "engine"
+    },
+    {
+      "fromId": "st_engine_token",
+      "fromProperty": "value",
+      "toId": "st_lessons",
+      "toProperty": "token"
+    },
+    {
+      "fromId": "st_lessons",
+      "fromProperty": "saved",
+      "toId": "st_read",
+      "toProperty": "fetch"
     }
   ]
 }

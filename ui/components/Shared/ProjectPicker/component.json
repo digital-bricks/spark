@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opennoodl.dev/schemas/component-v2.json",
+  "id": "9f139f46-5686-51bc-8366-9b1f270c106c",
+  "name": "ProjectPicker",
+  "path": "/Shared/ProjectPicker",
+  "type": "visual",
+  "created": "2026-12-11T22:10:18.618Z",
+  "modified": "2026-12-11T22:10:34.140Z",
+  "modifiedBy": "noodl-mcp",
+  "description": "A meeting's or a call's project: a dropdown of the todo list's Projects when Spark is signed in to it (Settings, Projects), else a field to type a name. Says the name and the todo list's id when one is picked."
+}
